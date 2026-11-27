@@ -9,6 +9,7 @@ import { FRAME_SIZE } from "../state/constants.ts";
 import { applyTransparencyMaskToCanvas } from "./mask.ts";
 import {
   activeCustomAnimation,
+  activePreviewSlotSize,
   getCustomAnimations,
 } from "./preview-animation.ts";
 
@@ -111,8 +112,8 @@ export function initPreviewCanvas(
   previewCtx = get2DContext(previewCanvas);
   const customAnimations = getCustomAnimations();
 
-  // Size based on active animation
-  let frameSize = FRAME_SIZE;
+  // Size based on active animation (extended actions use wider slots)
+  let frameSize = activePreviewSlotSize() ?? FRAME_SIZE;
   if (activeCustomAnimation && customAnimations) {
     const customAnimDef = customAnimations[activeCustomAnimation];
     if (customAnimDef) {

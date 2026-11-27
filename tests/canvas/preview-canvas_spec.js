@@ -26,7 +26,9 @@ import {
 import {
   setCurrentCustomAnimations,
   setPreviewAnimation,
+  EXTENDED_PREVIEW_SLOT,
 } from "../../sources/canvas/preview-animation.ts";
+import { setExtendedRender } from "../../sources/extended/state.ts";
 import { customAnimations } from "../../sources/custom-animations.ts";
 
 describe("canvas/preview-canvas.ts", () => {
@@ -146,6 +148,34 @@ describe("canvas/preview-canvas.ts", () => {
       initPreviewCanvas(el);
       expect(el.width).to.equal(4 * customAnimations.wheelchair.frameSize);
       expect(el.height).to.equal(customAnimations.wheelchair.frameSize);
+    });
+
+    it("sizes the preview to the wider extended slot", () => {
+      const frames = [{ t: 100, layers: [] }];
+      setExtendedRender({
+        region: {
+          actions: {
+            fall: {
+              directions: {
+                up: frames,
+                left: frames,
+                down: frames,
+                right: frames,
+              },
+            },
+          },
+        },
+      });
+      try {
+        setPreviewAnimation("fall");
+        const el = document.createElement("canvas");
+        initPreviewCanvas(el);
+        expect(el.width).to.equal(4 * EXTENDED_PREVIEW_SLOT);
+        expect(el.height).to.equal(EXTENDED_PREVIEW_SLOT);
+      } finally {
+        setPreviewAnimation("walk");
+        setExtendedRender(null);
+      }
     });
   });
 });

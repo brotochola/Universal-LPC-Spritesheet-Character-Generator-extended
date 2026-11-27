@@ -41,6 +41,11 @@ export const EXTENDED_PREVIEW_SLOT = 128;
 export const EXTENDED_PREVIEW_CELL_AT: readonly [number, number] = [32, 48];
 
 /** Preview slot size for an animation name (standard, custom or extended). */
+/** Slot size of the animation currently being previewed (see `previewSlotSize`). */
+export function activePreviewSlotSize(): number | null {
+  return activeExtendedAction ? EXTENDED_PREVIEW_SLOT : null;
+}
+
 export function previewSlotSize(animationName: string): number {
   if (getExtendedRender()?.region.actions[animationName]) {
     return EXTENDED_PREVIEW_SLOT;
