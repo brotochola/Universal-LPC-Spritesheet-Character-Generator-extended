@@ -114,11 +114,12 @@ def build(bt):
                       for i in range(6)]
 
     # up: falls backwards (towards the camera) and ends face up
-    def turned(anim, d, f, head_from_hurt=None):
+    def turned(anim, d, f, head_from_hurt=None, head_dy=0):
         """A front-facing frame rebuilt from its pieces, every piece turned 180
         degrees around the same point so the head lands at the bottom.
         `head_from_hurt`: take the head (and back hair) from that frame of the
-        original hurt instead, whose head is tilted, glued to this body's neck."""
+        original hurt instead, whose head is tilted, glued to this body's neck.
+        `head_dy`: extra screen offset for that head, by eye (negative = up)."""
         layers = []
         for kind in ("headback", "gearback", "body", "gear", "head"):
             x = y = 0
@@ -129,7 +130,7 @@ def build(bt):
                                 "pivot": list(BACK_PIVOT)}
                 (bx, bb), (hx, hb) = head_anchor(bt, anim, d, f), head_anchor(bt, "hurt", "down", hf)
                 # upright offset from the hurt head to this body's neck; turned 180 degrees it flips sign
-                x, y = -int(round(bx - hx)), -(bb - hb)
+                x, y = -int(round(bx - hx)), -(bb - hb) + head_dy
             else:
                 name = f"{anim}_{d}_{f}.{kind}"
                 pieces[name] = {"kind": kind, "anim": anim, "dir": d, "frame": f, "pivot": list(BACK_PIVOT)}
@@ -142,7 +143,7 @@ def build(bt):
         {"t": T, "layers": [L(frame("jump", "up", 1, (32, 32)))]},
         {"t": T, "layers": [L(frame("sit", "up", 2, (32, 32)), y=sit_drop)]},
         {"t": T, "layers": [L(frame("sit", "up", 0, (32, 32)))]},
-        {"t": T, "layers": turned("sit", "down", 0, head_from_hurt=1)},
+        {"t": T, "layers": turned("sit", "down", 0, head_from_hurt=4, head_dy=-2)},
         {"t": T_LAST, "layers": turned("jump", "down", 4, head_from_hurt=2)},
     ]
 

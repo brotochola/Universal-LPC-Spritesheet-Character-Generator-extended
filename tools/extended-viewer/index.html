@@ -6,11 +6,13 @@
     <title>LPC Extended Viewer</title>
     <style>
       :root {
-        --bg: #1d2128;
-        --panel: #272c35;
+        --bg: #1b1f26;
+        --panel: #242a33;
+        --line: #353d4a;
         --text: #e6e8ec;
-        --muted: #9aa3b2;
+        --muted: #98a2b3;
         --accent: #7fb2ff;
+        --stage: #56625c;
       }
       * {
         box-sizing: border-box;
@@ -18,20 +20,26 @@
       html,
       body {
         margin: 0;
-        height: 100%;
         background: var(--bg);
         color: var(--text);
         font:
-          14px/1.4 system-ui,
+          14px/1.45 system-ui,
           sans-serif;
       }
       header {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px 16px;
+        gap: 8px 14px;
         align-items: center;
-        padding: 8px 16px;
+        padding: 10px 16px;
         background: var(--panel);
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 2;
+      }
+      header strong {
+        margin-right: 6px;
       }
       header label {
         display: flex;
@@ -44,201 +52,284 @@
       button {
         font: inherit;
         color: var(--text);
-        background: #1b1f26;
-        border: 1px solid #3a414e;
+        background: #161a20;
+        border: 1px solid var(--line);
         border-radius: 4px;
-        padding: 2px 6px;
+        padding: 2px 8px;
+      }
+      button {
+        cursor: pointer;
+        min-width: 2.2em;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, auto) minmax(320px, 1fr);
+        gap: 16px;
+        padding: 16px;
+      }
+      @media (max-width: 1100px) {
+        main {
+          grid-template-columns: minmax(0, 1fr);
+        }
       }
       #stage {
-        position: absolute;
-        inset: 0;
-        top: var(--header-h, 52px);
+        overflow: auto;
+        max-width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--stage);
+        width: fit-content;
       }
-      #hint {
-        position: absolute;
-        inset: 0;
-        top: var(--header-h, 52px);
-        display: grid;
-        place-items: center;
-        color: var(--muted);
-        text-align: center;
-        padding: 16px;
-        pointer-events: none;
+      #stage canvas {
+        display: block;
       }
-      #info {
+      #status {
         color: var(--muted);
         font-size: 12px;
+        margin: 6px 0 0;
       }
-      code {
+      aside h2 {
+        font-size: 16px;
+        margin: 0 0 8px;
+      }
+      aside h3 {
+        font-size: 14px;
+        margin: 18px 0 8px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .dirs {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 8px;
+      }
+      .dir {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 6px 8px;
+      }
+      .dir b {
         color: var(--accent);
+      }
+      pre {
+        margin: 4px 0 0;
+        font:
+          12px/1.4 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        white-space: pre;
+        overflow-x: auto;
+      }
+      .pieces {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 8px;
+      }
+      .piece {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 6px;
+      }
+      .piece canvas {
+        image-rendering: pixelated;
+        background: var(--stage);
+        border-radius: 3px;
+        flex: none;
+      }
+      .piece code {
+        font-size: 12px;
+        color: var(--accent);
+        word-break: break-all;
+      }
+      .piece small {
+        display: block;
+        color: var(--muted);
+        font:
+          11px/1.35 ui-monospace,
+          monospace;
+      }
+      details {
+        margin-top: 14px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 6px 10px;
+      }
+      details pre {
+        max-height: 420px;
+        overflow: auto;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--muted);
+      }
+      .hint {
+        color: var(--muted);
+        padding: 24px;
       }
     </style>
   </head>
   <body>
-    <header id="header">
+    <header>
       <strong>LPC Extended Viewer</strong>
-      <label>PNG <input id="png" type="file" accept="image/png" /></label>
       <label
-        >JSON <input id="json" type="file" accept="application/json,.json"
-      /></label>
+        >Character
+        <select id="character"></select
+      ></label>
       <label
-        >Mode
-        <select id="mode">
-          <option value="grid">All actions × directions</option>
-          <option value="crowd">Crowd (ParticleContainer stress)</option>
-        </select>
-      </label>
-      <label
-        >Crowd
-        <input
-          id="count"
-          type="number"
-          min="1"
-          max="5000"
-          value="300"
-          style="width: 6em"
-      /></label>
-      <label
-        >Zoom <input id="zoom" type="range" min="1" max="6" step="1" value="3"
-      /></label>
+        >Action
+        <select id="action"></select
+      ></label>
+      <button id="play" title="Play / pause">⏸</button>
+      <button id="prev" title="Previous frame">◀</button>
+      <button id="next" title="Next frame">▶</button>
       <label
         >Speed
         <input id="speed" type="range" min="0.1" max="2" step="0.1" value="1"
       /></label>
       <label
-        ><input id="baked" type="checkbox" checked /> Baked frame next to
-        live</label
-      >
-      <span id="info"></span>
+        >Zoom <input id="zoom" type="range" min="1" max="5" step="1" value="2"
+      /></label>
+      <label><input id="boxes" type="checkbox" /> Piece boxes</label>
+      <label><input id="baked" type="checkbox" checked /> Baked frames</label>
+      <label>PNG <input id="png" type="file" accept="image/png" /></label>
+      <label
+        >JSON <input id="json" type="file" accept="application/json,.json"
+      /></label>
     </header>
-    <div id="stage"></div>
-    <div id="hint">
-      <div>
-        Load the <code>character-spritesheet.png</code> and
-        <code>character-spritesheet.json</code> exported with
-        <em>ZIP: PNG + extended JSON</em> (or drop both files here).<br />
-        You can also pass them in the URL: <code>?png=…&amp;json=…</code>
-      </div>
-    </div>
-    <script type="module">
-      // Reference reader for the "lpc-extended" format, drawn with Pixi v8 ParticleContainer.
-      //
-      // Every layer of a frame becomes one Particle:
-      //   texture  = piece.rect inside the PNG
-      //   anchor   = piece.pivot / piece.size
-      //   position = characterOrigin + piece.at + (layer.x, layer.y) + piece.pivot
-      //   rotation = layer.r (degrees), scale = (layer.sx, layer.sy), alpha = layer.a
+    <main>
+      <section>
+        <div id="stage"></div>
+        <p id="status"></p>
+      </section>
+      <aside>
+        <h2 id="frame-title">Load a character</h2>
+        <div class="dirs" id="frames"></div>
+        <h3>Pieces used in this frame</h3>
+        <div class="pieces" id="pieces"></div>
+        <details>
+          <summary>Action JSON</summary>
+          <pre id="action-json"></pre>
+        </details>
+        <details>
+          <summary>Reader source (Pixi v8, ParticleContainer)</summary>
+          <pre id="reader-src"></pre>
+        </details>
+      </aside>
+    </main>
+    <!-- tools/extended-viewer/embed.py replaces this with exported characters -->
+    <script type="application/json" id="embedded">
+      null
+    </script>
+    <script type="module" id="app">
       import {
         Application,
+        Container,
+        Graphics,
         Particle,
         ParticleContainer,
         Rectangle,
+        Text,
         Texture,
       } from "https://cdn.jsdelivr.net/npm/pixi.js@8.6.6/dist/pixi.min.mjs";
 
-      const DIRS = ["up", "left", "down", "right"];
-      const CELL = 64;
-      const $ = (id) => document.getElementById(id);
-      document.documentElement.style.setProperty(
-        "--header-h",
-        `${$("header").offsetHeight}px`,
-      );
+      // ===== READER START =====
+      // Reader for "lpc-extended" spritesheets (Universal-LPC-Spritesheet-Character-Generator-extended).
+      //
+      // A piece is a rectangle of the PNG. It rests at `at` inside the 64x64 cell and turns
+      // around `pivot` (relative to the piece). A frame layer draws one piece with its top-left
+      // at at + (x, y), rotated r degrees and scaled (sx, sy) around the pivot. In Pixi terms:
+      //   anchor = pivot / size, position = cell + at + pivot + (x, y), rotation = r * PI / 180.
+      // Every piece shares the PNG's texture source, so any number of characters fit in one
+      // ParticleContainer: one Particle per layer.
 
-      const app = new Application();
-      await app.init({
-        background: "#3b4252",
-        resizeTo: $("stage"),
-        antialias: false,
-        roundPixels: true,
-      });
-      $("stage").appendChild(app.canvas);
+      class ExtendedSheet {
+        constructor(doc, image) {
+          if (doc.format !== "lpc-extended")
+            throw new Error("Not an lpc-extended JSON");
+          this.doc = doc;
+          this.source = Texture.from(image).source;
+          this.source.scaleMode = "nearest";
+          this.pieces = {};
+          for (const [name, p] of Object.entries(doc.pieces)) {
+            const [x, y, w, h] = p.rect;
+            this.pieces[name] = {
+              texture: new Texture({
+                source: this.source,
+                frame: new Rectangle(x, y, w, h),
+              }),
+              anchorX: p.pivot[0] / w,
+              anchorY: p.pivot[1] / h,
+              restX: p.at[0] + p.pivot[0], // pivot position inside the cell when x = y = 0
+              restY: p.at[1] + p.pivot[1],
+            };
+          }
+          this.maxLayers = 1;
+          for (const action of Object.values(doc.actions))
+            for (const frames of Object.values(action.directions))
+              for (const f of frames)
+                this.maxLayers = Math.max(this.maxLayers, f.layers.length);
+        }
 
-      let doc = null;
-      let source = null;
-      let pieces = {};
-      let bakedTextures = {};
-      let world = null;
-      let actors = [];
-      let maxLayers = 1;
-      let lastEvents = "";
+        frames(action, dir) {
+          return this.doc.actions[action].directions[dir];
+        }
 
-      function loadImage(url) {
-        return new Promise((resolve, reject) => {
-          const img = new Image();
-          img.onload = () => resolve(img);
-          img.onerror = reject;
-          img.src = url;
-        });
+        /** Index of the frame shown `ms` after the action started (loops, or holds the last frame). */
+        frameIndexAt(action, dir, ms) {
+          const { loop } = this.doc.actions[action];
+          const frames = this.frames(action, dir);
+          const total = frames.reduce((sum, f) => sum + f.t, 0);
+          let t = loop ? ms % total : Math.min(ms, total - 1);
+          let i = 0;
+          while (i < frames.length - 1 && t >= frames[i].t) t -= frames[i++].t;
+          return i;
+        }
       }
 
-      async function load(pngUrl, jsonText) {
-        doc = JSON.parse(jsonText);
-        if (doc.format !== "lpc-extended")
-          throw new Error("Not an lpc-extended JSON");
-        const img = await loadImage(pngUrl);
-        source = Texture.from(img).source;
-        source.scaleMode = "nearest";
-        pieces = {};
-        for (const [name, p] of Object.entries(doc.pieces)) {
-          const [x, y, w, h] = p.rect;
-          pieces[name] = {
-            texture: new Texture({ source, frame: new Rectangle(x, y, w, h) }),
-            ax: p.pivot[0] / w,
-            ay: p.pivot[1] / h,
-            ox: p.at[0] + p.pivot[0],
-            oy: p.at[1] + p.pivot[1],
-          };
+      /** One character on screen: a fixed pool of Particles, one per layer. */
+      class ExtendedCharacter {
+        constructor(sheet, container) {
+          this.sheet = sheet;
+          this.x = 0; // top-left of the 64x64 cell
+          this.y = 0;
+          this.particles = Array.from(
+            { length: sheet.maxLayers },
+            () => new Particle({ texture: Texture.EMPTY, alpha: 0 }),
+          );
+          for (const p of this.particles) container.addParticle(p);
         }
-        bakedTextures = {};
-        for (const [name, f] of Object.entries(doc.frames)) {
-          bakedTextures[name] = new Texture({
-            source,
-            frame: new Rectangle(f.frame.x, f.frame.y, f.frame.w, f.frame.h),
+
+        show(frame) {
+          this.particles.forEach((p, i) => {
+            const layer = frame.layers[i];
+            const piece = layer && this.sheet.pieces[layer.p];
+            if (!piece) {
+              p.alpha = 0;
+              return;
+            }
+            p.texture = piece.texture;
+            p.anchorX = piece.anchorX;
+            p.anchorY = piece.anchorY;
+            p.x = this.x + piece.restX + (layer.x ?? 0);
+            p.y = this.y + piece.restY + (layer.y ?? 0);
+            p.rotation = ((layer.r ?? 0) * Math.PI) / 180;
+            p.scaleX = layer.sx ?? 1;
+            p.scaleY = layer.sy ?? 1;
+            p.alpha = layer.a ?? 1;
           });
         }
-        maxLayers = 1;
-        for (const a of Object.values(doc.actions))
-          for (const d of DIRS)
-            for (const f of a.directions[d])
-              maxLayers = Math.max(maxLayers, f.layers.length);
-        $("hint").style.display = "none";
-        rebuild();
       }
 
-      function makeActor(container, id, dir, x, y, withBaked) {
-        const actor = {
-          id,
-          dir,
-          x,
-          y,
-          t: 0,
-          frame: -1,
-          particles: [],
-          baked: null,
-          vx: 0,
-          vy: 0,
-        };
-        if (withBaked) {
-          actor.baked = new Particle({
-            texture: bakedTextures[`${id}_${dir}_0`] ?? Texture.EMPTY,
-          });
-          container.addParticle(actor.baked);
-        }
-        for (let i = 0; i < maxLayers; i++) {
-          const p = new Particle({ texture: Texture.EMPTY, alpha: 0 });
-          actor.particles.push(p);
-          container.addParticle(p);
-        }
-        return actor;
-      }
-
-      function rebuild() {
-        if (!doc) return;
-        if (world) {
-          app.stage.removeChild(world);
-          world.destroy();
-        }
-        world = new ParticleContainer({
+      /** Particles need every property dynamic: textures, sizes and rotations change each frame. */
+      function createLayerContainer() {
+        return new ParticleContainer({
           dynamicProperties: {
             position: true,
             rotation: true,
@@ -247,155 +338,403 @@
             color: true,
           },
         });
-        const zoom = Number($("zoom").value);
-        world.scale.set(zoom);
-        app.stage.addChild(world);
-        actors = [];
-        const ids = Object.keys(doc.actions);
-        if ($("mode").value === "grid") {
-          const baked = $("baked").checked;
-          ids.forEach((id, row) => {
-            DIRS.forEach((dir, col) => {
-              const x = 8 + col * (baked ? 2 * CELL + 16 : CELL + 8);
-              const y = 8 + row * (CELL + 8);
-              actors.push(
-                makeActor(world, id, dir, x + (baked ? CELL : 0), y, baked),
-              );
-              if (baked) {
-                const a = actors[actors.length - 1];
-                a.baked.x = x;
-                a.baked.y = y;
-                a.baked.alpha = 0.85;
-              }
-            });
-          });
-        } else {
-          const n = Math.max(1, Math.min(5000, Number($("count").value) || 1));
-          const w = app.screen.width / zoom;
-          const h = app.screen.height / zoom;
-          for (let i = 0; i < n; i++) {
-            const id = ids[i % ids.length];
-            const dir = DIRS[(Math.random() * 4) | 0];
-            const a = makeActor(
-              world,
-              id,
-              dir,
-              Math.random() * w - 32,
-              Math.random() * h - 48,
-              false,
-            );
-            const speed = id.includes("run")
-              ? 90
-              : id.includes("walk")
-                ? 40
-                : 0;
-            a.vx = dir === "left" ? -speed : dir === "right" ? speed : 0;
-            a.vy = dir === "up" ? -speed : dir === "down" ? speed : 0;
-            a.t = Math.random() * 1000;
-            actors.push(a);
-          }
-        }
       }
+      // ===== READER END =====
 
-      function applyFrame(actor, frame) {
-        for (let i = 0; i < actor.particles.length; i++) {
-          const p = actor.particles[i];
-          const layer = frame.layers[i];
-          const piece = layer && pieces[layer.p];
-          if (!piece) {
-            p.alpha = 0;
-            continue;
-          }
-          p.texture = piece.texture;
-          p.anchorX = piece.ax;
-          p.anchorY = piece.ay;
-          p.x = actor.x + piece.ox + (layer.x ?? 0);
-          p.y = actor.y + piece.oy + (layer.y ?? 0);
-          p.rotation = ((layer.r ?? 0) * Math.PI) / 180;
-          p.scaleX = layer.sx ?? 1;
-          p.scaleY = layer.sy ?? 1;
-          p.alpha = layer.a ?? 1;
-        }
-      }
+      // ===== VIEWER =====
+      const DIRS = ["up", "left", "down", "right"];
+      const SLOT = 128; // each direction gets a 128px slot: poses may leave the 64px cell
+      const CELL_AT = [32, 48];
+      const STANDARD_SHEET_HEIGHT = 54 * 64;
+      const $ = (id) => document.getElementById(id);
 
-      app.ticker.add((ticker) => {
-        if (!doc) return;
-        const dt = ticker.deltaMS * Number($("speed").value);
-        const zoom = Number($("zoom").value);
-        const w = app.screen.width / zoom;
-        const h = app.screen.height / zoom;
-        const events = [];
-        for (const a of actors) {
-          const action = doc.actions[a.id];
-          const frames = action.directions[a.dir];
-          const total = frames.reduce((s, f) => s + f.t, 0);
-          a.t += dt;
-          if (!action.loop && a.t >= total + 400) a.t = 0; // replay one-shot actions after a pause
-          let t = action.loop ? a.t % total : Math.min(a.t, total - 1);
-          let idx = 0;
-          while (idx < frames.length - 1 && t >= frames[idx].t) {
-            t -= frames[idx].t;
-            idx++;
-          }
-          if (a.vx || a.vy) {
-            a.x += (a.vx * dt) / 1000;
-            a.y += (a.vy * dt) / 1000;
-            if (a.x > w) a.x = -CELL;
-            if (a.x < -CELL) a.x = w;
-            if (a.y > h) a.y = -CELL;
-            if (a.y < -CELL) a.y = h;
-          }
-          if (idx !== a.frame && frames[idx].events)
-            events.push(`${a.id}/${a.dir}: ${frames[idx].events.join(",")}`);
-          a.frame = idx;
-          applyFrame(a, frames[idx]);
-          if (a.baked)
-            a.baked.texture =
-              bakedTextures[`${a.id}_${a.dir}_${idx}`] ?? Texture.EMPTY;
-        }
-        if ($("mode").value === "crowd") {
-          // depth: characters lower on screen are drawn later
-          actors.sort((p, q) => p.y - q.y);
-          world.particleChildren.length = 0;
-          for (const a of actors) world.particleChildren.push(...a.particles);
-          world.update();
-        }
-        if (events.length && actors.length <= 24)
-          lastEvents = events.slice(-3).join(" · ");
-        $("info").textContent =
-          `${actors.length} characters · ${actors.length * maxLayers} particles · ${Math.round(app.ticker.FPS)} fps` +
-          (lastEvents ? ` · events: ${lastEvents}` : "");
+      const app = new Application();
+      await app.init({
+        background: "#56625c",
+        width: 4 * SLOT,
+        height: SLOT,
+        antialias: false,
       });
+      $("stage").appendChild(app.canvas);
 
-      for (const id of ["mode", "count", "zoom", "baked"])
-        $(id).addEventListener("change", rebuild);
+      const characters = [];
+      const view = {
+        char: 0,
+        action: null,
+        playing: true,
+        ms: 0,
+        step: 0,
+        lastIndex: -1,
+      };
+      let scene = null;
 
-      async function fromFiles(files) {
-        const png = [...files].find(
-          (f) => f.type === "image/png" || f.name.endsWith(".png"),
-        );
-        const json = [...files].find((f) => f.name.endsWith(".json"));
-        if (!png || !json) return;
-        await load(URL.createObjectURL(png), await json.text());
+      function loadImage(url) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error("Cannot load " + url));
+          img.src = url;
+        });
       }
+
+      async function addCharacter(name, pngUrl, doc) {
+        const image = await loadImage(pngUrl);
+        characters.push({
+          name,
+          image,
+          sheet: new ExtendedSheet(doc, image),
+          frameTextures: new Map(),
+        });
+        const opt = document.createElement("option");
+        opt.value = String(characters.length - 1);
+        opt.textContent = name;
+        $("character").appendChild(opt);
+      }
+
+      function current() {
+        return characters[view.char];
+      }
+
+      function fillActions() {
+        const { doc } = current().sheet;
+        const ids = Object.keys(doc.actions);
+        $("action").innerHTML = "";
+        for (const id of ids) {
+          const opt = document.createElement("option");
+          opt.value = id;
+          opt.textContent = doc.actions[id].label ?? id;
+          $("action").appendChild(opt);
+        }
+        if (!ids.includes(view.action))
+          view.action = ids.includes("hurt_4dir") ? "hurt_4dir" : ids[0];
+        $("action").value = view.action;
+      }
+
+      function rebuild() {
+        if (!characters.length) return;
+        if (scene) {
+          app.stage.removeChild(scene.root);
+          scene.root.destroy({ children: true });
+        }
+        const { sheet } = current();
+        const action = sheet.doc.actions[view.action];
+        const hasBaked = Boolean(action.baked) && $("baked").checked;
+        const rows = hasBaked ? 2 : 1;
+        const zoom = Number($("zoom").value);
+        const labelH = 18;
+        app.renderer.resize(4 * SLOT * zoom, rows * (SLOT * zoom + labelH));
+
+        const root = new Container();
+        const grid = new Graphics();
+        const layers = createLayerContainer();
+        const boxes = new Graphics();
+        root.addChild(grid, layers, boxes);
+        const live = [];
+        const baked = [];
+        for (let row = 0; row < rows; row++) {
+          const top = row * (SLOT * zoom + labelH);
+          DIRS.forEach((dir, col) => {
+            const label = new Text({
+              text: (row === 0 ? "" : "baked · ") + dir,
+              style: { fill: "#dfe6ee", fontSize: 12, fontFamily: "system-ui" },
+            });
+            label.position.set(col * SLOT * zoom + 6, top + 2);
+            root.addChild(label);
+            const cellX = col * SLOT + CELL_AT[0];
+            const cellY = (top + labelH) / zoom + CELL_AT[1];
+            grid
+              .rect(cellX, cellY, 64, 64)
+              .stroke({ color: 0xffffff, alpha: 0.18, width: 1 / zoom });
+            if (row === 0) {
+              const c = new ExtendedCharacter(sheet, layers);
+              c.x = cellX;
+              c.y = cellY;
+              live.push(c);
+            } else {
+              const p = new Particle({
+                texture: Texture.EMPTY,
+                x: cellX,
+                y: cellY,
+              });
+              layers.addParticle(p);
+              baked.push(p);
+            }
+          });
+        }
+        grid.scale.set(zoom);
+        layers.scale.set(zoom);
+        boxes.scale.set(zoom);
+        app.stage.addChild(root);
+        scene = { root, live, baked, boxes, zoom };
+        view.lastIndex = -1;
+        $("action-json").textContent = prettyAction(action);
+        $("status").textContent =
+          `${current().name}: ${sheet.doc.meta.size.w}x${sheet.doc.meta.size.h} PNG, ${Object.keys(sheet.doc.pieces).length} pieces, ${sheet.maxLayers} particles per character`;
+      }
+
+      function frameIndex(dir) {
+        const { sheet } = current();
+        if (!view.playing)
+          return Math.min(view.step, sheet.frames(view.action, dir).length - 1);
+        return sheet.frameIndexAt(view.action, dir, view.ms);
+      }
+
+      /** Texture of a baked (pre-rendered) frame, cached per character. */
+      function bakedTexture(name) {
+        const { sheet, frameTextures } = current();
+        if (!frameTextures.has(name)) {
+          const f = sheet.doc.frames[name];
+          frameTextures.set(
+            name,
+            f
+              ? new Texture({
+                  source: sheet.source,
+                  frame: new Rectangle(
+                    f.frame.x,
+                    f.frame.y,
+                    f.frame.w,
+                    f.frame.h,
+                  ),
+                })
+              : Texture.EMPTY,
+          );
+        }
+        return frameTextures.get(name);
+      }
+
+      function drawBox(g, piece, layer, cellX, cellY) {
+        const [w, h] = [piece.texture.frame.width, piece.texture.frame.height];
+        const ox = cellX + piece.restX + (layer.x ?? 0);
+        const oy = cellY + piece.restY + (layer.y ?? 0);
+        const r = ((layer.r ?? 0) * Math.PI) / 180;
+        const sx = layer.sx ?? 1;
+        const sy = layer.sy ?? 1;
+        const px = piece.anchorX * w;
+        const py = piece.anchorY * h;
+        const corners = [
+          [-px, -py],
+          [w - px, -py],
+          [w - px, h - py],
+          [-px, h - py],
+        ].map(([x, y]) => [
+          ox + Math.cos(r) * x * sx - Math.sin(r) * y * sy,
+          oy + Math.sin(r) * x * sx + Math.cos(r) * y * sy,
+        ]);
+        g.poly(corners.flat()).stroke({
+          color: 0xffd166,
+          alpha: 0.9,
+          width: 1 / scene.zoom,
+        });
+        g.circle(ox, oy, 1.2).fill({ color: 0xff5d5d });
+      }
+
+      function render() {
+        if (!scene) return;
+        const { sheet } = current();
+        scene.boxes.clear();
+        DIRS.forEach((dir, col) => {
+          const i = frameIndex(dir);
+          const frame = sheet.frames(view.action, dir)[i];
+          const c = scene.live[col];
+          c.show(frame);
+          if (scene.baked[col]) {
+            scene.baked[col].texture = bakedTexture(
+              `${view.action}_${dir}_${i}`,
+            );
+          }
+          if ($("boxes").checked) {
+            for (const layer of frame.layers) {
+              const piece = sheet.pieces[layer.p];
+              if (piece) drawBox(scene.boxes, piece, layer, c.x, c.y);
+            }
+          }
+        });
+        const index = frameIndex("down");
+        if (index !== view.lastIndex) {
+          view.lastIndex = index;
+          updatePanel();
+        }
+      }
+
+      // ---- side panel ----------------------------------------------------
+      function prettyFrame(frame) {
+        const layers = frame.layers
+          .map((l) => "    " + JSON.stringify(l))
+          .join(",\n");
+        const rest = { ...frame };
+        delete rest.layers;
+        const head = JSON.stringify(rest).slice(1, -1);
+        return `{ ${head},\n  "layers": [\n${layers}\n  ] }`;
+      }
+
+      function prettyAction(action) {
+        const dirs = Object.entries(action.directions)
+          .map(
+            ([d, frames]) =>
+              `  "${d}": [\n` +
+              frames
+                .map((f) => prettyFrame(f).replace(/^/gm, "    "))
+                .join(",\n") +
+              "\n  ]",
+          )
+          .join(",\n");
+        const rest = { ...action };
+        delete rest.directions;
+        return `{ ${JSON.stringify(rest).slice(1, -1)},\n "directions": {\n${dirs}\n } }`;
+      }
+
+      function updatePanel() {
+        const { sheet } = current();
+        const doc = sheet.doc;
+        const frames = DIRS.map(
+          (d) => sheet.frames(view.action, d)[frameIndex(d)],
+        );
+        const n = sheet.frames(view.action, "down").length;
+        const i = frameIndex("down");
+        const ev = frames[2].events
+          ? ` · events: ${frames[2].events.join(", ")}`
+          : "";
+        $("frame-title").textContent =
+          `${view.action} — frame ${i + 1}/${n} — ${frames[2].t} ms${ev}`;
+        $("frames").innerHTML = "";
+        DIRS.forEach((d, k) => {
+          const box = document.createElement("div");
+          box.className = "dir";
+          box.innerHTML = `<b>${d}</b>`;
+          const pre = document.createElement("pre");
+          pre.textContent = prettyFrame(frames[k]);
+          box.appendChild(pre);
+          $("frames").appendChild(box);
+        });
+        const used = [
+          ...new Set(frames.flatMap((f) => f.layers.map((l) => l.p))),
+        ];
+        $("pieces").innerHTML = "";
+        for (const name of used) {
+          const p = doc.pieces[name];
+          if (!p) continue;
+          const [x, y, w, h] = p.rect;
+          const card = document.createElement("div");
+          card.className = "piece";
+          const cv = document.createElement("canvas");
+          const scale = Math.max(1, Math.floor(72 / Math.max(w, h)));
+          cv.width = w;
+          cv.height = h;
+          cv.style.width = `${w * scale}px`;
+          cv.style.height = `${h * scale}px`;
+          cv.getContext("2d").drawImage(
+            current().image,
+            x,
+            y,
+            w,
+            h,
+            0,
+            0,
+            w,
+            h,
+          );
+          const kind =
+            y < STANDARD_SHEET_HEIGHT
+              ? "frame of the standard sheet"
+              : "separated piece";
+          const info = document.createElement("div");
+          info.innerHTML = `<code>${name}</code><small>rect ${JSON.stringify(p.rect)}<br>at ${JSON.stringify(p.at)} · pivot ${JSON.stringify(p.pivot)}<br>${kind}</small>`;
+          card.append(cv, info);
+          $("pieces").appendChild(card);
+        }
+      }
+
+      // ---- controls ------------------------------------------------------
+      app.ticker.add((ticker) => {
+        if (!scene) return;
+        if (view.playing) {
+          view.ms += ticker.deltaMS * Number($("speed").value);
+          // one-shot actions (hurt) replay after a short pause so they can be watched again
+          const action = current().sheet.doc.actions[view.action];
+          if (!action.loop) {
+            const total = action.directions.down.reduce(
+              (sum, f) => sum + f.t,
+              0,
+            );
+            if (view.ms > total + 900) view.ms = 0;
+          }
+        }
+        render();
+      });
+      $("character").addEventListener("change", (e) => {
+        view.char = Number(e.target.value);
+        fillActions();
+        rebuild();
+      });
+      $("action").addEventListener("change", (e) => {
+        view.action = e.target.value;
+        view.ms = 0;
+        view.step = 0;
+        rebuild();
+      });
+      for (const id of ["zoom", "baked"])
+        $(id).addEventListener("change", rebuild);
+      $("play").addEventListener("click", () => {
+        if (view.playing) view.step = frameIndex("down");
+        else view.ms = 0;
+        view.playing = !view.playing;
+        $("play").textContent = view.playing ? "⏸" : "▶︎";
+      });
+      const stepBy = (k) => {
+        if (!characters.length) return;
+        const n = current().sheet.frames(view.action, "down").length;
+        if (view.playing) {
+          view.step = frameIndex("down");
+          view.playing = false;
+          $("play").textContent = "▶︎";
+        }
+        view.step = (view.step + k + n) % n;
+      };
+      $("prev").addEventListener("click", () => stepBy(-1));
+      $("next").addEventListener("click", () => stepBy(1));
+
       const picked = {};
       for (const id of ["png", "json"]) {
         $(id).addEventListener("change", async (e) => {
           picked[id] = e.target.files[0];
-          if (picked.png && picked.json)
-            await fromFiles([picked.png, picked.json]);
+          if (picked.png && picked.json) {
+            await addCharacter(
+              picked.json.name,
+              URL.createObjectURL(picked.png),
+              JSON.parse(await picked.json.text()),
+            );
+            view.char = characters.length - 1;
+            $("character").value = String(view.char);
+            fillActions();
+            rebuild();
+          }
         });
       }
-      window.addEventListener("dragover", (e) => e.preventDefault());
-      window.addEventListener("drop", async (e) => {
-        e.preventDefault();
-        await fromFiles(e.dataTransfer.files);
-      });
 
+      // reader source, as shown in the panel
+      const src = $("app").textContent;
+      $("reader-src").textContent = src
+        .slice(
+          src.indexOf("// ===== READER START"),
+          src.indexOf("// ===== READER END"),
+        )
+        .replace(/^ {6}/gm, "");
+
+      // ---- data: embedded characters, or ?png=…&json=… -------------------
+      const embedded = JSON.parse($("embedded").textContent);
+      for (const c of embedded?.characters ?? [])
+        await addCharacter(c.name, c.png, c.doc);
       const params = new URLSearchParams(location.search);
       if (params.get("png") && params.get("json")) {
-        const json = await (await fetch(params.get("json"))).text();
-        await load(params.get("png"), json);
+        const doc = await (await fetch(params.get("json"))).json();
+        await addCharacter(params.get("json"), params.get("png"), doc);
+      }
+      if (characters.length) {
+        fillActions();
+        rebuild();
+      } else {
+        $("frame-title").textContent =
+          "Load a PNG + extended JSON (Download → ZIP: PNG + extended JSON)";
       }
     </script>
   </body>

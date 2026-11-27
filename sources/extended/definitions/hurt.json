@@ -87,11 +87,11 @@
           "frame": 0,
           "pivot": [32, 32]
         },
-        "hurt_1.headback": {
+        "hurt_4.headback": {
           "kind": "headback",
           "anim": "hurt",
           "dir": "down",
-          "frame": 1,
+          "frame": 4,
           "pivot": [32, 39]
         },
         "sit_down_0.gearback": {
@@ -115,11 +115,11 @@
           "frame": 0,
           "pivot": [32, 39]
         },
-        "hurt_1.head": {
+        "hurt_4.head": {
           "kind": "head",
           "anim": "hurt",
           "dir": "down",
-          "frame": 1,
+          "frame": 4,
           "pivot": [32, 39]
         },
         "hurt_2.headback": {
@@ -266,9 +266,9 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "hurt_1.headback",
+                    "p": "hurt_4.headback",
                     "x": 2,
-                    "y": -1,
+                    "y": 14,
                     "r": 180
                   },
                   {
@@ -284,9 +284,9 @@
                     "r": 180
                   },
                   {
-                    "p": "hurt_1.head",
+                    "p": "hurt_4.head",
                     "x": 2,
-                    "y": -1,
+                    "y": 14,
                     "r": 180
                   }
                 ]
@@ -520,11 +520,11 @@
           "frame": 0,
           "pivot": [32, 32]
         },
-        "hurt_1.headback": {
+        "hurt_4.headback": {
           "kind": "headback",
           "anim": "hurt",
           "dir": "down",
-          "frame": 1,
+          "frame": 4,
           "pivot": [32, 39]
         },
         "sit_down_0.gearback": {
@@ -548,11 +548,11 @@
           "frame": 0,
           "pivot": [32, 39]
         },
-        "hurt_1.head": {
+        "hurt_4.head": {
           "kind": "head",
           "anim": "hurt",
           "dir": "down",
-          "frame": 1,
+          "frame": 4,
           "pivot": [32, 39]
         },
         "hurt_2.headback": {
@@ -699,9 +699,9 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "hurt_1.headback",
+                    "p": "hurt_4.headback",
                     "x": 2,
-                    "y": -1,
+                    "y": 14,
                     "r": 180
                   },
                   {
@@ -717,9 +717,9 @@
                     "r": 180
                   },
                   {
-                    "p": "hurt_1.head",
+                    "p": "hurt_4.head",
                     "x": 2,
-                    "y": -1,
+                    "y": 14,
                     "r": 180
                   }
                 ]

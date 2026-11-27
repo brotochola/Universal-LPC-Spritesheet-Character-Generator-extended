@@ -123,9 +123,22 @@ single Pixi `ParticleContainer` (one `Particle` per layer).
 
 ## Reference reader (Pixi v8)
 
-[`tools/extended-viewer/index.html`](../extended-viewer/index.html) loads the PNG
-and the JSON (file pickers, drag and drop, or `?png=…&json=…`) and plays every
-action with `ParticleContainer`, next to the baked frames, or as a crowd.
+[`tools/extended-viewer/index.html`](../extended-viewer/index.html) is a single
+HTML page with the reader (`ExtendedSheet` + `ExtendedCharacter`, ~100 lines,
+shown in the page itself) and a viewer around it. It loads the PNG and the JSON
+(file pickers or `?png=…&json=…`), plays every action in the 4 directions with
+one `ParticleContainer`, next to the baked frames when there are any, and shows
+the JSON of the current frame and the pieces it uses. Pause and step with ◀ ▶;
+"Piece boxes" outlines every layer, rotated as Pixi draws it.
+
+To get a page that opens from disk with characters already inside (PNG as a data
+URI, no server, no file pickers):
+
+```bash
+python3 tools/extended-viewer/embed.py demo.html \
+  "Redhead=character-spritesheet.png,character-spritesheet.json" \
+  "Other=other.png,other.json"
+```
 
 ## Regenerating the definitions
 
