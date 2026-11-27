@@ -58,7 +58,7 @@ export const EXTENDED_DEFINITIONS: readonly DefinitionEntry[] = [
   {
     id: "hurt",
     bodyTypes: ["male", "female"],
-    sourceAnimations: [],
+    sourceAnimations: ["sit", "jump", "hurt"],
     load: async () =>
       (await import("./definitions/hurt.json"))
         .default as unknown as ExtendedDefinition,
@@ -227,7 +227,7 @@ function rowOf(
   const band = groupBandY(sheets, anim);
   if (band === null)
     throw new Error(`extended: source animation ${anim} not kept`);
-  return band + EXTENDED_DIRECTIONS.indexOf(dir) * CELL;
+  return band + directionRow(anim, dir) * CELL;
 }
 
 /** Standard-sheet animations with a single row (no directions). */
@@ -244,10 +244,12 @@ export function standardFrameRect(
   ];
   if (offset === undefined)
     throw new Error(`extended: unknown standard animation ${anim}`);
-  const row = SINGLE_ROW_ANIMATIONS.has(anim)
-    ? 0
-    : EXTENDED_DIRECTIONS.indexOf(dir);
-  return [frame * CELL, offset + row * CELL, CELL, CELL];
+  return [frame * CELL, offset + directionRow(anim, dir) * CELL, CELL, CELL];
+}
+
+/** Row of a direction inside an animation (0 for single-row animations such as hurt). */
+function directionRow(anim: string, dir: ExtendedDirection): number {
+  return SINGLE_ROW_ANIMATIONS.has(anim) ? 0 : EXTENDED_DIRECTIONS.indexOf(dir);
 }
 
 /** Remove layers whose piece came out empty (nothing to draw for this character). */
@@ -341,7 +343,7 @@ export async function buildExtendedRegion(
           m.width,
           m.height,
           x,
-          EXTENDED_DIRECTIONS.indexOf(recipe.dir) * CELL,
+          directionRow(recipe.anim, recipe.dir) * CELL,
         ),
       });
       const bounds = opaqueBounds(piece);

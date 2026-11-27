@@ -17,13 +17,6 @@
   "bodyTypes": {
     "male": {
       "pieces": {
-        "hurt_5": {
-          "kind": "frame",
-          "anim": "hurt",
-          "dir": "down",
-          "frame": 5,
-          "pivot": [35, 44]
-        },
         "hurt_0": {
           "kind": "frame",
           "anim": "hurt",
@@ -59,33 +52,12 @@
           "frame": 4,
           "pivot": [32, 32]
         },
-        "idle_right_0": {
+        "hurt_5": {
           "kind": "frame",
-          "anim": "idle",
-          "dir": "right",
-          "frame": 0,
+          "anim": "hurt",
+          "dir": "down",
+          "frame": 5,
           "pivot": [32, 32]
-        },
-        "jump_right_1": {
-          "kind": "frame",
-          "anim": "jump",
-          "dir": "right",
-          "frame": 1,
-          "pivot": [30, 62]
-        },
-        "idle_left_0": {
-          "kind": "frame",
-          "anim": "idle",
-          "dir": "left",
-          "frame": 0,
-          "pivot": [32, 32]
-        },
-        "jump_left_1": {
-          "kind": "frame",
-          "anim": "jump",
-          "dir": "left",
-          "frame": 1,
-          "pivot": [34, 62]
         },
         "idle_up_0": {
           "kind": "frame",
@@ -99,7 +71,105 @@
           "anim": "jump",
           "dir": "up",
           "frame": 1,
-          "pivot": [32, 62]
+          "pivot": [32, 32]
+        },
+        "sit_up_2": {
+          "kind": "frame",
+          "anim": "sit",
+          "dir": "up",
+          "frame": 2,
+          "pivot": [32, 32]
+        },
+        "sit_up_0": {
+          "kind": "frame",
+          "anim": "sit",
+          "dir": "up",
+          "frame": 0,
+          "pivot": [32, 32]
+        },
+        "hurt_1.headback": {
+          "kind": "headback",
+          "anim": "hurt",
+          "dir": "down",
+          "frame": 1,
+          "pivot": [32, 39]
+        },
+        "sit_down_0.gearback": {
+          "kind": "gearback",
+          "anim": "sit",
+          "dir": "down",
+          "frame": 0,
+          "pivot": [32, 39]
+        },
+        "sit_down_0.body": {
+          "kind": "body",
+          "anim": "sit",
+          "dir": "down",
+          "frame": 0,
+          "pivot": [32, 39]
+        },
+        "sit_down_0.gear": {
+          "kind": "gear",
+          "anim": "sit",
+          "dir": "down",
+          "frame": 0,
+          "pivot": [32, 39]
+        },
+        "hurt_1.head": {
+          "kind": "head",
+          "anim": "hurt",
+          "dir": "down",
+          "frame": 1,
+          "pivot": [32, 39]
+        },
+        "hurt_2.headback": {
+          "kind": "headback",
+          "anim": "hurt",
+          "dir": "down",
+          "frame": 2,
+          "pivot": [32, 39]
+        },
+        "jump_down_4.gearback": {
+          "kind": "gearback",
+          "anim": "jump",
+          "dir": "down",
+          "frame": 4,
+          "pivot": [32, 39]
+        },
+        "jump_down_4.body": {
+          "kind": "body",
+          "anim": "jump",
+          "dir": "down",
+          "frame": 4,
+          "pivot": [32, 39]
+        },
+        "jump_down_4.gear": {
+          "kind": "gear",
+          "anim": "jump",
+          "dir": "down",
+          "frame": 4,
+          "pivot": [32, 39]
+        },
+        "hurt_2.head": {
+          "kind": "head",
+          "anim": "hurt",
+          "dir": "down",
+          "frame": 2,
+          "pivot": [32, 39]
+        },
+        "idle_right_0": {
+          "kind": "frame",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "pivot": [30, 62]
+        },
+        "idle_left_0": {
+          "kind": "frame",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "pivot": [34, 62]
         }
       },
       "actions": {
@@ -158,128 +228,6 @@
                 "events": ["down"]
               }
             ],
-            "right": [
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "idle_right_0"
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "jump_right_1"
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "jump_right_1",
-                    "r": 20
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "jump_right_1",
-                    "x": 1,
-                    "y": 1,
-                    "r": 40
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "hurt_5",
-                    "x": 10,
-                    "y": 1,
-                    "r": -90
-                  }
-                ]
-              },
-              {
-                "t": 600,
-                "layers": [
-                  {
-                    "p": "hurt_5",
-                    "x": 10,
-                    "y": 2,
-                    "r": -90
-                  }
-                ],
-                "events": ["down"]
-              }
-            ],
-            "left": [
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "idle_left_0"
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "jump_left_1"
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "jump_left_1",
-                    "r": -20
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "jump_left_1",
-                    "x": -1,
-                    "y": 1,
-                    "r": -40
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "hurt_5",
-                    "x": -10,
-                    "y": 1,
-                    "r": 90
-                  }
-                ]
-              },
-              {
-                "t": 600,
-                "layers": [
-                  {
-                    "p": "hurt_5",
-                    "x": -10,
-                    "y": 2,
-                    "r": 90
-                  }
-                ],
-                "events": ["down"]
-              }
-            ],
             "up": [
               {
                 "t": 125,
@@ -301,8 +249,8 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "jump_up_1",
-                    "sy": 0.85
+                    "p": "sit_up_2",
+                    "y": 10
                   }
                 ]
               },
@@ -310,8 +258,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "jump_up_1",
-                    "sy": 0.7
+                    "p": "sit_up_0"
                   }
                 ]
               },
@@ -319,7 +266,26 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "hurt_5",
+                    "p": "hurt_1.headback",
+                    "x": 2,
+                    "y": -1,
+                    "r": 180
+                  },
+                  {
+                    "p": "sit_down_0.gearback",
+                    "r": 180
+                  },
+                  {
+                    "p": "sit_down_0.body",
+                    "r": 180
+                  },
+                  {
+                    "p": "sit_down_0.gear",
+                    "r": 180
+                  },
+                  {
+                    "p": "hurt_1.head",
+                    "x": 2,
                     "y": -1,
                     "r": 180
                   }
@@ -329,8 +295,150 @@
                 "t": 600,
                 "layers": [
                   {
-                    "p": "hurt_5",
+                    "p": "hurt_2.headback",
+                    "x": 2,
+                    "y": 7,
                     "r": 180
+                  },
+                  {
+                    "p": "jump_down_4.gearback",
+                    "r": 180
+                  },
+                  {
+                    "p": "jump_down_4.body",
+                    "r": 180
+                  },
+                  {
+                    "p": "jump_down_4.gear",
+                    "r": 180
+                  },
+                  {
+                    "p": "hurt_2.head",
+                    "x": 2,
+                    "y": 7,
+                    "r": 180
+                  }
+                ],
+                "events": ["down"]
+              }
+            ],
+            "right": [
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "idle_right_0"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "y": -2,
+                    "r": 20
+                  }
+                ]
+              },
+              {
+                "t": 100,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "y": -7,
+                    "r": 45
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "y": -10,
+                    "r": 70
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "y": -12,
+                    "r": 90
+                  }
+                ]
+              },
+              {
+                "t": 600,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "y": -11,
+                    "r": 90
+                  }
+                ],
+                "events": ["down"]
+              }
+            ],
+            "left": [
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "idle_left_0"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "y": -2,
+                    "r": -20
+                  }
+                ]
+              },
+              {
+                "t": 100,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "y": -7,
+                    "r": -45
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "y": -10,
+                    "r": -70
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "y": -12,
+                    "r": -90
+                  }
+                ]
+              },
+              {
+                "t": 600,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "y": -11,
+                    "r": -90
                   }
                 ],
                 "events": ["down"]
@@ -342,13 +450,6 @@
     },
     "female": {
       "pieces": {
-        "hurt_5": {
-          "kind": "frame",
-          "anim": "hurt",
-          "dir": "down",
-          "frame": 5,
-          "pivot": [35, 44]
-        },
         "hurt_0": {
           "kind": "frame",
           "anim": "hurt",
@@ -384,33 +485,12 @@
           "frame": 4,
           "pivot": [32, 32]
         },
-        "idle_right_0": {
+        "hurt_5": {
           "kind": "frame",
-          "anim": "idle",
-          "dir": "right",
-          "frame": 0,
+          "anim": "hurt",
+          "dir": "down",
+          "frame": 5,
           "pivot": [32, 32]
-        },
-        "jump_right_1": {
-          "kind": "frame",
-          "anim": "jump",
-          "dir": "right",
-          "frame": 1,
-          "pivot": [30, 62]
-        },
-        "idle_left_0": {
-          "kind": "frame",
-          "anim": "idle",
-          "dir": "left",
-          "frame": 0,
-          "pivot": [32, 32]
-        },
-        "jump_left_1": {
-          "kind": "frame",
-          "anim": "jump",
-          "dir": "left",
-          "frame": 1,
-          "pivot": [34, 62]
         },
         "idle_up_0": {
           "kind": "frame",
@@ -424,7 +504,105 @@
           "anim": "jump",
           "dir": "up",
           "frame": 1,
-          "pivot": [32, 62]
+          "pivot": [32, 32]
+        },
+        "sit_up_2": {
+          "kind": "frame",
+          "anim": "sit",
+          "dir": "up",
+          "frame": 2,
+          "pivot": [32, 32]
+        },
+        "sit_up_0": {
+          "kind": "frame",
+          "anim": "sit",
+          "dir": "up",
+          "frame": 0,
+          "pivot": [32, 32]
+        },
+        "hurt_1.headback": {
+          "kind": "headback",
+          "anim": "hurt",
+          "dir": "down",
+          "frame": 1,
+          "pivot": [32, 39]
+        },
+        "sit_down_0.gearback": {
+          "kind": "gearback",
+          "anim": "sit",
+          "dir": "down",
+          "frame": 0,
+          "pivot": [32, 39]
+        },
+        "sit_down_0.body": {
+          "kind": "body",
+          "anim": "sit",
+          "dir": "down",
+          "frame": 0,
+          "pivot": [32, 39]
+        },
+        "sit_down_0.gear": {
+          "kind": "gear",
+          "anim": "sit",
+          "dir": "down",
+          "frame": 0,
+          "pivot": [32, 39]
+        },
+        "hurt_1.head": {
+          "kind": "head",
+          "anim": "hurt",
+          "dir": "down",
+          "frame": 1,
+          "pivot": [32, 39]
+        },
+        "hurt_2.headback": {
+          "kind": "headback",
+          "anim": "hurt",
+          "dir": "down",
+          "frame": 2,
+          "pivot": [32, 39]
+        },
+        "jump_down_4.gearback": {
+          "kind": "gearback",
+          "anim": "jump",
+          "dir": "down",
+          "frame": 4,
+          "pivot": [32, 39]
+        },
+        "jump_down_4.body": {
+          "kind": "body",
+          "anim": "jump",
+          "dir": "down",
+          "frame": 4,
+          "pivot": [32, 39]
+        },
+        "jump_down_4.gear": {
+          "kind": "gear",
+          "anim": "jump",
+          "dir": "down",
+          "frame": 4,
+          "pivot": [32, 39]
+        },
+        "hurt_2.head": {
+          "kind": "head",
+          "anim": "hurt",
+          "dir": "down",
+          "frame": 2,
+          "pivot": [32, 39]
+        },
+        "idle_right_0": {
+          "kind": "frame",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "pivot": [29, 62]
+        },
+        "idle_left_0": {
+          "kind": "frame",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "pivot": [35, 62]
         }
       },
       "actions": {
@@ -483,128 +661,6 @@
                 "events": ["down"]
               }
             ],
-            "right": [
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "idle_right_0"
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "jump_right_1"
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "jump_right_1",
-                    "r": 20
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "jump_right_1",
-                    "x": 1,
-                    "y": 1,
-                    "r": 40
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "hurt_5",
-                    "x": 10,
-                    "y": 1,
-                    "r": -90
-                  }
-                ]
-              },
-              {
-                "t": 600,
-                "layers": [
-                  {
-                    "p": "hurt_5",
-                    "x": 10,
-                    "y": 2,
-                    "r": -90
-                  }
-                ],
-                "events": ["down"]
-              }
-            ],
-            "left": [
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "idle_left_0"
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "jump_left_1"
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "jump_left_1",
-                    "r": -20
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "jump_left_1",
-                    "x": -1,
-                    "y": 1,
-                    "r": -40
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "hurt_5",
-                    "x": -10,
-                    "y": 1,
-                    "r": 90
-                  }
-                ]
-              },
-              {
-                "t": 600,
-                "layers": [
-                  {
-                    "p": "hurt_5",
-                    "x": -10,
-                    "y": 2,
-                    "r": 90
-                  }
-                ],
-                "events": ["down"]
-              }
-            ],
             "up": [
               {
                 "t": 125,
@@ -626,8 +682,8 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "jump_up_1",
-                    "sy": 0.85
+                    "p": "sit_up_2",
+                    "y": 10
                   }
                 ]
               },
@@ -635,8 +691,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "jump_up_1",
-                    "sy": 0.7
+                    "p": "sit_up_0"
                   }
                 ]
               },
@@ -644,7 +699,26 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "hurt_5",
+                    "p": "hurt_1.headback",
+                    "x": 2,
+                    "y": -1,
+                    "r": 180
+                  },
+                  {
+                    "p": "sit_down_0.gearback",
+                    "r": 180
+                  },
+                  {
+                    "p": "sit_down_0.body",
+                    "r": 180
+                  },
+                  {
+                    "p": "sit_down_0.gear",
+                    "r": 180
+                  },
+                  {
+                    "p": "hurt_1.head",
+                    "x": 2,
                     "y": -1,
                     "r": 180
                   }
@@ -654,8 +728,150 @@
                 "t": 600,
                 "layers": [
                   {
-                    "p": "hurt_5",
+                    "p": "hurt_2.headback",
+                    "x": 2,
+                    "y": 7,
                     "r": 180
+                  },
+                  {
+                    "p": "jump_down_4.gearback",
+                    "r": 180
+                  },
+                  {
+                    "p": "jump_down_4.body",
+                    "r": 180
+                  },
+                  {
+                    "p": "jump_down_4.gear",
+                    "r": 180
+                  },
+                  {
+                    "p": "hurt_2.head",
+                    "x": 2,
+                    "y": 7,
+                    "r": 180
+                  }
+                ],
+                "events": ["down"]
+              }
+            ],
+            "right": [
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "idle_right_0"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "y": -3,
+                    "r": 20
+                  }
+                ]
+              },
+              {
+                "t": 100,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "y": -8,
+                    "r": 45
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "y": -11,
+                    "r": 70
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "y": -13,
+                    "r": 90
+                  }
+                ]
+              },
+              {
+                "t": 600,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "y": -12,
+                    "r": 90
+                  }
+                ],
+                "events": ["down"]
+              }
+            ],
+            "left": [
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "idle_left_0"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "y": -3,
+                    "r": -20
+                  }
+                ]
+              },
+              {
+                "t": 100,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "y": -8,
+                    "r": -45
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "y": -11,
+                    "r": -70
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "y": -13,
+                    "r": -90
+                  }
+                ]
+              },
+              {
+                "t": 600,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "y": -12,
+                    "r": -90
                   }
                 ],
                 "events": ["down"]

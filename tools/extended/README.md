@@ -11,9 +11,12 @@ Two sets so far, for the `male` and `female` body types:
   directions. The shotgun art lives in
   [`spritesheets/extended/shotgun.png`](../../spritesheets/extended/shotgun.png).
 - **Hurt (4 directions)**: LPC's `hurt` only falls towards the camera. This one
-  falls forward in the direction the character faces, using **only frames that
-  are already in the standard sheet** (`idle`, `jump`, `hurt`) moved, rotated and
-  scaled. It adds no pixels to the PNG: it exists only in the JSON.
+  falls in the 4 directions using only what the sheet already has, moved,
+  rotated and flipped (never stretched): `down` is LPC's own; `left`/`right` tip
+  the standing frame over around the feet (0° → 90°); `up` falls backwards and
+  ends face up, rebuilt from **pieces** (head, body, back hair, backpack) of
+  front-facing frames turned 180°. No new art and no baked rows: it exists only
+  in the JSON (plus the cut pieces in the atlas).
 
 ## What the generator does
 

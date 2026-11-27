@@ -78,7 +78,9 @@ describe("extended actions", () => {
     // hurt is a composition of frames already in the sheet: no baked rows, no copies
     expect(r.baked.hurt_4dir).to.equal(undefined);
     expect(r.sheetPieces.hurt_5.rect).to.deep.equal([320, 1280, 64, 64]);
-    expect(r.sheetPieces.jump_right_1.rect).to.deep.equal([64, 1856, 64, 64]);
+    expect(r.sheetPieces.idle_right_0.rect).to.deep.equal([0, 1600, 64, 64]);
+    expect(r.pieces["jump_down_4.body"]).to.not.equal(undefined);
+    expect(r.pieces["hurt_2.head"]).to.not.equal(undefined);
     expect(r.pieces.hurt_5).to.equal(undefined);
     expect(r.baked.shotgun_walk.up.y).to.equal(0);
     expect(r.baked.shotgun_shoot.right.y).to.equal(11 * 64);
@@ -116,7 +118,7 @@ describe("extended actions", () => {
     expect(doc.actions.hurt_4dir.baked).to.equal(undefined);
     expect(doc.pieces.hurt_5.rect).to.deep.equal([320, 1280, 64, 64]);
     expect(doc.frames.hurt_4dir_up_0).to.equal(undefined);
-    expect(doc.actions.hurt_4dir.directions.right[4].layers[0].r).to.equal(-90);
+    expect(doc.actions.hurt_4dir.directions.right[4].layers[0].r).to.equal(90);
   });
 
   it("draws layers with position, rotation, scale and alpha", () => {

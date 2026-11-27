@@ -1,13 +1,14 @@
 // Animation Preview component
 import m from "mithril";
 import type { State } from "../../state/state.ts";
-import { ANIMATIONS, FRAME_SIZE } from "../../state/constants.ts";
+import { ANIMATIONS } from "../../state/constants.ts";
 import { CollapsibleSection } from "../CollapsibleSection.ts";
 import {
   setPreviewAnimation,
   startPreviewAnimation,
   stopPreviewAnimation,
   getCustomAnimations,
+  previewSlotSize,
   repaintStaticPreviewFrameForTests,
 } from "../../canvas/preview-animation.ts";
 import {
@@ -106,12 +107,7 @@ export const PreviewCanvas: m.Component<
     }
   },
   view(vnode) {
-    let frameSize = FRAME_SIZE;
-    const customAnimDef =
-      getCustomAnimations()?.[vnode.attrs.selectedAnimation];
-    if (customAnimDef) {
-      frameSize = customAnimDef.frameSize;
-    }
+    const frameSize = previewSlotSize(vnode.attrs.selectedAnimation);
     return m("canvas#previewAnimations", {
       width: 4 * frameSize,
       height: frameSize,

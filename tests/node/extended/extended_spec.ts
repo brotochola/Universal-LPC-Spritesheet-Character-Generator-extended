@@ -285,7 +285,7 @@ test("shotgun definition is consistent", () => {
   }
 });
 
-test("hurt definition only references frames of the standard sheet", () => {
+test("hurt definition: existing frames and pieces of them, no new art", () => {
   const file = fileURLToPath(
     new URL("../../../sources/extended/definitions/hurt.json", import.meta.url),
   );
@@ -296,7 +296,21 @@ test("hurt definition only references frames of the standard sheet", () => {
   ]);
   for (const btDef of Object.values(def.bodyTypes)) {
     for (const recipe of Object.values(btDef.pieces)) {
-      assert.equal(recipe.kind, "frame");
+      assert.ok(
+        ["frame", "body", "head", "headback", "gear", "gearback"].includes(
+          recipe.kind,
+        ),
+        recipe.kind,
+      );
+    }
+    // nothing is stretched: only moves, rotations and flips
+    for (const dir of EXTENDED_DIRECTIONS) {
+      for (const frame of btDef.actions.hurt_4dir.directions[dir]) {
+        for (const layer of frame.layers) {
+          assert.ok([undefined, 1, -1].includes(layer.sx), "sx");
+          assert.ok([undefined, 1, -1].includes(layer.sy), "sy");
+        }
+      }
     }
     const action = btDef.actions.hurt_4dir;
     for (const dir of EXTENDED_DIRECTIONS) {

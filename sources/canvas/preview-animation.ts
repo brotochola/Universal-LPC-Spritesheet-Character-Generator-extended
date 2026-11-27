@@ -32,6 +32,22 @@ let customAnimYPositions: Record<string, number> = {}; // Y positions of custom 
 export let activeCustomAnimation: string | null = null; // Currently selected custom animation for preview
 /** Currently selected extended action, drawn live from its frame-by-frame layers. */
 let activeExtendedAction: string | null = null;
+/**
+ * Extended actions are not limited to the 64px cell (a body falling over sticks
+ * out of it), so the preview gives each direction a bigger slot with the cell
+ * at `EXTENDED_PREVIEW_CELL_AT`.
+ */
+export const EXTENDED_PREVIEW_SLOT = 128;
+export const EXTENDED_PREVIEW_CELL_AT: readonly [number, number] = [32, 48];
+
+/** Preview slot size for an animation name (standard, custom or extended). */
+export function previewSlotSize(animationName: string): number {
+  if (getExtendedRender()?.region.actions[animationName]) {
+    return EXTENDED_PREVIEW_SLOT;
+  }
+  return customAnimations?.[animationName]?.frameSize ?? FRAME_SIZE;
+}
+
 /** Per-frame durations (ms) for extended actions; null = fixed 8 FPS. */
 let frameDurations: number[] | null = null;
 
@@ -164,19 +180,21 @@ function paintPreviewFrameForCycleIndex(
   if (extended && extendedAction) {
     const ctx = previewCtx;
     const sources = extendedPieceSources(extended, tmpCanvas);
+    const slot = EXTENDED_PREVIEW_SLOT;
+    const [cellX, cellY] = EXTENDED_PREVIEW_CELL_AT;
     EXTENDED_DIRECTIONS.forEach((dir, i) => {
       const frames = extendedAction.directions[dir];
       if (!frames.length) return;
       ctx.save();
       ctx.beginPath();
-      ctx.rect(i * FRAME_SIZE, 0, FRAME_SIZE, FRAME_SIZE);
+      ctx.rect(i * slot, 0, slot, slot);
       ctx.clip();
       drawExtendedFrame(
         ctx,
         frames[currentFrame % frames.length],
         sources,
-        i * FRAME_SIZE,
-        0,
+        i * slot + cellX,
+        cellY,
       );
       ctx.restore();
     });
