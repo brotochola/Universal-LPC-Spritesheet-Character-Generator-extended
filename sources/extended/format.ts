@@ -73,7 +73,8 @@ export type PieceKind =
   | "headback"
   | "body"
   | "gear"
-  | "gearback";
+  | "gearback"
+  | "frame";
 
 /**
  * How to cut a character piece out of the composited character.
@@ -81,6 +82,8 @@ export type PieceKind =
  * * `head`: the head group (head, face, hair, hats, glasses...) of the source frame.
  * * `headback`: head-group layers drawn behind the body (long hair, ponytails).
  * * `gear` / `gearback`: backpacks, capes and quivers (in front of / behind the body).
+ * * `frame`: a whole frame that is already in the standard sheet. Nothing is cut
+ *   or copied: the exported piece points at that frame (e.g. `hurt` frame 5).
  * * `body`: the body group of the source frame, minus arm pixels inside `erase`
  *   and every pixel inside `whole`.
  * * `lower`: body group rows `>= cut`, with the swinging arms removed and the
@@ -139,7 +142,8 @@ export type ExtendedDefinition = {
     credits: CreditEntry[];
   };
   maskReference: Record<string, MaskReference>;
-  actions: { id: string; label: string }[];
+  /** Actions in display order. `bake: false` = described by the JSON only, no baked rows. */
+  actions: { id: string; label: string; bake?: boolean }[];
   bodyTypes: Record<string, ExtendedBodyTypeDefinition>;
 };
 
@@ -156,8 +160,11 @@ export type ExportedPiece = {
 };
 
 export type ExportedAction = ExtendedAction & {
-  /** Where the pre-rendered ("baked") frames live in the PNG, one row per direction. */
-  baked: Record<ExtendedDirection, { y: number; frames: number }>;
+  /**
+   * Where the pre-rendered ("baked") frames live in the PNG, one row per
+   * direction. Absent for actions that only exist as compositions in the JSON.
+   */
+  baked?: Record<ExtendedDirection, { y: number; frames: number }>;
 };
 
 export type ClassicFrame = {

@@ -284,3 +284,32 @@ test("shotgun definition is consistent", () => {
     }
   }
 });
+
+test("hurt definition only references frames of the standard sheet", () => {
+  const file = fileURLToPath(
+    new URL("../../../sources/extended/definitions/hurt.json", import.meta.url),
+  );
+  const def = JSON.parse(fs.readFileSync(file, "utf8")) as ExtendedDefinition;
+  assert.equal(def.props.image, "", "no new images");
+  assert.deepEqual(def.actions, [
+    { id: "hurt_4dir", label: "Hurt (4 directions)", bake: false },
+  ]);
+  for (const btDef of Object.values(def.bodyTypes)) {
+    for (const recipe of Object.values(btDef.pieces)) {
+      assert.equal(recipe.kind, "frame");
+    }
+    const action = btDef.actions.hurt_4dir;
+    for (const dir of EXTENDED_DIRECTIONS) {
+      assert.equal(action.directions[dir].length, 6, dir);
+      for (const frame of action.directions[dir]) {
+        for (const layer of frame.layers)
+          assert.ok(btDef.pieces[layer.p], layer.p);
+      }
+    }
+    // down is LPC's own hurt, untouched
+    assert.deepEqual(
+      action.directions.down.map((f) => f.layers),
+      [0, 1, 2, 3, 4, 5].map((i) => [{ p: `hurt_${i}` }]),
+    );
+  }
+});

@@ -774,6 +774,7 @@ async function appendExtendedRegion(
       bodyType,
       groups,
       destCanvas.width,
+      destCanvas,
     );
     if (!region) return;
     const offsetY = destCanvas.height;

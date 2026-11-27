@@ -140,9 +140,11 @@ body type has extended actions, `runRenderCharacter` also draws every layer of
 the source animations into per-group canvases (`createGroupSheets` in
 [`sources/extended/build.ts`](sources/extended/build.ts)). After the custom
 animation regions, `appendExtendedRegion` cuts the pieces, bakes the extended
-action rows and appends them below the sheet; the result is kept in
-[`sources/extended/state.ts`](sources/extended/state.ts) for the preview and the
-exporters. A failure there only logs: the standard sheet never depends on it.
+action rows (for actions that are baked) and appends them below the sheet;
+pieces of kind `frame` are not copied, they point at the standard sheet. The
+result is kept in [`sources/extended/state.ts`](sources/extended/state.ts); the
+preview composes extended actions live from their layers, and the exporters
+write the extended JSON. A failure there only logs: the standard sheet never depends on it.
 Format and authoring: [tools/extended/README.md](tools/extended/README.md).
 
 ### The one WebGL/CPU branch

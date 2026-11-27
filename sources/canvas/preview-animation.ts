@@ -8,7 +8,8 @@ import { customAnimations } from "../custom-animations.ts";
 import type { CustomAnimationDefinition } from "../custom-animations.ts";
 import { actionDurations } from "../extended/build.ts";
 import { EXTENDED_DIRECTIONS } from "../extended/format.ts";
-import { getExtendedRender } from "../extended/state.ts";
+import { drawExtendedFrame } from "../extended/draw.ts";
+import { extendedPieceSources, getExtendedRender } from "../extended/state.ts";
 
 declare global {
   interface Window {
@@ -29,7 +30,7 @@ let animationFrameId: number | null = null;
 let currentCustomAnimations: Record<string, CustomAnimationDefinition> = {};
 let customAnimYPositions: Record<string, number> = {}; // Y positions of custom animations in canvas
 export let activeCustomAnimation: string | null = null; // Currently selected custom animation for preview
-/** Currently selected extended action (baked rows below the sheet), if any. */
+/** Currently selected extended action, drawn live from its frame-by-frame layers. */
 let activeExtendedAction: string | null = null;
 /** Per-frame durations (ms) for extended actions; null = fixed 8 FPS. */
 let frameDurations: number[] | null = null;
@@ -41,7 +42,7 @@ export function setPreviewAnimation(animationName: string): number[] {
   activeExtendedAction = null;
   frameDurations = null;
 
-  // Extended action: frames come from the baked rows of the extended region
+  // Extended action: frames are composed live from the extended JSON layers
   const extended = getExtendedRender();
   const extendedAction = extended?.region.actions[animationName];
   if (extendedAction) {
@@ -132,8 +133,8 @@ function paintPreviewFrameForCycleIndex(
   let yOffset = 0;
 
   const extended = activeExtendedAction ? getExtendedRender() : null;
-  const baked = extended?.region.baked[activeExtendedAction ?? ""];
-  if (activeExtendedAction && !baked) {
+  const extendedAction = extended?.region.actions[activeExtendedAction ?? ""];
+  if (activeExtendedAction && !extendedAction) {
     return; // region is being rebuilt; keep the last painted frame
   }
 
@@ -159,14 +160,34 @@ function paintPreviewFrameForCycleIndex(
     tmpCanvas = canvas;
   }
 
+  // Extended action: compose every layer (position, rotation, scale) per direction
+  if (extended && extendedAction) {
+    const ctx = previewCtx;
+    const sources = extendedPieceSources(extended, tmpCanvas);
+    EXTENDED_DIRECTIONS.forEach((dir, i) => {
+      const frames = extendedAction.directions[dir];
+      if (!frames.length) return;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(i * FRAME_SIZE, 0, FRAME_SIZE, FRAME_SIZE);
+      ctx.clip();
+      drawExtendedFrame(
+        ctx,
+        frames[currentFrame % frames.length],
+        sources,
+        i * FRAME_SIZE,
+        0,
+      );
+      ctx.restore();
+    });
+    return;
+  }
+
   // Draw stacked rows from main canvas to preview
   for (let i = 0; i < animRowNum; i++) {
-    const srcY =
-      baked && extended
-        ? extended.offsetY + baked[EXTENDED_DIRECTIONS[i]].y // Extended action: baked row
-        : activeCustomAnimation
-          ? yOffset + i * frameSize // Custom animation: use Y offset + row * frameSize
-          : (animRowStart + i) * FRAME_SIZE; // Standard animation: use row * 64
+    const srcY = activeCustomAnimation
+      ? yOffset + i * frameSize // Custom animation: use Y offset + row * frameSize
+      : (animRowStart + i) * FRAME_SIZE; // Standard animation: use row * 64
     previewCtx.drawImage(
       tmpCanvas,
       currentFrame * frameSize, // source x

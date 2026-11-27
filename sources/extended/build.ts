@@ -1,10 +1,13 @@
 // Builds the extended region of the spritesheet: pre-rendered ("baked") rows for
-// every extended action, followed by an atlas with every piece the actions use.
+// the extended actions that ask for them, followed by an atlas with every piece
+// cut out of the character. Pieces of kind `frame` are not copied anywhere:
+// they point at frames already in the standard sheet.
 //
-// Inputs are the character rendered three times by layer group (head, head
-// layers behind the body, body), all with the standard universal-sheet layout.
+// Inputs are the character rendered by layer group (head, head layers behind
+// the body, gear, body), with the standard universal-sheet layout.
 
 import { loadImage } from "../canvas/load-image.ts";
+import { ANIMATION_OFFSETS } from "../state/constants.ts";
 import { drawExtendedFrame, type PieceSource } from "./draw.ts";
 import {
   EXTENDED_DIRECTIONS,
@@ -52,6 +55,14 @@ export const EXTENDED_DEFINITIONS: readonly DefinitionEntry[] = [
       (await import("./definitions/shotgun.json"))
         .default as unknown as ExtendedDefinition,
   },
+  {
+    id: "hurt",
+    bodyTypes: ["male", "female"],
+    sourceAnimations: [],
+    load: async () =>
+      (await import("./definitions/hurt.json"))
+        .default as unknown as ExtendedDefinition,
+  },
 ];
 
 const loadedDefinitions = new Map<string, Promise<ExtendedDefinition>>();
@@ -87,8 +98,12 @@ export type ExtendedRegion = {
   /** Action ids in display order. */
   order: string[];
   actions: Record<string, ExtendedAction>;
+  /** Baked rows, only for the actions that are baked. */
   baked: Record<string, ExtendedBaked>;
+  /** Pieces inside the region (rects relative to the region top). */
   pieces: Record<string, ExportedPiece>;
+  /** Pieces that are frames of the standard sheet (absolute rects, nothing copied). */
+  sheetPieces: Record<string, ExportedPiece>;
   credits: CreditEntry[];
 };
 
@@ -215,6 +230,26 @@ function rowOf(
   return band + EXTENDED_DIRECTIONS.indexOf(dir) * CELL;
 }
 
+/** Standard-sheet animations with a single row (no directions). */
+const SINGLE_ROW_ANIMATIONS = new Set(["hurt", "climb"]);
+
+/** Where a standard frame sits in the spritesheet. */
+export function standardFrameRect(
+  anim: string,
+  dir: ExtendedDirection,
+  frame: number,
+): RectXYWH {
+  const offset = (ANIMATION_OFFSETS as Record<string, number | undefined>)[
+    anim
+  ];
+  if (offset === undefined)
+    throw new Error(`extended: unknown standard animation ${anim}`);
+  const row = SINGLE_ROW_ANIMATIONS.has(anim)
+    ? 0
+    : EXTENDED_DIRECTIONS.indexOf(dir);
+  return [frame * CELL, offset + row * CELL, CELL, CELL];
+}
+
 /** Remove layers whose piece came out empty (nothing to draw for this character). */
 function pruneAction(
   action: ExtendedAction,
@@ -241,6 +276,8 @@ export async function buildExtendedRegion(
   bodyType: string,
   groups: GroupSheets,
   width: number,
+  /** The canvas holding the standard sheet (source of `frame` pieces when baking). */
+  standard: CanvasImageSource | null = null,
 ): Promise<ExtendedRegion | null> {
   const defs = (
     await Promise.all(
@@ -255,6 +292,8 @@ export async function buildExtendedRegion(
   for (const g of EXTENDED_GROUPS) sheets[g] = canvasToRgba(groups.canvases[g]);
 
   const built = new Map<string, BuiltPiece>();
+  const sheetPieces: Record<string, ExportedPiece> = {};
+  const bakeIds: string[] = [];
   const order: string[] = [];
   const actions: Record<string, ExtendedAction> = {};
   const credits: CreditEntry[] = [];
@@ -262,18 +301,35 @@ export async function buildExtendedRegion(
   for (const def of defs) {
     const bt = def.bodyTypes[bodyType];
     const ref = def.maskReference[bodyType];
-    const anims = [...new Set(Object.values(bt.pieces).map((r) => r.anim))];
-    const masks = new Map<string, ArmSheet>();
-    await Promise.all(
-      anims.map(async (a) => {
-        masks.set(a, await armSheet(ref, a));
-      }),
+    const cutRecipes = Object.values(bt.pieces).filter(
+      (r) => r.kind !== "frame",
     );
+    const anims = [...new Set(cutRecipes.map((r) => r.anim))];
+    const masks = new Map<string, ArmSheet>();
+    if (ref) {
+      await Promise.all(
+        anims.map(async (a) => {
+          masks.set(a, await armSheet(ref, a));
+        }),
+      );
+    }
 
     for (const [name, recipe] of Object.entries(bt.pieces)) {
+      if (recipe.kind === "frame") {
+        sheetPieces[name] = {
+          rect: standardFrameRect(recipe.anim, recipe.dir, recipe.frame),
+          at: [0, 0],
+          pivot: recipe.pivot ?? [CELL / 2, CELL / 2],
+        };
+        continue;
+      }
       const y = rowOf(groups, recipe.anim, recipe.dir);
       const x = recipe.frame * CELL;
-      const m = masks.get(recipe.anim)!;
+      const m = masks.get(recipe.anim) ?? {
+        mask: new Uint8Array(0),
+        width: 0,
+        height: 0,
+      };
       const piece = buildPiece(recipe, {
         body: extractCell(sheets.body, x, y),
         head: extractCell(sheets.head, x, y),
@@ -300,22 +356,25 @@ export async function buildExtendedRegion(
       });
     }
 
-    const propsImage = await loadImage(`spritesheets/${def.props.image}`);
-    for (const [name, prop] of Object.entries(def.props.pieces)) {
-      built.set(name, {
-        rgba: null,
-        image: propsImage,
-        src: prop.rect,
-        at: [0, 0],
-        pivot: prop.pivot,
-      });
+    if (def.props.image) {
+      const propsImage = await loadImage(`spritesheets/${def.props.image}`);
+      for (const [name, prop] of Object.entries(def.props.pieces)) {
+        built.set(name, {
+          rgba: null,
+          image: propsImage,
+          src: prop.rect,
+          at: [0, 0],
+          pivot: prop.pivot,
+        });
+      }
     }
 
-    const known = new Set(built.keys());
-    for (const { id } of def.actions) {
+    const known = new Set([...built.keys(), ...Object.keys(sheetPieces)]);
+    for (const { id, bake } of def.actions) {
       const action = bt.actions[id];
       if (!action) continue;
       order.push(id);
+      if (bake !== false) bakeIds.push(id);
       actions[id] = pruneAction(action, known);
     }
     credits.push(...def.props.credits);
@@ -348,13 +407,18 @@ export async function buildExtendedRegion(
   }
 
   // ---- bake rows -----------------------------------------------------------
-  const rows = bakedRowLayout(order);
+  const rows = bakedRowLayout(bakeIds);
   const bakedHeight = rows.length * CELL;
   const region = newCanvas(width, bakedHeight + packed.height);
   const ctx = context(region);
   ctx.drawImage(atlas, 0, bakedHeight);
 
   const sources: Record<string, PieceSource> = {};
+  if (standard) {
+    for (const [name, p] of Object.entries(sheetPieces)) {
+      sources[name] = { image: standard, ...p };
+    }
+  }
   const pieces: Record<string, ExportedPiece> = {};
   for (const [name, p] of built) {
     const rect = packed.rects[name];
@@ -382,7 +446,16 @@ export async function buildExtendedRegion(
     });
   }
 
-  return { bodyType, canvas: region, order, actions, baked, pieces, credits };
+  return {
+    bodyType,
+    canvas: region,
+    order,
+    actions,
+    baked,
+    pieces,
+    sheetPieces,
+    credits,
+  };
 }
 
 /** Frame durations of an action (all directions share the same timing). */

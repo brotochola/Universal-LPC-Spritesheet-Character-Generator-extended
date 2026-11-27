@@ -271,6 +271,10 @@ export function buildPiece(recipe: PieceRecipe, cell: SourceCell): Rgba {
     case "gearback":
       out = cloneRgba(gearBack);
       break;
+    case "frame":
+      throw new Error(
+        "frame pieces point at the standard sheet; nothing to cut",
+      );
     case "lower":
       out = lowerPiece(body, arm, recipe.cut ?? 0);
       break;

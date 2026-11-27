@@ -40,7 +40,9 @@ keeps every item and animation of the generator and adds:
   arms, head...) and laying them out frame by frame with position, rotation and
   scale. They are baked as extra rows below the standard sheet, followed by an
   atlas with the separated pieces, and described by an extended JSON
-  (**Download → Extended JSON** / **ZIP: PNG + extended JSON**). See
+  (**Download → Extended JSON** / **ZIP: PNG + extended JSON**). Also a
+  *hurt in 4 directions* made only of frames already in the sheet, rotated and
+  composed by the JSON (no new pixels). See
   [tools/extended/README.md](tools/extended/README.md) for the format and
   [tools/extended-viewer/index.html](tools/extended-viewer/index.html) for a Pixi v8
   `ParticleContainer` reader.
