@@ -40,10 +40,12 @@ So far, for the `male` and `female` body types:
     (`spellcast_*_4`, `_5`) and stays on the ground like that, face up; `up`:
     drops sitting and ends on the back, rebuilt from **pieces** (body, head,
     back hair, backpack) of front-facing frames turned 180°; `down`: jolted
-    (`hurt_1`), loses balance leaning back (`emote_right_2`), then falls and
-    lies diagonally, face up: head away from the camera, feet towards it
-    (`jump_right_4` turned 40-60°, so the profile face looks at the sky, chin
-    raised).
+    (`hurt_1`), loses the floor with the arms flying out (`jump_down_4`), then
+    lies on the back seen from the feet, modelled on a PixelLab render: the
+    arms-spread torso of `spellcast_down_4` cut at the hips and lowered onto
+    the soles (the shoes of a back view, spread apart), the head a little lower
+    on the shoulders (the neck seen end-on); the legs are hidden by the
+    foreshortening and the backpack is under the body.
 
   No new art and no baked rows: they only exist in the JSON.
 

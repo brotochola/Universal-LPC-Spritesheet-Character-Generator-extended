@@ -403,7 +403,7 @@ test("fall definition: existing frames and pieces of them, no new art", () => {
     { id: "fall_forward", label: "Fall forward", bake: false },
     { id: "fall_backward", label: "Fall backward", bake: false },
   ]);
-  for (const btDef of Object.values(def.bodyTypes)) {
+  for (const [bt, btDef] of Object.entries(def.bodyTypes)) {
     for (const recipe of Object.values(btDef.pieces)) {
       assert.ok(
         [
@@ -459,10 +459,17 @@ test("fall definition: existing frames and pieces of them, no new art", () => {
       assert.equal(frames[3].layers[0].p, frames[5].layers[0].p, dir);
       assert.equal(Math.abs(frames[5].layers[0].r ?? 0), 90, dir);
     }
-    // backward, south: ends lying diagonally, face up (a profile frame turned 60 degrees)
+    // backward, south: ends on the back seen from the feet: the arms-spread torso
+    // lowered onto the soles, spread apart, and the head a little lower still
     const south = backward.directions.down;
-    assert.equal(south[3].layers[0].p, south[5].layers[0].p);
-    assert.equal(south[5].layers[0].r, -60);
+    const at = (i: number, p: string) =>
+      south[i].layers.find((l) => l.p === p) ?? assert.fail(`${bt} ${p}`);
+    const torso = at(5, "spellcast_down_4.upper");
+    assert.ok(torso.y! > 0, `${bt} torso lowered`);
+    assert.ok(at(5, "spellcast_down_4.head").y! > torso.y!, `${bt} neck`);
+    assert.ok(at(5, "idle_up_0.leftsole").x! < 0);
+    assert.ok(at(5, "idle_up_0.rightsole").x! > 0);
+    assert.ok(torso.y! > at(3, "spellcast_down_4.upper").y!, `${bt} falling`);
   }
 });
 

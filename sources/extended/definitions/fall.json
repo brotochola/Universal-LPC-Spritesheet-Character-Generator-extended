@@ -253,19 +253,57 @@
           "frame": 0,
           "pivot": [32, 62]
         },
-        "emote_right_2": {
-          "kind": "frame",
-          "anim": "emote",
-          "dir": "right",
-          "frame": 2,
-          "pivot": [30, 62]
-        },
-        "jump_right_4": {
+        "jump_down_4": {
           "kind": "frame",
           "anim": "jump",
-          "dir": "right",
+          "dir": "down",
           "frame": 4,
-          "pivot": [32, 62]
+          "pivot": [34, 59]
+        },
+        "spellcast_down_4.upper": {
+          "kind": "upper",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 4,
+          "cut": 50
+        },
+        "idle_up_0.leftsole": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "whole": [
+            [0, 0, 64, 54],
+            [32, 54, 64, 64]
+          ]
+        },
+        "idle_up_0.rightsole": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "whole": [
+            [0, 0, 64, 54],
+            [0, 54, 32, 64]
+          ]
+        },
+        "spellcast_down_4.headback": {
+          "kind": "headback",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 4
+        },
+        "spellcast_down_4.gear": {
+          "kind": "gear",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 4
+        },
+        "spellcast_down_4.head": {
+          "kind": "head",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 4
         }
       },
       "actions": {
@@ -690,9 +728,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "emote_right_2",
-                    "y": -1,
-                    "r": -20
+                    "p": "jump_down_4"
                   }
                 ]
               },
@@ -700,9 +736,30 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "jump_right_4",
-                    "y": -2,
-                    "r": -40
+                    "p": "spellcast_down_4.headback",
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_down_4.upper",
+                    "y": 2
+                  },
+                  {
+                    "p": "idle_up_0.leftsole",
+                    "x": -3,
+                    "y": -3
+                  },
+                  {
+                    "p": "idle_up_0.rightsole",
+                    "x": 3,
+                    "y": -3
+                  },
+                  {
+                    "p": "spellcast_down_4.gear",
+                    "y": 2
+                  },
+                  {
+                    "p": "spellcast_down_4.head",
+                    "y": 4
                   }
                 ]
               },
@@ -710,9 +767,30 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "jump_right_4",
-                    "y": -10,
-                    "r": -60
+                    "p": "spellcast_down_4.headback",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_down_4.upper",
+                    "y": 4
+                  },
+                  {
+                    "p": "idle_up_0.leftsole",
+                    "x": -3,
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.rightsole",
+                    "x": 3,
+                    "y": -1
+                  },
+                  {
+                    "p": "spellcast_down_4.gear",
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_down_4.head",
+                    "y": 6
                   }
                 ]
               },
@@ -720,9 +798,28 @@
                 "t": 600,
                 "layers": [
                   {
-                    "p": "jump_right_4",
-                    "y": -9,
-                    "r": -60
+                    "p": "spellcast_down_4.headback",
+                    "y": 7
+                  },
+                  {
+                    "p": "idle_up_0.leftsole",
+                    "x": -3
+                  },
+                  {
+                    "p": "idle_up_0.rightsole",
+                    "x": 3
+                  },
+                  {
+                    "p": "spellcast_down_4.upper",
+                    "y": 5
+                  },
+                  {
+                    "p": "spellcast_down_4.gear",
+                    "y": 5
+                  },
+                  {
+                    "p": "spellcast_down_4.head",
+                    "y": 7
                   }
                 ],
                 "events": ["down"]
@@ -1026,19 +1123,57 @@
           "frame": 0,
           "pivot": [32, 62]
         },
-        "emote_right_2": {
-          "kind": "frame",
-          "anim": "emote",
-          "dir": "right",
-          "frame": 2,
-          "pivot": [30, 62]
-        },
-        "jump_right_4": {
+        "jump_down_4": {
           "kind": "frame",
           "anim": "jump",
-          "dir": "right",
+          "dir": "down",
           "frame": 4,
-          "pivot": [32, 62]
+          "pivot": [34, 59]
+        },
+        "spellcast_down_4.upper": {
+          "kind": "upper",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 4,
+          "cut": 50
+        },
+        "idle_up_0.leftsole": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "whole": [
+            [0, 0, 64, 54],
+            [32, 54, 64, 64]
+          ]
+        },
+        "idle_up_0.rightsole": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "whole": [
+            [0, 0, 64, 54],
+            [0, 54, 32, 64]
+          ]
+        },
+        "spellcast_down_4.headback": {
+          "kind": "headback",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 4
+        },
+        "spellcast_down_4.gear": {
+          "kind": "gear",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 4
+        },
+        "spellcast_down_4.head": {
+          "kind": "head",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 4
         }
       },
       "actions": {
@@ -1463,9 +1598,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "emote_right_2",
-                    "y": -1,
-                    "r": -20
+                    "p": "jump_down_4"
                   }
                 ]
               },
@@ -1473,9 +1606,30 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "jump_right_4",
-                    "y": -2,
-                    "r": -40
+                    "p": "spellcast_down_4.headback",
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_down_4.upper",
+                    "y": 2
+                  },
+                  {
+                    "p": "idle_up_0.leftsole",
+                    "x": -3,
+                    "y": -3
+                  },
+                  {
+                    "p": "idle_up_0.rightsole",
+                    "x": 3,
+                    "y": -3
+                  },
+                  {
+                    "p": "spellcast_down_4.gear",
+                    "y": 2
+                  },
+                  {
+                    "p": "spellcast_down_4.head",
+                    "y": 4
                   }
                 ]
               },
@@ -1483,9 +1637,30 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "jump_right_4",
-                    "y": -9,
-                    "r": -60
+                    "p": "spellcast_down_4.headback",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_down_4.upper",
+                    "y": 4
+                  },
+                  {
+                    "p": "idle_up_0.leftsole",
+                    "x": -3,
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.rightsole",
+                    "x": 3,
+                    "y": -1
+                  },
+                  {
+                    "p": "spellcast_down_4.gear",
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_down_4.head",
+                    "y": 6
                   }
                 ]
               },
@@ -1493,9 +1668,28 @@
                 "t": 600,
                 "layers": [
                   {
-                    "p": "jump_right_4",
-                    "y": -8,
-                    "r": -60
+                    "p": "spellcast_down_4.headback",
+                    "y": 7
+                  },
+                  {
+                    "p": "idle_up_0.leftsole",
+                    "x": -3
+                  },
+                  {
+                    "p": "idle_up_0.rightsole",
+                    "x": 3
+                  },
+                  {
+                    "p": "spellcast_down_4.upper",
+                    "y": 5
+                  },
+                  {
+                    "p": "spellcast_down_4.gear",
+                    "y": 5
+                  },
+                  {
+                    "p": "spellcast_down_4.head",
+                    "y": 7
                   }
                 ],
                 "events": ["down"]

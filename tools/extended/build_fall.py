@@ -24,10 +24,11 @@ fall_backward
          tilted heads of hurt 4 / hurt 2).
   right  tips over backwards around the feet with the arms flying up (spellcast
   left   right 4, 5) and stays like that on the ground, face up.
-  down   facing the camera: jolted (hurt 1), loses balance leaning back (emote
-         right 2), then falls and lies diagonally, face up, head away from the
-         camera and feet towards it (jump right 4 turned 40-60 degrees): the
-         profile face ends up looking at the sky, chin raised.
+  down   facing the camera: jolted (hurt 1), loses the floor with the arms flying
+         out (jump down 4), then lies on the back seen from the feet: arms spread
+         (spellcast down 4 torso cut at the hips and lowered), the head a little
+         lower on the shoulders, the soles towards the camera (back-view shoes,
+         spread apart).
 
 Writes sources/extended/definitions/fall.json. Run from the repo root:
     python3 tools/extended/build_fall.py
@@ -104,6 +105,10 @@ def ground_offset(mask, pivot, deg):
 BACK_PIVOT = (32, 39)
 # the ground line: where the feet of a standing frame end
 GROUND = 62
+# lying on the back seen from the feet: the torso is cut at the hips and lowered onto the
+# soles (the shoes of a back view, below SOLES); the head sinks NECK more on the shoulders
+HIPS, SOLES, LYING_DROP, NECK = 50, 54, 5, 2
+SPREAD = 3        # each sole moves this far out
 
 
 def head_anchor(bt, anim, d, f):
@@ -121,12 +126,13 @@ def ground_drop(mask):
     return max(0, 61 - int(ys.max()))
 
 
-def L(p, x=0, y=0, r=0, sx=1):
+def L(p, x=0, y=0, r=0, sx=1, sy=1):
     layer = {"p": p}
     if x: layer["x"] = int(x)
     if y: layer["y"] = int(y)
     if r: layer["r"] = r
     if sx != 1: layer["sx"] = sx
+    if sy != 1: layer["sy"] = sy
     return layer
 
 
@@ -217,12 +223,40 @@ def build(bt):
     for d, sign in (("right", -1), ("left", 1)):
         backward[d] = timed(tipping([(a, f, deg * sign, b) for a, f, deg, b in falling], d))
 
-    # down: facing the camera, falls backwards and ends lying diagonally, face up:
-    # head away from the camera and to one side, feet towards it. Profile frames
-    # turned less than 90 degrees do it: the profile face looks up, chin raised.
-    backward["down"] = timed([L(frame("idle", "down", 0)), L(frame("hurt", "down", 1, (32, 32)))]
-                             + tipping([("emote", 2, -20, 0)], "right")
-                             + tipping([("jump", 4, -40, 0), ("jump", 4, -60, -1), ("jump", 4, -60, 0)], "right"))
+    # down: facing the camera, falls backwards and ends on the back seen from the
+    # feet (modelled on a PixelLab render): jolted (hurt 1), loses the floor with the
+    # arms flying out (jump down 4), then lies with the arms spread (spellcast down 4
+    # torso, cut at the hips and lowered), the head a little lower on the shoulders
+    # (the neck seen end-on), and the soles towards the camera (the shoes of a back
+    # view) right under the hips: the legs are hidden by the foreshortening. The
+    # backpack is under the body and not drawn.
+    def on_back(drop):
+        """The lying composition, `drop` pixels of the way down (LYING_DROP = landed)."""
+        upper = "spellcast_down_4.upper"
+        pieces[upper] = {"kind": "upper", "anim": "spellcast", "dir": "down", "frame": 4, "cut": HIPS}
+        # each sole on its own, spread apart like the feet of someone on the back
+        soles = []
+        for side, keep in (("left", [[0, 0, 64, SOLES], [32, SOLES, 64, 64]]),
+                           ("right", [[0, 0, 64, SOLES], [0, SOLES, 32, 64]])):
+            name = f"idle_up_0.{side}sole"
+            pieces[name] = {"kind": "body", "anim": "idle", "dir": "up", "frame": 0, "whole": keep}
+            soles.append((name, -SPREAD if side == "left" else SPREAD))
+        layers = []
+        for kind in ("headback", "gear", "head"):
+            pieces[f"spellcast_down_4.{kind}"] = {"kind": kind, "anim": "spellcast", "dir": "down", "frame": 4}
+        landed = drop >= LYING_DROP
+        # back hair stays spread behind the body
+        layers.append(L("spellcast_down_4.headback", y=drop + NECK))
+        sole_y = 0 if landed else drop - LYING_DROP
+        if landed: layers += [L(n, x=x) for n, x in soles]
+        layers.append(L(upper, y=drop))
+        if not landed: layers += [L(n, x=x, y=sole_y) for n, x in soles]
+        layers.append(L("spellcast_down_4.gear", y=drop))
+        layers.append(L("spellcast_down_4.head", y=drop + NECK))
+        return layers
+    backward["down"] = timed([L(frame("idle", "down", 0)), L(frame("hurt", "down", 1, (32, 32))),
+                              L(frame("jump", "down", 4)), on_back(LYING_DROP - 3),
+                              on_back(LYING_DROP - 1), on_back(LYING_DROP)])
 
     order = lambda frames: {d: frames[d] for d in DIRS}
     return {"pieces": pieces, "actions": {
