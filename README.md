@@ -41,7 +41,9 @@ keeps every item and animation of the generator and adds:
   scale; the same with two one-handed handguns, a pistol and a revolver (LPC's
   own walk and run with the gun in the swinging right hand, a one-handed shot
   with the arm out towards the target); plus *fall forward* and *fall backward* in the 4 directions, made only
-  of frames already in the sheet, rotated, mirrored and composed (no new pixels). The shotgun ones are also baked as extra
+  of frames already in the sheet, rotated, mirrored and composed (no new pixels),
+  and *blown apart*: the character cut into a dozen pieces that fly apart and
+  land scattered (no explosion, particles or blood). The shotgun ones are also baked as extra
   rows below the standard sheet. **Download → Extended JSON** / **ZIP: PNG +
   extended JSON** export a separate PNG where every drawing appears once and a
   JSON that rebuilds every animation (LPC's own too) from it; **View in Pixi**
@@ -52,7 +54,8 @@ keeps every item and animation of the generator and adds:
   (`ExtendedCharacter.fromLpc`), and **Open .lpc** brings the character back
   into the editor. **Rotation** picks how body parts turned by an angle (the
   falls, some gun views) are drawn: RotSprite (default, crisp pixel art),
-  bilinear (smooth) or nearest (turned while drawing). See
+  cleanEdge (crisp, solid outlines), bilinear (smooth) or nearest (turned while
+  drawing). See
   [tools/extended/README.md](tools/extended/README.md) for the formats.
 - **Urban characters only**: a checkbox above the item tree (on by default) hides
   fantasy and monster items (non-human heads, wings, tails, armour, medieval

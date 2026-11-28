@@ -163,7 +163,11 @@ export type ExtendedDefinition = {
   };
   maskReference: Record<string, MaskReference>;
   /** Actions in display order. `bake: false` = described by the JSON only, no baked rows. */
-  actions: { id: string; label: string; bake?: boolean }[];
+  /**
+   * `bake: false`: no rows in the spritesheet. `seams: false`: the gaps between
+   * pieces are meant (a character blown apart): they are not closed.
+   */
+  actions: { id: string; label: string; bake?: boolean; seams?: boolean }[];
   bodyTypes: Record<string, ExtendedBodyTypeDefinition>;
 };
 

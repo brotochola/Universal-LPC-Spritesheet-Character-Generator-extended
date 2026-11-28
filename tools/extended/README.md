@@ -78,6 +78,16 @@ So far, for the `male` and `female` body types:
     only scaled layer in the falls).
 
   No new art and no baked rows: they only exist in the JSON.
+- **Blown apart** (`die_blown`), in the 4 directions: the standing character
+  (`walk_*_0`) is cut into a dozen pieces at build time (head with its back
+  hair, upper arms and forearms found with the arm masks, chest with the gear,
+  hips, thighs, shins and feet). A jolt splits them a pixel apart, then they fly
+  away from the blast (backwards from the way the character faces), tumbling,
+  each on its own arc, and land scattered on the floor; the head goes farthest.
+  No explosion, no particles, no blood: the character's own pixels, moved and
+  turned (with the rotation method picked in the app). Its definition sets
+  `"seams": false`, so the gaps between the flying pieces are not closed. Events:
+  `blast` on the jolt, `down` on the last frame.
 
 ## What the generator does
 
@@ -253,6 +263,7 @@ so the **Rotation** select in the Download panel offers several ways to draw the
 | Nearest | the layer keeps its `r`; the canvas or the game turns it | crisp, broken outlines |
 | Bilinear | pieces turned once with bilinear filtering | smooth, soft edges, new colours |
 | RotSprite (default) | pieces turned once with RotSprite: Scale2x three times (8x), sampled at the turned position | crisp, palette kept, continuous outlines |
+| cleanEdge | pieces turned once with torcado's cleanEdge ([`clean-edge.ts`](../../sources/extended/clean-edge.ts), a CPU port of the shader, dark outline colour first) | crisp, palette kept, solid outlines |
 
 Every method but nearest bakes the turn: the layer draws a pre-turned piece
 (`idle_right_0.body@rotsprite25`) without `r`, `sx` or `sy`, so every reader
@@ -322,6 +333,13 @@ python3 tools/extended-viewer/embed.py demo.html \
 [`fall.json`](../../sources/extended/definitions/fall.json): which frame each
 step of each fall uses, its rotation, the pivot (the feet) and how far to lift
 it so it rests on the ground.
+
+`python3 tools/extended/build_death.py` regenerates
+[`death.json`](../../sources/extended/definitions/death.json): where the
+standing body is cut (`ELBOW`, `CHEST`, `CROTCH`, `KNEE`), where each piece
+lands (`SCATTER`), how far it turns (`TURN`) and how high it flies (`LIFT`).
+Piece names start with `blown-` so they never clash with the same frame's
+pieces in other definitions.
 
 ### Weapons
 

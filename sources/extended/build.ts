@@ -104,6 +104,13 @@ export const EXTENDED_DEFINITIONS: readonly DefinitionEntry[] = [
       (await import("./definitions/fall.json"))
         .default as unknown as ExtendedDefinition,
   },
+  {
+    id: "death",
+    bodyTypes: ["male", "female"],
+    load: async () =>
+      (await import("./definitions/death.json"))
+        .default as unknown as ExtendedDefinition,
+  },
 ];
 
 const loadedDefinitions = new Map<string, Promise<ExtendedDefinition>>();
@@ -471,6 +478,8 @@ export async function buildExtendedRegion(
   };
   const sheetPieces: Record<string, ExportedPiece> = {};
   const bakeIds: string[] = [];
+  /** Actions whose pieces fly apart on purpose: their gaps are not seams. */
+  const apart = new Set<string>();
   const order: string[] = [];
   const actions: Record<string, ExtendedAction> = {};
   const credits: CreditEntry[] = [];
@@ -554,11 +563,12 @@ export async function buildExtendedRegion(
     }
 
     const known = new Set([...built.keys(), ...Object.keys(sheetPieces)]);
-    for (const { id, bake } of def.actions) {
+    for (const { id, bake, seams } of def.actions) {
       const action = bt.actions[id];
       if (!action) continue;
       order.push(id);
       if (bake !== false) bakeIds.push(id);
+      if (seams === false) apart.add(id);
       actions[id] = pruneAction(action, known);
     }
     credits.push(...def.props.credits);
@@ -581,7 +591,14 @@ export async function buildExtendedRegion(
   };
 
   // ---- close the seams where body pieces of different frames meet ----------
-  if (closeSeams(built, order, actions, sourcesOn(atlas))) {
+  if (
+    closeSeams(
+      built,
+      order.filter((id) => !apart.has(id)),
+      actions,
+      sourcesOn(atlas),
+    )
+  ) {
     ({ packed, atlas } = packPieces(built, width));
   }
 
