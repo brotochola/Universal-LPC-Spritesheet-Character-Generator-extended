@@ -390,3 +390,6 @@ brotochola). The app adds it
 to the credits list and downloads whenever the extended actions are rendered.
 Everything else in the extended region is cut from the selected LPC items, whose
 credits already apply.
+
+The `cleanedge` rotation (`sources/extended/clean-edge.ts`) ports
+[cleanEdge](https://torcado.com/cleanEdge/) by torcado (MIT) to rotate pieces.

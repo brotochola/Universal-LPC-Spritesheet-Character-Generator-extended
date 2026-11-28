@@ -80,7 +80,7 @@ export function rotatedFrame(
  * Calls `sample(u, v, i)` for every output pixel with the source position (in
  * source pixels, continuous) its centre maps to; `i` is the output byte offset.
  */
-function eachOutputPixel(
+export function eachOutputPixel(
   src: Rgba,
   angle: number,
   pivot: Point,
@@ -107,7 +107,7 @@ function eachOutputPixel(
 }
 
 /** A quarter turn: an exact copy of every pixel. */
-function quarterTurn(src: Rgba, angle: number, pivot: Point): Rotated {
+export function quarterTurn(src: Rgba, angle: number, pivot: Point): Rotated {
   const turns = ((Math.round(angle / 90) % 4) + 4) % 4;
   return eachOutputPixel(src, turns * 90, pivot, (out, u, v, i) => {
     const x = Math.floor(u + 1e-7);
