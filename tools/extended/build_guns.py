@@ -172,6 +172,9 @@ WEAPONS = {
         port=(2, -4),
         front=[".k.", "QQQ", "QXQ", "BBB", "bbb"], frontgrip=(2, 5), bore=(2, 3),
         back=["k.k", "QQQ", "BBB", ".b."], backgrip=(2, 4),
+        # edge-on, hanging from the relaxed hand towards or away from the viewer: the grip
+        # at the top (inside the fist), the slide down to the muzzle
+        edge=["bb", "bb", "bb", "BB", "QB", "QB", "QB", "QB", "kk"], edgegrip=(1, 2),
         shell=["yY"],
         flips=(-12, -5),
     ),
@@ -196,6 +199,7 @@ WEAPONS = {
         port=None,                                   # nothing is ejected
         front=["..h..", ".MXM.", "MhMhM", "mMMMm", ".mWm."], frontgrip=(3, 5), bore=(3, 2),
         back=[".k.", "MhM", "MMM", "mmm", ".W."], backgrip=(2, 5),
+        edge=["Ww.", "Ww.", "Wd.", "MmM", "MmM", "hM.", "hM.", "hM.", "hM.", "kk."], edgegrip=(1, 2),
         shell=None,
         flips=(-20, -10, -4),
     ),
@@ -205,7 +209,8 @@ ROTATIONS = {"r20": 20, "r30": 30, "rn30": -30}
 # degrees (`<w>_d45`...); the one for each frame follows the forearm (`carry_angle`).
 CARRY_ANGLES = (45, 60, 75, 90)
 CARRY_FORWARD = 15  # ...a little more forward than the forearm
-HANG_INWARD = 2     # towards or away from the viewer, the grip this far inside the fist's centre
+HANG_OUT = 1        # towards or away from the viewer, the gun hangs this far out of the fist's centre
+HANG_UP = 1         # ...and its grip this far up, inside the fist
 AIM = -35  # shooting towards the viewer, the gun goes from the right shoulder down to the support hand
 
 
@@ -307,6 +312,8 @@ def build_hand_props(w):
         props[f"{w}_u{-a}"] = rotate_ss(inner, a, spec["grip"])
     props[f"{w}_front"] = (outline(grid(spec["front"])), spec["frontgrip"])
     props[f"{w}_back"] = (outline(grid(spec["back"])), spec["backgrip"])
+    eg = spec["edgegrip"]
+    props[f"{w}_edge"] = (outline(grid(spec["edge"])), (eg[0] + 1, eg[1] + 1))
     if spec["shell"]:
         props[shell_name(w)] = (grid(spec["shell"]), (1, 1))
     return props
@@ -719,6 +726,10 @@ class Author:
         my = mx0 * math.sin(th) + my0 * math.cos(th)
         return [int(round(G[0] + mx * sx)), int(round(G[1] + my))]
 
+    def edge_muzzle(self, G):
+        """Muzzle of the edge-on view hanging from grip point G: its bottom end."""
+        return [G[0], G[1] + len(self.spec["edge"]) - self.spec["edgegrip"][1]]
+
     def carry(self, action, anim, frames, ms):
         """Walking or running with a handgun: LPC's own frames, arms swinging as drawn, and
         the gun in the right hand, pointing down and forward. The fist is found in every
@@ -747,19 +758,22 @@ class Author:
                     behind = False
                     grip = G
                 else:
-                    # straight down: it hangs from the bottom of the fist, the grip under the
-                    # fist pointing towards the body (its butt may show on the inner side).
-                    # Away from the viewer the gun is in front of the body and the hand, so
-                    # drawn behind them: only the part that sticks out shows.
+                    # straight down, seen edge-on (its flat side faces the leg): the grip
+                    # inside the fist, the slide down the outside of the leg. Away from the
+                    # viewer the gun is in front of the body and the hand, so drawn behind
+                    # them: only the part that sticks out shows.
                     s = -1 if d == "down" else 1
-                    ang = 90
+                    ang = None
                     behind = hand["size"] < HIDDEN_ARM or d == "up"
-                    grip = (G[0] - s * HANG_INWARD, G[1])
-                prop = f"{self.w}_d{ang}"
-                gun = self.gun_layer(prop, grip, s)
+                    grip = (G[0] + s * HANG_OUT, G[1] - HANG_UP)
+                if ang is None:
+                    gun = self.gun_layer(f"{self.w}_edge", grip, 1)
+                else:
+                    gun = self.gun_layer(f"{self.w}_d{ang}", grip, s)
                 body = L(self.frame_piece(*T))
                 layers = [gun, body] if behind else [body, gun, L(self.fist(T, G))]
-                seq.append({"t": ms, "layers": layers, "points": {"muzzle": self.hand_muzzle(ang, grip, s)}})
+                muzzle = (self.edge_muzzle(grip) if ang is None else self.hand_muzzle(ang, grip, s))
+                seq.append({"t": ms, "layers": layers, "points": {"muzzle": muzzle}})
             out[d] = seq
         return {"label": action[1], "loop": True, "directions": out}
 

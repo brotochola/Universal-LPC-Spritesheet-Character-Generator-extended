@@ -41,7 +41,9 @@ So far, for the `male` and `female` body types:
     the gun hangs from it pointing down and forward. From the side (the arm on the
     camera side; `left` mirrors `right`) it turns with the forearm, 45° to 90°
     below the horizontal; towards the viewer it hangs straight down from the hand
-    on the viewer's left, outside the leg; away from the viewer it is in the hand
+    on the viewer's left, seen edge-on (its flat side faces the leg, as in a
+    PixelLab reference render): the grip inside the fist, the slide down the
+    outside of the leg (`<weapon>_edge`); away from the viewer it is in the hand
     on the viewer's right, in front of the body, so it is drawn behind it and only
     what sticks out shows. When the arm swings behind the body, the gun goes
     behind it too.

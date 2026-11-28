@@ -568,8 +568,15 @@ for (const weapon of ["pistol", "revolver"]) {
             const names = frame.layers.map((l) => l.p);
             const gunAt = names.findIndex((p) => props[p]);
             const gun = frame.layers[gunAt];
-            // hanging from the relaxed hand, pointing down (and forward)
-            assert.match(gun.p, new RegExp(`^${weapon}_d(45|60|75|90)$`));
+            // hanging from the relaxed hand, pointing down (and forward); towards
+            // or away from the viewer seen edge-on, its flat side to the leg
+            const side = dir === "left" || dir === "right";
+            assert.match(
+              gun.p,
+              side
+                ? new RegExp(`^${weapon}_d(45|60|75|90)$`)
+                : new RegExp(`^${weapon}_edge$`),
+            );
             const g = grip(gun);
             const m = frame.points!.muzzle;
             assert.ok(m[1] > g[1], `${bt} ${anim} ${dir}: muzzle down`);
