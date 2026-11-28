@@ -107,6 +107,25 @@ So far, for the `male` and `female` body types:
   direction the character moves, and the head group (head, face, hair, hats) and
   back hair of the same frame of direction `t`, so any character works. See
   [Looks](#looks) below.
+- **Phone**, in the 4 directions: a smartphone held in both hands in front of
+  the chest (LPC's `spellcast_*_2`, the hands together: a texting pose), in two
+  pairs: `phone_look_idle` / `phone_idle` (standing, 6 frames, 1.3 s loop:
+  breathes a pixel, the screen scrolls, and looking at it, a small nod) and
+  `phone_look_walk` / `phone_walk` (LPC's walk legs, frames 1-8 at 125 ms like
+  LPC's `walk`, the upper body bobbing with them). In each pair the first looks
+  down at the phone and the second looks ahead; the two have the same frames,
+  timing and layers but the head ones (`head`, `face`, `hair`, back hair), so a
+  game can swap them on any frame and only the head moves. The phone
+  (`phone.png`, drawn by the build script) shows its back facing the camera
+  (grey case, camera lens) standing on the fists, the fingers over its bottom;
+  from the side it is edge-on over the hands, rising forward, the near hand's
+  knuckles over it and a faint light from the screen towards the face; from
+  behind it is in front of the chest, so behind the body, and only a glint of
+  the lit screen shows over the right shoulder, next to the neck (none under
+  long hair). Looking down: facing the camera the eyes a pixel lower (`face`
+  piece with `shift`) and the head 1 px lower; from behind the head 1 px lower;
+  from the side the face and hair tipped 12° forward around the nape (turned
+  with the app's rotation method), the back hair left hanging.
 
 ## What the generator does
 
@@ -116,8 +135,8 @@ For male/female characters:
    rows** of the shotgun actions below it: ordinary 64x64 frames, one row per
    direction (`up`, `left`, `down`, `right`), so engines that only read a grid
    can use them as is. Actions with `"bake": false` (the rifles, the handguns,
-   the falls, the deaths and the looks) get no rows, so the sheet does not grow
-   12 rows per weapon.
+   the falls, the deaths, the looks and the phone) get no rows, so the sheet
+   does not grow 12 rows per weapon.
 2. **The extended export** (**Extended JSON**, **ZIP: PNG + extended JSON**,
    **View in Pixi**) is a separate PNG where **every drawing appears once**, plus
    the JSON that rebuilds every animation from it, LPC's own and the extended
@@ -630,6 +649,35 @@ them: the build cuts it once. New actions can also be written by hand: any JSON 
 shape added to `EXTENDED_DEFINITIONS` in
 [`sources/extended/build.ts`](../../sources/extended/build.ts) shows up in the app.
 
+### Phone
+
+[`phone.json`](../../sources/extended/definitions/phone.json) and
+`spritesheets/extended/phone.png` are written by
+[`build_phone.py`](build_phone.py), which holds the phone art (`BACK`: the case
+and the lens; `SCREEN`: the lit screen, two pages; `SIDE`: edge-on, already
+tilted, two brightnesses, with a translucent `GLOW` row above the screen), all
+outlined like the weapons:
+
+```bash
+python3 tools/extended/build_phone.py
+```
+
+The pose is `POSE` (`spellcast` frame 2) in every direction: its upper body,
+backpack and hands with the phone, over its own legs when standing and over
+LPC's walk 1-8 when walking (the upper body follows the walk's head bob, as in
+the rifle walks). Where the phone goes is measured on the base sprites
+(`Author.hold`): facing the camera, centred on the gap between the fists,
+`DOWN_GAP` rows under the bottom of the neck, the fists drawn again over its
+last `FINGERS_OVER` rows; from the side, `SIDE_AT` from the front and top of
+the hands, the near hand drawn again over it; from behind, `Author.peek`
+searches the place next to the neck where about `UP_SHOW` screen pixels show
+over the bare head and shoulder and nothing sticks out under the shoulder. The
+head looks down as listed above (`TIP`, `NOD`, the eyes found from the neutral
+expression patch as in the falls). `IDLE` lists the standing frames (duration,
+breath, screen page, nod). Piece names are `<frame>.phone-<kind>` (`hands`,
+`legs` and the usual kinds), so they never clash with the weapons' or the
+falls' pieces of the same frame.
+
 ### Police cap
 
 The *Police Cap* hat (`hat_cap_police`, `black`, worn by all the
@@ -656,7 +704,8 @@ python3 tools/extended/build_police_cap.py
   such jackets are missing there too. Backpacks/capes are taken from a walking frame.
 - Shooting away from the viewer, a handgun is mostly hidden by the head: only
   its back peeks out at the right side, and a wide hat or long hair can hide it
-  all (as with LPC's own bow).
+  all (as with LPC's own bow). The phone seen from behind is the same: a glint
+  over the right shoulder, hidden by long hair.
 - The looks cut long hair at the neck: a back-view head on a side walker
   (`walk_look_up` facing left or right) or a front-view head on one ends in a
   straight line at the shoulders, with the body's own long hair behind it.
@@ -667,7 +716,7 @@ python3 tools/extended/build_police_cap.py
 ## Credits
 
 The weapon art (`spritesheets/extended/shotgun.png`, `m16.png`, `ak47.png`,
-`pistol.png`, `revolver.png`) is
+`pistol.png`, `revolver.png`) and the phone (`phone.png`) are
 credited in each definition's `props.credits` (CC-BY-SA 3.0 / GPL 3.0,
 brotochola). The app adds it
 to the credits list and downloads whenever the extended actions are rendered.
