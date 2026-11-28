@@ -15,9 +15,11 @@ So far, for the `male` and `female` body types:
   drawn (none turned or moved), checked against how LPC's own artists hold the
   crossbow and the bow, and against a PixelLab render of the character with a
   rifle (used only as a reference):
-  - walking and running from the side, low ready; shooting from the side, the
-    spear pose LPC's crossbow uses: both hands forward at the waist, the gun
-    between the arms (far arm, gun, support hand, near arm);
+  - walking and running from the side, low ready; shooting from the side, LPC's
+    archer about to release (`shoot_*_6`): the support hand forward at the
+    shoulder under the handguard (drawn again over the gun), the other elbow up
+    and its hand at the cheek (drawn again over the stock: LPC's face has a hole
+    where that arm crosses it), the sight line at the eyes;
   - walking or running towards the viewer, the rifle **across the chest**, level,
     resting in both hands (right hand at the pistol grip, left hand under the
     handguard, muzzle to the shooter's left), from LPC's spellcast pose;
@@ -25,16 +27,19 @@ So far, for the `male` and `female` body types:
     the cheek, left hand forward) with the gun leaning from the cheek to the
     support hand, muzzle towards the camera;
   - from the back the gun is **behind the body**: walking, only the muzzle
-    shows over the left shoulder; shooting, it is hidden by the head and only
-    the barrel shows above it, in line with the right eye, like LPC's bow (the
-    elbow up; the muzzle rises when firing).
+    shows over the left shoulder; shooting, it is held up by the right side of
+    the head (the elbow up, like LPC's bow) and the barrel shows beside the head
+    (the muzzle rises when firing); the left elbow, which LPC's bow pose hides,
+    comes from `spellcast_up_2`, its hand forward on the gun.
 - **Pistol and revolver** (one-handed): walk, run and shoot in the 4 directions
   (`pistol.png`, a black 9 mm semi-automatic, and `revolver.png`, a steel .44
   Magnum with a wooden grip). The pistol fires a double tap and ejects a casing to
   the shooter's right with every shot; the revolver fires two heavier shots and
   ejects nothing; no muzzle flash. A handgun is held in the right hand alone, so
-  the character is LPC's own frames as drawn (`frame` pieces): only the fist is
-  cut out of the frame (`<frame>.gunhand`) and drawn again over the grip.
+  walking and running the character is LPC's own frames as drawn (`frame`
+  pieces): only the fist is cut out of the frame (`<frame>.gunhand`) and drawn
+  again over the grip; shooting, the frame is drawn in its layer groups so the
+  head can drop the hanging locks of hair (see below).
   - Walking and running: LPC's `walk` and `run` frames with their natural arm
     swing. The right fist is found in every frame on the arm mask (`hand_info` in
     `build_guns.py`: the last pixels of the arm, and the forearm before them) and
@@ -53,47 +58,66 @@ So far, for the `male` and `female` body types:
     the hip, the gun level in the fist and flipped up by each shot. Towards the
     viewer the fist is out at shoulder height and the gun's front view (muzzle at
     the viewer) is drawn over it. Away from the viewer the frame is mirrored (so
-    the arm hidden in front of the body is the right one) and the gun peeks out
-    from behind the right side of the head.
+    the arm hidden in front of the body is the right one) and the right arm of the
+    rifles' pose (`shoot_up_6`, raised, the hand by the head) holds the gun: its
+    top shows over the fist.
+
+  Towards the viewer and from the side, the shots, the aims and the strikes drop
+  the locks of long hair LPC lets hang in the air beside these poses (meant to lie
+  over a weapon): from the chin down the head keeps only what lies over the body
+  (`onBody`). Away from the viewer LPC cuts long hair flat where the bow arm is: the
+  standing frame's hair (`walk_up_0`) goes under it from a little above the waist,
+  around the arms, so it keeps its natural edge.
 - **Aiming and melee with every gun**, in the 4 directions, made of the shots' own
   poses and LPC's frames (no new art but a few more turned views of the guns), all
   `bake: false` (the shotgun's too):
-  - `<w>_aim` (*Pistol aim*...): standing in the shot's held pose (the shotgun,
-    M16 and AK47 in the spear pose from the side, the bow pose towards and away
-    from the viewer; the handguns in the archer's pose after the release), with no
-    recoil, flash or casing, breathing: the pose is cut at the waist and everything
-    above it (torso, arms, gun, head) sinks a pixel and comes back, the legs still
-    (2 frames, 650 ms each, `loop: true`, the muzzle point moving with it);
+  - `<w>_aim` (*Pistol aim*...): standing in the shot's held pose (its first frame,
+    pixel for pixel, so a game goes from aiming to shooting without a pop), with no
+    recoil, flash or casing, breathing: the pose is cut into legs, torso and arms
+    (raised hands included, with a pixel around them) and the torso and the head
+    sink a pixel and come back, while the legs, the arms, the hands and the gun stay
+    (2 frames, 650 ms each, `loop: true`; the muzzle point does not move);
   - `<w>_aim_walk` (*aim walk*): that upper body as one rigid block over LPC's walk
     legs (frames 1-8 at 100 ms, like `<w>_walk`), the arms and the gun with it, so
     the hands never leave the gun and the head never bobs; its waist is set on the
-    walk's hips (`waist_dx`). From the side the walk's near hand swings over the back
+    walk's hips (`waist_dx`, in their middle when the torso is narrower). From the
+    side the walk's near hand swings over the back
     of the hip in frames 1-2 and cut out it leaves a notch, so the hips of walk frame
     5 (the hand behind them) go under the legs. Towards and away from the viewer the
     aiming torso is turned a little (the bow pose) over legs that walk straight;
     `<w>_aim_back` (*aim walk backwards*) is the same frames in reverse, for
     retreating. A 4-direction game strafes with `<w>_aim_walk` while the sprite moves
     across;
-  - `<w>_butt` (shotgun, M16, AK47, *butt strike*): a rifle-butt jab, LPC's thrust
-    (frames 4, 3, 4, 5, 6, 4: ready, wind-up, jab, hit, recover), the gun reversed so
-    the stock leads. From the side the leading hand holds the stock's wrist and the
-    gun points back through the near hand, both fists on it (drawn again over it);
-    towards the viewer it is seen from its butt in the clasped hands, its far end
-    behind the head like LPC's spear, pushed at the viewer on the hit; away from the
-    viewer it is in front of the body, so drawn behind it, and only the stock shows,
-    over the right shoulder on the hit;
-  - `<w>_whip` (pistol, revolver, *whip*): a pistol-whip, a downward chop of the gun
-    hand, LPC's frames as drawn and the gun turned with the swing (cocked up over the
-    raised fist, swung over on the hit, pointing down after it). From the side LPC's
-    slash played backwards from its raised arm (frames 1, 5, 4, 3, 2, 1); away from
-    the viewer slash too (0, 4, 3, 2, 1, 0), the arm raised beside the head and then
-    coming down in front of the body, the gun behind it; towards the viewer the
-    archer's right hand (`shoot_down_*`), out at the shoulder, raised by the head,
-    chopping down in front of the body.
+  - `<w>_butt` (shotgun, M16, AK47, *butt strike*), 6 frames: the aiming pose; the
+    wind-up, the gun pulled back to the hip still pointing forward (the torso a
+    pixel back); the in-between, the gun turning, the stock low and forward, with a
+    2 px light smear behind it; the hit, the gun reversed and the stock leading at
+    head height, both hands on it (LPC's archer, the torso two pixels forward); a
+    two-pixel recoil; the aiming pose. From the side every frame comes from LPC's
+    `shoot` row (frames 6, 3, 4, 6, 6, 6), so the legs do not change; the fists and
+    the near arm are drawn again over the gun. Towards the viewer LPC's thrust: the
+    gun seen from its butt in the clasped hands, its far end behind the head like
+    LPC's spear, then the stock end-on at the middle of the chest (`<w>_buttend`, a
+    light butt plate in its rim); away from the viewer it is in front of the body,
+    so drawn behind it, and only the stock shows, over the right shoulder on the hit;
+  - `<w>_whip` (pistol, revolver, *whip*), 5 frames: a pistol-whip, a downward chop
+    of the gun hand, LPC's frames and the gun turned with the swing: cocked up over
+    the raised fist, then the hit with the forearm below the horizontal and the
+    barrel pointing down (held 140 ms, a 1 px light smear from the wind-up), then
+    down. From the side LPC's slash played backwards from its raised arm (frames 2,
+    5, 3, 2, 2: the head stays at one height); away from the viewer the arm out to
+    the side, then up by the head with the gun pointing forward over the fist (the
+    hit), then down in front of the body; towards the viewer from the aiming pose,
+    the archer's hand raised by the head (`shoot_down_7`), then the hit across the
+    chest (the right arm of `spellcast_down_2`, its fist at the middle of the
+    chest, on the aiming pose's body). The revolver swings a drawing of its own
+    with a bulging cylinder and a dark grip (`whipside`, `<w>_wd<a>`).
 
   The strikes have `loop: false` and an event `hit` on the strike (the fourth frame
   of the butt, the third of the whip), with a `hit` point where it lands; every frame
-  keeps its `muzzle` point.
+  keeps its `muzzle` point. A black gun over black clothes (the rifles aimed at the
+  viewer, the whip's hanging pistol) has a mid-grey outline (`RIM`) instead of
+  the dark one.
 - **Fall forward / fall backward**, each in the 4 directions the character can
   be facing, ending face down or face up. Made only of drawings the sheet already
   has, moved, rotated and mirrored (never stretched):
@@ -492,6 +516,9 @@ Piece kinds (`PieceRecipe.kind` in [`format.ts`](../../sources/extended/format.t
 Recipe options besides `cut`, `rects`, `erase`, `whole`, `pivot` and `fill`:
 `shift: { rect, dy }` moves the pixels of a rect `dy` rows, the rows it leaves
 taking the row next to it (eyes moved up, the cheek below fills in);
+`onBody` (a row) keeps, from that row down, only the pixels drawn over the body
+group of the source frame: locks of long hair hanging in the air beside a pose are
+dropped (the guns' heads, from the chin);
 `dropUnderHead` drops the body pixels the head covers in the source frame (the
 neck under the chin), for a body drawn in front of its head. On the group kinds
 (`head`, `headback`, `gear`, `gearback`, `hair`, `face`) `erase` drops
@@ -1061,29 +1088,39 @@ of every walk/run frame (`CARRY_ANGLES`, `CARRY_FORWARD`, `HANG_INWARD`) and
 `REVOLVER_SCRIPT` timing. Only the views of
 a weapon that some frame draws go into its PNG.
 
-Aiming (`Author.held`, `Author.aim`, `Author.aim_walk`) reuses the shot's pieces and
-cuts the pose at the waist (`cut`, the head top + 30, as in the walks): `.aim-torso` /
-`.aim-legs` from the side for the long guns (the shot's body split, its sleeves left to
-the arms), `.aim-upper` (every arm) / `.aim-legs` (the arms and a pixel around low
-hands left out) otherwise; `.aim-hips` is the hip band under the side walk legs
-(`HIPS_FRAME`, `HIPS_BAND`). `AIM_SCRIPT` is the breathing, `AIM_WALK_MS` the walk
-timing. The strikes are `Author.butt` (`BUTT_FRAMES`, `BUTT_SCRIPT`; where the hands
-are in each thrust frame, `BUTT_SIDE`, `BUTT_DOWN`, and the gun seen from the back,
-`BUTT_UP`; where the leading hand holds the stock and the butt plate, `BUTT_HOLD`,
+Aiming (`Author.held`, `Author.aim`, `Author.aim_walk`) uses the shot's pose cut
+into legs, torso and arms (`Author.split_pose`, `AIM_CUT`): `.aim-legs`, `.aim-torso`
+and `.aim-arms`, the arms taken with a pixel around them and, above the rows of the arm
+mask, from the bare arms (`bare_arms`, `raised_arms`), so unmoved they rebuild the
+shot's first frame exactly. The roles in `held` say what the breath moves (`BREATHES`:
+the back hair and gear, the torso, the head). `.aim-hips` is the hip band under the
+side walk legs (`HIPS_FRAME`, `HIPS_BAND`). `AIM_SCRIPT` is the breathing,
+`AIM_WALK_MS` the walk timing. From the side the long guns' pose is `Author.side_pose`
+(`SHOOT["right"]`: the frame and where its fists are), shared by the shot and the aim.
+Borrowed arms (`Author.borrowed_arm`): the handguns' gun arm away from the viewer
+(`up_gun_arm`, `UP_ARM_INSET`, `UP_GUN`), the rifles' left elbow (`up_elbow`,
+`UP_ELBOW_OUT`) and the whip's arm across the chest; `Author.hair_fill`
+(`HAIRFILL_FROM`) is the long hair under the up poses. The strikes are `Author.butt`
+(`BUTT`: the frame of each step and where its fists or the gun are, `BUTT_SCRIPT`;
+where the leading hand holds the reversed stock and the butt plate, `BUTT_HOLD`,
 `BUTT_END`) and `Author.whip` (`WHIP`: the frame, the fist and the view of the gun of
-each step; `WHIP_SCRIPT`). The fists are given for the male body and found again on
-each body's bare arms (`find_fist`, which also sees a fist raised above the rows the
-arm mask covers); the hands drawn again over the gun are `.gunfist`, `.gunhands` and
-`.gunhand` pieces. More views are turned the first time a frame needs one
-(`Author.view`: `<w>_u45`, `_u90`, `_d20`, `_d80` for the handguns, `<w>_r5` and the
-upright `<w>_front` for the long guns) and go into the PNG after the old ones, which
-keep their place. Whole frames take the recipe another definition gave the same name
-(`OTHER_FRAMES`: `thrust_up_5` has the falls' pivot). `STRAFE_ACTIONS` writes
-`<w>_aim_strafe_right` / `_left` (the walk legs of the perpendicular direction under
-the aimed upper body); it is off: the twist reads at full size, but zoomed in the waist
-does not match (a torso facing the viewer is 4-5 px wider than hips seen from the side,
-and the other way round) and those walk legs keep bits of their swinging arms at the
-hips.
+each step, `WHIP_SCRIPT`); `Author.smear` draws the light smear of a swing into the
+props (`SMEAR_RGBA`, `SMEAR_GAP`, `SMEAR_BOW`, `BUTT_SMEAR`). The fists are given for
+the male body and found again on each body's bare arms (`find_fist`, which also sees a
+fist raised above the rows the arm mask covers); the hands drawn again over the gun are
+`.gunfist`, `.neararm`, `.gunhands` and `.gunhand` pieces. More views are turned the
+first time a frame needs one (`Author.view`: `<w>_u45`, `_u90`, `_d80` for the
+handguns, `<w>_wu45`, `_wu90`, `_wd45`... from the revolver's `whipside`, `<w>_r5`
+and the upright `<w>_front` for the long guns), as are the smears, the stock
+end-on (`<w>_buttend`) and the rimmed hanging view (`<w>_edgerim`); they go into the
+PNG after the old views, which keep their place (`<w>_aim`, the rifles' view aimed at
+the viewer, is now rimmed: `rimmed`, `RIM`). Whole frames take the recipe another
+definition gave the same name (`OTHER_FRAMES`: `thrust_up_5` has the falls' pivot).
+`STRAFE_ACTIONS` writes `<w>_aim_strafe_right` / `_left` (the walk legs of the
+perpendicular direction under the aimed upper body); it is off: the twist reads at full
+size, but zoomed in the waist does not match (a torso facing the viewer is 4-5 px wider
+than hips seen from the side, and the other way round) and those walk legs keep bits of
+their swinging arms at the hips.
 
 A piece name used by several
 definitions (the weapons share their poses) must have the same recipe in all of
