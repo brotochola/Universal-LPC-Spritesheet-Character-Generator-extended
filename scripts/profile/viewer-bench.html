@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Benchmark page for the extended viewer's Pixi reader. Driven by
+     scripts/profile/viewer-bench.ts (npm run bench:viewer) through window.viewerBench;
+     served by Vite from the repo root so the .ts imports resolve. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Extended viewer benchmark (scripts/profile/viewer-bench.ts)</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #1b1f26;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module" src="/scripts/profile/viewer-bench-page.ts"></script>
+  </body>
+</html>
