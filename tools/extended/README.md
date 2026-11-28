@@ -88,6 +88,17 @@ So far, for the `male` and `female` body types:
   turned (with the rotation method picked in the app). Its definition sets
   `"seams": false`, so the gaps between the flying pieces are not closed. Events:
   `blast` on the jolt, `down` on the last frame.
+- **Shot deaths**, in the 4 directions, made of drawings the sheet already has
+  (whole frames and the falls' own compositions). Events: `hit` on the second
+  frame, `down` on the last:
+  - `die_shot_gut`: clutches the wound (`spellcast_*_2`, hands on the belly),
+    doubles over and goes down: on the knees then face down towards the camera
+    (LPC's `hurt`), or tipping forward onto the face (the end of *fall forward*);
+  - `die_shot_knockback`: hit hard, thrown off the feet: *fall backward* carried
+    up to 17 px away from the shot on a short arc, landing on the back;
+  - `die_shot_spin`: hit in the shoulder, spun a full turn with the arms flung
+    out (`spellcast_*_4` of each direction, clockwise seen from above), then drops
+    (LPC's `hurt` facing the camera, *fall forward* otherwise).
 
 ## What the generator does
 

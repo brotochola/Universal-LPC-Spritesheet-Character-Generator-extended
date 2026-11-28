@@ -16,9 +16,12 @@ const death = JSON.parse(
 );
 
 test("die_blown: pieces fly apart in 4 directions, gaps left open", () => {
-  assert.deepEqual(death.actions, [
-    { id: "die_blown", label: "Blown apart", bake: false, seams: false },
-  ]);
+  assert.deepEqual(death.actions[0], {
+    id: "die_blown",
+    label: "Blown apart",
+    bake: false,
+    seams: false,
+  });
   for (const bt of ["male", "female"]) {
     const { pieces, actions } = death.bodyTypes[bt];
     const dirs = actions.die_blown.directions;
@@ -48,5 +51,47 @@ test("die_blown: pieces fly apart in 4 directions, gaps left open", () => {
         assert.equal(pieces[n].frame, 0);
       }
     }
+  }
+});
+
+test("gunshot deaths: hit, then down, made of frames the sheet has", () => {
+  const ids = death.actions.slice(1).map((a: { id: string }) => a.id);
+  assert.deepEqual(ids, [
+    "die_shot_gut",
+    "die_shot_knockback",
+    "die_shot_spin",
+  ]);
+  for (const bt of ["male", "female"]) {
+    const { pieces, actions } = death.bodyTypes[bt];
+    for (const id of ids) {
+      for (const [d, frames] of Object.entries(
+        actions[id].directions as Record<string, Frame[]>,
+      )) {
+        assert.equal(frames[0].layers[0].p, `idle_${d}_0`, `${id} ${d}`);
+        assert.deepEqual(frames[1].events, ["hit"]);
+        assert.deepEqual(frames[frames.length - 1].events, ["down"]);
+        for (const f of frames)
+          for (const l of f.layers) assert.ok(pieces[l.p], `${id} ${d} ${l.p}`);
+      }
+    }
+    // the gut shot clutches the belly (spellcast 2) before going down
+    assert.equal(
+      actions.die_shot_gut.directions.down[1].layers[0].p,
+      "spellcast_down_2",
+    );
+    // the knockback ends away from the shot: facing right, carried to the left
+    const knocked = actions.die_shot_knockback.directions.right;
+    const xs = knocked[knocked.length - 1].layers.map((l: Layer) => l.x ?? 0);
+    assert.ok(Math.max(...xs) <= -15);
+    // the spin faces the 4 ways before dropping
+    const spun = actions.die_shot_spin.directions.down
+      .slice(1, 5)
+      .map((f: Frame) => f.layers[0].p);
+    assert.deepEqual(spun, [
+      "spellcast_left_4",
+      "spellcast_up_4",
+      "spellcast_right_4",
+      "spellcast_down_4",
+    ]);
   }
 });

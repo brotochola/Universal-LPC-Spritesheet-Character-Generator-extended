@@ -43,7 +43,9 @@ keeps every item and animation of the generator and adds:
   with the arm out towards the target); plus *fall forward* and *fall backward* in the 4 directions, made only
   of frames already in the sheet, rotated, mirrored and composed (no new pixels),
   and *blown apart*: the character cut into a dozen pieces that fly apart and
-  land scattered (no explosion, particles or blood). The shotgun ones are also baked as extra
+  land scattered (no explosion, particles or blood); and three gunshot deaths:
+  *shot in the gut* (clutches the wound and goes down), *shot, thrown back* and
+  *shot, spins and drops*. The shotgun ones are also baked as extra
   rows below the standard sheet. **Download → Extended JSON** / **ZIP: PNG +
   extended JSON** export a separate PNG where every drawing appears once and a
   JSON that rebuilds every animation (LPC's own too) from it; **View in Pixi**

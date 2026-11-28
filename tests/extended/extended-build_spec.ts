@@ -110,6 +110,9 @@ describe("extended actions", () => {
       "fall_forward",
       "fall_backward",
       "die_blown",
+      "die_shot_gut",
+      "die_shot_knockback",
+      "die_shot_spin",
     ]);
     // the falls are compositions of frames already in the sheet: no baked rows, no copies
     expect(r.baked.fall_forward).to.equal(undefined);

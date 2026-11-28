@@ -2,6 +2,16 @@
 """
 Authoring tool for the deaths that are not plain falls.
 
+Shot deaths, made of drawings the sheet already has (whole frames and the falls'
+compositions), moved, turned and mirrored:
+die_shot_gut        clutches the wound (spellcast 2: hands on the belly), doubles over
+                    and goes down: on the knees then face down towards the camera
+                    (LPC's hurt), or tipping forward onto the face (the falls).
+die_shot_knockback  hit hard: thrown backwards off the feet and lands on the back,
+                    sliding: fall_backward carried along an arc away from the shot.
+die_shot_spin       hit in the shoulder: spun a full turn with the arms flung out
+                    (spellcast 4 of each direction), then drops.
+
 die_blown   blown apart: the standing character (walk frame 0 of each direction)
             is cut into a dozen pieces (head, upper and lower arms, chest, hips,
             thighs, shins and feet, and the gear), they fly apart away from the
@@ -25,6 +35,7 @@ from PIL import Image
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(__file__))
 import build_guns as guns  # noqa: E402  (arm masks, the weapons' mask reference)
+import build_fall as fall  # noqa: E402  (frames, feet, keeping a turned frame on the ground)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SHEETS = os.path.join(ROOT, "spritesheets")
@@ -218,9 +229,105 @@ def blown(bt, pieces):
     return out
 
 
+CW = {"up": "right", "right": "down", "down": "left", "left": "up"}   # turning seen from above
+KNOCK_BACK = [0, 3, 8, 13, 16, 17]   # px carried away from the shot, per frame
+KNOCK_LIFT = [0, 2, 4, 2, 0, 0]      # px off the floor, per frame
+FALL_JSON = os.path.join(ROOT, "sources", "extended", "definitions", "fall.json")
+
+
+def shot_deaths(bt, pieces):
+    """die_shot_gut, die_shot_knockback and die_shot_spin in the 4 directions."""
+    falls = json.load(open(FALL_JSON))["bodyTypes"][bt]
+    fpieces, factions = falls["pieces"], falls["actions"]
+
+    def use(name):
+        """A piece the falls define: the same recipe (one name, one recipe)."""
+        pieces[name] = json.loads(json.dumps(fpieces[name]))
+        return name
+
+    def frame(anim, d, f):
+        name = fall.frame_name(anim, d, f)
+        if name in fpieces:
+            return use(name)
+        pieces.setdefault(name, {"kind": "frame", "anim": fall.sheet_name(anim), "dir": d, "frame": f,
+                                 "pivot": list(fall.feet(fall.base(bt, anim, d, f)))})
+        return name
+
+    def tipped(anim, d, f, deg):
+        """A whole frame turned around its feet, resting on the floor."""
+        name = frame(anim, d, f)
+        pivot = tuple(pieces[name]["pivot"])
+        return L(name, y=fall.ground_offset(fall.base(bt, anim, d, f), pivot, deg), r=deg)
+
+    def falls_frames(action, d, start):
+        """Frames of a fall from `start` on, their pieces included."""
+        out = []
+        for fr in factions[action]["directions"][d][start:]:
+            for layer in fr["layers"]:
+                use(layer["p"])
+            out.append([dict(layer) for layer in fr["layers"]])
+        return out
+
+    def timed(steps):
+        frames = [{"t": t, "layers": layers if isinstance(layers, list) else [layers]}
+                  for layers, t in steps]
+        frames[1]["events"] = ["hit"]
+        frames[-1]["t"] = T_LAST
+        frames[-1]["events"] = ["down"]
+        return frames
+
+    gut, knock, spin = {}, {}, {}
+    for d in DIRS:
+        stand = L(frame("idle", d, 0))
+        clutch = L(frame("spellcast", d, 2))
+        # ---- gut: clutch, double over, go down
+        if d == "down":
+            gut[d] = timed([(stand, 80), (clutch, 160), (L(clutch["p"], y=1), 120)]
+                           + [(L(use(f"hurt_{i}")), 120) for i in (2, 3, 4, 5)])
+        elif d == "up":
+            gut[d] = timed([(stand, 80), (clutch, 160), (L(clutch["p"], y=1), 120)]
+                           + [(layers, 110) for layers in falls_frames("fall_forward", d, 3)])
+        else:
+            sign = 1 if d == "right" else -1
+            gut[d] = timed([(stand, 80), (clutch, 160), (tipped("spellcast", d, 2, 15 * sign), 120)]
+                           + [(layers, 110) for layers in falls_frames("fall_forward", d, 2)])
+        # ---- knockback: the backward fall, carried away from the shot on an arc
+        bx, by = BACKWARDS[d]
+        steps = []
+        for i, layers in enumerate(falls_frames("fall_backward", d, 0)):
+            dx = round(bx * KNOCK_BACK[i])
+            dy = round(by * KNOCK_BACK[i] * DEPTH) - KNOCK_LIFT[i]
+            moved = []
+            for layer in layers:
+                layer = dict(layer)
+                if dx: layer["x"] = layer.get("x", 0) + dx
+                if dy: layer["y"] = layer.get("y", 0) + dy
+                moved.append(layer)
+            steps.append((moved, 80 if i == 0 else 90))
+        knock[d] = timed(steps)
+        # ---- spin: a full turn with the arms flung out, then down
+        turn, cur = [], d
+        for _ in range(3):
+            cur = CW[cur]
+            turn.append((L(frame("spellcast", cur, 4), x=1 if cur in ("left", "up") else -1), 70))
+        turn.append((L(frame("spellcast", d, 4)), 90))
+        if d == "down":
+            down = [(L(use(f"hurt_{i}")), 110) for i in (2, 3, 4, 5)]
+        else:
+            down = [(layers, 110) for layers in falls_frames("fall_forward", d, 3 if d == "up" else 2)]
+        spin[d] = timed([(stand, 80)] + turn + down)
+    order = lambda frames: {d: frames[d] for d in DIRS}
+    return {
+        "die_shot_gut": {"label": "Shot in the gut", "loop": False, "directions": order(gut)},
+        "die_shot_knockback": {"label": "Shot, thrown back", "loop": False, "directions": order(knock)},
+        "die_shot_spin": {"label": "Shot, spins and drops", "loop": False, "directions": order(spin)},
+    }
+
+
 def build(bt):
     pieces = {}
     actions = {"die_blown": {"label": "Blown apart", "loop": False, "directions": blown(bt, pieces)}}
+    actions.update(shot_deaths(bt, pieces))
     return {"pieces": pieces, "actions": actions}
 
 
@@ -232,7 +339,10 @@ def main():
         "props": {"image": "", "pieces": {}, "credits": []},
         # the arms are cut with the weapons' arm masks
         "maskReference": shotgun["maskReference"],
-        "actions": [{"id": "die_blown", "label": "Blown apart", "bake": False, "seams": False}],
+        "actions": [{"id": "die_blown", "label": "Blown apart", "bake": False, "seams": False},
+                    {"id": "die_shot_gut", "label": "Shot in the gut", "bake": False},
+                    {"id": "die_shot_knockback", "label": "Shot, thrown back", "bake": False},
+                    {"id": "die_shot_spin", "label": "Shot, spins and drops", "bake": False}],
         "bodyTypes": {bt: build(bt) for bt in BODY_TYPES},
     }
     with open(OUT_JSON, "w") as fh:
