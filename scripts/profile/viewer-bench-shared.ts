@@ -7,7 +7,13 @@
 
 /**
  * - `baked`: one Particle per character showing a 64x64 cell of the standard spritesheet.
- * - `baked-sprite`: the same with one Sprite per character (the usual AnimatedSprite setup).
+ * - `baked-trim`: the same cells trimmed to their opaque bounding box, as a texture packer
+ *   trims its frames: one Particle per character at the cell's top-left, drawing only that
+ *   sub-rectangle of the sheet, at its offset inside the cell (a Pixi trimmed texture: the
+ *   cell as `orig`, the rectangle as `trim`). Nothing is repacked: the textures are
+ *   sub-rectangles of the same sheet.
+ * - `baked-sprite`: the same as `baked` with one Sprite per character (the usual
+ *   AnimatedSprite setup).
  * - `layered`: the lpc-extended reader, `play()` once then `update(dt)` every frame.
  * - `layered-fit`: the same, each character's particle pool sized to its action
  *   (`sheet.layersFor(action)`) instead of the sheet's widest frame.
@@ -16,14 +22,35 @@
  */
 export const BENCH_MODES = [
   "baked",
+  "baked-trim",
   "baked-sprite",
   "layered",
   "layered-fit",
   "layered-show",
 ] as const;
 export type BenchMode = (typeof BENCH_MODES)[number];
+/** The modes that draw the standard spritesheet (they need one). */
+export type BakedMode = Extract<BenchMode, `baked${string}`>;
 
-export const DEFAULT_MODES: readonly BenchMode[] = ["baked", "layered"];
+export function isBaked(mode: BenchMode): mode is BakedMode {
+  return mode.startsWith("baked");
+}
+
+/** How the page and the tables name each mode (the URL and `--modes` take the ids). */
+export const MODE_LABELS: Readonly<Record<BenchMode, string>> = {
+  baked: "baked",
+  "baked-trim": "baked (trimmed)",
+  "baked-sprite": "baked-sprite",
+  layered: "layered",
+  "layered-fit": "layered-fit",
+  "layered-show": "layered-show",
+};
+
+export const DEFAULT_MODES: readonly BenchMode[] = [
+  "baked",
+  "baked-trim",
+  "layered",
+];
 export const DEFAULT_COUNTS = [1, 10, 100, 500, 1000, 2000] as const;
 
 /** LPC's walk plus two shotgun actions: all three have baked rows in the standard sheet. */
@@ -117,6 +144,43 @@ export function bakedRows(
   return ids.flatMap((id, i) =>
     DIRECTIONS.map((dir, d) => ({ id, dir, row: i * 4 + d })),
   );
+}
+
+/** A rectangle inside a cell, in pixels from its top-left. */
+export type Bounds = { x: number; y: number; w: number; h: number };
+
+/**
+ * Bounding box of the pixels with alpha > 0 in the `w`x`h` rectangle at (`x`, `y`) of RGBA
+ * pixels `width` wide (`ImageData.data`), relative to that rectangle. A rectangle with no
+ * such pixel keeps its top-left one (1x1), so every frame still has a texture.
+ */
+export function opaqueBounds(
+  rgba: ArrayLike<number>,
+  width: number,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+): Bounds {
+  let minX = w;
+  let maxX = -1;
+  let minY = -1;
+  let maxY = -1;
+  for (let j = 0; j < h; j++) {
+    let i = ((y + j) * width + x) * 4 + 3;
+    let any = false;
+    for (let k = 0; k < w; k++, i += 4) {
+      if (rgba[i] === 0) continue;
+      any = true;
+      if (k < minX) minX = k;
+      if (k > maxX) maxX = k;
+    }
+    if (!any) continue;
+    if (minY < 0) minY = j;
+    maxY = j;
+  }
+  if (maxY < 0) return { x: 0, y: 0, w: 1, h: 1 };
+  return { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 };
 }
 
 export const CANVAS_WIDTH = 1280;
@@ -273,8 +337,19 @@ export type SetupResult = {
   containers: number;
   /** Baked action used in place of an extended action that has no baked rows. */
   bakedSubstitutes: Record<string, string>;
+  /**
+   * Cells of the spritesheet trimmed to their opaque bounds for this scenario (`baked-trim`:
+   * every frame of every direction of its actions). 0 in the other modes, and when an
+   * earlier scenario on the page already trimmed them.
+   */
+  trimmedCells: number;
   /** In ms. */
   timings: {
+    /**
+     * Reading the spritesheet's pixels (the rows of those cells, once each) and finding the
+     * opaque bounds of each cell (`baked-trim`).
+     */
+    trimMs: number;
     /** Textures for the baked cells the scenario uses (baked modes). */
     bakedTexturesMs: number;
     /** Creating the N characters, their particles or sprites, and starting their actions. */
@@ -305,6 +380,12 @@ export type FrameStats = {
   gpuSamples: number;
   /** update + render + GPU wait, one after the other. */
   frame: Stats;
+  /**
+   * Pixels of fill per frame, mean over the timed frames: the summed area of every quad the
+   * frame draws (texture size times scale, whatever its alpha; spare particles at scale 0
+   * draw none). NaN when the frames were not collected.
+   */
+  fillPx: number;
   /** requestAnimationFrame interval (capped by the display rate). */
   raf: Stats;
   elapsedMs: number;
@@ -342,6 +423,8 @@ export type ScenarioResult = {
   fpsRaf: number;
   /** 1000 / the larger of the median frame and the median GPU time: headroom, uncapped. */
   fpsEstimate: number;
+  /** `timed.fillPx` / `count`: the pixels each character costs the GPU per frame. */
+  fillPerCharacter: number;
 };
 
 export type BenchResults = {
@@ -393,6 +476,11 @@ export function triple(s: Stats | null): string {
   return s ? `${ms(s.median)} / ${ms(s.p95)} / ${ms(s.max)}` : "–";
 }
 
+/** Pixels, rounded. */
+export function px(v: number): string {
+  return Number.isFinite(v) ? v.toFixed(0) : "–";
+}
+
 export function mb(bytes: number): string {
   return (bytes / 1048576).toFixed(1);
 }
@@ -432,11 +520,13 @@ export function resultCells(s: ScenarioResult): string[] {
     s.mode === "baked-sprite"
       ? `${s.count} sprites`
       : `${s.setup.particles} (${s.setup.visibleParticles})`;
+  const t = s.setup.timings;
   return [
-    s.mode,
+    MODE_LABELS[s.mode],
     String(s.count),
     particles,
     String(s.gl.drawCalls),
+    px(s.fillPerCharacter),
     triple(s.timed.update),
     triple(s.timed.render),
     s.gpuMethod === "timer"
@@ -447,7 +537,7 @@ export function resultCells(s: ScenarioResult): string[] {
     triple(s.timed.frame),
     `${s.fpsRaf.toFixed(0)} (${s.fpsEstimate.toFixed(0)})`,
     heapCell(s.heap),
-    `${ms(s.setup.timings.createMs + s.setup.timings.bakedTexturesMs)} / ${ms(s.setup.timings.firstFrameMs)}`,
+    `${ms(t.createMs + t.bakedTexturesMs + t.trimMs)} / ${ms(t.firstFrameMs)}`,
   ];
 }
 
@@ -457,6 +547,7 @@ export function resultHeadings(scenarios: ScenarioResult[]): string[] {
     "chars",
     "particles (visible)",
     "draws",
+    "fill px/char",
     "update",
     "render",
     gpuHeading(scenarios),
@@ -465,6 +556,41 @@ export function resultHeadings(scenarios: ScenarioResult[]): string[] {
     "heap MB (Δ)",
     "create / 1st frame",
   ];
+}
+
+/** The page's second heading row: the unit of each column of `resultHeadings`. */
+export function resultUnits(): string[] {
+  const times = "med / p95 / max";
+  return [
+    "",
+    "",
+    "",
+    "",
+    "mean",
+    times,
+    times,
+    times,
+    times,
+    "",
+    "after setup (Δ)",
+    "ms",
+  ];
+}
+
+/** What trimming the cells cost, over the `baked-trim` scenarios that trimmed; or null. */
+export function trimNote(scenarios: ScenarioResult[]): string | null {
+  const trimmed = scenarios.filter((s) => s.setup.trimmedCells > 0);
+  if (trimmed.length === 0) return null;
+  const cells = Math.max(...trimmed.map((s) => s.setup.trimmedCells));
+  const t = summarize(trimmed.map((s) => s.setup.timings.trimMs));
+  const over =
+    trimmed.length > 1
+      ? ` (median of ${trimmed.length} scenarios, max ${ms(t.max)} ms)`
+      : "";
+  return (
+    `Trimming, ${MODE_LABELS["baked-trim"]}: ${cells} cells of the spritesheet (every frame of the actions) ` +
+    `cut to their opaque bounds in ${ms(t.median)} ms${over}, reading their rows of the sheet once; counted in create.`
+  );
 }
 
 /** The results as Markdown: what the page copies and the runner prints. */
@@ -479,12 +605,14 @@ export function markdownTables(results: BenchResults): string {
       `actions ${o.actions.join(", ")} · filter ${o.filter} · ${results.canvas.join("x")} at resolution 1 · ` +
       `timer ${results.load.crossOriginIsolated ? "fine (cross-origin isolated)" : "coarse (~0.1 ms)"}`,
     "",
+    "fill = pixels of the quads drawn per character per frame (mean over the timed frames: what the GPU rasterizes and blends).",
     "Times in ms per frame, median / p95 / max. update = our JS (animation + particle writes);",
     "render = `renderer.render()` CPU time; " +
       methods.map((m) => GPU_LABELS[m]).join("; ") +
       "; frame = update + render + GPU wait; FPS = from requestAnimationFrame (display-capped), " +
       "est. = 1000 / max(frame, GPU time); heap = `performance.memory` after creating the crowd " +
-      "(growth over the timed frames); create = N characters, 1st frame = first render (uploads, shaders).",
+      "(growth over the timed frames); create = N characters (with the baked textures and the trimming), " +
+      "1st frame = first render (uploads, shaders).",
     "",
     `| ${resultHeadings(scenarios).join(" | ")} |`,
     `| --- | ${resultHeadings(scenarios)
@@ -505,6 +633,8 @@ export function markdownTables(results: BenchResults): string {
       );
     }),
   ];
+  const trim = trimNote(scenarios);
+  if (trim) lines.push("", trim);
   const substitutes = Object.entries(
     Object.assign({}, ...scenarios.map((s) => s.setup.bakedSubstitutes)),
   );

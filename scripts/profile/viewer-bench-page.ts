@@ -3,8 +3,9 @@
  * `viewer-bench.ts`). Animates a crowd of exported characters at 1280x720 with the Pixi v8
  * reader of `tools/extended-viewer/index.html`, either layered (the lpc-extended JSON, one
  * Particle per layer slot) or baked (one 64x64 cell of the standard spritesheet per
- * character), and times every frame: our update, `renderer.render()`, and the GPU (timer
- * queries when the browser has them, else the wait for it).
+ * character, or that cell trimmed to its opaque bounds), and times every frame: our update,
+ * `renderer.render()`, and the GPU (timer queries when the browser has them, else the wait
+ * for it). It also adds up the area of the quads each frame draws (the fill).
  *
  * The reader is not copied: the page fetches the viewer page (`readerUrl`), takes its module
  * script up to `// ===== READER END =====` and imports it from a Blob, so the benchmark
@@ -30,8 +31,12 @@ import {
   CANVAS_WIDTH,
   FRAME_DT_MS,
   fpsEstimate,
+  isBaked,
+  opaqueBounds,
   resolveGpuMethod,
   summarize,
+  type BakedMode,
+  type Bounds,
   type CharacterInfo,
   type Filter,
   type FrameOptions,
@@ -52,7 +57,9 @@ const STANDARD_HEIGHT = STANDARD_ROW_COUNT * CELL;
 
 // ---- the parts of Pixi and of the reader this page uses ---------------------
 
-type PixiTexture = object;
+type PixiSize = { width: number; height: number };
+/** A frame of a texture source: `orig` is its size, `trim` the part drawn when it is trimmed. */
+type PixiTexture = { orig: PixiSize; trim?: PixiSize | null };
 type PixiTextureSource = { scaleMode: string; style: { update(): void } };
 type PixiParticle = {
   texture: PixiTexture;
@@ -163,11 +170,20 @@ type CharacterType = {
   sheet: ReaderSheet;
   /** The standard spritesheet, or null. */
   baked: (PixiTexture & { source: PixiTextureSource }) | null;
+  /** The same, decoded: where `baked-trim` reads its pixels. */
+  sheetImage: ImageBitmap | null;
   /** Baked cell textures by `row * 1000 + col`. */
   cells: Map<number, PixiTexture>;
+  /** Opaque bounds of the cells trimmed so far, inside the cell, by `row * 1000 + col`. */
+  bounds: Map<number, Bounds>;
+  /** Textures of those bounds, by `row * 1000 + col`. */
+  trimmed: Map<number, PixiTexture>;
 };
 
-/** A baked animation: when each frame ends and the cell it shows. */
+/** The cells `[col, row]` a baked animation shows, and the action it plays (or a stand-in). */
+type BakedCells = { id: string; cells: [number, number][] };
+
+/** A baked animation: when each frame ends, and the cell (or trimmed cell) it shows. */
 type BakedClip = {
   duration: number;
   loop: boolean;
@@ -179,6 +195,8 @@ type Scene = {
   driver: string;
   update(dt: number): void;
   particles(): PixiParticle[];
+  /** Area of the quads the next render draws, in pixels (no allocation). */
+  fill(): number;
   holders: PixiDisplay[];
 };
 
@@ -366,7 +384,10 @@ async function loadCharacter(
     doc,
     sheet,
     baked,
+    sheetImage,
     cells: new Map(),
+    bounds: new Map(),
+    trimmed: new Map(),
     info: {
       name: input.name,
       pieces: Object.keys(doc.pieces).length,
@@ -503,46 +524,149 @@ function classicCell(frame: ExtendedFrame, dir: Dir): [number, number] {
   );
 }
 
-function bakedClip(
+/** The cells of the standard sheet an action shows in one direction (or its stand-in's). */
+function bakedCells(
   type: CharacterType,
   action: string,
   dir: Dir,
   substitutes: Record<string, string>,
-): BakedClip {
-  const { pixi } = ready();
+): BakedCells {
   const { doc, info } = type;
-  if (!type.baked) throw new Error(`${info.name}: no spritesheet to bake from`);
-  const source = type.baked.source;
-  let id = action;
-  let cells: [number, number][];
   const bakedRow = bakedRows(info.baked).find(
     (r) => r.id === action && r.dir === dir,
   );
   if (bakedRow && info.bakedY !== null) {
     const y = info.bakedY / CELL + bakedRow.row;
-    cells = doc.actions[id].directions[dir].map((_, i) => [i, y]);
-  } else {
-    if (doc.actions[id]?.source !== "lpc") {
-      id = classicSubstitute(action);
-      substitutes[action] = id;
-    }
-    cells = doc.actions[id].directions[dir].map((f) => classicCell(f, dir));
+    return {
+      id: action,
+      cells: doc.actions[action].directions[dir].map((_, i) => [i, y]),
+    };
   }
+  let id = action;
+  if (doc.actions[id]?.source !== "lpc") {
+    id = classicSubstitute(action);
+    substitutes[action] = id;
+  }
+  return {
+    id,
+    cells: doc.actions[id].directions[dir].map((f) => classicCell(f, dir)),
+  };
+}
+
+const cellKey = (col: number, row: number): number => row * 1000 + col;
+
+/**
+ * Finds the opaque bounds of the cells `keys` (`row * 1000 + col`) of a character's
+ * spritesheet that it has not trimmed yet: draws the span of each row they are on once into a
+ * canvas one cell tall, reads its pixels back and scans their alpha. Returns how many it
+ * trimmed. (Only the cells' span is read: the pixels read back stay on the JS heap until the
+ * next GC, and the heap column compares modes.)
+ */
+function trimCells(type: CharacterType, keys: Iterable<number>): number {
+  const image = type.sheetImage;
+  if (!image) throw new Error(`${type.info.name}: no spritesheet to trim`);
+  const rows = new Map<number, number[]>();
+  for (const key of keys) {
+    if (type.bounds.has(key)) continue;
+    const row = Math.floor(key / 1000);
+    const cols = rows.get(row) ?? [];
+    cols.push(key % 1000);
+    rows.set(row, cols);
+  }
+  if (rows.size === 0) return 0;
+  const spans = [...rows.values()].map(
+    (cols) => Math.max(...cols) - Math.min(...cols) + 1,
+  );
+  const canvas = new OffscreenCanvas(Math.max(...spans) * CELL, CELL);
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) throw new Error("No 2D canvas to read the spritesheet with");
+  let trimmed = 0;
+  for (const [row, cols] of rows) {
+    const first = Math.min(...cols);
+    const width = (Math.max(...cols) - first + 1) * CELL;
+    ctx.clearRect(0, 0, width, CELL);
+    ctx.drawImage(
+      image,
+      first * CELL,
+      row * CELL,
+      width,
+      CELL,
+      0,
+      0,
+      width,
+      CELL,
+    );
+    const { data } = ctx.getImageData(0, 0, width, CELL);
+    for (const col of cols) {
+      type.bounds.set(
+        cellKey(col, row),
+        opaqueBounds(data, width, (col - first) * CELL, 0, CELL, CELL),
+      );
+      trimmed++;
+    }
+  }
+  return trimmed;
+}
+
+/**
+ * Memoized texture of a cell of the spritesheet: the whole 64x64 cell, or (`bounds`) its
+ * opaque bounds, trimmed the way Pixi draws a texture packer's trimmed frames: `frame` the
+ * rectangle in the sheet, `orig` the cell, `trim` where the rectangle sits in the cell. A
+ * particle at the cell's top-left then draws only that rectangle, at its offset.
+ *
+ * (Not a plain sub-rectangle with the particle moved by the offset: Pixi 8.6's particle
+ * vertex code computes `-anchor * width`, -0 at anchor 0, and with dynamic vertices that
+ * boxes numbers every frame, about 28 bytes per particle; its `trim` branch does not.)
+ */
+function cellTexture(
+  type: CharacterType,
+  col: number,
+  row: number,
+  bounds: Bounds | null,
+): PixiTexture {
+  const { pixi } = ready();
+  const key = cellKey(col, row);
+  const cache = bounds ? type.trimmed : type.cells;
+  let texture = cache.get(key);
+  if (texture) return texture;
+  if (!type.baked)
+    throw new Error(`${type.info.name}: no spritesheet to bake from`);
+  const b = bounds ?? { x: 0, y: 0, w: CELL, h: CELL };
+  texture = new pixi.Texture({
+    source: type.baked.source,
+    frame: new pixi.Rectangle(col * CELL + b.x, row * CELL + b.y, b.w, b.h),
+    ...(bounds
+      ? {
+          orig: new pixi.Rectangle(0, 0, CELL, CELL),
+          trim: new pixi.Rectangle(b.x, b.y, b.w, b.h),
+        }
+      : {}),
+  });
+  cache.set(key, texture);
+  return texture;
+}
+
+/**
+ * The textures of a baked animation: whole 64x64 cells, or (`trim`) the opaque bounds of
+ * each cell, which `trimCells` found, at their offsets inside the cell.
+ */
+function bakedClip(
+  type: CharacterType,
+  { id, cells }: BakedCells,
+  dir: Dir,
+  trim: boolean,
+): BakedClip {
+  const { doc, info } = type;
   const frames = doc.actions[id].directions[dir];
   const ends = new Float64Array(frames.length);
   let t = 0;
   frames.forEach((f, i) => (ends[i] = t += f.t));
   const textures = cells.map(([col, row]) => {
-    const key = row * 1000 + col;
-    let texture = type.cells.get(key);
-    if (!texture) {
-      texture = new pixi.Texture({
-        source,
-        frame: new pixi.Rectangle(col * CELL, row * CELL, CELL, CELL),
-      });
-      type.cells.set(key, texture);
-    }
-    return texture;
+    if (!trim) return cellTexture(type, col, row, null);
+    const bounds = type.bounds.get(cellKey(col, row));
+    if (!bounds)
+      throw new Error(`${info.name}: cell ${col}, ${row} not trimmed`);
+    return cellTexture(type, col, row, bounds);
   });
   return { duration: t, loop: doc.actions[id].loop, ends, textures };
 }
@@ -610,6 +734,18 @@ function clipDuration(frames: ExtendedFrame[]): number {
   return frames.reduce((s, f) => s + f.t, 0);
 }
 
+/** Pixels of the quad Pixi draws a texture with: its size (its trim, when it has one) times the scale. */
+function quadArea(texture: PixiTexture, scaleX = 1, scaleY = 1): number {
+  const size = texture.trim ?? texture.orig;
+  return Math.abs(size.width * scaleX * size.height * scaleY);
+}
+
+function particlesArea(particles: PixiParticle[]): number {
+  let area = 0;
+  for (const p of particles) area += quadArea(p.texture, p.scaleX, p.scaleY);
+  return area;
+}
+
 function layeredScene(
   crowd: Placement[],
   forceShow: boolean,
@@ -652,6 +788,11 @@ function layeredScene(
   }
   const particles = (): PixiParticle[] =>
     containers.flatMap((c) => c.particleChildren);
+  const fill = (): number => {
+    let area = 0;
+    for (const c of containers) area += particlesArea(c.particleChildren);
+    return area;
+  };
 
   const pool =
     fitPools && types[0]?.sheet.layersFor ? ", pool = layersFor(action)" : "";
@@ -664,6 +805,7 @@ function layeredScene(
       driver: `play/update${pool}`,
       holders: containers,
       particles,
+      fill,
       update(dt) {
         for (let i = 0; i < n; i++) {
           const c = crowdPlaying[i];
@@ -692,24 +834,73 @@ function layeredScene(
     driver: `show${pool}`,
     holders: containers,
     particles,
+    fill,
     update: show,
   };
 }
 
+type BakedBuild = {
+  scene: Scene;
+  trimMs: number;
+  trimmedCells: number;
+  texturesMs: number;
+  createMs: number;
+};
+
+/**
+ * One Particle (or Sprite) per character showing its frame of the standard spritesheet: the
+ * whole 64x64 cell, or (`baked-trim`) only the cell's opaque bounds, at their offset in the
+ * cell. `baked-trim` first trims every frame of every direction of `actions`.
+ */
 function bakedScene(
   crowd: Placement[],
-  sprites: boolean,
+  actions: string[],
+  mode: BakedMode,
   substitutes: Record<string, string>,
-): { scene: Scene; texturesMs: number; createMs: number } {
+): BakedBuild {
   const { pixi, app, types } = ready();
+  const sprites = mode === "baked-sprite";
+  const trim = mode === "baked-trim";
   const n = crowd.length;
+  const cellCache = new Map<string, BakedCells>();
+  const cellsOf = (type: number, action: string, dir: Dir): BakedCells => {
+    const key = `${type}/${action}/${dir}`;
+    let cells = cellCache.get(key);
+    if (!cells) {
+      cells = bakedCells(types[type], action, dir, substitutes);
+      cellCache.set(key, cells);
+    }
+    return cells;
+  };
+
+  let trimMs = 0;
+  let trimmedCells = 0;
+  if (trim) {
+    const keys = types.map((_, type) => {
+      const set = new Set<number>();
+      for (const action of actions)
+        for (const dir of DIRECTIONS)
+          for (const [col, row] of cellsOf(type, action, dir).cells)
+            set.add(cellKey(col, row));
+      return set;
+    });
+    const t = performance.now();
+    types.forEach((type, i) => (trimmedCells += trimCells(type, keys[i])));
+    trimMs = performance.now() - t;
+  }
+
   let t = performance.now();
   const clipCache = new Map<string, BakedClip>();
   const clips: BakedClip[] = crowd.map((p) => {
     const key = `${p.type}/${p.action}/${p.dir}`;
     let clip = clipCache.get(key);
     if (!clip) {
-      clip = bakedClip(types[p.type], p.action, p.dir, substitutes);
+      clip = bakedClip(
+        types[p.type],
+        cellsOf(p.type, p.action, p.dir),
+        p.dir,
+        trim,
+      );
       clipCache.set(key, clip);
     }
     return clip;
@@ -724,11 +915,12 @@ function bakedScene(
       ? new pixi.Container()
       : new pixi.ParticleContainer({
           texture: type.baked,
-          // a baked frame is a 64x64 cell: only the UVs change (and the position, when it walks)
+          // a baked frame is a 64x64 cell: only the UVs change (and the position, when it
+          // walks); a trimmed frame also changes its quad's size and offset (vertex)
           dynamicProperties: {
             position: true,
             uvs: true,
-            vertex: false,
+            vertex: trim,
             rotation: false,
             color: false,
           },
@@ -753,6 +945,7 @@ function bakedScene(
       (holders[p.type] as PixiContainer).addChild(s);
       targets.push(s);
     } else {
+      // at the cell's top-left: a trimmed texture puts its rectangle at its offset
       const particle = new pixi.Particle({ texture, x: p.x, y: p.y });
       (holders[p.type] as PixiParticleContainer).addParticle(particle);
       targets.push(particle);
@@ -761,12 +954,24 @@ function bakedScene(
   }
   const createMs = performance.now() - t;
   return {
+    trimMs,
+    trimmedCells,
     texturesMs,
     createMs,
     scene: {
-      driver: sprites ? "baked Sprite" : "baked Particle",
+      driver: sprites
+        ? "baked Sprite"
+        : trim
+          ? "baked Particle, trimmed"
+          : "baked Particle",
       holders,
       particles: () => particleList,
+      fill() {
+        // Sprites and baked particles keep scale 1
+        let area = 0;
+        for (const target of targets) area += quadArea(target.texture);
+        return area;
+      },
       update(dt) {
         for (let i = 0; i < n; i++) {
           let time = times[i] + dt;
@@ -809,17 +1014,19 @@ function setup(opts: ScenarioOptions): SetupResult {
   const b = ready();
   if (b.scene) teardown();
   setFilter(opts.filter);
-  const crowd = placements(
-    { ...opts, actions: commonActions(opts.actions) },
-    b.types.length,
-  );
+  const actions = commonActions(opts.actions);
+  const crowd = placements({ ...opts, actions }, b.types.length);
   const substitutes: Record<string, string> = {};
   let scene: Scene;
+  let trimMs = 0;
+  let trimmedCells = 0;
   let bakedTexturesMs = 0;
   let createMs: number;
-  if (opts.mode === "baked" || opts.mode === "baked-sprite") {
-    const built = bakedScene(crowd, opts.mode === "baked-sprite", substitutes);
+  if (isBaked(opts.mode)) {
+    const built = bakedScene(crowd, actions, opts.mode, substitutes);
     scene = built.scene;
+    trimMs = built.trimMs;
+    trimmedCells = built.trimmedCells;
     bakedTexturesMs = built.texturesMs;
     createMs = built.createMs;
   } else {
@@ -844,7 +1051,8 @@ function setup(opts: ScenarioOptions): SetupResult {
     visibleParticles: visible(particles),
     containers: scene.holders.length,
     bakedSubstitutes: substitutes,
-    timings: { bakedTexturesMs, createMs, firstFrameMs },
+    trimmedCells,
+    timings: { trimMs, bakedTexturesMs, createMs, firstFrameMs },
   };
 }
 
@@ -951,8 +1159,10 @@ function frames(count: number, opts: FrameOptions): Promise<FrameStats> {
   return new Promise((resolve, reject) => {
     let i = 0;
     let last = -1;
+    let fillSum = 0;
     const finish = async (): Promise<void> => {
       await timer?.drain();
+      const filled = Math.min(i, keep);
       resolve({
         frames: Math.min(i, count),
         update: summarize(update.subarray(0, i)),
@@ -964,6 +1174,7 @@ function frames(count: number, opts: FrameOptions): Promise<FrameStats> {
               .length
           : 0,
         frame: summarize(frame.subarray(0, i)),
+        fillPx: filled && opts.render ? fillSum / filled : NaN,
         raf: summarize(raf.subarray(0, i)),
         elapsedMs: performance.now() - started,
         aborted: i < count,
@@ -991,6 +1202,8 @@ function frames(count: number, opts: FrameOptions): Promise<FrameStats> {
           gpuWait[i] = t3 - t2;
           frame[i] = t3 - t0;
           raf[i] = last < 0 ? NaN : now - last;
+          // after the timed spans: the quads this frame drew
+          if (opts.render) fillSum += scene.fill();
         }
         timer?.poll();
         last = now;
@@ -1138,6 +1351,7 @@ async function runScenario(
     heap: heapResult,
     fpsRaf: 1000 / timed.raf.median,
     fpsEstimate: fpsEstimate(timed),
+    fillPerCharacter: timed.fillPx / opts.count,
   };
 }
 

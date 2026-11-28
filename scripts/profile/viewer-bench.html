@@ -280,9 +280,18 @@
               Every scenario animates the same crowd (actions, directions and
               phases from the seed) on a 1280x720 canvas at resolution 1:
               <b>baked</b> shows one 64x64 cell of the spritesheet per
-              character, <b>layered</b> draws the extended JSON, one particle
-              per layer (<code>ExtendedCharacter.play()</code> /
-              <code>update()</code>).
+              character; <b>baked (trimmed)</b> shows the same cell cut to its
+              opaque bounding box, as a texture packer trims frames (a
+              sub-rectangle of the same sheet, at its offset in the cell);
+              <b>layered</b> draws the extended JSON, one particle per layer
+              (<code>ExtendedCharacter.play()</code> / <code>update()</code>).
+            </li>
+            <li>
+              <b>fill</b> is the pixels of the quads drawn per character per
+              frame (mean over the timed frames), transparent ones included:
+              what the GPU rasterizes and blends. A baked cell is 4096; trimmed
+              frames and layered pieces only cover their rectangles, so fill,
+              not the particle count, is what moves the GPU column.
             </li>
             <li>
               Times are ms per frame, <b>median / p95 / max</b>.
@@ -312,9 +321,11 @@
             </li>
             <li>
               <b>create</b>: making the N characters (and the baked cell
-              textures); <b>1st frame</b>: the first render (buffer uploads,
-              shader compiles). Load costs per character are listed under the
-              table.
+              textures, and for baked (trimmed) the trimming: reading the
+              sheet's pixels and finding every frame's opaque bounds, listed
+              under the table); <b>1st frame</b>: the first render (buffer
+              uploads, shader compiles). Load costs per character are listed
+              under the table.
             </li>
             <li>
               Keep this tab visible while it runs: background tabs get no

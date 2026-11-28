@@ -18,13 +18,19 @@ import {
 } from "../../../../sources/extended/layout.ts";
 import { STANDARD_SHEET_HEIGHT } from "../../../../sources/extended/atlas.ts";
 import {
+  BENCH_MODES,
   DIRECTIONS,
+  MODE_LABELS,
   STANDARD_ROWS,
   STANDARD_ROW_COUNT,
   bakedRows,
   charactersFromQuery,
   fpsEstimate,
+  isBaked,
+  opaqueBounds,
   resolveGpuMethod,
+  resultHeadings,
+  resultUnits,
   summarize,
   type BenchMode,
   type FrameStats,
@@ -63,6 +69,65 @@ test("the page's copies of the standard rows match sources/extended", () => {
   assert.equal(STANDARD_ROW_COUNT * 64, STANDARD_SHEET_HEIGHT);
   const ids = ["shotgun_walk", "shotgun_run", "shotgun_shoot"];
   assert.deepEqual(bakedRows(ids), bakedRowLayout(ids));
+});
+
+/** RGBA pixels `width` wide, transparent but for `opaque` ([x, y, alpha]). */
+function pixels(
+  width: number,
+  height: number,
+  opaque: [number, number, number][],
+): Uint8ClampedArray {
+  const rgba = new Uint8ClampedArray(width * height * 4);
+  for (const [x, y, a] of opaque) {
+    rgba.fill(200, (y * width + x) * 4, (y * width + x) * 4 + 3);
+    rgba[(y * width + x) * 4 + 3] = a;
+  }
+  return rgba;
+}
+
+test("opaqueBounds: the box of the pixels with alpha > 0 inside one cell of a row", () => {
+  // two 8x8 cells side by side; the first cell's box must ignore the second's pixels
+  const row = pixels(16, 8, [
+    [2, 3, 255],
+    [5, 1, 1],
+    [4, 6, 128],
+    [9, 0, 255],
+    [15, 7, 255],
+  ]);
+  assert.deepEqual(opaqueBounds(row, 16, 0, 0, 8, 8), {
+    x: 2,
+    y: 1,
+    w: 4,
+    h: 6,
+  });
+  assert.deepEqual(opaqueBounds(row, 16, 8, 0, 8, 8), {
+    x: 1,
+    y: 0,
+    w: 7,
+    h: 8,
+  });
+  assert.deepEqual(
+    opaqueBounds(pixels(8, 8, [[3, 3, 0]]), 8, 0, 0, 8, 8),
+    { x: 0, y: 0, w: 1, h: 1 },
+    "no opaque pixel: one pixel, so the frame still has a texture",
+  );
+  // a rectangle lower in a taller image
+  assert.deepEqual(opaqueBounds(pixels(8, 16, [[6, 12, 9]]), 8, 0, 8, 8, 8), {
+    x: 6,
+    y: 4,
+    w: 1,
+    h: 1,
+  });
+});
+
+test("the trimmed mode is a baked mode with its own label; every mode has one", () => {
+  assert.deepEqual(
+    BENCH_MODES.filter((m) => isBaked(m)),
+    ["baked", "baked-trim", "baked-sprite"],
+  );
+  assert.equal(MODE_LABELS["baked-trim"], "baked (trimmed)");
+  assert.deepEqual(Object.keys(MODE_LABELS).sort(), [...BENCH_MODES].sort());
+  assert.equal(resultUnits().length, resultHeadings([]).length);
 });
 
 test("gcFromTrace counts MinorGC / MajorGC, their time and the bytes they freed", () => {
@@ -201,7 +266,7 @@ test("parseArgs: short defaults, run lengths, and checked values", () => {
     [opts.counts, opts.modes, opts.warmup, opts.frames, opts.gpu, opts.filter],
     [
       [1, 10, 100, 500, 1000, 2000],
-      ["baked", "layered"],
+      ["baked", "baked-trim", "layered"],
       60,
       300,
       "auto",
@@ -223,6 +288,17 @@ test("parseArgs: short defaults, run lengths, and checked values", () => {
   assert.deepEqual(
     [quick.warmup, quick.frames, quick.memFrames, quick.filter],
     [30, 120, 0, "linear"],
+  );
+  assert.deepEqual(
+    parseArgs([
+      "node",
+      "bench",
+      "--data",
+      "/d",
+      "--modes",
+      "baked-trim,layered",
+    ]).modes,
+    ["baked-trim", "layered"],
   );
   assert.throws(
     () => parseArgs(["node", "bench", "--data", "/d", "--modes", "fast"]),
@@ -269,6 +345,7 @@ function timed(gpuTime: Stats | null): FrameStats {
     gpuTime,
     gpuSamples: gpuTime ? 300 : 0,
     frame: stats(10),
+    fillPx: 40960,
     raf: stats(20),
     elapsedMs: 3000,
     aborted: false,
@@ -280,7 +357,15 @@ test("fpsEstimate: the slower of the CPU frame and the GPU time", () => {
   assert.equal(fpsEstimate(timed(stats(20))), 50);
 });
 
+/** Fill per character in the fake scenarios: a whole cell, a trimmed one, layers. */
+const FILL: Partial<Record<BenchMode, number>> = {
+  baked: 4096,
+  "baked-trim": 1351.6,
+  layered: 1820.4,
+};
+
 function scenario(mode: BenchMode, count: number): RunnerScenario {
+  const trim = mode === "baked-trim";
   return {
     mode,
     count,
@@ -292,8 +377,15 @@ function scenario(mode: BenchMode, count: number): RunnerScenario {
       visibleParticles: count * 6,
       containers: 3,
       bakedSubstitutes: mode === "baked" ? { m16_walk: "walk" } : {},
-      timings: { bakedTexturesMs: 1, createMs: 2, firstFrameMs: 30 },
+      trimmedCells: trim ? 104 : 0,
+      timings: {
+        trimMs: trim ? (count === 1 ? 6 : 4) : 0,
+        bakedTexturesMs: 1,
+        createMs: 2,
+        firstFrameMs: 30,
+      },
     },
+    fillPerCharacter: FILL[mode] ?? NaN,
     timed: timed(null),
     gl: {
       drawCalls: 3,
@@ -366,8 +458,10 @@ test("runnerMarkdown: rows by count then mode, renderer, setup costs and substit
     },
     scenarios: [
       scenario("layered", 10),
+      scenario("baked-trim", 10),
       scenario("baked", 10),
       scenario("layered", 1),
+      scenario("baked-trim", 1),
     ],
     runner: { memFrames: 300 },
   } as unknown as ViewerBenchFile;
@@ -375,18 +469,53 @@ test("runnerMarkdown: rows by count then mode, renderer, setup costs and substit
   assert.match(md, /^Renderer: SwiftShader · WebGL 2\.0 · timer query no/);
   const rows = md
     .split("\n")
-    .filter((l) => /^\| (baked|layered) \| \d+ \| \d+ \(/.test(l))
+    .filter((l) =>
+      /^\| (baked|baked \(trimmed\)|layered) \| \d+ \| \d+ \(/.test(l),
+    )
     .map((l) => l.split("|").slice(1, 3).join("|").trim());
-  assert.deepEqual(rows, ["layered | 1", "baked | 10", "layered | 10"]);
+  assert.deepEqual(rows, [
+    "baked (trimmed) | 1",
+    "layered | 1",
+    "baked | 10",
+    "baked (trimmed) | 10",
+    "layered | 10",
+  ]);
   assert.match(
     md,
-    /\| baked \| 10 \| 100 \(60\) \| 3 \| 0\.50 \/ 1\.00 \/ 1\.50 \| 1\.00 \/ 2\.00 \/ 3\.00 \| 8\.50 \/ 17\.0 \/ 25\.5 \| 10\.0 \/ 20\.0 \/ 30\.0 \| 50 \(100\) \| 6\.0 \(\+0\.5\) \| 3\.00 \/ 30\.0 \|/,
+    /\| baked \| 10 \| 100 \(60\) \| 3 \| 4096 \| 0\.50 \/ 1\.00 \/ 1\.50 \| 1\.00 \/ 2\.00 \/ 3\.00 \| 8\.50 \/ 17\.0 \/ 25\.5 \| 10\.0 \/ 20\.0 \/ 30\.0 \| 50 \(100\) \| 6\.0 \(\+0\.5\) \| 3\.00 \/ 30\.0 \|/,
   );
+  // fill rounded; create includes the trimming
   assert.match(
     md,
-    /\| mode \| chars \| particles \(visible\) \| draws \| update \| render \| GPU wait \|/,
+    /\| baked \(trimmed\) \| 10 \| 100 \(60\) \| 3 \| 1352 \| .* \| 7\.00 \/ 30\.0 \|/,
   );
+  assert.match(md, /\| layered \| 1 \| 10 \(6\) \| 3 \| 1820 \|/);
+  assert.match(
+    md,
+    /\| mode \| chars \| particles \(visible\) \| draws \| fill px\/char \| update \| render \| GPU wait \|/,
+  );
+  assert.match(md, /fill = pixels of the quads drawn per character per frame/);
   assert.match(md, /GPU upload 12\.0 ms, pre-resolve every action 9\.00 ms/);
+  assert.match(
+    md,
+    /Trimming, baked \(trimmed\): 104 cells .* in 4\.00 ms \(median of 2 scenarios, max 6\.00 ms\)/,
+  );
   assert.match(md, /Baked substitutes \(no baked rows\): m16_walk → walk\./);
   assert.match(md, /\| baked \| 10 \| 5\.0 \| 40 \(4\) \| 2\/0 \(1\.50\) \|/);
+  assert.match(md, /\| baked \(trimmed\) \| 1 \| 5\.0 \| 40 \(4\) \|/);
+});
+
+test("runnerMarkdown: no trimming line without a scenario that trimmed", () => {
+  const file = {
+    canvas: [1280, 720],
+    options: { frames: 300, warmup: 60, actions: ["walk"], filter: "nearest" },
+    load: {
+      renderer: { renderer: "WebGL", webglVersion: null, timerQuery: true },
+      crossOriginIsolated: false,
+      characters: [],
+    },
+    scenarios: [scenario("baked", 1), scenario("layered", 1)],
+    runner: { memFrames: 0 },
+  } as unknown as ViewerBenchFile;
+  assert.doesNotMatch(runnerMarkdown(file), /Trimming/);
 });

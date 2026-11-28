@@ -22,15 +22,19 @@ import {
   FILTERS,
   GPU_LABELS,
   GPU_METHODS,
+  MODE_LABELS,
   RUN_LENGTHS,
   charactersFromQuery,
+  isBaked,
   list,
   markdownTables,
   ms,
   rendererName,
   resultCells,
   resultHeadings,
+  resultUnits,
   sortedScenarios,
+  trimNote,
   type BenchMode,
   type BenchResults,
   type Filter,
@@ -109,7 +113,13 @@ function fillModes(): void {
     ? list(query.get("modes") ?? "")
     : [...DEFAULT_MODES];
   for (const mode of BENCH_MODES)
-    checkbox($("modes"), "mode", mode, mode, wanted.includes(mode));
+    checkbox(
+      $("modes"),
+      "mode",
+      mode,
+      MODE_LABELS[mode],
+      wanted.includes(mode),
+    );
 }
 
 /** The actions every loaded character has, the default ones checked. */
@@ -303,15 +313,7 @@ function showResults(): void {
       tr.appendChild(th);
     }
     const sub = head.insertRow();
-    for (const h of resultHeadings(scenarios).map((_, i) =>
-      i >= 4 && i <= 7
-        ? "med / p95 / max"
-        : i === 9
-          ? "after setup (Δ)"
-          : i === 10
-            ? "ms"
-            : "",
-    )) {
+    for (const h of resultUnits()) {
       const th = document.createElement("th");
       th.textContent = h;
       sub.appendChild(th);
@@ -332,6 +334,12 @@ function showResults(): void {
       `decode atlas ${ms(t.decodeAtlasMs)} ms · decode spritesheet ${ms(t.decodeSheetMs)} ms · ` +
       `textures (new ExtendedSheet) ${ms(t.sheetMs)} ms · GPU upload ${ms(t.uploadMs)} ms · pre-resolve every action ` +
       `${t.prepareAllMs === null ? "n/a" : `${ms(t.prepareAllMs)} ms`}`;
+    costs.appendChild(li);
+  }
+  const trim = trimNote(scenarios);
+  if (trim) {
+    const li = document.createElement("li");
+    li.textContent = trim;
     costs.appendChild(li);
   }
   const substitutes = Object.entries(
@@ -371,7 +379,7 @@ async function run(o: RunOptions = options()): Promise<BenchResults> {
   const { warmup, frames } = RUN_LENGTHS[o.length];
   // baked crowds need every character's spritesheet
   const modes = o.modes.filter(
-    (m) => !m.startsWith("baked") || load.characters.every((c) => c.sheet),
+    (m) => !isBaked(m) || load.characters.every((c) => c.sheet),
   );
   results = {
     generatedAt: new Date().toISOString(),

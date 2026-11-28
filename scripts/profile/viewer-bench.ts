@@ -1,8 +1,9 @@
 /**
  * The Pixi reader benchmark (`viewer-bench.html`, the page Download → Benchmark opens),
  * headless: crowds of exported characters animated baked (one 64x64 cell of the standard
- * spritesheet each) or layered (the lpc-extended JSON, one Particle per layer slot), at
- * several character counts, on a 1280x720 canvas at resolution 1.
+ * spritesheet each, or that cell trimmed to its opaque bounds) or layered (the lpc-extended
+ * JSON, one Particle per layer slot), at several character counts, on a 1280x720 canvas at
+ * resolution 1.
  *
  * Starts a bare Vite server (only the viewer and benchmark plugins) unless `--url`, and for
  * every mode and count opens the published page in a fresh tab with the characters in its
@@ -13,7 +14,7 @@
  *
  * Usage:
  *   node scripts/profile/viewer-bench.ts --data <dir>
- *   node scripts/profile/viewer-bench.ts --data <dir> --counts 1,100,1000 --modes baked,layered
+ *   node scripts/profile/viewer-bench.ts --data <dir> --counts 1,100,1000 --modes baked-trim,layered
  *   node scripts/profile/viewer-bench.ts --data <dir> --reader old-viewer.html --out tmp/before.json
  *   node scripts/profile/viewer-bench.ts --data <dir> --headed --channel chrome
  *
@@ -53,11 +54,13 @@ import {
   DEFAULT_MODES,
   FILTERS,
   GPU_METHODS,
+  MODE_LABELS,
   RUN_LENGTHS,
   list,
   markdownTables,
   mb,
   ms,
+  px,
   sortedScenarios,
   type BenchMode,
   type BenchResults,
@@ -559,7 +562,7 @@ export function runnerMarkdown(file: ViewerBenchFile): string {
     for (const s of rows) {
       if (!s.memory || !s.memoryUpdate) continue;
       lines.push(
-        `| ${s.mode} | ${s.count} | ${mb(s.heapAfterSetupGcBytes)} | ${s.memory.kbPer1000Frames.toFixed(0)} (${s.memoryUpdate.kbPer1000Frames.toFixed(0)}) | ${s.memory.minorGc}/${s.memory.majorGc} (${ms(s.memory.gcMs)}) |`,
+        `| ${MODE_LABELS[s.mode]} | ${s.count} | ${mb(s.heapAfterSetupGcBytes)} | ${s.memory.kbPer1000Frames.toFixed(0)} (${s.memoryUpdate.kbPer1000Frames.toFixed(0)}) | ${s.memory.minorGc}/${s.memory.majorGc} (${ms(s.memory.gcMs)}) |`,
       );
     }
   }
@@ -626,7 +629,7 @@ async function main(): Promise<void> {
         scenarios.push(ran.result);
         const t = ran.result.timed;
         process.stderr.write(
-          `frame ${ms(t.frame.median)} ms (update ${ms(t.update.median)}, render ${ms(t.render.median)}, gpu ${ms((t.gpuTime ?? t.gpuWait).median)})\n`,
+          `frame ${ms(t.frame.median)} ms (update ${ms(t.update.median)}, render ${ms(t.render.median)}, gpu ${ms((t.gpuTime ?? t.gpuWait).median)}), fill ${px(ran.result.fillPerCharacter)} px/char\n`,
         );
       }
     }
