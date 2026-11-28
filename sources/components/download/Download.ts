@@ -33,6 +33,20 @@ const DownloadContent: m.Component<{
           { onclick: model.saveSpritesheet },
           "Spritesheet (PNG)",
         ),
+        m(
+          `button.button.is-small.is-primary.is-light${model.normalMapsRunning ? ".is-loading" : ""}`,
+          {
+            id: "download-normal-maps",
+            title:
+              "Normal map (_n.png) and height map (_h.png) of the spritesheet, for 2D lighting (from the colours and the silhouette, as brotochola's normal map generator)",
+            disabled: model.normalMapsRunning,
+            onclick: async () => {
+              await model.downloadNormalMaps();
+              m.redraw();
+            },
+          },
+          "Normal + height maps",
+        ),
         model.extendedAvailable
           ? m(
               "button.button.is-small.is-primary.is-light",

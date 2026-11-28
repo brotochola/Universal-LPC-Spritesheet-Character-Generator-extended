@@ -69,6 +69,16 @@ keeps every item and animation of the generator and adds:
   clothes in everyday colours, now and then a beard, cap or backpack; only items
   drawn in every core animation), and **Buenos Aires police…** loads one of the
   [police presets](#preset-policía-de-la-ciudad-de-buenos-aires).
+- **Normal and height maps**: **Download → Normal + height maps** saves the
+  spritesheet's normal map (`character-spritesheet_n.png`) and height map
+  (`character-spritesheet_h.png`) for 2D lighting, frame for frame over the
+  spritesheet. The relief comes from the colours (emboss) and the silhouette
+  (bevel), with the default settings of
+  [brotochola's normal map generator](https://github.com/brotochola/normal_map_generator),
+  ported in [`sources/canvas/normal-map.ts`](sources/canvas/normal-map.ts) (its
+  algorithms are based on [Laigter](https://github.com/azagaya/laigter) by Pablo
+  Ivan Fonovich; GPL-3.0, like this project). The height map is the relief the
+  normals are the slope of, stretched to 0-255; both keep the sprite's alpha.
 
 #### Preset: Policía de la Ciudad de Buenos Aires
 

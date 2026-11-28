@@ -1,5 +1,6 @@
-import type { ResultAsync } from "neverthrow";
+import type { Result, ResultAsync } from "neverthrow";
 import { canvasToBlob } from "./canvas-utils.ts";
+import { normalAndHeightMaps, type Rgba } from "./normal-map.ts";
 import { getCanvas, type CanvasNotInitialized } from "./renderer.ts";
 
 type GetCanvasBlobFn = () => ResultAsync<Blob, CanvasNotInitialized>;
@@ -37,4 +38,56 @@ export function downloadFile(
   a.download = filename;
   a.click();
   URL.revokeObjectURL(url);
+}
+
+async function rgbaToPngBlob(img: Rgba): Promise<Blob> {
+  const canvas = document.createElement("canvas");
+  canvas.width = img.width;
+  canvas.height = img.height;
+  canvas
+    .getContext("2d")!
+    .putImageData(
+      new ImageData(new Uint8ClampedArray(img.data), img.width, img.height),
+      0,
+      0,
+    );
+  return canvasToBlob(canvas);
+}
+
+/**
+ * Normal map and height map of the spritesheet, for 2D lighting (see
+ * `normal-map.ts`): downloads `<basename>_n.png` and `<basename>_h.png`.
+ * `getCanvasFunc` defaults to the real renderer canvas; tests inject one.
+ */
+export async function downloadNormalMaps(
+  basename: string = "character-spritesheet",
+  getCanvasFunc: () => Result<
+    HTMLCanvasElement,
+    CanvasNotInitialized
+  > = getCanvas,
+): Promise<void> {
+  const result = getCanvasFunc();
+  if (result.isErr()) {
+    console.error("Error making the normal maps:", result.error);
+    return;
+  }
+  const canvas = result.value;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx || !canvas.width || !canvas.height) return;
+  // let the button show that it is working before the long computation
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  const { normal, height } = normalAndHeightMaps(
+    ctx.getImageData(0, 0, canvas.width, canvas.height),
+  );
+  for (const [suffix, img] of [
+    ["n", normal],
+    ["h", height],
+  ] as const) {
+    const url = URL.createObjectURL(await rgbaToPngBlob(img));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${basename}_${suffix}.png`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
 }

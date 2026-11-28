@@ -1,4 +1,8 @@
-import { downloadAsPNG, downloadFile } from "../canvas/download.ts";
+import {
+  downloadAsPNG,
+  downloadFile,
+  downloadNormalMaps,
+} from "../canvas/download.ts";
 import { drawCalls } from "../canvas/renderer.ts";
 import type { CatalogReader } from "../state/catalog.ts";
 import {
@@ -52,6 +56,10 @@ export type DownloadModel = {
   /** Pick a rotation method; the character is drawn again with it. */
   setRotation(method: string): void;
   saveSpritesheet(): void;
+  /** True while the normal and height maps are being made. */
+  readonly normalMapsRunning: boolean;
+  /** The spritesheet's normal map and height map (`_n.png`, `_h.png`). */
+  downloadNormalMaps(): Promise<void>;
   downloadExtendedJson(): void;
   exportExtendedZip(): Promise<void>;
   /** Opens the Pixi v8 reader in a new tab with the current character. */
@@ -96,6 +104,16 @@ export const downloadModelFactory = {
       saveSpritesheet() {
         if (!window.canvasRenderer) return;
         downloadAsPNG("character-spritesheet.png");
+      },
+      normalMapsRunning: state.normalMaps.isRunning,
+      async downloadNormalMaps() {
+        if (!window.canvasRenderer || state.normalMaps.isRunning) return;
+        state.normalMaps.isRunning = true;
+        try {
+          await downloadNormalMaps("character-spritesheet");
+        } finally {
+          state.normalMaps.isRunning = false;
+        }
       },
       downloadExtendedJson() {
         if (!window.canvasRenderer) return;

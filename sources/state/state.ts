@@ -66,6 +66,8 @@ export type State = {
   zipByItem: ZipMode;
   zipByAnimationAndItem: ZipMode;
   zipIndividualFrames: ZipMode;
+  /** The normal and height maps of the spritesheet are being made. */
+  normalMaps: ZipMode;
   /** Duplicate of `isRenderingCharacter` consumed by `renderer.ts`. */
   renderCharacter: { isRendering: boolean };
 };
@@ -166,6 +168,7 @@ export function createState(): State {
     zipByItem: { isRunning: false },
     zipByAnimationAndItem: { isRunning: false },
     zipIndividualFrames: { isRunning: false },
+    normalMaps: { isRunning: false },
     renderCharacter: { isRendering: false },
   };
 }
