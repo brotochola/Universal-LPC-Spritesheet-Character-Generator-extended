@@ -413,6 +413,10 @@ export function buildPiece(recipe: PieceRecipe, cell: SourceCell): Rgba {
   if (recipe.dropUnderHead) {
     out = keepWhere(out, (x, y) => alphaAt(head, x, y) === 0);
   }
+  const onBody = recipe.onBody;
+  if (onBody !== undefined) {
+    out = keepWhere(out, (x, y) => y < onBody || alphaAt(body, x, y) > 0);
+  }
   out = despeckle(out);
   if (recipe.shift) out = shiftRows(out, recipe.shift.rect, recipe.shift.dy);
   if (!recipe.fill) return out;

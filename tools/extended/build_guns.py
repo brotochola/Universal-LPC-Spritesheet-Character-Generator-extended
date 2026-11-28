@@ -83,6 +83,7 @@ PAL = {
     "X": (20, 16, 14),
 }
 OUTLINE = (26, 20, 16)
+RIM = (106, 110, 120)    # a mid-grey rim instead of the outline: a dark gun over dark clothes
 
 # Every weapon: side view with the muzzle to the right (inner pixels, the outline is added),
 # where the support hand grips it, the muzzle and the ejection port (relative to that grip),
@@ -107,6 +108,7 @@ WEAPONS = {
         back=[".hh.", ".mm.", ".mm.", ".mm.", "qmmq", "qmmq", "FffF", "FFrF",
               "FFFF", "kMMk", "kmmk", ".kk.", ".ww.", ".Ww.", "wWWw", "dDDd"],
         shell=["RR", "PR", "yY"],
+        buttend=["wWWw", "WhhW", "WhhW", "dwwd"],    # the stock end-on: the butt plate in its rim
     ),
     "m16": dict(
         label="M16",
@@ -131,6 +133,7 @@ WEAPONS = {
         back=["..h.", ".bb.", ".bb.", ".BB.", "bBBb", "bbbb", "bggb", "bbbb",
               "bBBb", ".bb.", ".bb.", ".bb.", "bBBb", "gbbg"],
         shell=["yY"],
+        buttend=["bBBb", "BhhB", "BhhB", "gbbg"],
     ),
     "ak47": dict(
         label="AK47",
@@ -155,6 +158,7 @@ WEAPONS = {
         back=["..h.", ".bb.", ".bb.", ".bb.", "bwwb", "bWWb", "bddb", "bbbb",
               "bMMb", ".bb.", ".ww.", ".Ww.", "wWWw", "dDDd"],
         shell=["yY"],
+        buttend=["wWWw", "WhhW", "WhhW", "dwwd"],
     ),
     # Handguns (`hand=True`): carried and fired with the right hand alone. `grip` is where
     # the fist closes (the hand is drawn over it); `front` (muzzle towards the viewer) and
@@ -210,6 +214,18 @@ WEAPONS = {
         edge=["MmM", "MmM", "hM.", "hM.", "hM.", "hM.", "kk."], edgecenter=1,
         shell=None,
         flips=(-20, -10, -4),
+        # swung in the whip, turned, the side view read as a blade: a bulging cylinder
+        # and a dark grip
+        whipside=[
+            ".k..........",
+            ".MhhhhhhhhhM",
+            ".MmMmMMMMMMm",
+            "DdmMmmmmmm..",
+            "DdmmmMk.....",
+            "Dd..........",
+            "Dd..........",
+            ".D..........",
+        ],
     ),
 }
 ROTATIONS = {"r20": 20, "r30": 30, "rn30": -30}
@@ -239,6 +255,14 @@ def outline(a):
     o &= ~m
     b[o] = (*OUTLINE, 255)
     return b
+
+
+def rimmed(img, pivot):
+    """A view whose outline is the mid-grey `RIM`: a black gun stays visible over black
+    clothes."""
+    out = img.copy()
+    out[np.all(out[..., :3] == OUTLINE, axis=-1) & (out[..., 3] > 0)] = (*RIM, 255)
+    return out, pivot
 
 
 def full_side_inner(spec):
@@ -299,7 +323,7 @@ def build_props(w):
     # aimed at the viewer: the front view (muzzle towards the camera) leaning from the
     # shoulder to the support hand
     front = grid(spec["front"])
-    props[f"{w}_aim"] = rotate_ss(front, AIM, (front.shape[1] // 2, front.shape[0] // 2))
+    props[f"{w}_aim"] = rimmed(*rotate_ss(front, AIM, (front.shape[1] // 2, front.shape[0] // 2)))
     back = outline(grid(spec["back"])); props[f"{w}_back"] = (back, (back.shape[1] // 2, back.shape[0] // 2))
     props[shell_name(w)] = (grid(spec["shell"]), (1, 1))
     return props
@@ -541,7 +565,12 @@ def waist_dx(bt, S, d, mirror=False):
     def overlap(dx):
         s = np.roll(a, dx, axis=1)
         return (s & b).sum() / max(1, (s | b).sum())
-    return max(range(-3, 4), key=lambda dx: (overlap(dx), -abs(dx)))
+    def centred(dx):
+        # a torso narrower than the hips (a turned aiming pose) sits in their middle, so the
+        # step at the waist is split between both sides
+        xs = np.where(np.roll(a, dx, axis=1).any(0))[0]; xb = np.where(b.any(0))[0]
+        return abs((xs.min() - xb.min()) - (xb.max() - xs.max())) if len(xs) and len(xb) else 0
+    return max(range(-3, 4), key=lambda dx: (round(overlap(dx), 3), -centred(dx), -abs(dx)))
 
 
 def bare_arms(bt, anim, d, f):
@@ -562,6 +591,49 @@ def bare_arms(bt, anim, d, f):
     m[:ref["rows"][0], cx - 5:cx + 6] = False      # the neck, under the chin
     m[ref["rows"][1]:] = False
     return m
+
+
+def mask_runs(m):
+    """A boolean mask as rects, one per run of a row, runs that repeat on the next rows
+    merged into taller rects."""
+    rects = []; open_ = {}
+    for y in range(m.shape[0]):
+        row = []; x = 0
+        while x < m.shape[1]:
+            if m[y, x]:
+                x0 = x
+                while x < m.shape[1] and m[y, x]:
+                    x += 1
+                row.append((x0, x))
+            else:
+                x += 1
+        nxt = {}
+        for run in row:
+            if run in open_:
+                nxt[run] = open_.pop(run)
+            else:
+                nxt[run] = y
+        for (x0, x1), y0 in open_.items():
+            rects.append([x0, y0, x1, y])
+        open_ = nxt
+    for (x0, x1), y0 in open_.items():
+        rects.append([x0, y0, x1, m.shape[0]])
+    return sorted(rects, key=lambda r: (r[1], r[0]))
+
+
+def raised_arms(bt, anim, d, f):
+    """The arm pixels above the rows the app's arm mask covers (a hand raised to the head,
+    an arm held out at the shoulder), as rects: with the mask's own pixels they cut the
+    whole arms out of a frame."""
+    m = bare_arms(bt, anim, d, f).copy()
+    m[mask_reference(bt)["rows"][0]:] = False
+    return mask_runs(m)
+
+
+def chin(bt, anim, d, f):
+    """The row under the base head (its chin, or its nape seen from behind)."""
+    cell = base_cell(os.path.join(SHEETS, "head", "heads", "human", bt, anim + ".png"), d, f)[..., 3] > 0
+    return int(np.where(cell.any(1))[0].max()) + 1
 
 
 def find_fist(bt, anim, d, f, hint, reach=3):
@@ -747,7 +819,7 @@ class Author:
         forearm = self.named(pname(*S, "frontarm"), "arms", *S, rects=far_r, whole=frontw, erase=fistr)
         fist = self.piece("arms", *S, rects=fistr, whole=fistr)
         reararm = self.named(pname(*S, "reararm"), "arms", *S, rects=near_r, whole=rearw)
-        head = self.piece("head", *S)
+        head = self.head_piece(S)
         headback = self.piece("headback", *S, fill=FILL)
         gear = self.piece("gear", *S, fill=FILL); gearback = self.piece("gearback", *S, fill=FILL)
         w = self.w
@@ -782,10 +854,14 @@ class Author:
     def shoot_vertical(self, c, script, d):
         S = c["S"]
         body = self.piece("body", *S, erase=[], fill=FILL)
-        head = self.piece("head", *S)
+        head = self.head_piece(S)
         headback = self.piece("headback", *S, fill=FILL)
         gear = self.piece("gear", *S, fill=FILL); gearback = self.piece("gearback", *S, fill=FILL)
         arms = self.piece("arms", *S, rects=c["arms"]) if c.get("arms") else None
+        # away from the viewer: the left elbow LPC's bow pose hides, and the long hair LPC
+        # cuts flat where the bow arm is, made whole again
+        elbow = self.up_elbow(S) if d == "up" else None
+        hairfill = self.hair_fill(S) if d == "up" else None
         prop = self.prop(c["gun"])
         img, pv = self.props[prop]
         # the gun is placed by its centre; the muzzle is at its far end
@@ -800,7 +876,9 @@ class Author:
         for s in script:
             ky = sgn if s["kick"] else 0
             gun = L(prop, gx, gy + (c.get("gunkick", 2 * sgn) if s["kick"] else 0))
-            layers = [L(headback, 0, ky), L(gearback, 0, ky), L(body, 0, ky), L(gear, 0, ky)]
+            layers = [L(headback, 0, ky), L(gearback, 0, ky)]
+            if elbow: layers.append(moved(elbow, 0, ky))
+            layers += [L(body, 0, ky), L(gear, 0, ky)]
             # aiming away from the viewer the gun is behind the body; towards the viewer,
             # in front of it
             if c.get("behind"): layers.insert(0, gun)
@@ -809,6 +887,7 @@ class Author:
             if s["shell"]:
                 ex, ey = c["port"]; sdx, sdy, srot = s["shell"]
                 layers.append(L(shell_name(self.w), ex + side * sdx - 1, ey + sdy - 1, srot))
+            if hairfill: layers.append(moved(hairfill, 0, ky))
             layers.append(L(head, 0, ky))
             muzzle = [mz[0], mz[1] + (c.get("gunkick", 2 * sgn) if s["kick"] else 0)]
             frame = {"t": s["t"], "layers": layers, "points": {"muzzle": muzzle}}
@@ -900,41 +979,59 @@ class Author:
         out = {}
         for d in DIRS:
             T = ("shoot", d, HAND_SHOOT_FRAME)
-            frame = self.frame_piece(*T)
+            parts = self.hand_parts(T, split=False)
             seq = []
             for st in script:
-                if d in ("left", "right"):
-                    layers, muzzle = self.shoot_hand_side(T, frame, st)
-                else:
-                    layers, muzzle = self.shoot_hand_vertical(T, frame, st)
+                layers, muzzle = self.hand_pose(T, st, parts)
                 fr = {"t": st["t"], "layers": layers, "points": {"muzzle": muzzle}}
                 if st.get("events"): fr["events"] = st["events"]
                 seq.append(fr)
             out[d] = seq
         return {"label": f"{self.spec['label']} shoot", "loop": False, "directions": out}
 
-    def shoot_hand_side(self, T, frame, st):
-        d = T[1]; s = -1 if d == "left" else 1
-        parts = arm_parts(self.bt, *T)
-        arm = max(parts[:2], key=lambda p: p[:, 1].max() * s)      # the one pointing at the target
-        tip = arm[:, 1].max() if s > 0 else arm[:, 1].min()
-        fistpx = arm[np.abs(arm[:, 1] - tip) <= 3]
-        G = (int(round(fistpx[:, 1].mean())), int(round(fistpx[:, 0].mean())))
-        k = st["kick"] * s
-        prop = self.w if not st["flip"] else f"{self.w}_u{-st['flip']}"
-        gun = self.gun_layer(prop, (G[0] + k, G[1]), s)
-        layers = [L(frame, k), gun, L(self.fist(T, G), k)]
-        port = self.spec["port"]
-        if st.get("shell") and port:
-            sdx, sdy, srot = st["shell"]
-            ex = G[0] + k + port[0] * s; ey = G[1] + port[1]
-            layers.append(L(shell_name(self.w), ex + sdx * s - 1, ey + sdy - 1, srot))
-        return layers, self.hand_muzzle(st["flip"], (G[0] + k, G[1]), s)
+    def hand_parts(self, T, split):
+        """The character of a one-handed shot frame T as (role, layer) pairs: whole for the
+        shot (`body`), cut into legs, torso and arms for aiming (`split`). Away from the
+        viewer it is mirrored, so the arm hidden in front of the body is the right one,
+        and the right arm of the rifles' pose (`shoot_up_6`) holds the gun up by the head."""
+        d = T[1]; sx = -1 if d == "up" else 1
+        P = [("back", L(self.piece("headback", *T, fill=FILL), sx=sx)),
+             ("back", L(self.piece("gearback", *T, fill=FILL), sx=sx))]
+        gear = L(self.piece("gear", *T, fill=FILL), sx=sx)
+        if split:
+            legs, torso, arms = self.split_pose(T)
+            P += [("legs", L(legs, sx=sx)), ("torso", L(torso, sx=sx)), ("torso", gear), ("arms", L(arms, sx=sx))]
+        else:
+            P += [("body", L(self.piece("body", *T, erase=[], fill=FILL), sx=sx)), ("torso", gear)]
+        if d == "up":
+            P.append(("arms", self.up_gun_arm(T)[0]))
+            fill = self.hair_fill(T, sx)
+            if fill: P.append(("head", fill))
+        P.append(("head", L(self.head_piece(T), sx=sx)))
+        return P
 
-    def shoot_hand_vertical(self, T, frame, st):
+    def hand_gun(self, T, st):
+        """Where a one-handed shot's gun goes in frame T at step st (flip and recoil): the
+        layers drawn behind the character, after it, the muzzle and the recoil offset."""
         d = T[1]
-        ky = (-1 if d == "down" else 1) if st["kick"] else 0    # pushed towards the shooter's back
         rise = int(round(-st["flip"] / 8.0))                    # the muzzle flips up
+        if d in ("left", "right"):
+            s = -1 if d == "left" else 1
+            parts = arm_parts(self.bt, *T)
+            arm = max(parts[:2], key=lambda p: p[:, 1].max() * s)  # the one pointing at the target
+            tip = arm[:, 1].max() if s > 0 else arm[:, 1].min()
+            fistpx = arm[np.abs(arm[:, 1] - tip) <= 3]
+            G = (int(round(fistpx[:, 1].mean())), int(round(fistpx[:, 0].mean())))
+            k = st["kick"] * s
+            prop = self.w if not st["flip"] else f"{self.w}_u{-st['flip']}"
+            after = [self.gun_layer(prop, (G[0] + k, G[1]), s), L(self.fist(T, G), k)]
+            port = self.spec["port"]
+            if st.get("shell") and port:
+                sdx, sdy, srot = st["shell"]
+                ex = G[0] + k + port[0] * s; ey = G[1] + port[1]
+                after.append(L(shell_name(self.w), ex + sdx * s - 1, ey + sdy - 1, srot))
+            return [], after, self.hand_muzzle(st["flip"], (G[0] + k, G[1]), s), (k, 0)
+        ky = (-1 if d == "down" else 1) if st["kick"] else 0    # pushed towards the shooter's back
         side = -1 if d == "down" else 1                         # the shooter's right, on screen
         if d == "down":
             # the right fist out at shoulder height, the gun pointing at the viewer in front
@@ -945,123 +1042,189 @@ class Author:
             prop = f"{self.w}_front"
             _, pv = self.props[prop]
             gun = L(prop, G[0] - pv[0], G[1] - pv[1] + ky - rise)
-            layers = [L(frame, 0, ky), gun]
+            before, after = [], [gun]
             bx, by = self.spec["bore"]
             muzzle = [G[0] - pv[0] + bx, G[1] - pv[1] + by + ky - rise]
-            port = (G[0], G[1] - pv[1] + ky - rise)
         else:
-            # mirrored: the arm hidden in front is the right one; the gun shows past the
-            # right side of the head
-            hx, hy = mirrored_head_anchor(self.bt, *T)
-            hw = head_width(self.bt, *T)
-            G = (hx + hw + UP_GUN[0], hy + UP_GUN[1])
+            # in the raised right hand, in front of it (behind it on screen): the top of the
+            # gun shows over the fist, by the right side of the head
+            _, (hx, hy) = self.up_gun_arm(T)
+            G = (hx + UP_GUN[0], hy + UP_GUN[1])
             prop = f"{self.w}_back"
             _, pv = self.props[prop]
             gun = L(prop, G[0] - pv[0], G[1] - pv[1] + ky - rise)
-            layers = [gun, L(frame, 0, ky, 0, -1)]
+            before, after = [gun], []
             muzzle = [G[0], G[1] - pv[1] + ky - rise]
-            port = (G[0], G[1] - pv[1] + ky - rise)
+        port = (G[0], G[1] - pv[1] + ky - rise)
         if st.get("shell") and self.spec["port"]:
             sdx, sdy, srot = st["shell"]
-            layers.append(L(shell_name(self.w), port[0] - side * sdx - 1, port[1] + sdy - 1, srot))
-        return layers, muzzle
+            after.append(L(shell_name(self.w), port[0] - side * sdx - 1, port[1] + sdy - 1, srot))
+        return before, after, muzzle, (0, ky)
+
+    def hand_pose(self, T, st, parts):
+        """A frame of the one-handed shot: the character (`hand_parts`) rocked by the recoil,
+        the gun before or after it."""
+        before, after, muzzle, (kx, ky) = self.hand_gun(T, st)
+        return before + [moved(l, kx, ky) for _, l in parts] + after, muzzle
+
+    # ------------------------------------------------------------- pieces for aiming
+    def head_piece(self, S):
+        """The head group of frame S. Facing the viewer or from the side, the locks of long
+        hair LPC lets hang in the air beside some poses are dropped below the chin
+        (`onBody`: they stay where they lie over the body); away from the viewer the hair
+        hangs over the back, wider than it, and is kept whole."""
+        if S[1] == "up":
+            return self.piece("head", *S)
+        return self.piece("head", *S, onBody=chin(self.bt, *S))
+
+    def hair_fill(self, S, sx=1):
+        """Away from the viewer LPC cuts long hair flat where a pose's bow arm is: from the
+        waist down the standing frame's hair (`walk_up_0`) goes under the pose's, so it
+        keeps its natural edge. A layer (mirrored with the pose), or None for short hair."""
+        W = ("walk", "up", 0)
+        hyS = head_anchor(self.bt, *S)[1]; hyW = head_anchor(self.bt, *W)[1]
+        if sx < 0:
+            dx = mirrored_head_anchor(self.bt, *S)[0] - mirrored_head_anchor(self.bt, *W)[0]
+        else:
+            dx = head_anchor(self.bt, *S)[0] - head_anchor(self.bt, *W)[0]
+        dy = hyS - hyW
+        fill = self.named(pname(*W, "hairfill"), "head", *W, erase=[[0, 0, 64, hyS + 30 - dy]])
+        return L(fill, dx, dy, 0, sx)
+
+    def borrowed_arm(self, A, right, kind):
+        """An arm cut from frame A (the one on the viewer's right or left): the arm mask's
+        pixels and, above its rows, the bare arm's. The piece and the arm's pixels."""
+        parts = [p for p in components(bare_arms(self.bt, *A)) if len(p) >= 8]
+        part = (max if right else min)(parts, key=lambda p: p[:, 1].mean())
+        top = mask_reference(self.bt)["rows"][0]
+        m = np.zeros((64, 64), bool); m[part[:, 0], part[:, 1]] = True
+        low = m.copy(); low[:top] = False
+        high = m.copy(); high[top:] = False
+        ys, xs = np.where(low)
+        rects = [[int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]] if len(xs) else []
+        return self.named(pname(*A, kind), "arms", *A, rects=rects, whole=mask_runs(high)), part
+
+    def torso_edge(self, S, right, mirror=False):
+        """The torso's outer edge (no arms) at the shoulders of frame S."""
+        hy = head_anchor(self.bt, *S)[1]
+        rows = torso_rows(self.bt, *S, slice(hy + 20, hy + 25), mirror)
+        xs = np.where(rows.any(0))[0]
+        return int(xs.max() if right else xs.min())
+
+    def up_gun_arm(self, T):
+        """Away from the viewer the one-handed shot's gun arm: the right arm of `shoot_up_6`
+        (raised, the hand by the head), on the right shoulder of the mirrored frame T. The
+        layer and where the hand's top is."""
+        A = ("shoot", "up", 6)
+        arm, part = self.borrowed_arm(A, right=True, kind="gunarm")
+        dx = self.torso_edge(T, True, mirror=True) - self.torso_edge(A, True) - UP_ARM_INSET
+        top = part[part[:, 0] <= part[:, 0].min() + 2]
+        return L(arm, dx), (int(round(float(top[:, 1].mean()))) + dx, int(part[:, 0].min()))
+
+    def up_elbow(self, S):
+        """Away from the viewer the left arm the bow pose (`shoot_up_6`) hides in front of
+        the body: `spellcast_up_2`'s, its elbow out, drawn behind the torso, so the hand is
+        forward on the gun."""
+        A = ("spellcast", "up", 2)
+        arm, _ = self.borrowed_arm(A, right=False, kind="elbow")
+        return L(arm, self.torso_edge(S, False) - self.torso_edge(A, False) + UP_ELBOW_OUT)
+
+    def split_pose(self, S):
+        """A whole frame in parts for aiming: the legs (from `cut` down), the torso and the
+        arms (all of them, raised hands too), so a breath can move the torso and the head
+        while the arms, the hands and the gun stay; unmoved, they are the frame as drawn."""
+        cut = head_anchor(self.bt, *S)[1] + AIM_CUT
+        # the arms with a pixel around them: cut out, the outline they share with the torso
+        # would otherwise be left as specks the clean-up drops
+        m = bare_arms(self.bt, *S)
+        ring = m.copy()
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                ring |= np.roll(np.roll(m, dy, 0), dx, 1)
+        runs = mask_runs(ring)
+        legs = self.named(pname(*S, "aim-legs"), "body", *S, erase=EVERYWHERE, whole=[[0, 0, 64, cut]] + runs)
+        torso = self.named(pname(*S, "aim-torso"), "body", *S, erase=EVERYWHERE,
+                           whole=runs + [[0, cut, 64, 64]], fill=FILL)
+        arms = self.named(pname(*S, "aim-arms"), "arms", *S, rects="all", whole=runs)
+        return legs, torso, arms
 
     # ------------------------------------------------------------- aiming: the held shoot pose
     def held(self, d):
-        """The shoot's held pose of direction d (no recoil, no shell), cut at the waist so
-        the upper body can breathe over its own legs or ride LPC's walk legs as one rigid
-        block (arms, gun and head together: the hands never leave the gun). Returns
-        `under` (layers drawn before the legs), `legs` (the pose's own legs, a layer),
-        `over` (layers after the legs), the muzzle at rest, the pose frame and whether the
-        upper body is drawn mirrored."""
-        return self.held_hand(d) if self.spec.get("hand") else self.held_long(d)
-
-    def held_long(self, d):
+        """The shoot's held pose of direction d (no recoil, no shell) as (role, layer)
+        pairs in draw order, and the muzzle. Roles: `back` (back hair and back gear),
+        `legs`, `torso` (with the gear), `arms`, `gun`, `head`. Unmoved, they draw the
+        shot's first frame exactly; breathing moves `back`, `torso` and `head` (the arms,
+        the hands and the gun stay), walking moves everything but the legs, as one block."""
+        if self.spec.get("hand"):
+            T = ("shoot", d, HAND_SHOOT_FRAME)
+            parts = self.hand_parts(T, split=True)
+            before, after, muzzle, _ = self.hand_gun(T, dict(t=1, kick=0, flip=0))
+            return [("gun", l) for l in before] + parts + [("gun", l) for l in after], muzzle, T, d == "up"
         if d in ("left", "right"):
-            # the spear pose, as `shoot_side` draws it: torso, far arm, head, gun, support
-            # hand, near arm; only the body is cut in two at the waist (its sleeves stay
-            # with the arms on both halves)
-            c = SHOOT["right"]; mirror = d == "left"
-            S = (c["S"][0], d, c["S"][2]); sx = -1 if mirror else 1
-            F = (63 - c["fist"][0], c["fist"][1]) if mirror else c["fist"]
-            G = (F[0] - SIDE_REACH * sx, F[1] - SIDE_LIFT)
-            mr = (lambda rs: [mirror_rect(r) for r in rs]) if mirror else (lambda rs: [list(r) for r in rs])
-            fistr = mr(c["fistrect"]); rearw = mr(c["rearwhole"]); frontw = mr(c["frontwhole"])
-            near_r, far_r = arm_sides(self.bt, *S)
-            forearm = self.named(pname(*S, "frontarm"), "arms", *S, rects=far_r, whole=frontw, erase=fistr)
-            fist = self.piece("arms", *S, rects=fistr, whole=fistr)
-            reararm = self.named(pname(*S, "reararm"), "arms", *S, rects=near_r, whole=rearw)
-            cut = head_anchor(self.bt, *S)[1] + 30
-            torso = self.named(pname(*S, "aim-torso"), "body", *S, erase=EVERYWHERE,
-                               whole=rearw + frontw + [[0, cut, 64, 64]], fill=FILL)
-            legs = self.named(pname(*S, "aim-legs"), "body", *S, erase=EVERYWHERE,
-                              whole=rearw + frontw + [[0, 0, 64, cut]], fill=FILL)
-            w = self.w; m1 = 1 if mirror else 0
-            _, gpv = self.props[w]
-            over = [L(torso), L(self.piece("gear", *S, fill=FILL)), L(forearm), L(self.piece("head", *S)),
-                    L(w, G[0] - gpv[0] + m1, G[1] - gpv[1], 0, sx), L(fist)]
-            if f"{w}_forend" in self.props:
-                _, fpv = self.props[f"{w}_forend"]
-                over.append(L(f"{w}_forend", G[0] - fpv[0] + m1, G[1] - fpv[1], 0, sx))
-            over.append(L(reararm))
-            under = [L(self.piece("headback", *S, fill=FILL)), L(self.piece("gearback", *S, fill=FILL))]
-            mz = self.spec["muzzle"]
-            muzzle = [G[0] + mz[0] * sx, G[1] + mz[1] - 1]
-            return under, L(legs), over, muzzle, S, False
+            return self.held_side(d)
         # towards or away from the viewer, as `shoot_vertical` draws it
         c = SHOOT[d]; S = c["S"]
         prop = self.prop(c["gun"]); img, pv = self.props[prop]
         gun = L(prop, c["at"][0] - pv[0], c["at"][1] - pv[1])
         muzzle = (self.aim_muzzle(c["at"]) if prop.endswith("_aim")
                   else [c["at"][0], c["at"][1] - img.shape[0] // 2])
-        under, legs, over = self.waist_cut(S)
-        if c.get("behind"):
-            under = [gun] + under
-        else:
-            over = over[:-1] + [gun] + over[-1:]          # between the gear and the head
-        return under, legs, over, muzzle, S, False
-
-    def waist_cut(self, S, sx=1):
-        """A whole frame as layers cut at the waist: back hair and back gear (`under`), the
-        legs, then the upper body with every arm, the gear and the head (`over`)."""
-        cut = head_anchor(self.bt, *S)[1] + 30
-        upper = self.named(pname(*S, "aim-upper"), "upper", *S, cut=cut, fill=FILL)
-        legs = self.named(pname(*S, "aim-legs"), "body", *S, erase=EVERYWHERE,
-                          whole=[[0, 0, 64, cut]] + low_hands(self.bt, *S, cut), fill=FILL)
-        under = [L(self.piece("headback", *S, fill=FILL), sx=sx), L(self.piece("gearback", *S, fill=FILL), sx=sx)]
-        over = [L(upper, sx=sx), L(self.piece("gear", *S, fill=FILL), sx=sx), L(self.piece("head", *S), sx=sx)]
-        return under, L(legs, sx=sx), over
-
-    def held_hand(self, d):
-        """The one-handed shot's held pose (`shoot_*_10`, the gun level, no recoil): the
-        frame cut at the waist, the gun and the fist over the grip as `shoot_hand` puts
-        them. Away from the viewer the frame is mirrored, as in the shot."""
-        T = ("shoot", d, HAND_SHOOT_FRAME)
-        st = dict(t=1, kick=0, flip=0)
-        frame = self.frame_piece(*T)
-        if d in ("left", "right"):
-            layers, muzzle = self.shoot_hand_side(T, frame, st)
-            under, legs, over = self.waist_cut(T)
-            return under, legs, over + layers[1:], muzzle, T, False
-        layers, muzzle = self.shoot_hand_vertical(T, frame, st)
+        legs, torso, arms = self.split_pose(S)
+        P = [("back", L(self.piece("headback", *S, fill=FILL))), ("back", L(self.piece("gearback", *S, fill=FILL)))]
+        if d == "up":
+            P.insert(0, ("gun", gun))
+            P.append(("arms", self.up_elbow(S)))
+        P += [("legs", L(legs)), ("torso", L(torso)), ("torso", L(self.piece("gear", *S, fill=FILL))), ("arms", L(arms))]
         if d == "down":
-            under, legs, over = self.waist_cut(T)
-            return under, legs, over + layers[1:], muzzle, T, False
-        under, legs, over = self.waist_cut(T, sx=-1)
-        return layers[:1] + under, legs, over, muzzle, T, True
+            P.append(("gun", gun))
+        else:
+            P.append(("head", self.hair_fill(S)))
+        P.append(("head", L(self.head_piece(S))))
+        return P, muzzle, S, False
+
+    def held_side(self, d):
+        """From the side, the spear pose as `shoot_side` draws it: torso, far arm, head,
+        gun, support hand, near arm; the body cut in two at the waist (its sleeves stay
+        with the arms)."""
+        c = SHOOT["right"]; mirror = d == "left"
+        S = (c["S"][0], d, c["S"][2]); sx = -1 if mirror else 1
+        F = (63 - c["fist"][0], c["fist"][1]) if mirror else c["fist"]
+        G = (F[0] - SIDE_REACH * sx, F[1] - SIDE_LIFT)
+        mr = (lambda rs: [mirror_rect(r) for r in rs]) if mirror else (lambda rs: [list(r) for r in rs])
+        fistr = mr(c["fistrect"]); rearw = mr(c["rearwhole"]); frontw = mr(c["frontwhole"])
+        near_r, far_r = arm_sides(self.bt, *S)
+        forearm = self.named(pname(*S, "frontarm"), "arms", *S, rects=far_r, whole=frontw, erase=fistr)
+        fist = self.piece("arms", *S, rects=fistr, whole=fistr)
+        reararm = self.named(pname(*S, "reararm"), "arms", *S, rects=near_r, whole=rearw)
+        cut = head_anchor(self.bt, *S)[1] + AIM_CUT
+        torso = self.named(pname(*S, "aim-torso"), "body", *S, erase=EVERYWHERE,
+                           whole=rearw + frontw + [[0, cut, 64, 64]], fill=FILL)
+        legs = self.named(pname(*S, "aim-legs"), "body", *S, erase=EVERYWHERE,
+                          whole=rearw + frontw + [[0, 0, 64, cut]], fill=FILL)
+        w = self.w; m1 = 1 if mirror else 0
+        _, gpv = self.props[w]
+        P = [("back", L(self.piece("headback", *S, fill=FILL))), ("back", L(self.piece("gearback", *S, fill=FILL))),
+             ("legs", L(legs)), ("torso", L(torso)), ("torso", L(self.piece("gear", *S, fill=FILL))),
+             ("arms", L(forearm)), ("head", L(self.head_piece(S))),
+             ("gun", L(w, G[0] - gpv[0] + m1, G[1] - gpv[1], 0, sx)), ("arms", L(fist))]
+        if f"{w}_forend" in self.props:
+            _, fpv = self.props[f"{w}_forend"]
+            P.append(("gun", L(f"{w}_forend", G[0] - fpv[0] + m1, G[1] - fpv[1], 0, sx)))
+        P.append(("arms", L(reararm)))
+        mz = self.spec["muzzle"]
+        return P, [G[0] + mz[0] * sx, G[1] + mz[1] - 1], S, False
 
     def aim(self):
-        """Standing, aiming: the held pose, breathing (`AIM_SCRIPT`: the upper body, the
-        arms, the gun and the head a pixel lower and back; the legs stay)."""
+        """Standing, aiming: the held pose, breathing (`AIM_SCRIPT`): the torso and the head
+        a pixel lower and back; the legs, the arms, the hands and the gun stay."""
         out = {}
         for d in DIRS:
-            under, legs, over, muzzle, _, _ = self.held(d)
+            parts, muzzle, _, _ = self.held(d)
             seq = []
             for st in AIM_SCRIPT:
                 b = st["breath"]
                 seq.append({"t": st["t"],
-                            "layers": [moved(l, 0, b) for l in under] + [legs] + [moved(l, 0, b) for l in over],
-                            "points": {"muzzle": [muzzle[0], muzzle[1] + b]}})
+                            "layers": [moved(l, 0, b) if role in BREATHES else l for role, l in parts],
+                            "points": {"muzzle": list(muzzle)}})
             out[d] = seq
         return {"label": f"{self.spec['label']} aim", "loop": True, "directions": out}
 
@@ -1074,7 +1237,7 @@ class Author:
         aim (facing the viewer, stepping to the right walks to the left of the screen)."""
         out = {}
         for face in DIRS:
-            under, _, over, muzzle, S, mirror = self.held(face)
+            parts, muzzle, S, mirror = self.held(face)
             d = STRAFE[strafe][face] if strafe else face        # the way the legs walk
             dx = waist_dx(self.bt, S, d, mirror)
             # from the side the walk's near hand swings over the back of the hip (frames 1
@@ -1092,9 +1255,10 @@ class Author:
                 legs = [L(self.piece("lower", *T, cut=hyT + 28))]
                 if hips:
                     legs.insert(0, L(hips, 0, hyT - hyW))
-                seq.append({"t": ms,
-                            "layers": [moved(l, dx) for l in under] + legs + [moved(l, dx) for l in over],
-                            "points": {"muzzle": [muzzle[0] + dx, muzzle[1]]}})
+                layers = []
+                for role, l in parts:
+                    layers += legs if role == "legs" else [moved(l, dx)]
+                seq.append({"t": ms, "layers": layers, "points": {"muzzle": [muzzle[0] + dx, muzzle[1]]}})
             out[face] = seq[::-1] if back else seq
         kind = f"strafe_{strafe}" if strafe else ("back" if back else "walk")
         return {"label": AIM_LABELS[kind].format(self.spec["label"]), "loop": True, "directions": out}
@@ -1110,17 +1274,20 @@ class Author:
             return name
         return self.frame_piece(anim, d, f)
 
-    def view(self, a):
+    def view(self, a, whip=False):
         """The side view turned `a` degrees (clockwise, muzzle down when positive), pre-turned
         like the carry and recoil views and added to the props the first time a frame
         draws it: `<w>_d<a>` / `<w>_u<a>` for a handgun, `<w>_r<a>` / `<w>_rn<a>` for a long
-        gun (with its pump in place)."""
+        gun (with its pump in place). `whip`: a handgun's `whipside` drawing when it has one
+        (`<w>_wd<a>` / `<w>_wu<a>`)."""
         a = int(a)
-        if a == 0:
+        art = "whipside" if whip and "whipside" in self.spec else "side"
+        if a == 0 and art == "side":
             return self.w
         if self.spec.get("hand"):
-            name = f"{self.w}_d{a}" if a > 0 else f"{self.w}_u{-a}"
-            inner = grid(self.spec["side"])
+            tag = "w" if art == "whipside" else ""
+            name = f"{self.w}_{tag}d{a}" if a >= 0 else f"{self.w}_{tag}u{-a}"
+            inner = grid(self.spec[art])
         else:
             name = f"{self.w}_r{a}" if a > 0 else f"{self.w}_rn{-a}"
             inner = full_side_inner(self.spec)
@@ -1158,135 +1325,257 @@ class Author:
         return layers, G
 
     def butt(self):
-        """Rifle-butt strike: LPC's thrust (`BUTT_FRAMES`: ready, wind-up, jab, hit,
-        recover) with the gun reversed so the stock leads, in both hands. From the side the
-        leading (far) hand holds the stock's wrist (`BUTT_HOLD`) and the gun points back
-        through the near hand, so both fists stay on it; it goes between the arms (the far
-        fist and the near arm drawn again over it). Towards the viewer it is seen from its
-        butt (`<w>_back`) in the clasped hands, the butt pushed at the viewer on the hit;
-        away from the viewer it is in front of the body, drawn behind it, and only the stock
-        shows, over the right shoulder on the hit."""
+        """Rifle-butt strike (`BUTT`): from the aiming pose, the gun pulled back to the hip
+        still pointing forward (the torso a pixel back), turned through an in-between
+        (stock low and forward, a smear behind it), and driven forward with the stock
+        leading at head height (LPC's archer, both hands up on the gun, the torso two pixels
+        forward), a two-pixel recoil, then the aiming pose again. Towards the viewer the
+        stock ends at the middle of the chest seen end-on (`<w>_buttend`, a light butt
+        plate); away from the viewer it rises over the right shoulder."""
         out = {}
         for d in DIRS:
-            seq = []
-            for i, (st, f) in enumerate(zip(BUTT_SCRIPT, BUTT_FRAMES)):
-                T = ("thrust", d, f)
-                if d in ("left", "right"):
-                    layers, points = self.butt_side(T)
+            seq = []; prev = None
+            parts, aim_muzzle, _, _ = self.held(d)
+            for i, (st, step) in enumerate(zip(BUTT_SCRIPT, BUTT[d if d != "left" else "right"])):
+                if step is None:                                   # the aiming pose
+                    layers = [l for _, l in parts]
+                    points = {"muzzle": list(aim_muzzle), "end": None}
+                elif d in ("left", "right"):
+                    layers, points = self.butt_side(d, step)
                 elif d == "down":
-                    layers, points = self.butt_down(T, st)
+                    layers, points = self.butt_down(step)
                 else:
-                    layers, points = self.butt_up(T, st)
-                if not st.get("events"):
-                    points.pop("hit")
+                    layers, points = self.butt_up(step)
+                end_pt = points.pop("end")
+                pivot = points.pop("pivot", None) or BUTT_PIVOT
+                if st.get("smear") and prev and end_pt and d in ("left", "right"):
+                    smear = self.smear(f"butt_{d}", prev, end_pt, pivot, BUTT_SMEAR)
+                    gun = next(i for i, l in enumerate(layers) if l["p"] in self.props)
+                    if smear: layers.insert(gun, smear)
+                prev = end_pt
                 fr = {"t": st["t"], "layers": layers, "points": points}
                 if st.get("events"):
                     fr["events"] = st["events"]
+                    points["hit"] = list(end_pt)
                 seq.append(fr)
             out[d] = seq
         return {"label": f"{self.spec['label']} butt strike", "loop": False, "directions": out}
 
-    def butt_side(self, T):
-        d, f = T[1], T[2]
-        s = 1 if d == "right" else -1
-        sx = -s                                            # reversed: the stock leads
+    def side_hands(self, T, step, s):
+        """The two fists of a side frame (the leading, far one and the near one) and the
+        pieces drawn again over the gun: the far fist, and the near arm."""
         side = (lambda p: p) if s > 0 else (lambda p: (63 - p[0], p[1]))
-        F = find_fist(self.bt, *T, side(BUTT_SIDE[f]["front"]))
-        B = find_fist(self.bt, *T, side(BUTT_SIDE[f]["rear"]))
-        # the barrel runs from the leading fist back through the near one
-        a = 5 * round(math.degrees(math.atan2(B[1] - F[1], sx * (B[0] - F[0]))) / 5)
-        guns, G = self.side_gun(a, F, sx, BUTT_HOLD[self.w])
-        near_r, _ = arm_sides(self.bt, *T)
-        fist = self.named(pname(*T, "gunfist"), "arms", *T, rects=[[F[0] - 5, F[1] - 4, F[0] + 6, F[1] + 5]])
-        near = self.named(pname(*T, "neararm"), "arms", *T, rects=near_r)
+        F = find_fist(self.bt, *T, side(step["front"]))
+        B = find_fist(self.bt, *T, side(step["rear"]))
+        top = mask_reference(self.bt)["rows"][0]
+        fr = [F[0] - 5, F[1] - 4, F[0] + 6, F[1] + 5]
+        fist = self.named(pname(*T, "gunfist"), "arms", *T, rects=[fr], **({"whole": [fr]} if fr[1] < top else {}))
+        parts = [p for p in components(bare_arms(self.bt, *T)) if len(p) >= 8]
+        near = min(parts, key=lambda p: np.hypot(p[:, 1] - B[0], p[:, 0] - B[1]).min())
+        m = np.zeros((64, 64), bool); m[near[:, 0], near[:, 1]] = True
+        low = m.copy(); low[:top] = False; high = m.copy(); high[top:] = False
+        ys, xs = np.where(low)
+        rects = [[int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]] if len(xs) else []
+        arm = self.named(pname(*T, "neararm"), "arms", *T, rects=rects, **({"whole": mask_runs(high)} if high.any() else {}))
+        return F, B, fist, arm
+
+    def butt_side(self, d, step):
+        anim, f = step["f"]
+        T = (anim, d, f)
+        s = 1 if d == "right" else -1
+        F, B, fist, near = self.side_hands(T, step, s)
+        k = step.get("dx", 0) * s
+        if step["turn"] == "forward":
+            # the gun as aimed, pulled back: the support grip in the far fist, the barrel
+            # forward along the line from the near fist
+            sx = s
+            a = 5 * round(math.degrees(math.atan2(F[1] - B[1], sx * (F[0] - B[0]))) / 5)
+            guns, G = self.side_gun(a, F, sx, self.spec["grip"])
+        else:
+            sx = -s                                            # reversed: the stock leads
+            a = step["a"] if "a" in step else 5 * round(math.degrees(math.atan2(B[1] - F[1], sx * (B[0] - F[0]))) / 5)
+            guns, G = self.side_gun(a, F, sx, BUTT_HOLD[self.w])
         gx, gy = self.spec["grip"]; mx, my = self.spec["muzzle"]
-        points = {"muzzle": self.art_point(a, G, sx, (gx + mx, gy + my)),
-                  "hit": self.art_point(a, G, sx, BUTT_END[self.w])}
-        return [L(self.whole_frame(*T))] + guns + [L(fist), L(near)], points
-
-    def butt_down(self, T, st):
-        H = find_fist(self.bt, *T, BUTT_DOWN[T[2]], reach=4)
-        prop = f"{self.w}_back"; img, pv = self.props[prop]
-        C = (H[0], H[1] + st.get("push", 0) - 1)          # the gun's centre in the hands
-        hands = self.named(pname(*T, "gunhands"), "arms", *T, rects=[[H[0] - 6, H[1] - 3, H[0] + 7, H[1] + 4]])
-        h = img.shape[0] // 2
-        points = {"muzzle": [C[0], C[1] - h], "hit": [C[0], C[1] + h]}
-        # like LPC's spear, the far end goes up behind the head: the frame in its parts,
-        # the gun and the hands over the body, the head over the gun
-        parts = [L(self.piece(k, *T, fill=FILL)) for k in ("headback", "gearback")]
-        parts += [L(self.piece("body", *T, erase=[], fill=FILL)), L(self.piece("gear", *T, fill=FILL))]
-        return parts + [L(prop, C[0] - pv[0], C[1] - pv[1]), L(hands), L(self.piece("head", *T))], points
-
-    def butt_up(self, T, st):
+        end = self.art_point(a, G, sx, BUTT_END[self.w])
+        points = {"muzzle": self.art_point(a, G, sx, (gx + mx, gy + my)), "end": [end[0] + k, end[1]]}
+        points["muzzle"][0] += k
+        body, head = self.frame_parts(T)
+        guns = [moved(l, k) for l in guns]
+        layers = [moved(l, k) for l in body] + guns + [L(fist, k), L(near, k)] + [moved(l, k) for l in head]
         hx, hy = head_anchor(self.bt, *T)
-        ox, oy = BUTT_UP[T[2]]
-        prop = self.front_view(); img, pv = self.props[prop]
-        C = (hx + ox, hy + oy - st.get("push", 0))
+        points["pivot"] = (hx + head_width(self.bt, *T) / 2 + k, hy + 20)
+        return layers, points
+
+    def butt_down(self, step):
+        anim, f = step["f"]
+        T = (anim, "down", f)
+        H = find_fist(self.bt, *T, step["hands"], reach=4)
+        hands = self.named(pname(*T, "gunhands"), "arms", *T, rects=[[H[0] - 6, H[1] - 3, H[0] + 7, H[1] + 4]])
+        body, head = self.frame_parts(T)
+        if step.get("buttend"):
+            # end-on at the viewer, in front of the chest, over the hands
+            prop = self.butt_end(); img, pv = self.props[prop]
+            C = (H[0] + step["buttend"][0], H[1] + step["buttend"][1])
+            layers = body + [L(hands), L(prop, C[0] - pv[0], C[1] - pv[1])] + head
+            return layers, {"muzzle": [C[0], C[1]], "end": [C[0], C[1]]}
+        # seen from its butt, its far end up behind the head (like LPC's spear)
+        prop = f"{self.w}_back"; img, pv = self.props[prop]
+        C = (H[0], H[1] + step.get("dy", 0) - 1)
         h = img.shape[0] // 2
-        points = {"muzzle": [C[0], C[1] + h], "hit": [C[0], C[1] - h]}
-        return [L(prop, C[0] - pv[0], C[1] - pv[1]), L(self.whole_frame(*T))], points
+        layers = body + [L(prop, C[0] - pv[0], C[1] - pv[1]), L(hands)] + head
+        return layers, {"muzzle": [C[0], C[1] - h], "end": [C[0], C[1] + h]}
+
+    def butt_up(self, step):
+        anim, f = step["f"]
+        T = (anim, "up", f)
+        hx, hy = head_anchor(self.bt, *T)
+        ox, oy = step["at"]
+        prop = self.front_view(); img, pv = self.props[prop]
+        C = (hx + ox, hy + oy)
+        h = img.shape[0] // 2
+        body, head = self.frame_parts(T)
+        # in front of the body, so behind it on screen: only the stock shows
+        return [L(prop, C[0] - pv[0], C[1] - pv[1])] + body + head, {"muzzle": [C[0], C[1] + h], "end": [C[0], C[1] - h]}
+
+    def butt_end(self):
+        """The stock seen end-on (`buttend` art: the butt plate in its rim), outlined."""
+        name = f"{self.w}_buttend"
+        if name not in self.props:
+            img = outline(grid(self.spec["buttend"]))
+            self.props[name] = (img, (img.shape[1] // 2, img.shape[0] // 2))
+        return name
 
     def whip(self):
-        """Pistol-whip: a downward chop of the gun hand, LPC's own frames as drawn
-        (`WHIP`), the gun turned with the swing: cocked back over the raised fist, swung
-        over on the hit, down after it. From the side, LPC's slash played backwards from
-        its raised arm; away from the viewer the same, the arm coming down in front of the
-        body (the gun behind it); towards the viewer the archer's right hand, raised to the
-        head (`shoot_*_7`) and chopping down in front of the body. The fist is drawn again
-        over the grip whenever the gun is in front of it."""
+        """Pistol-whip: a downward chop of the gun hand, LPC's own frames (`WHIP`), the gun
+        turned with the swing: cocked up over the raised fist, swung over on the hit (the
+        forearm below the horizontal, the barrel pointing down, held), a light smear from
+        the wind-up to the hit. From the side LPC's slash played backwards from its raised
+        arm; away from the viewer the arm out to the side and then up by the head, the gun
+        pointing forward over the fist; towards the viewer the archer's hand raised by the
+        head, chopping down across the chest (the right arm of `spellcast_down_2`, the fist
+        at the middle of the chest, on the aiming pose's body). The heads stay at one
+        height; the locks of hair that hang in the air are dropped as when aiming."""
         out = {}
         for d in DIRS:
-            seq = []
+            seq = []; prev = None
             for st, step in zip(WHIP_SCRIPT, WHIP["right" if d == "left" else d]):
                 layers, points = self.whip_frame(d, step)
+                pivot = points.pop("pivot")
+                if st.get("smear") and prev:
+                    smear = self.smear(f"whip_{d}", prev["muzzle"], points["muzzle"], pivot)
+                    gun = next(i for i, l in enumerate(layers) if l["p"].startswith(self.w))
+                    if smear: layers.insert(gun, smear)
                 fr = {"t": st["t"], "layers": layers, "points": points}
                 if st.get("events"):
                     fr["events"] = st["events"]
                     points["hit"] = list(points["grip"])
+                prev = dict(points)
                 points.pop("grip")
                 seq.append(fr)
             out[d] = seq
         return {"label": f"{self.spec['label']} whip", "loop": False, "directions": out}
+
+    def frame_parts(self, T, sx=1, erase=None):
+        """A whole frame as its layer groups (back hair, back gear, body, gear, head), so
+        the head can drop the locks of hair that hang in the air (`head_piece`); `erase`
+        takes an arm out of the body (its arm pixels in those rects)."""
+        body = (self.named(pname(*T, "noarm"), "body", *T, erase=erase, fill=FILL) if erase
+                else self.piece("body", *T, erase=[], fill=FILL))
+        return ([L(self.piece("headback", *T, fill=FILL), sx=sx), L(self.piece("gearback", *T, fill=FILL), sx=sx),
+                 L(body, sx=sx), L(self.piece("gear", *T, fill=FILL), sx=sx)],
+                [L(self.head_piece(T), sx=sx)])
 
     def whip_frame(self, d, step):
         anim, f = step["f"]
         T = (anim, d, f)
         s = -1 if d == "left" else 1
         hint = step["hint"] if s > 0 else (63 - step["hint"][0], step["hint"][1])
-        F = find_fist(self.bt, *T, hint)
-        frame = L(self.whole_frame(*T))
+        if step.get("arm"):
+            # the frame's own gun arm swapped for another frame's, set on the shoulder
+            A = (step["arm"][0], d, step["arm"][1])
+            own = [p for p in components(arm_mask(self.bt, *T)) if len(p) >= 8]
+            mine = min(own, key=lambda p: p[:, 1].mean())          # the viewer's left: the right arm
+            box = [int(mine[:, 1].min()) - 1, int(mine[:, 0].min()) - 1, int(mine[:, 1].max()) + 2, 64]
+            body, head = self.frame_parts(T, erase=[box])
+            arm, _ = self.borrowed_arm(A, right=False, kind="gunarm")
+            dx = self.torso_edge(T, False) - self.torso_edge(A, False)
+            hand = [L(arm, dx)]                                   # drawn over the gun's grip
+            F = find_fist(self.bt, *A, hint)
+            F = (F[0] + dx, F[1])
+        else:
+            body, head = self.frame_parts(T)
+            hand = []
+            F = find_fist(self.bt, *T, hint)
         view = step["view"]
         if view == "side":
             sx = s * step.get("sx", 1)
-            gun = self.gun_layer(self.view(step["a"]), F, sx)
+            gun = self.gun_layer(self.view(step["a"], whip=True), F, sx)
             muzzle = self.hand_muzzle(step["a"], F, sx)
         elif view == "front":                              # muzzle at the viewer, over the fist
             prop = f"{self.w}_front"; _, pv = self.props[prop]
             gun = L(prop, F[0] - pv[0], F[1] - pv[1])
             bx, by = self.spec["bore"]
             muzzle = [F[0] - pv[0] + bx, F[1] - pv[1] + by]
-        elif view == "back":                               # muzzle away, behind the fist
+        elif view == "back":                               # muzzle away, over the fist
             prop = f"{self.w}_back"; _, pv = self.props[prop]
-            gun = L(prop, F[0] - pv[0], F[1] - pv[1])
-            muzzle = [F[0], F[1] - pv[1]]
+            ox, oy = step.get("at", (0, 0))
+            gun = L(prop, F[0] + ox - pv[0], F[1] + oy - pv[1])
+            muzzle = [F[0] + ox, F[1] + oy - pv[1]]
         else:                                              # edge-on, hanging from the fist
             m = bare_arms(self.bt, *T)
             ys, xs = np.where(m[max(0, F[1] - 3):F[1] + 4, max(0, F[0] - 3):F[0] + 4])
             by = F[1] - 3 + int(ys.max()) if len(ys) else F[1] + 2
             bot = xs[ys == ys.max()] + F[0] - 3 if len(ys) else np.array([F[0]])
             G = self.edge_place({"bottom": (float(bot.mean()), by)})
-            gun = self.gun_layer(f"{self.w}_edge", G, 1)
+            rim = f"{self.w}_edgerim"              # over dark trousers: rimmed
+            if rim not in self.props: self.props[rim] = rimmed(*self.props[f"{self.w}_edge"])
+            gun = self.gun_layer(rim, G, 1)
             muzzle = self.edge_muzzle(G)
         if step.get("behind"):
-            layers = [gun, frame]
+            layers = [gun] + body + head
+        elif hand:
+            layers = body + [gun] + hand + head
         elif view == "side":
             r = fist_rect(F)
             # a raised fist is above the rows the arm mask covers: take the rect whole
             extra = {"whole": [r]} if r[1] < mask_reference(self.bt)["rows"][0] else {}
-            layers = [frame, gun, L(self.named(pname(*T, "gunhand"), "arms", *T, rects=[r], **extra))]
+            layers = body + head + [gun, L(self.named(pname(*T, "gunhand"), "arms", *T, rects=[r], **extra))]
         else:
-            layers = [frame, gun]
-        return layers, {"muzzle": muzzle, "grip": list(F)}
+            layers = body + head + [gun]
+        hx, hy = head_anchor(self.bt, *T)
+        pivot = (hx + head_width(self.bt, *T) / 2, hy + 20)     # the shoulders: the swing turns there
+        return layers, {"muzzle": muzzle, "grip": list(F), "pivot": pivot}
+
+    def smear(self, tag, p1, p2, pivot, width=1):
+        """A light smear `width` px wide from p1 (where the swinging end was) to p2 (where
+        it is now), bowed away from the pivot of the swing and stopping short of p2, drawn
+        once per body type and direction into the props (`<w>_smear_<tag>_<bt>`). A layer,
+        or None."""
+        name = f"{self.w}_smear_{tag}_{self.bt}"
+        (x1, y1), (x2, y2) = p1, p2
+        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+        cx, cy = mx + (mx - pivot[0]) * 0.6, my + (my - pivot[1]) * 0.6
+        n = int(3 * (abs(x2 - x1) + abs(y2 - y1))) + 2
+        img = np.zeros((64, 64, 4), np.uint8)
+        for i in range(n):
+            t = i / n
+            x = (1 - t) ** 2 * x1 + 2 * (1 - t) * t * cx + t * t * x2
+            y = (1 - t) ** 2 * y1 + 2 * (1 - t) * t * cy + t * t * y2
+            if math.hypot(x - x2, y - y2) < SMEAR_GAP:
+                continue
+            # the curve's direction here: a wider smear grows across it
+            tx = 2 * (1 - t) * (cx - x1) + 2 * t * (x2 - cx); ty = 2 * (1 - t) * (cy - y1) + 2 * t * (y2 - cy)
+            across = (0, 1) if abs(tx) > abs(ty) else (1, 0)
+            for k in range(width):
+                xi, yi = int(round(x)) + across[0] * k, int(round(y)) + across[1] * k
+                if 0 <= xi < 64 and 0 <= yi < 64:
+                    img[yi, xi] = SMEAR_RGBA
+        ys, xs = np.where(img[..., 3] > 0)
+        if not len(xs):
+            return None
+        x0, y0 = int(xs.min()), int(ys.min())
+        self.props[name] = (img[y0:ys.max() + 1, x0:xs.max() + 1].copy(), (0, 0))
+        return L(name, x0, y0)
 
 
 # Shotgun: one shot, recoil, pump, the shell flies out.
@@ -1346,6 +1635,10 @@ AIM_SCRIPT = [
     dict(t=650, breath=1),
 ]
 AIM_WALK_MS = 100      # like `<w>_walk`, so a game can switch between them on any frame
+AIM_CUT = 31           # aiming poses are cut at the waist, this many rows under the head's top
+BREATHES = ("back", "torso", "head")  # what the breath moves; the arms, the hands and the gun stay
+UP_ARM_INSET = 2       # the borrowed gun arm (away from the viewer) overlaps the shoulder this much
+UP_ELBOW_OUT = 1       # the borrowed left elbow (rifles, away from the viewer) sticks out this much
 HIPS_FRAME = 5         # walking from the side, the hips of this walk frame (the near hand behind them)...
 HIPS_BAND = 34         # ...rows `cut` to head top + this, go under the legs
 AIM_LABELS = {"aim": "{} aim", "walk": "{} aim walk", "back": "{} aim walk backwards",
@@ -1361,73 +1654,93 @@ STRAFE = {
 # direction keep bits of their swinging arms (sleeve cuffs) at the hips. A game strafes
 # with `<w>_aim_walk` while the sprite moves across.
 STRAFE_ACTIONS = False
-# Rifle-butt strike (long guns): the thrust frame of each step (ready, wind-up, jab, hit,
-# recover, ready) and its timing; `push` moves the gun towards the target (seen from the
-# front or the back) on the hit.
-BUTT_FRAMES = [4, 3, 4, 5, 6, 4]
+# Rifle-butt strike (long guns), 6 steps: the aiming pose (None), the wind-up (the gun
+# pulled back to the hip, pointing forward, the torso back: `dx`), the in-between (the
+# stock low and forward, `a` degrees, a smear), the hit (LPC's archer, both hands up at the
+# shoulder, the stock leading at head height, the torso forward), the recoil, the aiming
+# pose. `front` / `rear`: the fists (male, facing right; `find_fist` adjusts them).
 BUTT_SCRIPT = [
     dict(t=120),
     dict(t=170),
-    dict(t=60),
-    dict(t=170, push=2, events=["hit"]),
+    dict(t=60, smear=True),
+    dict(t=170, events=["hit"]),
     dict(t=110),
     dict(t=130),
 ]
+BUTT = {
+    "right": [
+        None,
+        dict(f=("thrust", 3), front=(37, 42), rear=(21, 42), turn="forward", dx=-1),
+        dict(f=("thrust", 4), front=(46, 43), rear=(33, 45), turn="back", a=45),
+        dict(f=("shoot", 6), front=(49, 31), rear=(30, 33), turn="back", dx=2),
+        dict(f=("shoot", 6), front=(49, 31), rear=(30, 33), turn="back"),
+        None,
+    ],
+    # towards the viewer: the clasped hands (`hands`); the stock end-on (`buttend`: where,
+    # from the hands) on the hit
+    "down": [
+        None,
+        dict(f=("thrust", 3), hands=(30, 42), dy=-1),
+        dict(f=("thrust", 4), hands=(31, 45), dy=0),
+        dict(f=("thrust", 5), hands=(31, 46), buttend=(0, -7)),
+        dict(f=("thrust", 6), hands=(31, 45), buttend=(0, -5)),
+        None,
+    ],
+    # away from the viewer: the gun's centre from the head's top-left
+    "up": [
+        None,
+        dict(f=("thrust", 3), at=(21, 29)),
+        dict(f=("thrust", 4), at=(21, 22)),
+        dict(f=("thrust", 5), at=(21, 12)),
+        dict(f=("thrust", 6), at=(21, 15)),
+        None,
+    ],
+}
+BUTT_SMEAR = 2      # the butt's smear is this many pixels wide
+BUTT_PIVOT = (32, 34)  # towards and away from the viewer the swing turns around the chest
 # where the leading hand holds the reversed gun (the stock's wrist) and the butt plate, as
 # pixels of the side art
 BUTT_HOLD = {"shotgun": (6, 1), "m16": (6, 3), "ak47": (5, 3)}
 BUTT_END = {"shotgun": (0, 2), "m16": (0, 3), "ak47": (0, 3)}
-# Where the fists are in each thrust frame (male, facing right; `find_fist` adjusts them
-# for each body type): `front` the far hand that leads, `rear` the near hand.
-BUTT_SIDE = {
-    3: dict(front=(37, 42), rear=(21, 42)),
-    4: dict(front=(46, 43), rear=(33, 45)),
-    5: dict(front=(51, 43), rear=(35, 45)),
-    6: dict(front=(46, 43), rear=(33, 45)),
-}
-BUTT_DOWN = {3: (30, 42), 4: (31, 45), 5: (31, 46), 6: (31, 45)}   # the clasped hands
-BUTT_UP = {3: (21, 29), 4: (21, 24), 5: (21, 20), 6: (21, 24)}     # gun centre, from the head
 # Pistol-whip (handguns): the frames of each step (ready, wind-up, hit, follow-through x2,
 # recover), where the fist is (male, facing right or the viewer), and how the gun is seen:
 # `side` turned `a` degrees (mirrored with `sx` -1), `front` (muzzle at the viewer), `back`
 # (muzzle away) or `edge` (hanging down); `behind` draws it behind the body.
 WHIP_SCRIPT = [
+    dict(t=120),
+    dict(t=160),
+    dict(t=140, smear=True, events=["hit"]),
     dict(t=110),
-    dict(t=170),
-    dict(t=70, events=["hit"]),
-    dict(t=90),
-    dict(t=100),
-    dict(t=140),
+    dict(t=150),
 ]
 WHIP = {
     "right": [
-        dict(f=("slash", 1), hint=(44, 49), view="side", a=60),
-        dict(f=("slash", 5), hint=(50, 31), view="side", a=-45),
-        dict(f=("slash", 4), hint=(53, 32), view="side", a=20),
-        dict(f=("slash", 3), hint=(49, 45), view="side", a=60),
         dict(f=("slash", 2), hint=(40, 47), view="side", a=80),
-        dict(f=("slash", 1), hint=(44, 49), view="side", a=60),
+        dict(f=("slash", 5), hint=(50, 31), view="side", a=-45),
+        dict(f=("slash", 3), hint=(49, 45), view="side", a=45),
+        dict(f=("slash", 2), hint=(40, 47), view="side", a=90),
+        dict(f=("slash", 2), hint=(40, 47), view="side", a=80),
     ],
     "up": [
         dict(f=("slash", 0), hint=(43, 48), view="edge", behind=True),
-        dict(f=("slash", 4), hint=(50, 30), view="side", a=-90, sx=-1),
+        dict(f=("slash", 5), hint=(53, 36), view="side", a=90),
+        dict(f=("slash", 4), hint=(50, 30), view="back", at=(0, -4), behind=True),
         dict(f=("slash", 3), hint=(42, 39), view="back", behind=True),
-        dict(f=("slash", 2), hint=(40, 39), view="back", behind=True),
-        dict(f=("slash", 1), hint=(42, 44), view="edge", behind=True),
         dict(f=("slash", 0), hint=(43, 48), view="edge", behind=True),
     ],
     "down": [
         dict(f=("shoot", 10), hint=(21, 38), view="front"),
         dict(f=("shoot", 7), hint=(22, 30), view="side", a=-90),
-        dict(f=("shoot", 2), hint=(20, 42), view="front"),
+        dict(f=("shoot", 10), arm=("spellcast", 2), hint=(28, 42), view="side", a=45),
         dict(f=("shoot", 11), hint=(25, 44), view="edge"),
-        dict(f=("shoot", 12), hint=(21, 38), view="front"),
         dict(f=("shoot", 10), hint=(21, 38), view="front"),
     ],
 }
+SMEAR_RGBA = (236, 240, 244, 200)   # the 1 px smear of a swing
+SMEAR_GAP = 3                       # it stops this far from the swinging end
 HIDDEN_ARM = 55        # an arm-mask part smaller than this is mostly hidden by the body
 HAND_SHOOT_FRAME = 10  # shoot_*_10: the archer's bow arm still out, the other hand on the hip
-UP_GUN = (1, 9)        # shooting away from the viewer: grip from the head's right edge / top
+UP_GUN = (0, 2)        # away from the viewer: the handgun's grip from the top of the raised fist
 
 
 def other_frames():
@@ -1495,7 +1808,7 @@ SHOOT = {
                   rearwhole=[[20, 32, 28, 48]], frontwhole=[[38, 34, 52, 49]],
                   fistrect=[[42, 39, 52, 48]]),
     "down": dict(S=("shoot", "down", 6), gun="aim", at=(27, 40), port=(23, 37), arms=None),
-    "up": dict(S=("shoot", "up", 6), gun="back", at=(37, 14), port=(41, 20), behind=True, arms=None,
+    "up": dict(S=("shoot", "up", 6), gun="back", at=(41, 15), port=(43, 21), behind=True, arms=None,
                gunkick=-1),
 }
 

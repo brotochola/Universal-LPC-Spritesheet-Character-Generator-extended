@@ -137,6 +137,12 @@ export type PieceRecipe = {
    * chin): for a body drawn in front of its head (a head thrown back).
    */
   dropUnderHead?: boolean;
+  /**
+   * From this row down, keep only the pixels drawn over the body group of the
+   * source frame: locks of long hair that LPC lets hang in the air beside a
+   * pose (meant to lie over an arm or a weapon) are dropped.
+   */
+  onBody?: number;
 };
 
 export type PropPiece = { rect: RectXYWH; pivot: Point };
