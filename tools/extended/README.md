@@ -391,22 +391,35 @@ and phases from the seed) on a 1280x720 canvas at resolution 1, for each count
 (1, 10, 100, 500, 1000, 2000; 5000 on request) in each mode:
 
 - `baked`: one Particle per character showing a 64x64 cell of the spritesheet;
-  `baked-sprite`: the same with Sprites (the usual AnimatedSprite setup);
+  `baked-trim` ("baked (trimmed)"): the same cells trimmed to their opaque
+  bounding box, as a texture packer would, each a sub-rectangle of the same
+  sheet (nothing is repacked) drawn at its offset in the cell (a Pixi trimmed
+  texture: `orig` the cell, `trim` the rectangle);
+  `baked-sprite`: the same as `baked` with Sprites (the usual AnimatedSprite
+  setup);
 - `layered`: this reader, `play()` then `update(dt)`; `layered-fit`: the same
   with each character's pool sized to its action (`sheet.layersFor(action)`);
   `layered-show`: the per-frame calls, `show(frames[frameIndexAt(...)])`.
 
-The default actions are `walk`, `shotgun_walk` and `shotgun_shoot`, the three
-with baked rows, so both modes draw the same pixels (an extended action with no
-baked rows is baked with the closest LPC animation, listed under the table). The
-default length is quick (30 warm-up frames, 120 timed, about half a minute in
-all); standard and long are 300 and 1200 timed frames. The page reads the reader
-out of `extended-viewer.html` (everything up to `// ===== READER END =====`),
-so it measures the code the viewer shows. **Copy results (JSON)** and **Copy
-table (Markdown)** take the results away.
+The defaults are `baked`, `baked-trim` and `layered`. Before its crowd,
+`baked-trim` reads the rows of the sheet that every frame of the scenario's
+actions sits on, once, and finds each frame's opaque bounds (listed under the
+table, and counted in **create**); its first frame is pixel-identical to
+`baked`'s. The default actions are `walk`, `shotgun_walk` and `shotgun_shoot`,
+the three with baked rows, so every mode draws the same pixels (an extended
+action with no baked rows is baked with the closest LPC animation, listed under
+the table). The default length is quick (30 warm-up frames, 120 timed, about
+half a minute in all); standard and long are 300 and 1200 timed frames. The page
+reads the reader out of `extended-viewer.html` (everything up to
+`// ===== READER END =====`), so it measures the code the viewer shows. **Copy
+results (JSON)** and **Copy table (Markdown)** take the results away.
 
 Reading the table (ms per frame, median / p95 / max):
 
+- **fill px/char**: the pixels of the quads drawn per character per frame (mean
+  over the timed frames), transparent ones included: what the GPU rasterizes
+  and blends. A baked cell is 4096; trimmed frames and layered pieces only cover
+  their rectangles. The results JSON has it as `fillPerCharacter`.
 - **update**: our JS, the animation and the particle writes.
 - **render**: `renderer.render()`, Pixi building and submitting the frame on
   the CPU.
@@ -420,10 +433,10 @@ Reading the table (ms per frame, median / p95 / max):
   1000 / the slower of frame and GPU time, the headroom.
 - **heap**: `performance.memory` after creating the crowd and its change over
   the timed frames (Chromium, where it is kept up to date).
-- **create / 1st frame**: making the N characters, and the first render (buffer
-  uploads, shader compiles). Load costs per character (read, parse, decode, the
-  piece textures, the GPU upload, resolving every action) are listed under the
-  table.
+- **create / 1st frame**: making the N characters (with the baked textures and
+  the trimming), and the first render (buffer uploads, shader compiles). Load
+  costs per character (read, parse, decode, the piece textures, the GPU upload,
+  resolving every action) are listed under the table.
 
 The "Filter" select measures bilinear too. Keep the tab visible while it runs,
 and the generator's tab in the background (a visible one animates its previews
@@ -433,7 +446,7 @@ The same page runs headless:
 
 ```bash
 npm run bench:viewer -- --data <dir>
-npm run bench:viewer -- --data <dir> --counts 1,100,1000,5000 --modes baked,layered,layered-fit
+npm run bench:viewer -- --data <dir> --counts 1,100,1000,5000 --modes baked-trim,layered,layered-fit
 npm run bench:viewer -- --data <dir> --length quick --mem-frames 0 --filter linear
 npm run bench:viewer -- --data <dir> --reader old-index.html --out tmp/before.json
 ```
@@ -453,56 +466,74 @@ uses a real GPU. Headless Chromium draws with SwiftShader (the GPU emulated on
 the CPU), so its GPU column only compares modes on one machine.
 
 A run of `npm run bench:viewer -- --data <dir>` (standard length: 300 timed
-frames) with one character from the generator (male: long-sleeved shirt,
-pantaloons, pauldrons and a longsword; 1093 pieces, up to 8 layers), headless
-Chromium on a 4-core cloud VM. The renderer is SwiftShader, so the GPU is emulated on the CPU:
-its GPU column says nothing about a real graphics card, which is what the page
-on the site is for.
+frames; the default modes) with one character from the generator (male:
+long-sleeved shirt, pantaloons, pauldrons and a longsword; 1093 pieces, up to 8
+layers), headless Chromium on a 4-core cloud VM. **SwiftShader**: the renderer
+emulates the GPU on the CPU, so its GPU column says nothing about a real
+graphics card, which is what the page on the site is for.
 
 Renderer: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) · WebGL 2.0 (OpenGL ES 3.0 Chromium) · timer query no
 
-| mode | chars | particles (visible) | draws | update | render | GPU wait | frame | FPS (est.) | heap MB (Δ) | create / 1st frame |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| baked | 1 | 1 (1) | 1 | 0.00 / 0.01 / 0.13 | 0.14 / 0.19 / 0.47 | 0.59 / 1.01 / 18.7 | 0.74 / 1.16 / 18.9 | 60 (1351) | 10.5 (+1.3) | 11.0 / 76.7 |
-| layered | 1 | 8 (4) | 1 | 0.01 / 0.02 / 0.06 | 0.15 / 0.22 / 0.63 | 0.65 / 0.97 / 7.03 | 0.81 / 1.20 / 7.27 | 60 (1235) | 10.5 (+1.6) | 1.67 / 64.0 |
-| baked | 10 | 10 (10) | 1 | 0.00 / 0.01 / 0.05 | 0.15 / 0.23 / 1.47 | 1.17 / 1.71 / 4.25 | 1.34 / 1.92 / 4.45 | 60 (746) | 10.6 (+1.2) | 1.46 / 78.6 |
-| layered | 10 | 80 (56) | 1 | 0.01 / 0.02 / 0.06 | 0.24 / 0.33 / 1.07 | 1.14 / 1.54 / 4.94 | 1.40 / 1.84 / 5.23 | 60 (714) | 10.7 (+1.3) | 10.00 / 47.9 |
-| baked | 100 | 100 (100) | 1 | 0.01 / 0.02 / 0.04 | 0.19 / 0.29 / 4.05 | 4.70 / 7.77 / 13.9 | 4.90 / 8.03 / 14.1 | 60 (204) | 11.0 (+1.2) | 4.35 / 79.8 |
-| layered | 100 | 800 (517) | 1 | 0.03 / 0.05 / 0.09 | 0.24 / 0.33 / 0.92 | 3.17 / 4.36 / 9.90 | 3.42 / 4.67 / 10.2 | 60 (293) | 11.9 (+1.5) | 5.30 / 49.2 |
-| baked | 500 | 500 (500) | 1 | 0.03 / 0.06 / 0.83 | 0.23 / 0.41 / 3.08 | 16.0 / 25.2 / 61.6 | 16.3 / 25.5 / 62.0 | 60 (61) | 11.6 (−5.4) | 5.12 / 79.9 |
-| layered | 500 | 4000 (2656) | 1 | 0.06 / 0.11 / 0.15 | 0.43 / 0.64 / 1.63 | 9.44 / 13.3 / 18.6 | 9.94 / 13.8 / 19.1 | 60 (101) | 15.7 (−6.9) | 14.0 / 54.9 |
-| baked | 1000 | 1000 (1000) | 1 | 0.06 / 0.10 / 0.69 | 0.31 / 0.46 / 0.64 | 29.6 / 40.3 / 46.7 | 30.0 / 40.7 / 47.1 | 30 (33) | 12.4 (−6.1) | 6.60 / 110 |
-| layered | 1000 | 8000 (5261) | 1 | 0.15 / 0.24 / 2.27 | 0.87 / 1.20 / 4.08 | 17.9 / 26.0 / 349 | 19.0 / 27.2 / 351 | 30 (53) | 14.2 (−4.5) | 23.4 / 65.8 |
-| baked | 2000 | 2000 (2000) | 1 | 0.10 / 0.15 / 0.23 | 0.29 / 0.47 / 0.96 | 55.0 / 72.2 / 120 | 55.4 / 72.5 / 120 | 15 (18) | 14.7 (−6.8) | 5.46 / 121 |
-| layered | 2000 | 16000 (10505) | 1 | 0.31 / 0.45 / 0.62 | 1.60 / 2.15 / 3.19 | 34.0 / 48.7 / 74.0 | 35.9 / 50.7 / 77.1 | 20 (28) | 16.9 (−3.1) | 45.5 / 115 |
+| mode | chars | particles (visible) | draws | fill px/char | update | render | GPU wait | frame | FPS (est.) | heap MB (Δ) | create / 1st frame |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| baked | 1 | 1 (1) | 1 | 4096 | 0.00 / 0.01 / 0.04 | 0.14 / 0.21 / 2.47 | 0.71 / 1.42 / 27.5 | 0.86 / 1.85 / 27.6 | 60 (1163) | 10.8 (+1.3) | 1.09 / 106 |
+| baked (trimmed) | 1 | 1 (1) | 1 | 1122 | 0.00 / 0.01 / 0.10 | 0.15 / 0.22 / 1.46 | 0.74 / 1.04 / 5.98 | 0.90 / 1.28 / 6.09 | 60 (1117) | 12.6 (+1.3) | 7.06 / 76.7 |
+| layered | 1 | 8 (4) | 1 | 1649 | 0.01 / 0.02 / 0.04 | 0.14 / 0.20 / 0.23 | 0.73 / 0.93 / 5.56 | 0.89 / 1.08 / 5.75 | 60 (1124) | 10.6 (+1.4) | 8.25 / 53.5 |
+| baked | 10 | 10 (10) | 1 | 4096 | 0.00 / 0.01 / 0.05 | 0.15 / 0.21 / 0.59 | 1.23 / 1.59 / 4.33 | 1.40 / 1.78 / 4.47 | 60 (717) | 10.9 (+1.3) | 1.95 / 71.1 |
+| baked (trimmed) | 10 | 10 (10) | 1 | 1534 | 0.00 / 0.01 / 0.06 | 0.15 / 0.20 / 0.67 | 0.98 / 1.18 / 6.05 | 1.14 / 1.37 / 6.23 | 60 (877) | 12.6 (+1.3) | 8.47 / 79.6 |
+| layered | 10 | 80 (56) | 1 | 1844 | 0.01 / 0.02 / 0.04 | 0.18 / 0.25 / 0.43 | 1.15 / 1.38 / 3.49 | 1.33 / 1.65 / 3.66 | 60 (752) | 11.0 (+1.8) | 1.67 / 56.0 |
+| baked | 100 | 100 (100) | 1 | 4096 | 0.01 / 0.02 / 0.12 | 0.17 / 0.24 / 1.04 | 5.09 / 6.27 / 8.51 | 5.27 / 6.59 / 8.67 | 60 (190) | 11.6 (+1.8) | 4.90 / 75.5 |
+| baked (trimmed) | 100 | 100 (100) | 1 | 1534 | 0.01 / 0.02 / 0.05 | 0.17 / 0.24 / 3.59 | 2.90 / 4.90 / 8.68 | 3.09 / 5.12 / 8.87 | 60 (324) | 12.7 (+1.8) | 10.3 / 75.4 |
+| layered | 100 | 800 (517) | 1 | 1793 | 0.02 / 0.04 / 0.08 | 0.23 / 0.29 / 0.45 | 3.38 / 4.10 / 10.8 | 3.62 / 4.44 / 11.1 | 60 (276) | 12.0 (+2.6) | 7.29 / 58.5 |
+| baked | 500 | 500 (500) | 1 | 4096 | 0.03 / 0.05 / 0.11 | 0.18 / 0.27 / 0.77 | 15.7 / 22.7 / 30.5 | 15.9 / 22.9 / 30.7 | 60 (63) | 11.7 (−5.6) | 4.05 / 87.1 |
+| baked (trimmed) | 500 | 500 (500) | 1 | 1510 | 0.03 / 0.04 / 0.19 | 0.19 / 0.26 / 1.29 | 8.25 / 11.3 / 18.6 | 8.53 / 11.5 / 18.8 | 60 (117) | 13.3 (−3.9) | 11.8 / 94.7 |
+| layered | 500 | 4000 (2656) | 1 | 1764 | 0.06 / 0.10 / 0.46 | 0.40 / 0.54 / 2.24 | 10.4 / 13.5 / 18.0 | 11.0 / 14.0 / 18.6 | 60 (91) | 15.4 (−7.2) | 14.9 / 73.3 |
+| baked | 1000 | 1000 (1000) | 1 | 4096 | 0.06 / 0.09 / 0.12 | 0.23 / 0.35 / 1.27 | 30.5 / 40.4 / 56.1 | 30.8 / 40.7 / 56.4 | 30 (32) | 12.2 (−5.8) | 7.28 / 98.8 |
+| baked (trimmed) | 1000 | 1000 (1000) | 1 | 1507 | 0.05 / 0.08 / 0.19 | 0.21 / 0.38 / 2.17 | 13.0 / 20.3 / 60.5 | 13.2 / 20.6 / 60.8 | 60 (76) | 14.0 (+2.3) | 10.2 / 82.3 |
+| layered | 1000 | 8000 (5261) | 1 | 1751 | 0.11 / 0.20 / 0.83 | 0.65 / 1.03 / 2.94 | 19.1 / 42.8 / 231 | 20.0 / 43.6 / 231 | 30 (50) | 13.9 (−4.6) | 27.6 / 89.1 |
+| baked | 2000 | 2000 (2000) | 1 | 4096 | 0.10 / 0.21 / 2.92 | 0.24 / 0.46 / 7.90 | 61.2 / 87.8 / 132 | 61.6 / 88.3 / 133 | 15 (16) | 13.7 (−7.4) | 10.9 / 145 |
+| baked (trimmed) | 2000 | 2000 (2000) | 1 | 1508 | 0.10 / 0.15 / 0.20 | 0.32 / 0.45 / 0.66 | 25.1 / 34.2 / 52.2 | 25.5 / 34.7 / 52.7 | 30 (39) | 15.2 (−7.0) | 13.3 / 94.1 |
+| layered | 2000 | 16000 (10505) | 1 | 1754 | 0.23 / 0.31 / 0.62 | 1.18 / 1.63 / 3.48 | 35.2 / 39.7 / 51.4 | 36.6 / 41.2 / 53.4 | 30 (27) | 16.8 (−6.5) | 58.2 / 109 |
 
-Setup (1093 pieces, 8 layers max, atlas 656x590, sheet 1536x6528): read 52.4 ms, parse 1.66 ms, decode atlas 3.86 ms, decode sheet 55.8 ms, textures (`new ExtendedSheet`) 4.50 ms, GPU upload 84.0 ms, pre-resolve every action 4.19 ms.
+Setup (1093 pieces, 8 layers max, atlas 656x590, sheet 1536x6528): read 47.8 ms, parse 1.79 ms, decode atlas 2.65 ms, decode sheet 53.9 ms, textures (`new ExtendedSheet`) 4.18 ms, GPU upload 84.9 ms, pre-resolve every action 9.94 ms.
+
+Trimming, baked (trimmed): 104 cells of the spritesheet (every frame of the actions) cut to their opaque bounds in 6.08 ms (median of 6 scenarios, max 7.44 ms), reading their rows of the sheet once; counted in create.
 
 Allocation and GCs from CDP (heap after a forced GC; KB allocated per 1000
 frames with rendering and, in brackets, updates only):
 
 | mode | chars | heap MB | alloc KB/1000 frames (update only) | GCs minor/major (ms) |
 | --- | ---: | ---: | ---: | ---: |
-| baked | 1 | 4.6 | 2541 (58) | 0/0 (0.00) |
-| layered | 1 | 4.6 | 2592 (37) | 0/0 (0.00) |
-| baked | 10 | 4.6 | 2534 (58) | 0/0 (0.00) |
-| layered | 10 | 4.6 | 2641 (60) | 0/0 (0.00) |
-| baked | 100 | 4.7 | 2532 (58) | 0/0 (0.00) |
-| layered | 100 | 4.8 | 4202 (69) | 1/0 (1.72) |
-| baked | 500 | 4.7 | 2534 (58) | 0/0 (0.00) |
-| layered | 500 | 5.3 | 8518 (126) | 2/0 (2.02) |
-| baked | 1000 | 4.8 | 2533 (58) | 0/0 (0.00) |
-| layered | 1000 | 6.0 | 17399 (196) | 4/0 (2.50) |
-| baked | 2000 | 4.8 | 2978 (37) | 0/2 (12.1) |
-| layered | 2000 | 7.4 | 24744 (331) | 6/0 (3.13) |
+| baked | 1 | 4.6 | 2540 (37) | 0/0 (0.00) |
+| baked (trimmed) | 1 | 4.7 | 2537 (37) | 0/0 (0.00) |
+| layered | 1 | 4.6 | 2598 (37) | 0/0 (0.00) |
+| baked | 10 | 4.7 | 2538 (37) | 0/0 (0.00) |
+| baked (trimmed) | 10 | 4.7 | 2541 (37) | 0/0 (0.00) |
+| layered | 10 | 4.7 | 2644 (39) | 0/0 (0.00) |
+| baked | 100 | 4.7 | 2540 (37) | 0/0 (0.00) |
+| baked (trimmed) | 100 | 4.8 | 2538 (37) | 0/0 (0.00) |
+| layered | 100 | 4.8 | 4862 (48) | 1/0 (1.70) |
+| baked | 500 | 4.8 | 2537 (37) | 0/0 (0.00) |
+| baked (trimmed) | 500 | 4.8 | 2539 (37) | 0/0 (0.00) |
+| layered | 500 | 5.4 | 9385 (104) | 2/0 (1.67) |
+| baked | 1000 | 4.8 | 2545 (37) | 0/0 (0.00) |
+| baked (trimmed) | 1000 | 4.9 | 2537 (37) | 0/0 (0.00) |
+| layered | 1000 | 6.1 | 15039 (174) | 4/0 (1.94) |
+| baked | 2000 | 4.9 | 3004 (37) | 0/2 (7.88) |
+| baked (trimmed) | 2000 | 5.0 | 2545 (37) | 0/0 (0.00) |
+| layered | 2000 | 7.4 | 26941 (310) | 7/0 (2.95) |
 
-Our update stays under a third of a millisecond at 2000 characters in both
-modes; `renderer.render()` grows with the particles (1.6 ms for 16000 layered
-particles, 0.3 ms for 2000 baked ones), and Pixi's render allocates about 25 KB
-per frame at 2000 layered characters (under 3 KB with one), while the updates
-alone allocate almost nothing. On SwiftShader the GPU dominates and the baked
-crowd is the slower one: every baked character fills a whole 64x64 quad,
-mostly transparent, while layered pieces only cover their own rectangles.
+Read **fill px/char** next to **particles**. The particle count drives the CPU:
+`renderer.render()` writes and uploads every particle every frame (1.2 ms for
+16000 layered particles, 0.3 ms for 2000 baked ones), and Pixi's render
+allocates about 27 KB per frame at 2000 layered characters against about 3 KB
+for either baked crowd. The fill drives the GPU, which rasterizes and blends
+every pixel of every quad, transparent or not: 4096 per untrimmed baked
+character, 1508 trimmed, 1754 layered (4 to 7 overlapping pieces). So on
+SwiftShader the trimmed crowd is the fastest at every size (25 ms of GPU wait at
+2000 characters, against 35 layered and 61 untrimmed). Layered only beat baked
+because baked was untrimmed. Our update stays under a third of a millisecond at
+2000 characters in every mode.
 
 ## Regenerating the definitions
 
