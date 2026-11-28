@@ -451,40 +451,48 @@ So far, for the `male` and `female` body types:
   direction. The frames only draw the body (its height in the layers' `y`, its turn in
   `r`); the game moves the character across the map. See
   [Blast knock-back in a game](#blast-knock-back-in-a-game) below.
-  - `blast_launch` (*Blast: thrown up*), not looping, the jolt on its first frame
-    (event `launch`): from the side LPC's arms flung out (`spellcast_*_4`), the feet
-    leaving the ground tipped 25° (`jump_*_4`), *fall forward*'s twisting frame
-    (`1h_slash_right_2`, mirrored flying left; 55°), then the flying body turned 75°
-    and 90°; facing the camera
-    LPC's jolt (`hurt_1`), the arms flung out in the air (`jump_down_4`), diving
-    (`hurt_4`), then the flying body; away from the camera the arms flung out
-    (`spellcast_up_4`), in the air (`jump_up_4`), the arms up (`spellcast_up_5`), then
-    the flying body. It rises to 14 px above where the body will lie, in 60-80 ms
-    steps (350 ms from the side, 300 facing or away from the camera);
-  - `blast_fly` (*Blast: flying*), looping, 4 frames of 100 ms at that height: the
-    launch's last frame, then a pixel up with the body turned 5-6° and the limbs
-    swung, the same frame again, and a pixel down turned the other way with the
-    other limbs swung. From the side one arm is up ahead (the raised arm of
-    `spellcast_up_5`) while the other swings back 8°, and one leg kicks 8° out while
-    the other comes in 3°; facing the camera or away from it each arm swings 12°
-    out (the other 5° in) and each leg 14° (6°);
-  - `blast_land` (*Blast: landing*), not looping: the flight's first frame, half way
-    down with the head dipping first (from the side both arms up ahead, bracing), the
-    hit a pixel into the ground with the legs flung apart (lying, the arms too; event
-    `land`), a 3 px bounce, a pixel over the ground (from the side *fall forward*'s
-    `shoot_up_11`), then *fall forward*'s last frame, held 600 ms (event `down`).
+  - `blast_launch` (*Blast: thrown up*), not looping, 4 frames: the jolt with the feet
+    still planted (event `launch`), then the body whipped up off the ground and tipping
+    over, 0, 8, 12 and 14 px up (the rise comes first). From the side the jolt is
+    `spellcast_*_4` (the arms flung) and the whip `spellcast_*_5` (the arms thrown up)
+    turned 10° backwards, as if struck, both with the standing frame's head and hair
+    (`idle_*_0`: long hair without the spell's wind strands), then *fall forward*'s
+    twist (`1h_slash_right_2`, mirrored flying left; 55°) and the flying body at 75°.
+    Facing the camera LPC's jolt (`hurt_1`), the arms flung out in the air
+    (`jump_down_4`), then the flying body with its legs swung down to the sides on
+    their way up; away from the camera the arms flung out (`spellcast_up_4`), in the
+    air (`jump_up_4`), then the flying body with `jump_up_4`'s legs still hanging from
+    its hips. 80, 60/70, 60/70 and 70/80 ms. The last frame is one step before the
+    flight's first (its last pose), so the flight follows without a held frame;
+  - `blast_fly` (*Blast: flying*), looping, 6 frames of 90 ms, six different poses of
+    one cycle: the arms swing 28° each way against each other (from the side about a
+    sweep 32° back towards the feet, so they trail the flying body; facing the camera
+    or away from it about 10° out from the head), the legs 18° out of phase with them,
+    the body bobs 2 px each way and wobbles 5-6°;
+  - `blast_land` (*Blast: landing*), not looping, starting one step on from any frame
+    of the flight: the drop, 11 px up, the head dipping first (60 ms), the hit a pixel
+    into the ground (event `land`, 80 ms: 12 px in that frame, faster than the 1-5 px
+    before it) with the legs flung apart (lying, the arms too), a 3 px bounce (from the
+    side the arms come back along the body), a pixel over the ground (from the side
+    *fall forward*'s `shoot_up_11`, its arms tucked), then *fall forward*'s last frame,
+    held 600 ms (event `down`).
 
-  Every frame has `points.ground`. From the side the flying body is the back view
-  with the arms held out (`spellcast_up_4`) and the standing frame's head and hair
-  (`idle_up_0`: long hair hangs straight along the back, without the spell's wind),
-  turned a quarter turn (mirrored flying left, as *fall forward* is); facing the
-  camera or away from it it is LPC's `hurt_5` (face down, the head towards the camera),
-  turned half a turn away from it. It is cut into a core (back hair and gear, torso
-  and hips, gear, head) and four limbs, all turning around the middle of the body,
-  so a frame with no swing is turned as one image; the limbs are drawn under the
-  core with a few pixels of it at their joints, so a swing never opens a gap there,
-  and the actions have `seams: false` (the gap between a swung arm and the body is
-  meant).
+  Every frame has `points.ground` and `points.shadow` (see the game section). From the
+  side the flying body is the back view with the arms held out (`spellcast_up_4`) and
+  the standing frame's head and hair (`idle_up_0`), turned a quarter turn (mirrored
+  flying left, as *fall forward* is); an arm swept more than 45° back is drawn as the
+  standing frame's hanging arm instead (turned out from the body), so no arm turns
+  more than 45° from how it is drawn. Facing the camera or away from it it is LPC's
+  `hurt_5` (face down, the head towards the camera), turned half a turn away from it.
+  It is cut into a core (back hair and gear, torso and hips, gear, head) and four
+  limbs, all turning around the middle of the body, so a frame with no swing is turned
+  as one image; the limbs are drawn under the core with a few pixels of it at their
+  joints, so a swing never opens a gap there, and the actions have `seams: false` (the
+  gap between a swung arm and the body is meant). The arms are drawn over the head
+  from 4 px past the shoulder, so long hair does not hide them, and in the air long
+  hair below the neck is drawn nearer the head (10 px from the side, 6 lying), under
+  the rest of the hair, so it ends with its own tip and the legs show; it comes back
+  on the hit. Frames have at most 12 layers, no more than other actions draw.
 
 ## What the generator does
 
@@ -779,7 +787,9 @@ draws 3 to 5 layers). Frames with more layers than the pool lose the last ones.
 The three blast actions draw a body thrown up, flying and landing **where it is**:
 none of their frames moves the body across the ground. The game moves the
 character (its `x`, `y`) along the flight, as far and as fast as it wants, and
-picks the direction closest to the way it flies (away from the blast):
+picks the direction closest to the way it flies (away from the blast). It starts
+moving once the launch's first frame (the jolt, the feet still on the ground) is
+over, so the body does not slide along the ground, and stops on the hit:
 
 ```js
 let phase = "launch";
@@ -791,40 +801,53 @@ app.ticker.add(({ deltaMS: dt }) => {
     c.play("blast_fly", dir); // loops as long as the flight lasts
   } else if (phase === "fly" && flown >= distance) {
     phase = "land";
-    c.play("blast_land", dir);
+    c.play("blast_land", dir); // from any frame of the flight
   }
   if (events.includes("land")) phase = "down"; // the hit: it stops there
-  if (phase !== "down") {
+  const airborne = phase === "launch" ? c.index >= 1 : phase !== "down";
+  if (airborne) {
     c.x += vx * dt; // the flight is code: the frames never move the body
     c.y += vy * dt;
     flown += speed * dt;
   }
-  const [gx, gy] = c.frame.points.ground; // the shadow, under the body
-  shadow.position.set(c.x + gx, c.y + gy);
+  const [sx, sy] = c.frame.points.shadow; // the shadow, under the body
+  shadow.position.set(c.x + sx, c.y + sy);
 });
 ```
 
-The launch's last frame is the flight's first, and the landing starts on it, so
-switching on any frame of the loop shows no pop. The landing ends on *fall forward*'s
-last frame (`down`, held 600 ms), so the game can stop there or go on with whatever
-it plays after a fall.
+The launch ends one step before the flight's first frame and the landing starts one
+step after any frame of it, so the actions follow each other without a held or
+repeated frame. The landing ends on *fall forward*'s last frame (`down`, held 600
+ms), so the game can stop there or go on with whatever it plays after a fall.
 
-`points.ground` is the same in every frame of the three actions in a direction: the
-point on the ground where the standing frame's soles were (`[32, 62]` facing the
-camera or away from it; from the side `[30, 62]` / `[34, 62]` for the male body,
-`[29, 62]` / `[35, 62]` for the female one). The body is drawn above its place on the
-ground by its height: 0 standing and lying, 3-11 px in the launch, 14 px flying (a
-pixel more or less as it bobs), 7 px half way down, a pixel into the ground on the
-hit and 3 px on the bounce. The lying body is *fall forward*'s, so it does not
-centre on that point: from the side and away from the camera its feet are at it and
-it stretches about 50 px (from the side) or 35 px (away from the camera) the way it
-flew; facing the camera it is LPC's `hurt`, whose head lies on that point with the
-body 35 px behind it. A game that draws one round shadow puts it at `points.ground`;
-a shadow under the whole body runs from there along the body. Every frame stays
-inside the 128 px slot the preview and the Pixi viewer give an extended action (x
--32 to 96 and y -48 to 80 in cell pixels): the frames reach x -23 to 86 (the body
-lying across, as *fall forward*'s) and y 3 to 78 (on the hit, the near arm out
-towards the camera).
+Two points, in cell pixels, in every frame:
+
+- `points.ground`, the same in every frame of the three actions in a direction: the
+  point on the ground where the standing frame's soles were (`[32, 62]` facing the
+  camera or away from it; from the side `[30, 62]` / `[34, 62]` for the male body,
+  `[29, 62]` / `[35, 62]` for the female one). Keep it as the character's anchor (for
+  sorting and physics).
+- `points.shadow`, where to draw a shadow under the body: the middle of the lying body
+  (*fall forward*'s last frame, measured on the base body) in the flight and the
+  landing, `[62, 53]` flying right, `[10, 53]` left, `[29, 43]` away from the camera
+  and `[35, 47]` towards it, for both body types. It is the ground point on the
+  launch's first frame (standing) and moves there as the launch tips the body over:
+  from the side by the turn over 90° (0, 0 for the whip back, 0.61 and 0.83 of the way),
+  facing the camera or away from it 0, 0.1, 0.8 and all of the way. A shadow of about
+  40×8 px from the side and 24×10 px facing the camera or away from it covers the lying
+  body; while the shadow point moves from the ground point it can grow from a standing
+  shadow (about 16×6) to that.
+
+The body is drawn above its place on the ground by its height: 0 standing and lying,
+8, 12 and 14 px in the launch, 14 px flying (2 px more or less as it bobs), 11 px
+dropping, a pixel into the ground on the hit and 3 px on the bounce. The lying body is
+*fall forward*'s, so it does not centre on the ground point: from the side and away
+from the camera its feet are at it and it stretches about 50 px (from the side) or 35
+px (away from the camera) the way it flew; facing the camera it is LPC's `hurt`,
+whose head lies on that point with the body 35 px behind it. Every frame stays inside
+the 128 px slot the preview and the Pixi viewer give an extended action (x -32 to 96
+and y -48 to 80 in cell pixels): the frames reach x -17 to 86 (the body lying across,
+as *fall forward*'s) and y 3 to 76 (on the hit, the near arm out towards the camera).
 
 ### Benchmark
 
@@ -1171,28 +1194,41 @@ python3 tools/extended/build_blast.py
 ```
 
 `LIFT` is how high the body flies over where it lies; `LAUNCH_SIDE` (duration, height,
-turn) and `LAUNCH_FRONT` (duration, height) are the launch's steps, the side ones
-whole frames turned around their feet and kept on the ground as the falls do
-(`ground_offset`) before they are lifted (flying left, the mirrored `1h_slash_right_2`
-goes where LPC's left frames are, mirrored around the middle of the cell, not around
-its feet as in *fall forward*, where it would be 12 px ahead of the flying body and
-jump back into it); `FLY` (bob, wobble, limb swings, arm
-drawings) is the loop, `WOBBLE`, `ARM_SWING` and `LEG_SWING` the degrees one unit of
-them turns; `LAND` (duration, height, wobble, swings, arm drawings, event) is the
-landing before *fall forward*'s last frame (from the side its last two). The flying
-body is a `Flyer`: from the side `SIDE_SRC` (`spellcast_up_4`, the arms held out)
-with the head and back hair of `SIDE_HEAD` (`idle_up_0`) and the raised arms of
-`SIDE_RAISED` (`spellcast_up_5`) swapped in, facing the camera `FRONT_SRC`
-(`hurt_5`), its legs above `FRONT_LEG_ROW` (the feet beside the hips on the next
-rows too) and its arms from `FRONT_ARM_ROW` beside the head (`FRONT_ARM_X`). Every
-piece turns around the middle of the body (`SIDE_Q`, `FRONT_Q`), each limb around its
-joint (an arm's shoulder, a leg's hip: from the side the middle of the leg at the
-crotch, the first row where the reference pants part; lying the leg's inner corner);
-a limb reaches `OVERLAP` px under the core at its joint and the core keeps an arm's
-last `ARM_ROOT` columns over it. The flying body rests where *fall forward*'s last
-frame lies: from the side its head on that frame's head (`head_top_at`), facing the
-camera or away from it the same `hurt_5` turned the same way. Cut pieces are named
-`<frame>.blast-<part>` (`spellcast_up_4.blast-arml`, `hurt_5.blast-core`); whole
+turn) and `LAUNCH_FRONT` (duration, height) are the launch's steps. From the side the
+jolt and the whip are `spellcast_*_4` and `_5` with the head and back hair of
+`idle_*_0` (`standing`), turning around the feet; the twist is a whole frame turned
+around its feet and kept on the ground as the falls do (`ground_offset`) before it is
+lifted (flying left, the mirrored `1h_slash_right_2` goes where LPC's left frames are,
+mirrored around the middle of the cell, not around its feet as in *fall forward*, where
+it would be 12 px ahead of the flying body and jump back into it). Facing away from the
+camera the third step hangs the legs of `HANG_LEGS` (`jump_up_4`, cut at the waist)
+from the hips of the flying body (`HIP_ROW`), unturned; facing the camera that step's
+legs turn `TUCK` degrees out instead. The flight is `FLY_N` frames of `FLY_MS`, one
+turn of a cycle (`fly_pose`): the arms turn `ARM_BASE` ± `ARM_AMP` sin p, the legs
+± `LEG_AMP` cos p, the body `BOB` px up and down and `WOBBLE` degrees; the launch's
+last step is the cycle's frame before the first. `LAND` (duration, height, wobble,
+arms, legs, hair, event) is the landing before *fall forward*'s last frame (from the
+side its last two); `SHADOW_FRONT` moves the shadow facing the camera or away from it,
+`centroid` measures where it rests. The flying body is a `Flyer`: from the side
+`SIDE_SRC` (`spellcast_up_4`, the arms held out) with the head and back hair of
+`SIDE_HEAD` (`idle_up_0`), whose hanging arms are a second drawing of each arm
+(`drawings`: the nearest to the angle asked for is turned the rest of the way; the
+trousers or skirt a hand hangs beside, `legwear`, are left out of it); facing the
+camera `FRONT_SRC` (`hurt_5`), its legs above `FRONT_LEG_ROW` (the feet beside the
+hips on the next rows too) and its arms from `FRONT_ARM_ROW` beside the head
+(`FRONT_ARM_X`). Every piece turns around the middle of the body (`SIDE_Q`,
+`FRONT_Q`), each limb around its joint (an arm's shoulder, a hanging arm's top, a
+leg's hip: from the side the middle of the leg at the crotch, the first row where the
+reference pants part; lying the leg's inner corner); a limb reaches `OVERLAP` px under
+the core at its joint and the core keeps an arm's last `ARM_ROOT` columns over it. An
+arm is two pieces (`split_limb`): its root under the core and the rest, from
+`LIMB_OVER` px past the shoulder, over the head. The head is split too (`hair_split`):
+long hair below the neck (lying, beyond the top of the head but `HAIR_KEEP` rows) is a
+piece of its own, moved `HAIR_UP` px towards the head in the air. The flying body rests
+where *fall forward*'s last frame lies: from the side its head on that frame's head
+(`head_top_at`), facing the camera or away from it the same `hurt_5` turned the same
+way. Cut pieces are named `<frame>.blast-<part>` (`spellcast_up_4.blast-arml`,
+`spellcast_up_4.blast-armlx` for the rest of that arm, `hurt_5.blast-core`); whole
 frames reuse the recipe another definition gave them (`SHARED`).
 
 ### Weapons
@@ -1327,6 +1363,11 @@ python3 tools/extended/build_police_cap.py
   told from a thumb); the outline of the thumb and the finger is one dark colour,
   LPC's for most skins, a shade off for the darkest ones. A hat with a wider brim
   than the police cap can still come close to the side view's hand.
+- The blast's body facing the camera or away from it is LPC's `hurt_5`, foreshortened
+  (about 35 px long): its flailing reads smaller than from the side, and a black cap over
+  a black uniform (the police presets) reads as one dark shape there. From the side the
+  lying body is *fall forward*'s, 8 px further back flying left than a mirror of flying
+  right, so the left launch carries the body less far forward.
 - Pixel art rotated at arbitrary angles gets jagged; large angles use
   pre-rotated sprites (`shotgun_r20`, `shotgun_rn30`...) and runtime rotation is
   kept to small kicks and the spinning shell.

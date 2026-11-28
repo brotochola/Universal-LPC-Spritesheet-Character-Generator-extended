@@ -27,7 +27,8 @@ ground point as the launch tips it over.
          (idle 0: no spell wind in long hair); then fall_forward's twist (1h_slash right 2,
          55°) and the flying body at 75°: seen from behind with the arms held out
          (spellcast up 4) swept back towards the feet and the standing frame's head and hair
-         (idle up 0), turned a quarter turn, mirrored flying left as fall_forward is. It
+         (idle up 0), turned a quarter turn, mirrored flying left as fall_forward is; an arm
+         swept back more than 45° is the standing frame's hanging arm turned out instead. It
          lands as fall_forward's shoot up 11 and thrust up 5.
   down   LPC's jolt (hurt 1), in the air with the arms flung out (jump down 4), then LPC's
          hurt 5 (lying face down, the head towards the camera) with its legs swung down to
@@ -83,11 +84,12 @@ SHADOW_FRONT = [0, 0.1, 0.8, 1]
 
 # the flight: FLY_N frames of FLY_MS, one turn of a cycle (phase p = 360° k / FLY_N): the left
 # arm turns ARM_BASE + ARM_AMP sin p outwards (from the side "outwards" is towards the head,
-# so ARM_BASE < 0 sweeps the arms back towards the feet), the right arm ARM_BASE - ARM_AMP
-# sin p; the legs LEG_AMP cos p and -LEG_AMP cos p (out of phase with the arms); the body
-# BOB cos p px higher and WOBBLE sin p degrees turned
+# so ARM_BASE < 0 sweeps the arms back towards the feet; lying, ARM_BASE > 0 keeps the hands
+# off the head), the right arm ARM_BASE - ARM_AMP sin p; the legs LEG_AMP cos p and
+# -LEG_AMP cos p (out of phase with the arms); the body BOB cos p px higher and WOBBLE sin p
+# degrees turned
 FLY_N, FLY_MS = 6, 90
-ARM_BASE = {"side": -32, "front": 0}
+ARM_BASE = {"side": -32, "front": 10}
 ARM_AMP = {"side": 28, "front": 28}
 LEG_AMP = {"side": 18, "front": 18}
 BOB = 2
