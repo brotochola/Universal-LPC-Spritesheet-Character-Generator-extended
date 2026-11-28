@@ -347,6 +347,16 @@
           }
           return at;
         }
+
+        /** The most layers a frame of these actions draws: a pool for characters that only play them. */
+        layersFor(...actions) {
+          let layers = 1;
+          for (const id of actions)
+            for (const frames of Object.values(this.doc.actions[id].directions))
+              for (const f of frames)
+                layers = Math.max(layers, f.layers.length);
+          return layers;
+        }
       }
 
       /**
@@ -378,17 +388,19 @@
           );
         }
 
-        constructor(sheet, container) {
+        constructor(sheet, container, layers = sheet.maxLayers) {
           this.sheet = sheet;
           this.x = 0; // top-left of the 64x64 cell
           this.y = 0;
           this.clip = null; // the action play() started
           this.time = 0; // ms since it started
           this.index = -1; // its frame on screen
-          // Spare particles are collapsed (see #hide) and show the sheet's texture: a
-          // ParticleContainer binds the texture of its first particle.
+          // One particle per layer: `layers` (default: the most any frame has) can be
+          // sheet.layersFor(...actions) for a character that only plays those; frames with
+          // more layers then lose the last ones. Spare particles are collapsed (see #hide)
+          // and show the sheet's texture: a ParticleContainer binds its first particle's.
           this.particles = Array.from(
-            { length: sheet.maxLayers },
+            { length: layers },
             () =>
               new Particle({
                 texture: sheet.texture,

@@ -88,6 +88,7 @@ type Sheet = {
   frames(action: string, dir: string): Frame[];
   frameIndexAt(action: string, dir: string, ms: number): number;
   clip(action: string, dir: string): Clip;
+  layersFor(...actions: string[]): number;
 };
 type Character = {
   x: number;
@@ -106,6 +107,7 @@ type Reader = {
   ExtendedCharacter: new (
     sheet: Sheet,
     container: ParticleContainer,
+    layers?: number,
   ) => Character;
   createLayerContainer(sheet?: Sheet): ParticleContainer;
 };
@@ -310,4 +312,21 @@ test("the container binds the sheet's texture; one container per PNG", () => {
     () => new reader.ExtendedCharacter(other, container),
     /One ParticleContainer per PNG/,
   );
+});
+
+test("a pool sized to the actions a character plays", () => {
+  const { sheet, container } = setup();
+  assert.equal(sheet.layersFor("walk"), 2);
+  assert.equal(sheet.layersFor("walk", "shoot"), 3);
+  const walker = new reader.ExtendedCharacter(
+    sheet,
+    container,
+    sheet.layersFor("walk"),
+  );
+  assert.equal(walker.particles.length, 2);
+  assert.equal(container.particleChildren.length, 3 + 2);
+  walker.play("walk", "down");
+  assert.ok(walker.particles.every((p) => !hidden(p)));
+  walker.show(sheet.frames("shoot", "right")[0]); // 3 layers: the last one is dropped
+  assert.equal(walker.particles[1].texture, sheet.pieces["gun"].texture);
 });
