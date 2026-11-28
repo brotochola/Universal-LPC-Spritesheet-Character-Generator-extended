@@ -111,6 +111,13 @@ export const EXTENDED_DEFINITIONS: readonly DefinitionEntry[] = [
       (await import("./definitions/death.json"))
         .default as unknown as ExtendedDefinition,
   },
+  {
+    id: "look",
+    bodyTypes: ["male", "female"],
+    load: async () =>
+      (await import("./definitions/look.json"))
+        .default as unknown as ExtendedDefinition,
+  },
 ];
 
 const loadedDefinitions = new Map<string, Promise<ExtendedDefinition>>();

@@ -337,6 +337,13 @@ export function shiftRows(img: Rgba, rect: RectBounds, dy: number): Rgba {
   return out;
 }
 
+/** A layer group as is, minus everything inside `erase` (a head cut at the neck). */
+function groupPiece(img: Rgba, erase: readonly RectBounds[] = []): Rgba {
+  return erase.length
+    ? keepWhere(img, (x, y) => !inRects(x, y, erase))
+    : cloneRgba(img);
+}
+
 /** Cut one piece out of a source frame. */
 export function buildPiece(recipe: PieceRecipe, cell: SourceCell): Rgba {
   const { body, head, headBack, gear, gearBack, arm } = cell;
@@ -345,22 +352,22 @@ export function buildPiece(recipe: PieceRecipe, cell: SourceCell): Rgba {
   let out: Rgba;
   switch (recipe.kind) {
     case "head":
-      out = cloneRgba(head);
+      out = groupPiece(head, recipe.erase);
       break;
     case "headback":
-      out = cloneRgba(headBack);
+      out = groupPiece(headBack, recipe.erase);
       break;
     case "gear":
-      out = cloneRgba(gear);
+      out = groupPiece(gear, recipe.erase);
       break;
     case "gearback":
-      out = cloneRgba(gearBack);
+      out = groupPiece(gearBack, recipe.erase);
       break;
     case "hair":
-      out = cell.hair ? cloneRgba(cell.hair) : makeRgba(size, size);
+      out = groupPiece(cell.hair ?? makeRgba(size, size), recipe.erase);
       break;
     case "face":
-      out = cell.face ? cloneRgba(cell.face) : makeRgba(size, size);
+      out = groupPiece(cell.face ?? makeRgba(size, size), recipe.erase);
       break;
     case "frame":
       throw new Error(

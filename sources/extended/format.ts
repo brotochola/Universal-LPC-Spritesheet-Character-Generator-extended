@@ -94,6 +94,10 @@ export type PieceKind =
  * * `upper`: body group rows `< cut` plus the arms below it, minus arm pixels in `erase`.
  * * `arms`: only the arm pixels (whole arms), optionally limited to `rects`, plus
  *   every pixel inside `whole`, minus everything inside `erase`.
+ *
+ * On the group kinds (`head`, `headback`, `gear`, `gearback`, `hair`, `face`)
+ * `erase` drops everything inside the rects: a head cut at the neck, or the
+ * long hair below it.
  */
 export type PieceRecipe = {
   kind: PieceKind;

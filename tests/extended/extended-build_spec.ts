@@ -53,7 +53,9 @@ async function drawBase(
   return standard;
 }
 
-describe("extended actions", () => {
+describe("extended actions", function () {
+  // every definition is cut and composed, twice in some tests: slow when instrumented
+  this.timeout(10_000);
   beforeEach(() => setExtendedActionsEnabled(true));
   afterEach(() => setExtendedActionsEnabled(false));
 
@@ -113,6 +115,18 @@ describe("extended actions", () => {
       "die_shot_gut",
       "die_shot_knockback",
       "die_shot_spin",
+      "walk_look_up",
+      "walk_look_left",
+      "walk_look_down",
+      "walk_look_right",
+      "run_look_up",
+      "run_look_left",
+      "run_look_down",
+      "run_look_right",
+      "idle_look_up",
+      "idle_look_left",
+      "idle_look_down",
+      "idle_look_right",
     ]);
     // the falls are compositions of frames already in the sheet: no baked rows, no copies
     expect(r.baked.fall_forward).to.equal(undefined);
