@@ -435,13 +435,33 @@ for (const weapon of ["shotgun", "m16", "ak47"]) {
         const names = btDef.actions[`${weapon}_shoot`].directions[
           dir
         ][0].layers.map((l) => l.p);
-        // shooting from the side: LPC's archer, the rifle at the shoulder over
-        // the body, the support fist drawn again over the handguard
+        // shooting from the side: the rifle at the shoulder in front of the
+        // face (over the walk's head, the eye open over it), LPC's archer
+        // nocking cut up as for aiming, its near arm moved forward under the
+        // head, the support fist and the near hand drawn again over the gun
+        const at = (end: string) => names.findIndex((p) => p.endsWith(end));
         const gun = names.indexOf(weapon);
-        assert.ok(gun > names.findIndex((p) => p.endsWith(".body")));
-        assert.ok(gun < names.findIndex((p) => p.endsWith(".gunfist")));
-        const recipe = btDef.pieces[names.find((p) => p.endsWith(".body"))!];
-        assert.deepEqual([recipe.anim, recipe.frame], ["shoot", 6]);
+        assert.ok(at(".aim-torso") < at(".aim-far"));
+        assert.ok(at(".aim-far") < at(".aim-near"));
+        assert.ok(at(".aim-near") < at(".aim-head") && at(".aim-head") < gun);
+        assert.ok(gun < at(".gunfist") && gun < at(".aim-nearhand"));
+        const recipe = btDef.pieces[names[at(".aim-torso")]];
+        assert.deepEqual([recipe.anim, recipe.frame], ["shoot", 4]);
+        const head = btDef.pieces[names[at(".aim-head")]];
+        assert.deepEqual(
+          [head.kind, head.anim, head.frame],
+          ["head", "walk", 0],
+        );
+        assert.ok(head.onBody, `${bt} ${dir}: no locks of hair in the air`);
+        // the moved arm and its hand move together; the back of the torso
+        // LPC leaves undrawn behind that arm goes under the body
+        const layer = (end: string) => frame0.layers[at(end)];
+        const frame0 = btDef.actions[`${weapon}_shoot`].directions[dir][0];
+        const near = layer(".aim-near");
+        const hand = layer(".aim-nearhand");
+        assert.deepEqual([near.x, near.y], [hand.x, hand.y]);
+        assert.equal(Math.sign(near.x!), dir === "right" ? 1 : -1);
+        assert.ok(at(".aim-back") < at(".aim-legs"));
       }
       // walking or running towards the viewer the gun goes across the chest,
       // right-handed, at low ready: muzzle 30 degrees down to the shooter's left
@@ -750,7 +770,8 @@ function walkLegs(layers: ExtendedLayer[]): string {
 const WALK_LEGS = /^walk_\w+_\d\.(lower|aim-hips)$/;
 
 /** Pieces that stay put while aiming breathes: legs, arms and hands. */
-const STEADY = /\.(aim-legs|aim-arms|gunfist|neararm|gunarm|elbow|gunhand)$/;
+const STEADY =
+  /\.(aim-legs|aim-arms|aim-far|aim-near|aim-nearhand|gunfist|neararm|gunarm|elbow|gunhand)$/;
 
 for (const weapon of ["shotgun", "m16", "ak47", "pistol", "revolver"]) {
   test(`${weapon}: aiming, standing and walking, the upper body one rigid block`, () => {
@@ -792,7 +813,7 @@ for (const weapon of ["shotgun", "m16", "ak47", "pistol", "revolver"]) {
           f.layers.find((l) => isProp(l.p) && !/shell/.test(l.p));
         assert.deepEqual(gun(rest), gun(shot), `${bt} ${dir}: as shot`);
         const heads = (f: { layers: ExtendedLayer[] }) =>
-          f.layers.filter((l) => l.p.endsWith(".head")).map((l) => l.p);
+          f.layers.filter((l) => /\.(aim-)?head$/.test(l.p)).map((l) => l.p);
         assert.deepEqual(heads(rest), heads(shot));
         // walking: LPC's walk legs (frames 1-8) under the aimed upper body, which
         // does not move at all (no bob: the head stays still, the hands on the gun)
@@ -824,16 +845,21 @@ for (const weapon of ["shotgun", "m16", "ak47", "pistol", "revolver"]) {
         // backwards: the same frames in reverse
         assert.deepEqual(act("aim_back").directions[dir], [...walk].reverse());
       }
-      // from the side the arms still go around a long gun: far arm, gun, support
-      // hand, near arm (both hands on the gun); a handgun has its fist over the grip
+      // from the side both hands are on a long gun: the arms under it (the near
+      // one under the head too), the support fist and the near hand over it; a
+      // handgun has its fist over the grip
       for (const dir of ["left", "right"] as const) {
         const names = act("aim_walk").directions[dir][0].layers.map((l) => l.p);
         const gun = names.findIndex(isProp);
         if (weapon === "pistol" || weapon === "revolver") {
           assert.match(names[gun + 1], /\.gunhand$/);
         } else {
-          assert.ok(names.findIndex((p) => p.endsWith(".aim-arms")) < gun);
-          assert.ok(gun < names.findIndex((p) => p.endsWith(".gunfist")));
+          const at = (end: string) => names.findIndex((p) => p.endsWith(end));
+          assert.ok(at(".aim-far") >= 0 && at(".aim-far") < at(".aim-near"));
+          assert.ok(at(".aim-near") < at(".aim-head") && at(".aim-head") < gun);
+          assert.ok(
+            gun < at(".gunfist") && at(".gunfist") < at(".aim-nearhand"),
+          );
         }
       }
       // away from the viewer a long gun shows beside the head and the left elbow
@@ -893,18 +919,19 @@ for (const weapon of ["shotgun", "m16", "ak47"]) {
           const hit = frames[3].points!.hit;
           const ahead = (hit[0] - frames[3].points!.muzzle[0]) * s;
           assert.ok(ahead > 15, `${bt} ${dir}: the stock ahead`);
-          assert.ok(hit[1] < 36, `${bt} ${dir}: at head height`);
+          assert.ok(hit[1] < 37, `${bt} ${dir}: at the shoulder`);
           for (const i of [1, 2, 3, 4]) {
             // the gun (and the shotgun's pump), then the fists over it
             const names = frames[i].layers.map((l) => l.p);
             const fist = names.findIndex((n) => n.endsWith(".gunfist"));
             assert.ok(fist > names.indexOf(gunOf(i).p));
             assert.ok(props[names[fist - 1]]);
-            assert.match(names[fist + 1], /\.neararm$/);
+            assert.match(names[fist + 1], /\.(neararm|aim-nearhand)$/);
           }
           // the torso back a pixel on the wind-up, forward on the hit
           const x = (i: number) =>
-            frames[i].layers.find((l) => l.p.endsWith(".body"))!.x ?? 0;
+            frames[i].layers.find((l) => /\.(body|aim-torso)$/.test(l.p))!.x ??
+            0;
           assert.equal(x(1), -s);
           assert.equal(x(3) - x(4), 2 * s);
         } else if (dir === "down") {
