@@ -11,24 +11,23 @@ So far, for the `male` and `female` body types:
   shotgun fires once, pumps and ejects a shell; the rifles fire a three-round
   burst, a casing per shot). The weapon art lives in
   [`spritesheets/extended/`](../../spritesheets/extended/) (`shotgun.png`,
-  `m16.png`, `ak47.png`). How the gun is held (checked against how LPC's own
-  artists hold the crossbow and the bow):
-  - from the side the gun goes **between the arms**: torso, far arm, gun,
-    support hand, near arm, head. Shooting uses LPC's bow pose as drawn, no arm
-    moved: the far arm reaches the front of the handguard, the near arm's elbow
-    is up and back with the hand at the cheek, on the stock;
-  - walking or running towards the viewer, **across the chest** (port arms):
-    stock at the right hip, muzzle up at the left shoulder. The spear pose it
-    comes from holds the spear the other way round, so its torso and arms are
-    drawn mirrored (`sx: -1`) and the gun is not. Both arms go over the gun, so
-    it never seems to cross an arm;
+  `m16.png`, `ak47.png`). How the gun is held: always LPC poses with the arms as
+  drawn (none turned or moved), checked against how LPC's own artists hold the
+  crossbow and the bow, and against a PixelLab render of the character with a
+  rifle (used only as a reference):
+  - walking and running from the side, low ready; shooting from the side, the
+    spear pose LPC's crossbow uses: both hands forward at the waist, the gun
+    between the arms (far arm, gun, support hand, near arm);
+  - walking or running towards the viewer, the rifle **across the chest**, level,
+    resting in both hands (right hand at the pistol grip, left hand under the
+    handguard, muzzle to the shooter's left), from LPC's spellcast pose;
   - shooting towards the viewer, the bow pose seen from the front (right hand at
     the cheek, left hand forward) with the gun leaning from the cheek to the
     support hand, muzzle towards the camera;
   - from the back the gun is **behind the body**: walking, only the muzzle
-    shows over the left shoulder (the same port arms); shooting, it is hidden by
-    the head and only the barrel shows above it, in line with the right eye,
-    like LPC's bow (the elbow up; the muzzle rises when firing).
+    shows over the left shoulder; shooting, it is hidden by the head and only
+    the barrel shows above it, in line with the right eye, like LPC's bow (the
+    elbow up; the muzzle rises when firing).
 - **Fall forward / fall backward**, each in the 4 directions the character can
   be facing, ending face down or face up. Made only of drawings the sheet already
   has, moved, rotated and mirrored (never stretched):

@@ -24,13 +24,14 @@ the near arm is the one at the back of the torso, the far one sticks out in fron
 whose arms were cut out, or taken from another frame (back hair, backpacks), close their
 gaps (`fill`) so no transparent pixels show where pieces meet.
 
-Shooting uses LPC's bow pose in every direction, arms as drawn: from the side the stock
-is at the cheek and the support hand on the handguard; towards the viewer the gun leans
-from the cheek to the support hand. Walking and running towards the viewer the gun goes
-across the chest (port arms: stock at the right hip, muzzle at the left shoulder) behind
-both arms, with the spear pose's torso and arms drawn mirrored. From the back the gun is
-drawn behind the whole body: only the muzzle (walking, over the left shoulder) or the
-barrel (shooting, above the head, like LPC's bow) shows.
+Every hold uses LPC poses with the arms as drawn (none turned or moved), checked against
+how LPC holds its crossbow and bow, and a PixelLab render of the character with a rifle:
+shooting from the side, the spear pose LPC's crossbow uses (both hands forward, gun at the
+waist); shooting towards the viewer, the bow pose with the gun leaning from the cheek to
+the support hand; walking and running towards the viewer, the spellcast pose with the
+rifle level across the chest, resting in both hands. From the back the gun is drawn
+behind the whole body: only the muzzle (walking, over the left shoulder) or the barrel
+(shooting, above the head, like LPC's bow) shows.
 
 Run from the repo root:  python3 tools/extended/build_guns.py
 Requires: Python 3 + Pillow + numpy (and `npx prettier`, used to format the JSON).
@@ -49,7 +50,8 @@ BODY_TYPES = ["male", "female"]
 FILL = 6          # widest gap closed inside cut pieces (an arm is ~5 px wide)
 EVERYWHERE = [[0, 0, 64, 64]]
 SIDE_REACH = 3    # shooting from the side the support hand holds the front of the handguard,
-                  # so the stock reaches back to the hand at the cheek
+                  # so the pistol grip reaches back to the near hand
+SIDE_LIFT = 2     # ...and the gun rests on that hand
 
 # ----------------------------------------------------------------------------- prop art
 PAL = {
@@ -372,7 +374,14 @@ class Author:
         x = G[0] - pv[0] + (1 if sx < 0 else 0); y = G[1] - pv[1]
         return L(prop, x, y, extra_rot, sx)
 
+    def aim_muzzle(self, center):
+        """Muzzle of the aimed (front) view placed by its centre: the bottom end, leaning by AIM."""
+        fh = len(self.spec["front"]); oy = fh - 1 - fh // 2; th = math.radians(AIM)
+        return [round(center[0] - oy * math.sin(th)), round(center[1] + oy * math.cos(th))]
+
     def muzzle_point(self, prop, G, sx):
+        if prop == f"{self.w}_aim":
+            return self.aim_muzzle(G)
         ang = ROTATIONS.get(prop[len(self.w) + 1:], 0) if prop != self.w else 0
         mx0, my0 = self.spec["muzzle"]
         th = math.radians(ang)
@@ -453,15 +462,14 @@ class Author:
         d = "left" if mirror else "right"
         S = (c["S"][0], d, c["S"][2]); sx = -1 if mirror else 1
         F = (63 - c["fist"][0], c["fist"][1]) if mirror else c["fist"]
-        G = (F[0] - SIDE_REACH * sx, F[1])     # where the gun's grip point goes
+        G = (F[0] - SIDE_REACH * sx, F[1] - SIDE_LIFT)     # where the gun's grip point goes
         mr = (lambda rs: [mirror_rect(r) for r in rs]) if mirror else (lambda rs: [list(r) for r in rs])
         fistr = mr(c["fistrect"]); rearw = mr(c["rearwhole"]); frontw = mr(c["frontwhole"])
         near_r, far_r = arm_sides(self.bt, *S)
-        # The bow pose as LPC draws it, nothing moved: the far arm reaches forward to the
-        # handguard, the near arm's elbow is up and back with the hand at the cheek, on
-        # the stock. The arms are cut out only to put the gun between them: torso, far
-        # arm, gun, support hand, near arm, head (sleeves wider than the arm are taken
-        # as a whole).
+        # The pose as LPC draws it, nothing moved: the far hand under the handguard, the
+        # near hand on the pistol grip. The arms are cut out only to put the gun between
+        # them: torso, far arm, head, gun, support hand, near arm (sleeves wider than the
+        # arm are taken as a whole).
         body = self.piece("body", *S, erase=EVERYWHERE, whole=rearw + frontw, fill=FILL)
         forearm = self.named(pname(*S, "frontarm"), "arms", *S, rects=far_r, whole=frontw, erase=fistr)
         fist = self.piece("arms", *S, rects=fistr, whole=fistr)
@@ -479,7 +487,7 @@ class Author:
             th = math.radians(r); bx = -16 * sx
             cx = round(bx - math.cos(th) * bx); cy = round(-math.sin(th) * bx)
             m1 = 1 if mirror else 0
-            layers = [L(headback, k), L(gearback, k), L(body, k), L(gear, k), L(forearm, k)]
+            layers = [L(headback, k), L(gearback, k), L(body, k), L(gear, k), L(forearm, k), L(head, k)]
             p = s.get("pump", 0) * sx
             layers.append(L(w, G[0] - gpv[0] + k + cx + m1, G[1] - gpv[1] + cy, r, sx))
             layers.append(L(fist, k + p))
@@ -491,7 +499,6 @@ class Author:
                 ex = G[0] + port[0] * sx; ey = G[1] + port[1]
                 sdx, sdy, srot = s["shell"]
                 layers.append(L(shell_name(w), ex + sdx * sx - 1, ey + sdy - 1, srot))
-            layers.append(L(head, k))
             mz = self.spec["muzzle"]
             frame = {"t": s["t"], "layers": layers,
                      "points": {"muzzle": [G[0] + k + mz[0] * sx, G[1] + mz[1] - 1]}}
@@ -511,8 +518,7 @@ class Author:
         # the gun is placed by its centre; the muzzle is at its far end
         gx, gy = c["at"][0] - pv[0], c["at"][1] - pv[1]
         if prop.endswith("_aim"):                # front view leaning by AIM: muzzle at the bottom
-            fh = len(self.spec["front"]); oy = fh - 1 - fh // 2; th = math.radians(AIM)
-            mz = [round(c["at"][0] - oy * math.sin(th)), round(c["at"][1] + oy * math.cos(th))]
+            mz = self.aim_muzzle(c["at"])
         else:                                    # back view: muzzle at the top
             mz = [c["at"][0], c["at"][1] - img.shape[0] // 2]
         sgn = -1 if d == "down" else 1           # recoil pushes towards the shooter's back
@@ -577,33 +583,36 @@ def mirror_combo(c):
 
 # Pose tables (right-facing; left is mirrored). S = source pose for the upper body.
 # `gun` names a view of the weapon ("" = side, "r20" = turned 20 degrees, "back"...).
-# Walking and running towards the viewer the gun is held across the chest ("port arms"):
-# stock at the right hip, support hand and muzzle up at the left shoulder. The spear pose
-# used for it holds the spear the other way round, so its upper body is drawn mirrored.
-# Both arms go over the gun: it is held against the body, so it never crosses an arm.
-# From the back it is the same hold: the gun is behind the body and only the muzzle shows
-# over the left shoulder.
-PORT_DOWN = dict(S=("thrust", "down", 3), mirror=True, fist=(42, 36), gun="rn30", sx=1, arms="all")
+# `mirror: True` draws the upper body (torso and arms) mirrored, for a pose held the other
+# way round. From the back, walking and running, the gun is behind the body and only the
+# muzzle shows over the left shoulder.
+# Towards the viewer, walking and running: the rifle across the chest, level, resting in both
+# hands (right hand at the pistol grip, left hand under the handguard, muzzle to the
+# shooter's left). LPC's spellcast pose holds both hands there, palms up; the hands go
+# over the gun.
+CHEST_DOWN = dict(S=("spellcast", "down", 2), fist=(37, 39), gun="", sx=1,
+                  arms=[[22, 37, 31, 46], [32, 37, 41, 46]])
 PORT_UP = dict(S=("thrust", "up", 2), fist=(26, 36), gun="rn30", sx=-1, behind=True, arms=None)
 WALK = {
     "right": dict(S=("thrust", "right", 1), fist=(41, 45), gun="r20", sx=1),
-    "down": PORT_DOWN,
+    "down": CHEST_DOWN,
     "up": PORT_UP,
 }
 RUN = {
     "right": dict(S=("run", "right", 3), fist=(35, 39), gun="rn30", sx=1),
-    "down": PORT_DOWN,
+    "down": CHEST_DOWN,
     "up": PORT_UP,
 }
-# Shooting, the bow pose in every direction (LPC's own archer: elbow up, right hand at the
-# cheek, left hand forward). From the side the gun is at the shoulder between the arms;
-# towards the viewer it leans from the cheek to the support hand; away from the viewer it
-# is hidden by the head and only the barrel shows above it, like LPC's bow (`gunkick`:
-# the muzzle rises when firing). `at` is the centre of the gun.
+# Shooting. From the side, the spear pose LPC's crossbow uses: both hands forward at the
+# waist, the gun between the arms (far arm, gun, support hand, near arm). Towards the
+# viewer, the bow pose (right hand at the cheek, left hand forward) with the gun leaning from
+# the cheek to the support hand; away from the viewer it is hidden by the head and only
+# the barrel shows above it, like LPC's bow (`gunkick`: the muzzle rises when firing).
+# `at` is the centre of the gun.
 SHOOT = {
-    "right": dict(S=("shoot", "right", 4), fist=(47, 35),
-                  rearwhole=[[6, 26, 25, 46]], frontwhole=[[41, 26, 58, 46]],
-                  fistrect=[[44, 26, 58, 46]]),
+    "right": dict(S=("thrust", "right", 4), fist=(46, 43),
+                  rearwhole=[[20, 32, 28, 48]], frontwhole=[[38, 34, 52, 49]],
+                  fistrect=[[42, 39, 52, 48]]),
     "down": dict(S=("shoot", "down", 6), gun="aim", at=(27, 40), port=(23, 37), arms=None),
     "up": dict(S=("shoot", "up", 6), gun="back", at=(37, 14), port=(41, 20), behind=True, arms=None,
                gunkick=-1),

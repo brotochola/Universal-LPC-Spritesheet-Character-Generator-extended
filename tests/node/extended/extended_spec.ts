@@ -340,21 +340,19 @@ for (const weapon of ["shotgun", "m16", "ak47"]) {
         assert.ok(gun < names.findIndex((p) => p.endsWith(".reararm")));
       }
       // walking or running towards the viewer the gun goes across the chest,
-      // right-handed: the spear pose is mirrored, the gun is not, and the muzzle
-      // is up at the left shoulder (to the viewer's right of the support hand)
+      // right-handed: level, resting in both hands (drawn over it), muzzle to
+      // the shooter's left (the viewer's right of the support hand)
       for (const id of [`${weapon}_walk`, `${weapon}_run`]) {
         for (const frame of btDef.actions[id].directions.down) {
-          const upper = frame.layers.find((l) => l.p.endsWith(".upper"))!;
-          const arms = frame.layers.find((l) => l.p.endsWith(".arms"))!;
+          const hands = frame.layers.find((l) => l.p.endsWith(".arms"))!;
           const gun = frame.layers.find((l) => isGun(l.p))!;
-          assert.equal(upper.sx, -1, `${bt} ${id} down mirrors the torso`);
-          assert.equal(arms.sx, -1, `${bt} ${id} down mirrors the hands`);
+          assert.equal(gun.p, weapon, `${bt} ${id} down: side view, level`);
           assert.equal(gun.sx ?? 1, 1, `${bt} ${id} down gun`);
-          assert.ok(frame.layers.indexOf(gun) < frame.layers.indexOf(arms));
+          assert.ok(frame.layers.indexOf(gun) < frame.layers.indexOf(hands));
           const grip = gun.x! + def.props.pieces[gun.p].pivot[0];
           assert.ok(frame.points!.muzzle[0] > grip, `${bt} ${id} down muzzle`);
         }
-        // from the back the same hold is behind the body
+        // from the back the gun is behind the body
         for (const frame of btDef.actions[id].directions.up) {
           assert.ok(isGun(frame.layers[0].p), `${bt} ${id} up gun behind`);
         }
