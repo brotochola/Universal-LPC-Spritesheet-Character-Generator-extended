@@ -24,6 +24,7 @@ JSON or the diff. Phase names and console commands:
 | Generated metadata payload bytes | `npm run metadata:size` / `metadata:size:check` | Generator output, not Vite chunks. CI gates 500 KiB item / 600 KiB pair. |
 | Drawing, slicing, or PNG encode | `npm run profile:zip:quick` | Fake JSZip. Ignore `generateZip`. |
 | Real zip packaging (`generateAsync`, `zip-helpers`) | `npm run profile:zip` | Real JSZip. Slower. |
+| Pixi reader in `tools/extended-viewer/index.html` (`ExtendedSheet`, `ExtendedCharacter`), or `scripts/profile/viewer-bench-*.ts` | `npm run bench:viewer -- --data <dir>` | Headless run of the page Download → Benchmark opens. Exported characters (`.json` + `.png` + `.sheet.png`). Baked vs layered crowds. `--reader <old.html>` for before/after. Headless GPU ms are SwiftShader: compare them relatively. [Benchmark](../../../tools/extended/README.md#benchmark). |
 
 These are not interchangeable. Match the command to the change. The ZIP pair
 is not a substitute for `profile:app`, and `profile:load` is not a substitute

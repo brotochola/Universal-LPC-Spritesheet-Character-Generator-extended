@@ -311,6 +311,7 @@ Every script in [`package.json`](package.json). Run them from the repository roo
 | `npm run profile:zip` | Headless ZIP profile with real JSZip. Slower | `generateAsync` or `zip-helpers` changed |
 | `npm run profile:zip:baseline` / `:baseline:quick` | Same runs, written to `tmp/baseline-*.json` | Take a baseline **before** your change |
 | `npm run diff:zip-profile` | Diffs two ZIP-profile JSON files; positive Δ is slower | Comparing baseline against your change |
+| `npm run bench:viewer -- --data <dir>` | Headless run of `viewer-bench.html` (Download → **Benchmark**): crowds of 1–2000 exported characters, baked vs layered, in the extended viewer's Pixi reader. Per-frame update / render / GPU ms, draw calls, heap, allocation and GCs, setup costs. Writes `tmp/viewer-bench.json` and `.md`. Starts its own bare Vite on **5179** (`VIEWER_BENCH_PORT`) | The reader in `tools/extended-viewer/index.html` or the benchmark page changed. Walkthrough: [tools/extended/README.md](tools/extended/README.md#benchmark) |
 | `npm run compute-style-dump` | Dumps computed CSS for one URL for text diffing | Comparing CSS between two branches or worktrees |
 | `npm run compute-style-dump:mobile` | Same at the Argos mobile viewport (390×844) | Responsive debugging |
 | `npm run compute-style-dump:lighthouse-mobile` | Same at Lighthouse mobile (412×823). Not Argos `mobile` | CLS debugging at the PageSpeed viewport |

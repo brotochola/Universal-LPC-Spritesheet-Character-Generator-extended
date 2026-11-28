@@ -319,7 +319,7 @@ bytes are refused ("Not a .lpc file"), as is a newer version.
 [`tools/extended-viewer/index.html`](../extended-viewer/index.html) (published next
 to the app as `extended-viewer.html` by
 [`vite/vite-plugin-extended-viewer.ts`](../../vite/vite-plugin-extended-viewer.ts)) is a single
-HTML page with the reader (`ExtendedSheet` + `ExtendedCharacter`, ~100 lines,
+HTML page with the reader (`ExtendedSheet` + `ExtendedCharacter`, ~350 lines,
 shown in the page itself) and a viewer around it. It loads the PNG and the JSON
 (file pickers or `?png=…&json=…`) or a `.lpc` file (file picker or `?lpc=…`;
 in code, `await ExtendedCharacter.fromLpc("guard.lpc", container)` or
@@ -327,7 +327,9 @@ in code, `await ExtendedCharacter.fromLpc("guard.lpc", container)` or
 `ArrayBuffer`), plays every action in the 4 directions with
 one `ParticleContainer`, next to the baked frames when there are any, and shows
 the JSON of the current frame and the pieces it uses. Pause and step with ◀ ▶;
-"Piece boxes" outlines every layer, rotated as Pixi draws it.
+"Piece boxes" outlines every layer, rotated as Pixi draws it. "Filter" switches
+the texture between nearest (pixel art, the default) and bilinear while it plays
+(`sheet.scaleMode = "linear"`).
 
 To get a page that opens from disk with characters already inside (PNG as a data
 URI, no server, no file pickers):
@@ -337,6 +339,170 @@ python3 tools/extended-viewer/embed.py demo.html \
   "Redhead=character-spritesheet.png,character-spritesheet.json" \
   "Other=other.png,other.json"
 ```
+
+### In a game
+
+```js
+const sheet = new ExtendedSheet(doc, image); // once per exported character
+const layer = createLayerContainer(sheet); // one ParticleContainer per PNG
+app.stage.addChild(layer);
+const guard = new ExtendedCharacter(sheet, layer); // sheet.maxLayers particles
+guard.x = 100; // top-left of its 64x64 cell
+guard.y = 200;
+guard.play("shotgun_shoot", "right", 0); // the last argument: start part way (ms)
+app.ticker.add((ticker) => {
+  if (guard.update(ticker.deltaMS) && guard.frame.events?.includes("fire"))
+    shoot(guard.frame.points.muzzle);
+});
+```
+
+The first time an action plays in a direction, the sheet flattens it into a
+clip (`sheet.clip(action, dir)`): typed arrays with the texture, anchor,
+position, rotation, scale and alpha of every layer of every frame, shared by
+every character. `update()` then reads arrays, and writes the particles only
+when the frame changes or the character moves. Spare particles (a frame with
+fewer layers than the pool) are collapsed to scale 0, so the GPU draws no pixels
+for them. `show(sheet.frames(action, dir)[i])` and `sheet.frameIndexAt()` still
+work, through the same clips (a frame is read the first time it is shown: to
+draw a changed frame, pass a new object).
+
+Pixi uploads every particle of a `ParticleContainer` every frame, spare ones
+included, so the pool size matters in a crowd. It defaults to the widest frame
+of the whole sheet (`sheet.maxLayers`, 8 to 10 for a typical character); a
+character that only plays some actions can take what they need:
+`new ExtendedCharacter(sheet, layer, sheet.layersFor("walk", "run"))` (a walker
+draws 3 to 5 layers). Frames with more layers than the pool lose the last ones.
+
+### Benchmark
+
+**Download → Benchmark** opens
+[`viewer-bench.html`](../../scripts/profile/viewer-bench.html) (published next to
+the app by
+[`vite/vite-plugin-viewer-bench.ts`](../../vite/vite-plugin-viewer-bench.ts):
+`https://brotochola.github.io/Universal-LPC-Spritesheet-Character-Generator-extended/viewer-bench.html`)
+with the current character: the extended PNG and JSON, the spritesheet the
+**Spritesheet** button saves, and where the shotgun rows are baked in it, as
+blob URLs in the query (they live as long as the generator tab). Opened on its
+own, the page takes the files instead: PNG + JSON (**ZIP: PNG + extended
+JSON**) or a `.lpc`, plus the spritesheet for the baked crowds.
+
+Press **Start**. Every scenario animates the same crowd (actions, directions
+and phases from the seed) on a 1280x720 canvas at resolution 1, for each count
+(1, 10, 100, 500, 1000, 2000; 5000 on request) in each mode:
+
+- `baked`: one Particle per character showing a 64x64 cell of the spritesheet;
+  `baked-sprite`: the same with Sprites (the usual AnimatedSprite setup);
+- `layered`: this reader, `play()` then `update(dt)`; `layered-fit`: the same
+  with each character's pool sized to its action (`sheet.layersFor(action)`);
+  `layered-show`: the per-frame calls, `show(frames[frameIndexAt(...)])`.
+
+The default actions are `walk`, `shotgun_walk` and `shotgun_shoot`, the three
+with baked rows, so both modes draw the same pixels (an extended action with no
+baked rows is baked with the closest LPC animation, listed under the table). The
+default length is quick (30 warm-up frames, 120 timed, about half a minute in
+all); standard and long are 300 and 1200 timed frames. The page reads the reader
+out of `extended-viewer.html` (everything up to `// ===== READER END =====`),
+so it measures the code the viewer shows. **Copy results (JSON)** and **Copy
+table (Markdown)** take the results away.
+
+Reading the table (ms per frame, median / p95 / max):
+
+- **update**: our JS, the animation and the particle writes.
+- **render**: `renderer.render()`, Pixi building and submitting the frame on
+  the CPU.
+- **GPU time** comes from timer queries (`EXT_disjoint_timer_query_webgl2`)
+  where the browser has them. Elsewhere the column is **GPU wait**: how long the
+  CPU then waits for the GPU, through a 1-pixel `readPixels` (an upper bound) or
+  `gl.finish()` (Chrome often returns at once). The "GPU timing" select forces
+  one.
+- **frame** = update + render + GPU wait. **FPS** comes from the
+  requestAnimationFrame interval, so it stops at the display rate; in brackets,
+  1000 / the slower of frame and GPU time, the headroom.
+- **heap**: `performance.memory` after creating the crowd and its change over
+  the timed frames (Chromium, where it is kept up to date).
+- **create / 1st frame**: making the N characters, and the first render (buffer
+  uploads, shader compiles). Load costs per character (read, parse, decode, the
+  piece textures, the GPU upload, resolving every action) are listed under the
+  table.
+
+The "Filter" select measures bilinear too. Keep the tab visible while it runs,
+and the generator's tab in the background (a visible one animates its previews
+on the same thread).
+
+The same page runs headless:
+
+```bash
+npm run bench:viewer -- --data <dir>
+npm run bench:viewer -- --data <dir> --counts 1,100,1000,5000 --modes baked,layered,layered-fit
+npm run bench:viewer -- --data <dir> --length quick --mem-frames 0 --filter linear
+npm run bench:viewer -- --data <dir> --reader old-index.html --out tmp/before.json
+```
+
+`<dir>` holds the exports: `<name>.json` + `<name>.png` (or `<name>.lpc`) and
+`<name>.sheet.png`, or the files as the generator names them
+(`character-extended.json`, `character-extended.png`,
+`character-spritesheet.png`). The script
+([`scripts/profile/viewer-bench.ts`](../../scripts/profile/viewer-bench.ts))
+starts a bare Vite server with the two page plugins on 5179
+(`VIEWER_BENCH_PORT`), opens the page with the characters in its URL in a fresh
+tab per scenario, runs the scenario through `window.viewerBench`, and then
+measures JS allocation and GCs over `--mem-frames` frames (CDP heap usage plus a
+GC trace). It writes `tmp/viewer-bench.json` and `.md`. `--reader` benchmarks
+another copy of the viewer page, for before/after; `--headed --channel chrome`
+uses a real GPU. Headless Chromium draws with SwiftShader (the GPU emulated on
+the CPU), so its GPU column only compares modes on one machine.
+
+A run of `npm run bench:viewer -- --data <dir>` (standard length: 300 timed
+frames) with one character from the generator (male: long-sleeved shirt,
+pantaloons, pauldrons and a longsword; 1093 pieces, up to 8 layers), headless
+Chromium on a 4-core cloud VM. The renderer is SwiftShader, so the GPU is emulated on the CPU:
+its GPU column says nothing about a real graphics card, which is what the page
+on the site is for.
+
+Renderer: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) · WebGL 2.0 (OpenGL ES 3.0 Chromium) · timer query no
+
+| mode | chars | particles (visible) | draws | update | render | GPU wait | frame | FPS (est.) | heap MB (Δ) | create / 1st frame |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| baked | 1 | 1 (1) | 1 | 0.00 / 0.01 / 0.13 | 0.14 / 0.19 / 0.47 | 0.59 / 1.01 / 18.7 | 0.74 / 1.16 / 18.9 | 60 (1351) | 10.5 (+1.3) | 11.0 / 76.7 |
+| layered | 1 | 8 (4) | 1 | 0.01 / 0.02 / 0.06 | 0.15 / 0.22 / 0.63 | 0.65 / 0.97 / 7.03 | 0.81 / 1.20 / 7.27 | 60 (1235) | 10.5 (+1.6) | 1.67 / 64.0 |
+| baked | 10 | 10 (10) | 1 | 0.00 / 0.01 / 0.05 | 0.15 / 0.23 / 1.47 | 1.17 / 1.71 / 4.25 | 1.34 / 1.92 / 4.45 | 60 (746) | 10.6 (+1.2) | 1.46 / 78.6 |
+| layered | 10 | 80 (56) | 1 | 0.01 / 0.02 / 0.06 | 0.24 / 0.33 / 1.07 | 1.14 / 1.54 / 4.94 | 1.40 / 1.84 / 5.23 | 60 (714) | 10.7 (+1.3) | 10.00 / 47.9 |
+| baked | 100 | 100 (100) | 1 | 0.01 / 0.02 / 0.04 | 0.19 / 0.29 / 4.05 | 4.70 / 7.77 / 13.9 | 4.90 / 8.03 / 14.1 | 60 (204) | 11.0 (+1.2) | 4.35 / 79.8 |
+| layered | 100 | 800 (517) | 1 | 0.03 / 0.05 / 0.09 | 0.24 / 0.33 / 0.92 | 3.17 / 4.36 / 9.90 | 3.42 / 4.67 / 10.2 | 60 (293) | 11.9 (+1.5) | 5.30 / 49.2 |
+| baked | 500 | 500 (500) | 1 | 0.03 / 0.06 / 0.83 | 0.23 / 0.41 / 3.08 | 16.0 / 25.2 / 61.6 | 16.3 / 25.5 / 62.0 | 60 (61) | 11.6 (−5.4) | 5.12 / 79.9 |
+| layered | 500 | 4000 (2656) | 1 | 0.06 / 0.11 / 0.15 | 0.43 / 0.64 / 1.63 | 9.44 / 13.3 / 18.6 | 9.94 / 13.8 / 19.1 | 60 (101) | 15.7 (−6.9) | 14.0 / 54.9 |
+| baked | 1000 | 1000 (1000) | 1 | 0.06 / 0.10 / 0.69 | 0.31 / 0.46 / 0.64 | 29.6 / 40.3 / 46.7 | 30.0 / 40.7 / 47.1 | 30 (33) | 12.4 (−6.1) | 6.60 / 110 |
+| layered | 1000 | 8000 (5261) | 1 | 0.15 / 0.24 / 2.27 | 0.87 / 1.20 / 4.08 | 17.9 / 26.0 / 349 | 19.0 / 27.2 / 351 | 30 (53) | 14.2 (−4.5) | 23.4 / 65.8 |
+| baked | 2000 | 2000 (2000) | 1 | 0.10 / 0.15 / 0.23 | 0.29 / 0.47 / 0.96 | 55.0 / 72.2 / 120 | 55.4 / 72.5 / 120 | 15 (18) | 14.7 (−6.8) | 5.46 / 121 |
+| layered | 2000 | 16000 (10505) | 1 | 0.31 / 0.45 / 0.62 | 1.60 / 2.15 / 3.19 | 34.0 / 48.7 / 74.0 | 35.9 / 50.7 / 77.1 | 20 (28) | 16.9 (−3.1) | 45.5 / 115 |
+
+Setup (1093 pieces, 8 layers max, atlas 656x590, sheet 1536x6528): read 52.4 ms, parse 1.66 ms, decode atlas 3.86 ms, decode sheet 55.8 ms, textures (`new ExtendedSheet`) 4.50 ms, GPU upload 84.0 ms, pre-resolve every action 4.19 ms.
+
+Allocation and GCs from CDP (heap after a forced GC; KB allocated per 1000
+frames with rendering and, in brackets, updates only):
+
+| mode | chars | heap MB | alloc KB/1000 frames (update only) | GCs minor/major (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| baked | 1 | 4.6 | 2541 (58) | 0/0 (0.00) |
+| layered | 1 | 4.6 | 2592 (37) | 0/0 (0.00) |
+| baked | 10 | 4.6 | 2534 (58) | 0/0 (0.00) |
+| layered | 10 | 4.6 | 2641 (60) | 0/0 (0.00) |
+| baked | 100 | 4.7 | 2532 (58) | 0/0 (0.00) |
+| layered | 100 | 4.8 | 4202 (69) | 1/0 (1.72) |
+| baked | 500 | 4.7 | 2534 (58) | 0/0 (0.00) |
+| layered | 500 | 5.3 | 8518 (126) | 2/0 (2.02) |
+| baked | 1000 | 4.8 | 2533 (58) | 0/0 (0.00) |
+| layered | 1000 | 6.0 | 17399 (196) | 4/0 (2.50) |
+| baked | 2000 | 4.8 | 2978 (37) | 0/2 (12.1) |
+| layered | 2000 | 7.4 | 24744 (331) | 6/0 (3.13) |
+
+Our update stays under a third of a millisecond at 2000 characters in both
+modes; `renderer.render()` grows with the particles (1.6 ms for 16000 layered
+particles, 0.3 ms for 2000 baked ones), and Pixi's render allocates about 25 KB
+per frame at 2000 layered characters (under 3 KB with one), while the updates
+alone allocate almost nothing. On SwiftShader the GPU dominates and the baked
+crowd is the slower one: every baked character fills a whole 64x64 quad,
+mostly transparent, while layered pieces only cover their own rectangles.
 
 ## Regenerating the definitions
 

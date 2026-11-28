@@ -158,7 +158,9 @@ with the method in `state.extendedRotation`
 rows are redrawn from them.
 The `.lpc` download ([`sources/extended/lpc-file.ts`](sources/extended/lpc-file.ts))
 packs that export with the state JSON, and opening one goes back through
-`importStateFromJSON`, like the clipboard import.
+`importStateFromJSON`, like the clipboard import. "Benchmark" opens the export
+with the spritesheet in `viewer-bench.html`
+([`vite/vite-plugin-viewer-bench.ts`](vite/vite-plugin-viewer-bench.ts)).
 A failure there only logs: the standard sheet never depends on it.
 Format and authoring: [tools/extended/README.md](tools/extended/README.md).
 
