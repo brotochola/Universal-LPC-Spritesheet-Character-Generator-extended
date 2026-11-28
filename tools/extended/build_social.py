@@ -4,24 +4,28 @@ Authoring tool for three social actions of an urban game, no weapon, in the 4 di
 made of drawings the standard sheet already has: the standing frame (idle 0) with arms of
 other frames swapped in, cut with the arm masks.
 
-thumbs_up  a thumbs up: a short raise, then the fist held out with the thumb up, jabbing it
-           a pixel. The thumb is the fist's own pixels (a column of the hand moved up over
-           it, so it takes the skin, or the glove) with a drawn outline around it
-           (`social_outline_*`, computed from the base body).
-flip_off   the middle finger: an arm raised high with the open hand (spellcast 5), its
-           fingers folded (the top of the hand erased, a knuckle line drawn across the cut)
-           but the middle one, standing up from the centre of the fist; jabbed a pixel.
-           From the side the hand is turned to the camera (the front view's raised hand
-           on the side arm): edge-on, a raised middle finger reads as a thumb.
-talk       chatting: small hand gestures (open hands, both hands, pointing at the listener,
-           a hand on the hip) and small nods, looping in about two seconds.
+thumbs_up  a thumbs up: a short raise (played once), then the fist held out with the thumb
+           up, jabbing it a pixel. The thumb is the fist's own pixels (a column of the hand
+           no sleeve covers, moved up over it, so it takes the skin, or the glove) with a
+           drawn outline around it (`social_outline_*`, computed from the base body).
+flip_off   the middle finger: an arm raised with the open hand (spellcast 5), its fingers
+           folded (the top of the hand erased, a knuckle line drawn across the cut) but the
+           middle one, standing up from the centre of the fist; the raise plays once, then
+           the finger is jabbed a pixel. From the side the archer's arm bends at the elbow
+           and its forearm and fist turn a quarter up, the knuckles on top: edge-on, a raised
+           middle finger would read as a thumb.
+talk       chatting: small hand gestures (open hands, both hands, a hand on the hip) and
+           small nods, looping in about two seconds.
+
+Arms are cut with the arm masks (the bare arm) and the pixels a sleeve can add around them
+(the union of the sleeved shirts), so long sleeves come along whole and leave nothing behind.
 
 Writes spritesheets/extended/social.png (the outlines of the digits and knuckles) and
 sources/extended/definitions/social.json. Run from the repo root:
     python3 tools/extended/build_social.py
 Requires Python 3 + Pillow + numpy (and `npx prettier`, used to format the JSON).
 """
-import os, sys
+import glob, os, sys
 import numpy as np
 from PIL import Image
 
@@ -69,16 +73,6 @@ def arm_parts(bt, anim, d, f):
     return guns.arm_parts(bt, fall.sheet_name(anim), d, f)
 
 
-def pants_path(bt):
-    return "legs/pants/%s" % ("thin" if bt == "female" else "male")
-
-
-def waist(bt, anim, d, f):
-    """First row of the reference pants: where the legs start."""
-    ys, _ = np.where(cell(pants_path(bt), anim, d, f)[..., 3] > 0)
-    return int(ys.min())
-
-
 def arm_of(bt, anim, d, f, side):
     """One arm of the arm mask as (y, x) pixels: `side` "left"/"right" is the viewer's
     left / right (from the front and the back); "near"/"far" (from the side) is the arm
@@ -113,10 +107,70 @@ def dilate4(m):
     return o
 
 
-# ----------------------------------------------------------------------------- the finger
+def mask_of(pixels):
+    m = np.zeros((64, 64), bool)
+    m[pixels[:, 0], pixels[:, 1]] = True
+    return m
+
+
+def runs(mask):
+    """A mask as rects one row high (for `whole`, which takes rects)."""
+    out = []
+    for y in range(64):
+        xs = np.where(mask[y])[0]
+        if not len(xs):
+            continue
+        start = prev = int(xs[0])
+        for x in [int(v) for v in xs[1:]] + [None]:
+            if x is not None and x == prev + 1:
+                prev = x
+                continue
+            out.append([start, y, prev + 1, y + 1])
+            if x is not None:
+                start = prev = x
+    return out
+
+
+# Shirts and jackets with sleeves: the arm mask is the bare arm, and a sleeve is a pixel or two
+# wider, so the pixels a sleeve can add around an arm (the union of the sleeved torso items)
+# go with the arm: cut with it, and taken out of a torso that loses it.
+SLEEVE_ITEMS = ["torso/clothes/*/*/{bt}/{anim}.png", "torso/clothes/*/{bt}/{anim}.png"]
+_sleeves = {}
+
+
+def sleeves(bt, anim, d, f):
+    """Where some sleeved shirt draws in a standard frame."""
+    key = (bt, fall.sheet_name(anim))
+    if key not in _sleeves:
+        acc = np.zeros((256, 64 * 24), bool)
+        for pattern in SLEEVE_ITEMS:
+            for path in sorted(glob.glob(os.path.join(SHEETS, pattern.format(bt=bt, anim=key[1])))):
+                if "sleeveless" in path:
+                    continue
+                a = np.array(Image.open(path).convert("RGBA"))[..., 3] > 0
+                h, w = min(256, a.shape[0]), min(acc.shape[1], a.shape[1])
+                acc[:h, :w] |= a[:h, :w]
+        _sleeves[key] = acc
+    r = 0 if anim in SINGLE_ROW else DIRS.index(d)
+    return _sleeves[key][r * 64:(r + 1) * 64, f * 64:(f + 1) * 64]
+
+
+def overhang(bt, src, part, top=None):
+    """The sleeve pixels around an arm (`part`, arm mask pixels of frame `src`): at most 2 px
+    from it, where a sleeved shirt draws, off the base body (not on the torso, the legs or the
+    other arm)."""
+    m = mask_of(part)
+    body = body_cell(bt, *src)[..., 3] > 0
+    out = dilate4(dilate4(m)) & sleeves(bt, *src) & ~body
+    if top is not None:
+        out[:top] = False
+    return out
+
+
+# ----------------------------------------------------------------------------- the digits
 DIGIT_MIN = 6       # pieces under 6 pixels are cleaned away: the digit goes into the fist
-THUMB = 3           # rows of skin the thumb stands over the fist...
-FINGER = 4          # ...and the middle finger (each also covers the fist's top outline)
+THUMB = 3           # rows of skin the thumb rises over the fist's top edge...
+FINGER = 5          # ...and the middle finger over the knuckles
 
 
 class Author:
@@ -144,49 +198,60 @@ class Author:
         self.props[name] = (img, (0, 0))
         return name
 
-    def finger(self, src, fist, silhouette, up, column=None, cut=None):
+    def finger(self, src, fist, silhouette, up, cut=None, source=None, dry=False, near_head=None):
         """A digit standing `up` rows over a fist of frame `src` (fist: rect around the hand
-        in that frame), one pixel wide. It is a column of the hand itself: a top outline and
-        the skin under it, moved so that the outline is the tip and the skin stands over the
-        fist, covering its top outline in that column (the digit grows out of the fist). Its
-        sides are outlined by a drawn prop, where nothing of the arm (`silhouette`, cell mask
-        of the arm as drawn) already is.
+        in that frame), one pixel wide, over the middle of the fist's top. It is a column of
+        the hand itself: a top outline and the skin under it, moved so that the outline is
+        the tip and the skin stands over the fist, covering its top edge in that column (the
+        digit grows out of the fist). The column is one no sleeve covers, so it is skin (or
+        glove) on every character. Its sides are outlined by a drawn prop, where nothing of
+        the arm (`silhouette`, cell mask of the arm as drawn) already is.
         `cut`: the rect erased from an open hand to fold its fingers (the arm piece's
         `erase`); the fist is what is left, and the cut edge (the knuckles) gets the drawn
-        outline too.
+        outline too. `source`: (frame, rect) of a bigger fist to take the column from, when
+        sleeves leave too little of this one bare. `near_head`: the head the digit is drawn
+        next to (cell mask); where the app's seam closer would bridge the tip to it (a body
+        pixel 2 to 4 px away along the tip's row), the outline closes that side of the tip.
         Returns (skin piece, its offset, outline prop, outline position): layers drawn after
         the arm, with the arm's offset."""
-        body = body_cell(self.bt, *src)
-        opaque = body[..., 3] > 0
-        hand = opaque & in_rects([fist])                    # the hand as LPC draws it
         drawn = silhouette & in_rects([fist])               # the fist as the arm piece draws it
+        ssrc, sfist = source or (src, fist)
+        body = body_cell(self.bt, *ssrc)
+        opaque = body[..., 3] > 0
+        hand = opaque & in_rects([sfist])                   # the hand the column comes from
         ys, xs = np.where(drawn)
         top = int(ys.min())
         tx = xs[ys == top]
-        c = column if column is not None else int(tx.min() + tx.max()) // 2
+        c = int(tx.min() + tx.max()) // 2
         ctop = int(np.where(drawn[:, c])[0].min())
         # the outline colour of the base body is LPC's darkest skin shade
         dark = (np.abs(body[..., :3].astype(int) - OUTLINE).sum(-1) < 8) & opaque
         luma = body[..., :3].astype(float) @ [0.3, 0.59, 0.11]
         mid = np.array([0xE4, 0xA4, 0x7C]) @ [0.3, 0.59, 0.11]     # the skin's mid tone
+        cover = sleeves(self.bt, *ssrc)
         rows = max(up + 2, DIGIT_MIN)
 
-        # the column the digit is taken from: near it, with a top outline and that much skin
-        # under it (a fist has lines between its fingers), closest to the mid tone
+        # the column the digit is taken from: near it (near the middle of the other fist),
+        # with a top outline and that much skin under it (a fist has lines between its
+        # fingers), no sleeve over it, closest to the skin's mid tone
+        if source:
+            sys_, sxs = np.where(hand)
+            sc0 = int(sxs[sys_ == sys_.min()].min() + sxs[sys_ == sys_.min()].max()) // 2
+        else:
+            sc0 = c
         found = []
-        for sc in range(c - 2, c + 3):
+        for sc in range(sc0 - 2, sc0 + 3):
             if not hand[:, sc].any():
                 continue
             stop = int(np.where(hand[:, sc])[0].min())
             skin_rows = slice(stop + 1, stop + rows)
             sk = hand[skin_rows, sc] & ~dark[skin_rows, sc]
-            if dark[stop, sc] and sk.shape[0] == rows - 1 and sk.all():
+            if (dark[stop, sc] and sk.shape[0] == rows - 1 and sk.all()
+                    and not cover[stop:stop + rows, sc].any()):
                 tone = abs(float(luma[skin_rows, sc].mean()) - mid)
-                found.append((abs(sc - c) > 1, tone, abs(sc - c), sc, stop))
-        assert found, f"{self.bt} {src}: no skin under the fist's top near {c}"
+                found.append((abs(sc - sc0) > 1, tone, abs(sc - sc0), sc, stop))
+        assert found, f"{self.bt} {ssrc}: no bare skin under the fist's top near {sc0}"
         *_, sc, stop = min(found)
-        skin = self.cut(f"digit{sc}x{stop}h{rows}", "arms", *src, rects=[],
-                        whole=[[sc, stop, sc + 1, stop + rows]])
         dx, dy = c - sc, (ctop - up - 1) - stop
         m = np.zeros((64, 64), bool)
         m[ctop - up - 1:ctop + 1, c] = True                  # tip and skin
@@ -195,9 +260,19 @@ class Author:
         near = np.zeros((64, 64), bool)
         near[ctop - up:ctop + 1, c - 1:c + 2] = True
         if cut:
-            near |= in_rects([[cut[0] - 1, cut[1], cut[2] + 1, cut[3]]])
-            near[:ctop - up] = False
+            # the knuckle line: the row over the fist, as wide as the fist
+            near[cut[3] - 1, cut[0]:cut[2]] = True
         ring &= near
+        if near_head is not None:
+            tip = ctop - up - 1
+            for side in (-1, 1):
+                row = [near_head[tip, c + side * k] if 0 <= c + side * k < 64 else False for k in (1, 2, 3, 4)]
+                if not row[0] and any(row[1:]) and not drawn_all[tip, c + side]:
+                    ring[tip, c + side] = True
+        if dry:                          # where the digit draws (skin, outline), no piece
+            return m, ring
+        skin = self.cut(f"digit{sc}x{stop}h{rows}", "arms", *ssrc, rects=[],
+                        whole=[[sc, stop, sc + 1, stop + rows]])
         ry, rx = np.where(ring)
         x0, y0 = int(rx.min()), int(ry.min())
         img = np.zeros((int(ry.max()) - y0 + 1, int(rx.max()) - x0 + 1, 4), np.uint8)
@@ -205,61 +280,107 @@ class Author:
         return skin, (dx, dy), self.prop(img), (x0, y0)
 
 
-def finger_layers(fing, ax=0, ay=0):
-    skin, (dx, dy), outline, (ox, oy) = fing
+def finger_layers(dig, ax=0, ay=0):
+    skin, (dx, dy), outline, (ox, oy) = dig
     return [L(outline, ox + ax, oy + ay), L(skin, dx + ax, dy + ay)]
 
 
+def armless(a, tag, src, parts, cap=None):
+    """The body of frame `src` without the arms `parts` (arm mask pixels), from row `cap` down
+    (the shoulders stay) or all of them, with the sleeve pixels around them; the holes they
+    leave in the torso are filled."""
+    bt = a.bt
+    gone = [rect_of(p, pad=1, top=cap, bottom=58) for p in parts]
+    whole = [r for p in parts for r in runs(overhang(bt, src, p, top=cap))]
+    kw = {}
+    if gone: kw["erase"] = gone
+    if whole: kw["whole"] = whole
+    return a.cut(tag, "body", *src, fill=FILL, **kw)
+
+
 class Pose:
-    """The standing frame (idle 0) cut so arms can be swapped: legs, the torso without the
-    arms in `drop` (from row `cap` down, so the shoulders stay; all of them without it), the
-    head, back hair and gear."""
+    """The standing frame (idle 0) cut so arms can be swapped: the body without the arms in
+    `drop` (from row `cap` down, so the shoulders stay; all of them without it), the head,
+    back hair and gear."""
 
     def __init__(self, a, d, drop=(), cap=None):
         bt = a.bt
         S = ("idle", d, 0)
-        w = waist(bt, *S)
-        gone = [rect_of(arm_of(bt, *S, side), pad=1, top=cap, bottom=58) for side in drop
-                if arm_of(bt, *S, side) is not None]
+        parts = [p for p in (arm_of(bt, *S, side) for side in drop) if p is not None]
         tag = "torso" + "".join(s[0] for s in sorted(drop)) + (str(cap) if cap else "")
-        self.lower = a.cut("legs", "lower", *S, cut=w)
-        er = {"erase": gone} if gone else {}
-        self.upper = a.cut(tag, "upper", *S, cut=w, fill=FILL, **er)
+        self.torso = armless(a, tag, S, parts, cap)
         self.head = a.cut("head", "head", *S)
         self.headback = a.cut("headback", "headback", *S, fill=FILL)
         self.gear = a.cut("gear", "gear", *S, fill=FILL)
         self.gearback = a.cut("gearback", "gearback", *S, fill=FILL)
 
     def layers(self, behind=(), arms=(), over=(), head=(0, 0)):
-        """Layers: back hair, back gear, `behind` (arms behind the body), legs, torso, gear,
-        `arms`, head, `over` (in front of the head); the head and back hair moved `head`."""
+        """Layers: back hair, back gear, `behind` (arms behind the body), body, gear, `arms`,
+        head, `over` (in front of the head); the head and back hair moved `head`."""
         hx, hy = head
         return ([L(self.headback, hx, hy), L(self.gearback)] + list(behind)
-                + [L(self.lower), L(self.upper), L(self.gear)] + list(arms)
+                + [L(self.torso), L(self.gear)] + list(arms)
                 + [L(self.head, hx, hy)] + list(over))
 
 
 def arm_piece(a, tag, src, side=None, rect=None, hand=None, erase=None, pivot=None):
     """An arm of frame `src`: one of its arm mask's two arms (`side`) or the arm pixels in
-    `rect`, plus everything in `hand` (a hand above the mask's first row, row 33), minus
-    `erase`. Returns (piece, cell mask of what it draws, from the base body)."""
+    `rect`, with the sleeve pixels around it and everything in `hand` (a hand above the mask's
+    first row, row 33), minus `erase`. Returns (piece, cell mask of what it draws, from the
+    base body)."""
     bt = a.bt
-    if rect is None:
-        rect = rect_of(arm_of(bt, *src, side), pad=1)
+    am = arm_mask(bt, *src)
+    if side is not None:
+        part = arm_of(bt, *src, side)
+        rect = rect or rect_of(part, pad=1)
+    else:
+        part = np.argwhere(am & in_rects([rect]))
+    gone = in_rects(erase or [])
+    extra = overhang(bt, src, part) & ~gone
+    whole = ([hand] if hand else []) + runs(extra)
     kw = {}
-    if hand: kw["whole"] = [hand]
+    if whole: kw["whole"] = whole
     if erase: kw["erase"] = erase
     if pivot: kw["pivot"] = pivot
     name = a.cut(tag, "arms", *src, rects=[rect], **kw)
     body = body_cell(bt, *src)[..., 3] > 0
-    sil = (arm_mask(bt, *src) & in_rects([rect])) | (body & in_rects([hand] if hand else []))
-    if erase:
-        sil &= ~in_rects(erase)
+    sil = (((am & in_rects([rect])) | (body & in_rects([hand] if hand else []))) & ~gone) | extra
     return name, sil
 
 
 def timed(steps):
     return [{"t": t, "layers": layers} for layers, t in steps]
+
+
+def out_arm(bt, T):
+    """From the side, the arm of frame T stretched out ahead: (pixels, rect, shoulder pivot,
+    front column)."""
+    s = 1 if T[1] == "right" else -1
+    parts = arm_parts(bt, *T)[:2]
+    arm_px = max(parts, key=lambda p: p[:, 1].max() * s)
+    inner = int(arm_px[:, 1].min()) if s > 0 else int(arm_px[:, 1].max()) + 1
+    at_inner = arm_px[np.abs(arm_px[:, 1] - inner) <= 1]
+    pivot = [inner, int(round(at_inner[:, 0].mean()))]
+    front = int(arm_px[:, 1].max()) if s > 0 else int(arm_px[:, 1].min())
+    return arm_px, rect_of(arm_px, pad=1), pivot, front
+
+
+class Archer:
+    """From the side: LPC's archer after the release (shoot 10), its body without the arm
+    stretched out at the target, the head, back hair and gear."""
+
+    def __init__(self, a, d):
+        T = ("shoot", d, 10)
+        self.arm_px, self.rect, self.pivot, self.front = out_arm(a.bt, T)
+        self.body = armless(a, "thumb", T, [self.arm_px])
+        self.head = a.cut("head", "head", *T)
+        self.headback = a.cut("headback", "headback", *T, fill=FILL)
+        self.gear = a.cut("gear", "gear", *T, fill=FILL)
+        self.gearback = a.cut("gearback", "gearback", *T, fill=FILL)
+
+    def layers(self, arms=(), over=()):
+        return ([L(self.headback), L(self.gearback), L(self.body), L(self.gear)] + list(arms)
+                + [L(self.head)] + list(over))
 
 
 # ----------------------------------------------------------------------------- thumbs up
@@ -272,28 +393,26 @@ def timed(steps):
 #               face, in front of the head and hair, the shoulder of the standing frame kept
 #               from row THUMB_DOWN_CAP; the raise is the archer's fist at the shoulder (shoot
 #               down 10, as `point`).
-#   up          the slash's arm bent out to the side (1h_slash up 1), the fist at shoulder
-#               height, on the standing frame; the raise is that arm turned down.
+#   up          the slash's arm raised out to the side (1h_slash up 9), the fist at shoulder
+#               height, its top above the arm mask's rows taken whole; the raise is the same
+#               slash's fist lower (1h_slash up 1).
 # The thumb stands THUMB rows over the middle of the fist's top.
 THUMB_RAISE = 50
-THUMB_UP_RAISE = 30
 THUMB_JAB = {"down": (0, -1), "up": (0, -1), "right": (1, 0), "left": (-1, 0)}
 THUMB_DOWN = dict(src=("1h_slash", "down", 0), rect=[13, 33, 23, 38], hand=[12, 26, 23, 33],
                   fist=[12, 26, 24, 37])
 THUMB_DOWN_SHIFT, THUMB_DOWN_CAP = (-2, 0), 38
-THUMB_UP_SRC = ("1h_slash", "up", 1)
+THUMB_UP = dict(src=("1h_slash", "up", 9), raise_src=("1h_slash", "up", 1))
+THUMB_UP_SHIFT = (-1, 0)
 GESTURE_T = [110, 500, 120, 380, 120, 600]     # the raise, then held with two jabs
 
 
-def shoulder(part):
-    """Where an arm (arm mask pixels) meets the torso: the middle of its top rows."""
-    top = part[part[:, 0] <= part[:, 0].min() + 1]
-    return [int(round(top[:, 1].mean())), int(part[:, 0].min()) + 1]
-
-
-def held(steps_first, pose):
-    """The raise, then the gesture held with two one-pixel jabs."""
-    return timed(zip([steps_first] + [pose(k) for k in (0, 1, 0, 1, 0)], GESTURE_T))
+def held(first, pose):
+    """The raise, then the gesture held with two one-pixel jabs; events `raise` and `hold`."""
+    frames = timed(zip([first] + [pose(k) for k in (0, 1, 0, 1, 0)], GESTURE_T))
+    frames[0]["events"] = ["raise"]
+    frames[1]["events"] = ["hold"]
+    return frames
 
 
 def thumbs_up(a):
@@ -304,90 +423,92 @@ def thumbs_up(a):
         if d in ("left", "right"):
             s = 1 if d == "right" else -1
             T = ("shoot", d, 10)
-            parts = arm_parts(bt, *T)[:2]
-            arm_px = max(parts, key=lambda p: p[:, 1].max() * s)       # the one pointing ahead
-            ar = rect_of(arm_px, pad=1)
-            # the shoulder: the arm's inner end, half way down it
-            inner = int(arm_px[:, 1].min()) if s > 0 else int(arm_px[:, 1].max()) + 1
-            at_inner = arm_px[np.abs(arm_px[:, 1] - inner) <= 1]
-            pivot = [inner, int(round(at_inner[:, 0].mean()))]
-            body = a.cut("thumb", "body", *T, erase=[ar], fill=FILL)
-            arm, sil = arm_piece(a, "thumbarm", T, rect=ar, pivot=pivot)
-            hd = a.cut("head", "head", *T)
-            hb = a.cut("headback", "headback", *T, fill=FILL)
-            gr = a.cut("gear", "gear", *T, fill=FILL)
-            gb = a.cut("gearback", "gearback", *T, fill=FILL)
-            front = int(arm_px[:, 1].max()) if s > 0 else int(arm_px[:, 1].min())
-            fist = [front - 6, 0, front + 1, 64] if s > 0 else [front, 0, front + 7, 64]
-            dig = a.finger(T, fist, sil, THUMB)
+            ar = Archer(a, d)
+            arm, sil = arm_piece(a, "thumbarm", T, rect=ar.rect, pivot=ar.pivot)
+            f = ar.front
+            fist = [f - 6, 0, f + 1, 64] if s > 0 else [f, 0, f + 7, 64]
+            dig = a.finger(T, fist, sil, THUMB, near_head=clearance(bt, *T))
 
-            def pose(k=0, raised=True, r=0, arm=arm, dig=dig, parts=(hb, gb, body, gr, hd)):
-                hb, gb, body, gr, hd = parts
+            def pose(k, ar=ar, arm=arm, dig=dig):
                 ax, ay = jx * k, jy * k
-                arm_l = [L(arm, ax, ay, r)] + (finger_layers(dig, ax, ay) if raised else [])
-                return [L(hb), L(gb), L(body), L(gr)] + arm_l + [L(hd)]
+                return ar.layers([L(arm, ax, ay)] + finger_layers(dig, ax, ay))
 
-            first = pose(raised=False, r=s * THUMB_RAISE)
+            first = ar.layers([L(arm, 0, 0, s * THUMB_RAISE)])
         elif d == "down":
             p = Pose(a, d, drop=["left"], cap=THUMB_DOWN_CAP)
             h = THUMB_DOWN
             arm, sil = arm_piece(a, "thumbarm", h["src"], rect=h["rect"], hand=h["hand"])
             up_arm, _ = arm_piece(a, "thumbraise", ("shoot", "down", 10), "left")
-            dig = a.finger(h["src"], h["fist"], sil, THUMB)
             sx, sy = THUMB_DOWN_SHIFT
+            dig = a.finger(h["src"], h["fist"], sil, THUMB, near_head=shift(clearance(bt, "idle", d, 0), -sx, -sy))
 
             # facing the camera the raised fist is in front of the face and the hair
-            def pose(k=0, p=p, arm=arm, dig=dig):
+            def pose(k, p=p, arm=arm, dig=dig):
                 ax, ay = jx * k + sx, jy * k + sy
                 return p.layers(over=[L(arm, ax, ay)] + finger_layers(dig, ax, ay))
 
             first = p.layers(arms=[L(up_arm)])
         else:
             p = Pose(a, d, drop=["right"])
-            part = arm_of(bt, *THUMB_UP_SRC, "right")
-            arm, sil = arm_piece(a, "thumbarm", THUMB_UP_SRC, "right", pivot=shoulder(part))
-            fist = rect_of(part[part[:, 1] >= part[:, 1].max() - 5], pad=1)
-            dig = a.finger(THUMB_UP_SRC, fist, sil, THUMB)
+            h = THUMB_UP
+            # the fist is above the arm mask's rows: the body pixels there, past the shoulder
+            part = arm_of(bt, *h["src"], "right")
+            mask_top = guns.mask_reference(bt)["rows"][0]
+            above = body_cell(bt, *h["src"])[..., 3] > 0
+            above &= in_rects([[int(part[:, 1].min()) + 2, 0, 64, mask_top]])
+            fys, fxs = np.where(above)
+            hand = [int(fxs.min()), int(fys.min()), int(fxs.max()) + 1, mask_top]
+            arm, sil = arm_piece(a, "thumbarm", h["src"], "right", hand=hand)
+            up_arm, _ = arm_piece(a, "thumbraise", h["raise_src"], "right")
+            # this fist is small and a sleeve can reach it: the thumb comes from the raise's
+            low = arm_of(bt, *h["raise_src"], "right")
+            low_fist = rect_of(low[low[:, 1] >= low[:, 1].max() - 5], pad=1)
+            ux, uy = THUMB_UP_SHIFT
+            dig = a.finger(h["src"], [hand[0], hand[1], hand[2], mask_top + 4], sil, THUMB,
+                           source=(h["raise_src"], low_fist), near_head=shift(clearance(bt, "idle", d, 0), -ux, -uy))
 
-            def pose(k=0, p=p, arm=arm, dig=dig):
-                ax, ay = jx * k, jy * k
+            # the fist is by the head: tucked a pixel under its edge, so no seam opens between
+            sx, sy = THUMB_UP_SHIFT
+
+            def pose(k, p=p, arm=arm, dig=dig):
+                ax, ay = jx * k + sx, jy * k + sy
                 return p.layers(arms=[L(arm, ax, ay)] + finger_layers(dig, ax, ay))
 
-            first = p.layers(arms=[L(arm, 0, 0, THUMB_UP_RAISE)])
+            first = p.layers(arms=[L(up_arm)])
         out[d] = held(first, pose)
-        out[d][0]["events"] = ["raise"]
-        out[d][1]["events"] = ["hold"]
     return out
 
 
 # ----------------------------------------------------------------------------- middle finger
-# An arm raised high with the open hand, fingers up (spellcast 5; the raise before it is the
-# arm out at shoulder height, spellcast 4), per direction the arm of the hand that reads best:
-#   down   the arm on the viewer's left (the right hand), up beside the head, in front of the
-#          head and the hair;
-#   up     the arm on the viewer's right (the right hand), up beside the head;
-#   side   seen edge-on a raised middle finger reads as a thumb, so the hand is turned to the
-#          camera: the archer's arm out at the target (as the thumbs up) without the end of its
-#          fist, raised FLIP_SIDE_RAISE degrees, and at its wrist the front view's raised hand
-#          (spellcast down 5, its top FLIP_HAND_ROWS rows); the raise is the thumbs up's.
-# The hand's top FLIP_FOLD rows are erased (the fingers folded) and an outline is drawn along
-# the cut, the knuckle line; the middle finger stands FINGER rows over its centre.
+# The middle finger stands FINGER rows over the centre of the fist. Per direction:
+#   down   an arm raised with the open hand, fingers up (spellcast 5): the arm on the viewer's
+#          left (the right hand), up beside the head, in front of the head and the hair; the
+#          hand's top FLIP_FOLD rows erased (the fingers folded) and an outline drawn along the
+#          cut, the knuckle line. The raise is the arm out at shoulder height (spellcast 4);
+#   up     the same with the arm on the viewer's right (the right hand);
+#   side   seen edge-on a raised middle finger reads as a thumb, so the knuckles face up: the
+#          archer's arm (as the thumbs up) bent at the elbow, the upper arm out at the target
+#          and the forearm with the fist (the arm's last FLIP_FORE columns) turned a quarter up,
+#          the knuckles on top; moved forwards and down as little as keeps the hand and the
+#          finger a pixel clear of the face and of a cap's brim (FLIP_CLEAR, the police cap).
+#          The finger's skin comes from the front view's open hand (a longer column than a
+#          fist has). The raise is the thumbs up's.
 FLIP_ARM = {"down": "left", "up": "right"}
 FLIP_TOP = 16          # the raised hand is above the arm mask's rows: taken whole from here
 FLIP_FOLD = 5
 FLIP_JAB = (0, -1)
-FLIP_SIDE_RAISE = 15    # from the side the arm out at the target is raised this far...
-FLIP_SIDE_FIST = 3      # ...without its last columns (the fist)...
-FLIP_SIDE_HAND = {"right": "left", "left": "right"}   # ...and a raised hand of the front view
-FLIP_HAND_ROWS = 8      # rows of that hand above its wrist...
-FLIP_HAND_SINK = (0, 1)  # ...which sinks onto the forearm's end (forwards, down)
+FLIP_FORE = 10         # the side view's forearm with the fist: the arm's last columns
+FLIP_EXT = 3           # columns of the arm repeated to lengthen the upper arm
+FLIP_CLEAR = ["head/heads/human/{bt}", "hat/cloth/police_cap/adult/{anim}/black.png"]
+FLIP_FINGER_SRC = ("spellcast", "down", 5)
+FLIP_SIDE_HAND = {"right": "left", "left": "right"}   # which of its hands
 
 
 def raised_hand(a, tag, src, side, fold=None, rows=None):
     """The arm `side` of frame `src` with its raised hand (body pixels above the arm mask's
     first row, in the arm's columns and three more on its outer side), optionally with its
-    top `fold` rows erased, or only the top `rows` rows of the hand (without the forearm).
-    Returns (arm piece, hand-only piece, arm silhouette, hand rect, cut rect)."""
+    top `fold` rows erased; with `rows`, only the top `rows` rows of the hand (no forearm).
+    Returns (arm or hand piece, its silhouette, hand rect, cut rect)."""
     bt = a.bt
     part = arm_of(bt, *src, side)
     ar = rect_of(part, pad=1)
@@ -396,79 +517,159 @@ def raised_hand(a, tag, src, side, fold=None, rows=None):
     x0, x1 = (ar[0] - 3, ar[2]) if part[:, 1].mean() < 32 else (ar[0], ar[2] + 3)
     hand = [max(0, x0), FLIP_TOP, min(64, x1), mask_top]
     hys, hxs = np.where(body & in_rects([hand]))
-    cut = None
-    kw = {}
     if not len(hys):           # the hand is within the mask's rows
-        arm = a.cut(tag, "arms", *src, rects=[ar])
-        return arm, None, arm_mask(bt, *src) & in_rects([ar]), None, None
+        return arm_piece(a, tag, src, side) + (None, None)
     hand = [int(hxs.min()), FLIP_TOP, int(hxs.max()) + 1, mask_top]
     if rows:
         hand[3] = int(hys.min()) + rows
         _, hxs = np.where(body & in_rects([hand]))
         hand[0], hand[2] = int(hxs.min()), int(hxs.max()) + 1
+    cut = None
     if fold:
         top = int(hys.min())
         _, fxs = np.where(body & in_rects([[hand[0], top, hand[2], top + fold]]))
         cut = [int(fxs.min()) - 1, FLIP_TOP, int(fxs.max()) + 2, top + fold]
-        kw["erase"] = [cut]
-    # with `rows` only the hand is used (no arm piece); otherwise only the arm
-    arm = None if rows else a.cut(tag, "arms", *src, rects=[ar], whole=[hand], **kw)
-    only = a.cut(tag, "arms", *src, rects=[], whole=[hand], **kw) if rows else None
-    sil = (arm_mask(bt, *src) & in_rects([ar])) | (body & in_rects([hand]))
-    if cut:
-        sil &= ~in_rects([cut])
-    return arm, only, sil, hand, cut
+    if rows:
+        name = a.cut(tag, "arms", *src, rects=[], whole=[hand], **({"erase": [cut]} if cut else {}))
+        sil = body & in_rects([hand]) & ~in_rects([cut] if cut else [])
+        return name, sil, hand, cut
+    name, sil = arm_piece(a, tag, src, side, hand=hand, erase=[cut] if cut else None)
+    return name, sil, hand, cut
+
+
+def quarter(mask, pivot, r):
+    """Where a quarter turn (`r` = 90 or -90, clockwise positive) around `pivot` (a pixel
+    corner) puts the pixels of `mask`, as the renderer draws it."""
+    px, py = pivot
+    out = np.zeros_like(mask)
+    for y, x in zip(*np.where(mask)):
+        if r == 90:
+            nx, ny = px + py - y - 1, py + x - px
+        else:
+            nx, ny = px + y - py, py + px - x - 1
+        if 0 <= nx < 64 and 0 <= ny < 64:
+            out[ny, nx] = True
+    return out
+
+
+def clearance(bt, anim, d, f):
+    """What the side view's hand keeps clear of: the base head and a cap's brim."""
+    m = np.zeros((64, 64), bool)
+    for path in FLIP_CLEAR:
+        path = path.format(bt=bt, anim=fall.sheet_name(anim))
+        if not path.endswith(".png"):
+            path = f"{path}/{fall.sheet_name(anim)}.png"
+        r = 0 if anim in SINGLE_ROW else DIRS.index(d)
+        img = np.array(Image.open(os.path.join(SHEETS, path)).convert("RGBA"))
+        m |= img[r * 64:(r + 1) * 64, f * 64:(f + 1) * 64, 3] > 0
+    return m
+
+
+def bridged(a, b, others):
+    """Would the app's seam closer join masks `a` and `b`? It fills a transparent pixel that
+    has, on opposite sides along a row or a column, the nearest opaque pixels (at most 2 px
+    away) of two pieces placed differently; `others` are other opaque pixels in between."""
+    opaque = a | b | others
+    for y in range(64):
+        for x in range(64):
+            if opaque[y, x]:
+                continue
+            for dx, dy in ((1, 0), (0, 1)):
+                ends = []
+                for sgn in (-1, 1):
+                    hit = None
+                    for k in (1, 2):
+                        nx, ny = x + sgn * dx * k, y + sgn * dy * k
+                        if 0 <= nx < 64 and 0 <= ny < 64 and opaque[ny, nx]:
+                            hit = "a" if a[ny, nx] else "b" if b[ny, nx] else None
+                            break
+                    ends.append(hit)
+                if set(ends) == {"a", "b"}:
+                    return True
+    return False
+
+
+def shift(m, dx, dy):
+    return np.roll(np.roll(m, dx, axis=1), dy, axis=0)
 
 
 def side_flip(a, d):
-    """From the side: the arm out at the target (the archer's, as the thumbs up) without its
-    fist, raised FLIP_SIDE_RAISE degrees, and at its wrist the raised hand of the front view
-    (spellcast down 5) folded with the middle finger up: the hand turned to the camera, so the
-    knuckle line shows. Returns (first frame, pose(k))."""
+    """The side view of the middle finger: (first frame, pose(k))."""
     bt = a.bt
     s = 1 if d == "right" else -1
     T = ("shoot", d, 10)
-    parts = arm_parts(bt, *T)[:2]
-    arm_px = max(parts, key=lambda p: p[:, 1].max() * s)
-    ar = rect_of(arm_px, pad=1)
-    inner = int(arm_px[:, 1].min()) if s > 0 else int(arm_px[:, 1].max()) + 1
-    at_inner = arm_px[np.abs(arm_px[:, 1] - inner) <= 1]
-    pivot = [inner, int(round(at_inner[:, 0].mean()))]
-    body = a.cut("thumb", "body", *T, erase=[ar], fill=FILL)
-    hd = a.cut("head", "head", *T)
-    hb = a.cut("headback", "headback", *T, fill=FILL)
-    gr = a.cut("gear", "gear", *T, fill=FILL)
-    gb = a.cut("gearback", "gearback", *T, fill=FILL)
-    whole_arm, _ = arm_piece(a, "thumbarm", T, rect=ar, pivot=pivot)
-    front = int(arm_px[:, 1].max()) if s > 0 else int(arm_px[:, 1].min())
-    wx = front - s * FLIP_SIDE_FIST
-    fist_cols = [wx + 1, 0, 64, 64] if s > 0 else [0, 0, wx, 64]
-    fore, _ = arm_piece(a, "flipfore", T, rect=ar, erase=[fist_cols], pivot=pivot)
-    # the wrist, turned with the forearm around the shoulder
-    r = -s * FLIP_SIDE_RAISE
-    wy = float(arm_px[arm_px[:, 1] == wx][:, 0].mean())
-    th = np.radians(r)
-    ux, uy = wx + 0.5 - pivot[0], wy + 0.5 - pivot[1]
-    wrist = (pivot[0] + ux * np.cos(th) - uy * np.sin(th), pivot[1] + ux * np.sin(th) + uy * np.cos(th))
-    H = ("spellcast", "down", 5)
-    side = FLIP_SIDE_HAND[d]
-    _, only, sil, hand, cut = raised_hand(a, f"fliptwist{side[0]}", H, side, FLIP_FOLD, FLIP_HAND_ROWS)
-    sil = sil & in_rects([hand])
-    dig = a.finger(H, [cut[0], FLIP_TOP, cut[2], hand[3]], sil, FINGER, cut=cut)
-    # the hand's wrist: the middle of its bottom row
-    bys, bxs = np.where(sil)
-    bot = int(bys.max())
-    hw = (float(bxs[bys == bot].mean()) + 0.5, bot + 0.5)
-    sx, sy = FLIP_HAND_SINK
-    ox, oy = int(round(wrist[0] - hw[0])) + s * sx, int(round(wrist[1] - hw[1])) + sy
+    ar = Archer(a, d)
+    whole_arm, _ = arm_piece(a, "thumbarm", T, rect=ar.rect, pivot=ar.pivot)
+    # the forearm and fist: the arm's last FLIP_FORE columns, turned a quarter up around the
+    # first of them, so the fist's front, the knuckles, is on top
+    if s > 0:
+        lo, hi = ar.front - FLIP_FORE + 1, ar.front + 1
+        px, inner = lo, lo - 1
+    else:
+        lo, hi = ar.front, ar.front + FLIP_FORE
+        px, inner = hi, hi
+    ys = ar.arm_px[ar.arm_px[:, 1] == (lo if s > 0 else hi - 1)][:, 0]
+    pivot = [px, int(ys.min() + ys.max() + 1) // 2]
+    fore, fsil = arm_piece(a, "flipfore", T, rect=ar.rect, erase=[[0, 0, lo, 64], [hi, 0, 64, 64]],
+                           pivot=pivot)
+    r = -90 * s
+    turned = quarter(fsil, pivot, r)
+    # the upper arm: the arm before them, lengthened by copies of its last FLIP_EXT columns
+    # (an arm is the same all along) to reach under the forearm
+    before = [lo, 0, 64, 64] if s > 0 else [0, 0, hi, 64]
+    upper, usil = arm_piece(a, "flipupper", T, rect=ar.rect, erase=[before])
+    # (the forearm's first columns: by the shoulder a shirt covers part of the bare arm)
+    ext_cols = [lo, 0, lo + FLIP_EXT, 64] if s > 0 else [hi - FLIP_EXT, 0, hi, 64]
+    ext, esil = arm_piece(a, "flipext", T, rect=ar.rect,
+                          erase=[[0, 0, ext_cols[0], 64], [ext_cols[2], 0, 64, 64]])
+    fist_rows = 7                                          # the fist: the top of the turned arm
+    ttop = int(np.where(turned.any(1))[0].min())
+    keep = clearance(bt, *T)
+    body = (body_cell(bt, *T)[..., 3] > 0) & ~arm_mask(bt, *T)
+    src_hand = arm_of(bt, *FLIP_FINGER_SRC, FLIP_SIDE_HAND[d])
+    sx0, sx1 = (int(src_hand[:, 1].min()) - 4, int(src_hand[:, 1].max()) + 1)
+    source = (FLIP_FINGER_SRC, [max(0, sx0), FLIP_TOP, sx1, 33])
+
+    def place(dx, dy):
+        """(forearm, finger draw mask, extension offsets) with the forearm moved (dx, dy)."""
+        moved = shift(turned, s * dx, dy)
+        skin, ring = a.finger(T, [0, ttop + dy, 64, ttop + dy + fist_rows], moved, FINGER, source=source,
+                              dry=True)
+        mys, mxs = np.where(moved)
+        mid = int(round(mxs[mys == mys.max()].mean()))       # the forearm's foot, the elbow
+        offs, reach = [], inner
+        while (mid - reach) * s > 0:
+            k = len(offs) + 1
+            offs.append(s * (FLIP_EXT * k - FLIP_EXT))
+            reach = inner + s * FLIP_EXT * k
+        return moved, skin, ring, offs
+
+    best = None
+    # the least movement that works (forwards first: down lowers the hand)
+    for dx, dy in sorted(((dx, dy) for dx in range(11) for dy in range(5)), key=lambda v: (sum(v), v[1])):
+        moved, skin, ring, offs = place(dx, dy)
+        # what moves away from LPC's arm: the forearm, its finger, the upper arm's lengthening
+        moving = moved | np.any([shift(esil, o, 0) for o in offs] + [np.zeros_like(esil)], axis=0)
+        if (dilate4(moving | skin | ring) & keep).any():
+            continue
+        # the jab moves the forearm and hand a pixel up: clear of the head there too (the
+        # finger's outline is a prop: the seam closer does not reach across it)
+        hand = moved | skin
+        if not any(bridged(shift(hand, 0, -k), keep, body | usil | shift(ring, 0, -k)) for k in (0, 1)):
+            best = (dx, dy)
+            break
+    assert best, f"{bt} {d}: no place for the hand clear of the head"
+    dx, dy = best
+    moved, _, _, offs = place(dx, dy)
+    dig = a.finger(T, [0, ttop + dy, 64, ttop + dy + fist_rows], moved, FINGER, source=source, near_head=keep)
     jx, jy = FLIP_JAB
 
-    def pose(k=0):
+    def pose(k):
         ax, ay = jx * k, jy * k
-        hand_l = [L(only, ox + ax, oy + ay)] + finger_layers(dig, ox + ax, oy + ay)
-        return [L(hb), L(gb), L(body), L(gr), L(fore, ax, ay, r), L(hd)] + hand_l
+        arm_l = [L(upper)] + [L(ext, o) for o in offs] + [L(fore, s * dx + ax, dy + ay, r)]
+        return ar.layers(arm_l + finger_layers(dig, ax, ay))
 
-    first = [L(hb), L(gb), L(body), L(gr), L(whole_arm, 0, 0, s * THUMB_RAISE), L(hd)]
+    first = ar.layers([L(whole_arm, 0, 0, s * THUMB_RAISE)])
     return first, pose
 
 
@@ -476,52 +677,47 @@ def flip_off(a):
     out = {}
     for d in DIRS:
         if d in ("left", "right"):
-            first, pose = side_flip(a, d)
-            out[d] = held(first, pose)
-            out[d][0]["events"] = ["raise"]
-            out[d][1]["events"] = ["hold"]
+            out[d] = held(*side_flip(a, d))
             continue
         side = FLIP_ARM[d]
         src, rsrc = ("spellcast", d, 5), ("spellcast", d, 4)
         p = Pose(a, d, drop=[side])
-        arm, _, sil, hand, cut = raised_hand(a, "fliparm", src, side, FLIP_FOLD)
-        fist = [cut[0], FLIP_TOP, cut[2], hand[3] + 4]
-        dig = a.finger(src, fist, sil, FINGER, cut=cut)
+        arm, sil, hand, cut = raised_hand(a, "fliparm", src, side, FLIP_FOLD)
+        # the knuckle line is drawn a row over what is left of the hand
+        dig = a.finger(src, [cut[0], FLIP_TOP, cut[2], hand[3] + 4], sil, FINGER + 1, cut=cut,
+                       near_head=clearance(a.bt, "idle", d, 0))
         up_arm, *_ = raised_hand(a, "flipraise", rsrc, side)
         jx, jy = FLIP_JAB
 
-        def pose(k=0, p=p, arm=arm, dig=dig, d=d):
+        def pose(k, p=p, arm=arm, dig=dig, d=d):
             ax, ay = jx * k, jy * k
-            fing = finger_layers(dig, ax, ay)
-            if d == "down":
-                return p.layers(over=[L(arm, ax, ay)] + fing)
-            return p.layers(arms=[L(arm, ax, ay)] + fing)
+            held_l = [L(arm, ax, ay)] + finger_layers(dig, ax, ay)
+            return p.layers(over=held_l) if d == "down" else p.layers(arms=held_l)
 
         first = p.layers(over=[L(up_arm)]) if d == "down" else p.layers(arms=[L(up_arm)])
         out[d] = held(first, pose)
-        out[d][0]["events"] = ["raise"]
-        out[d][1]["events"] = ["hold"]
     return out
 
 
 # ----------------------------------------------------------------------------- talk
 # Chatting: the standing frame with each arm taken from a frame whose torso is the same
-# (spellcast 1-3, emote 0: LPC draws only the arms differently) or from the archer pointing
-# (shoot down 10, as `point`). Per frame: (arm on the viewer's left / near, arm on the right
-# / far, head nod px, duration). Arm codes: "idle" hanging, "on" both hands in front (spellcast
-# 1), "to" together (spellcast 2), "out" the open hand out to the side, palm up (spellcast 3),
-# "hip" the hand on the hip (emote 0), "pt" pointing at the listener.
+# (spellcast 1-3, emote 0: LPC draws only the arms differently). Per frame: (arm on the
+# viewer's left / near, arm on the right / far, head nod px, duration). Arm codes: "idle"
+# hanging, "on" both hands in front (spellcast 1), "to" together (spellcast 2), "out" the open
+# hand out to the side, palm up (spellcast 3), "hip" the hand on the hip (emote 0). The last
+# frame is on its way back to the first, so the loop never stands still.
 TALK_SRC = {"idle": ("idle", 0), "on": ("spellcast", 1), "to": ("spellcast", 2), "out": ("spellcast", 3),
-            "hip": ("emote", 0), "pt": ("shoot", 10)}
+            "hip": ("emote", 0)}
 TALK = {
     "down": [("idle", "idle", 0, 260), ("out", "hip", 1, 240), ("out", "hip", 0, 220), ("on", "on", 0, 260),
-             ("on", "on", 1, 220), ("pt", "hip", 0, 280), ("idle", "out", 1, 240), ("idle", "idle", 0, 200)],
+             ("on", "on", 1, 220), ("to", "hip", 0, 280), ("idle", "out", 1, 240), ("idle", "on", 0, 200)],
     "up": [("idle", "idle", 0, 260), ("hip", "out", 1, 240), ("hip", "out", 0, 220), ("on", "on", 0, 260),
-           ("on", "on", 1, 220), ("out", "out", 0, 280), ("out", "idle", 1, 240), ("idle", "idle", 0, 200)],
+           ("on", "on", 1, 220), ("out", "out", 0, 280), ("out", "idle", 1, 240), ("on", "idle", 0, 200)],
     "right": [("idle", "idle", 0, 260), ("on", "idle", 1, 240), ("on", "on", 0, 220), ("to", "to", 0, 260),
-              ("to", "to", 1, 220), ("hip", "on", 0, 280), ("on", "on", 1, 240), ("idle", "idle", 0, 200)],
+              ("to", "to", 1, 220), ("hip", "on", 0, 280), ("on", "on", 1, 240), ("idle", "on", 0, 200)],
 }
 TALK["left"] = TALK["right"]
+TALK_PAD = 2
 
 
 def talk(a):
@@ -532,13 +728,19 @@ def talk(a):
         p = Pose(a, d, drop=sides)
         cache = {}
 
-        def arm(code, side, p=p, d=d, cache=cache):
-            """[layer] of one arm, [] when the frame hides it behind the body."""
+        def arm(code, side, d=d, cache=cache):
+            """[layer] of one arm, [] when the frame hides it behind the body. The torso of
+            these frames is the standing one's, so the arm is everything around it (TALK_PAD px
+            beyond its mask): the sleeve, its outline and where it meets the shirt come whole."""
             if (code, side) not in cache:
                 anim, f = TALK_SRC[code]
                 src = (anim, d, f)
                 part = arm_of(bt, *src, side)
-                cache[code, side] = [] if part is None else [L(arm_piece(a, f"{code}{side}", src, side)[0])]
+                if part is None:
+                    cache[code, side] = []
+                else:
+                    box = rect_of(part, pad=TALK_PAD)
+                    cache[code, side] = [L(a.cut(f"{code}{side}", "arms", *src, rects=[], whole=[box]))]
             return cache[code, side]
 
         steps = []
@@ -558,13 +760,30 @@ ACTIONS = [
     ("flip_off", "Middle finger", True),
     ("talk", "Talking", True),
 ]
+# talking moves no piece away from where LPC draws it (the arms come from frames with the
+# same torso): the gaps are LPC's own, and the seam closer would only bridge the hair to a hand
+NO_SEAMS = {"talk"}
+
+
+def loop_from(dirs):
+    """Index of the frame with the `hold` event (0 if none), the same in every direction."""
+    starts = {next((i for i, f in enumerate(frames) if "hold" in f.get("events", [])), 0)
+              for frames in dirs.values()}
+    assert len(starts) == 1, f"hold frame differs between directions: {starts}"
+    return starts.pop()
 
 
 def build(bt):
     a = Author(bt)
     dirs = {"thumbs_up": thumbs_up(a), "flip_off": flip_off(a), "talk": talk(a)}
-    actions = {aid: {"label": label, "loop": loop, "directions": {d: dirs[aid][d] for d in DIRS}}
-               for aid, label, loop in ACTIONS}
+    actions = {}
+    for aid, label, loop in ACTIONS:
+        action = {"label": label, "loop": loop}
+        start = loop_from(dirs[aid]) if loop else 0
+        if start:
+            action["loopFrom"] = start  # the raise plays once, the gesture loops
+        action["directions"] = {d: dirs[aid][d] for d in DIRS}
+        actions[aid] = action
     return a, {"pieces": a.pieces, "actions": actions}
 
 
@@ -611,7 +830,8 @@ def main():
         },
         # the arms are cut with the weapons' arm masks
         "maskReference": {bt: guns.mask_reference(bt) for bt in BODY_TYPES},
-        "actions": [{"id": aid, "label": label, "bake": False} for aid, label, _ in ACTIONS],
+        "actions": [{"id": aid, "label": label, "bake": False, **({"seams": False} if aid in NO_SEAMS else {})}
+                    for aid, label, _ in ACTIONS],
         "bodyTypes": body_types,
     }
     guns.write_json(OUT_JSON, doc)

@@ -41,7 +41,8 @@ test("social: three looping actions, no baked rows, the outlines credited", () =
   assert.deepEqual(social.actions, [
     { id: "thumbs_up", label: "Thumbs up", bake: false },
     { id: "flip_off", label: "Middle finger", bake: false },
-    { id: "talk", label: "Talking", bake: false },
+    // talking moves nothing away from where LPC draws it: no seams to close
+    { id: "talk", label: "Talking", bake: false, seams: false },
   ]);
   // the arms are cut with the weapons' arm masks
   assert.deepEqual(social.maskReference, load("shotgun.json").maskReference);
@@ -147,6 +148,8 @@ test("social: the raise, then the gesture held, the digit jabbed a pixel with th
         assert.equal(frames.length, 6, `${bt} ${id} ${d}`);
         assert.deepEqual(frames[0].events, ["raise"]);
         assert.deepEqual(frames[1].events, ["hold"]);
+        // the raise plays once: the loop restarts at the hold
+        assert.equal(actions[id].loopFrom, 1, `${bt} ${id}`);
         for (const f of frames.slice(2)) assert.equal(f.events, undefined);
         // no digit while the arm comes up, one in every held frame
         assert.equal(digit(frames[0], pieces), null, `${bt} ${id} ${d}`);
@@ -193,9 +196,38 @@ test("social: the middle finger is raised high, the thumb held out", () => {
       const tip = (dg: typeof thumb) =>
         dg.recipe.whole![0][1] + (dg.skin.y ?? 0);
       assert.ok(tip(finger) < tip(thumb), `${bt} ${d}`);
-      // the middle finger stands on a folded open hand (spellcast 5, the arm up)
+      // the middle finger is the open hand's (spellcast 5): longer than a fist's columns
       assert.equal(finger.recipe.anim, "spellcast");
       assert.equal(finger.recipe.frame, 5);
+      const height = (dg: typeof thumb) =>
+        dg.recipe.whole![0][3] - dg.recipe.whole![0][1];
+      assert.ok(height(finger) > height(thumb), `${bt} ${d}`);
+    }
+    // the thumb is held at about the same height every way the character faces
+    const tips = DIRS.map((d) => {
+      const dg = digit(actions.thumbs_up.directions[d][1], pieces)!;
+      return dg.recipe.whole![0][1] + (dg.skin.y ?? 0);
+    });
+    assert.ok(Math.max(...tips) - Math.min(...tips) <= 4, `${bt} ${tips}`);
+  }
+});
+
+test("social: from the side the middle finger's forearm stands up, its arm whole", () => {
+  for (const bt of ["male", "female"]) {
+    const { pieces, actions } = social.bodyTypes[bt];
+    for (const [d, s] of [
+      ["right", 1],
+      ["left", -1],
+    ] as const) {
+      const layers = actions.flip_off.directions[d][1].layers;
+      // the forearm and fist turned a quarter up (exact: no turned copy of the pixels)
+      const fore = layers.find((l) => l.p.endsWith(".social-flipfore"))!;
+      assert.equal(fore.r, -90 * s, `${bt} ${d}`);
+      // the upper arm, lengthened by copies of a few of its columns out to the elbow
+      const ext = layers.filter((l) => l.p.endsWith(".social-flipext"));
+      assert.ok(ext.length >= 1, `${bt} ${d}`);
+      for (const l of ext) assert.equal(Math.sign(l.x ?? 0) * s >= 0, true);
+      assert.equal(pieces[fore.p].pivot?.length, 2);
     }
   }
 });
@@ -221,9 +253,17 @@ test("social: talking loops in about two seconds, the head nodding a pixel at mo
           }
         }
       }
-      // the gestures change from frame to frame
+      // the gestures change from frame to frame, and the loop never stands still
       const arms = new Set(frames.map((f) => f.layers.map((l) => l.p).join()));
       assert.ok(arms.size >= 4, `${bt} ${d}`);
+      assert.notDeepEqual(frames[frames.length - 1].layers, frames[0].layers);
+      for (let k = 1; k < frames.length; k++)
+        assert.notDeepEqual(
+          frames[k].layers,
+          frames[k - 1].layers,
+          `${bt} ${d} ${k}`,
+        );
+      assert.equal(actions.talk.loopFrom, undefined);
     }
   }
 });
