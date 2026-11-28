@@ -454,7 +454,8 @@ So far, for the `male` and `female` body types:
   - `blast_launch` (*Blast: thrown up*), not looping, the jolt on its first frame
     (event `launch`): from the side LPC's arms flung out (`spellcast_*_4`), the feet
     leaving the ground tipped 25° (`jump_*_4`), *fall forward*'s twisting frame
-    (`1h_slash_*_2`, 55°), then the flying body turned 75° and 90°; facing the camera
+    (`1h_slash_right_2`, mirrored flying left; 55°), then the flying body turned 75°
+    and 90°; facing the camera
     LPC's jolt (`hurt_1`), the arms flung out in the air (`jump_down_4`), diving
     (`hurt_4`), then the flying body; away from the camera the arms flung out
     (`spellcast_up_4`), in the air (`jump_up_4`), the arms up (`spellcast_up_5`), then
@@ -1172,7 +1173,10 @@ python3 tools/extended/build_blast.py
 `LIFT` is how high the body flies over where it lies; `LAUNCH_SIDE` (duration, height,
 turn) and `LAUNCH_FRONT` (duration, height) are the launch's steps, the side ones
 whole frames turned around their feet and kept on the ground as the falls do
-(`ground_offset`) before they are lifted; `FLY` (bob, wobble, limb swings, arm
+(`ground_offset`) before they are lifted (flying left, the mirrored `1h_slash_right_2`
+goes where LPC's left frames are, mirrored around the middle of the cell, not around
+its feet as in *fall forward*, where it would be 12 px ahead of the flying body and
+jump back into it); `FLY` (bob, wobble, limb swings, arm
 drawings) is the loop, `WOBBLE`, `ARM_SWING` and `LEG_SWING` the degrees one unit of
 them turns; `LAND` (duration, height, wobble, swings, arm drawings, event) is the
 landing before *fall forward*'s last frame (from the side its last two). The flying

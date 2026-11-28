@@ -442,7 +442,11 @@ def build(bt):
                         m = fall.mirror(m, piv)
                     landed = max(0, GROUND - piv[1])
                     y = fall.ground_offset(m, piv, deg * s) + landed - h
-                    layers = [L(name, 0, y, deg * s, -1 if flip else 1)]
+                    # mirrored where LPC's left frames are (around the middle of the cell), not
+                    # around its own feet as fall_forward does: there it would be 12 px ahead of
+                    # the flying body and jump back into it
+                    x = 2 * (32 - piv[0]) if flip else 0
+                    layers = [L(name, x, y, deg * s, -1 if flip else 1)]
                 else:
                     layers = pose(h, deg=deg)
                 steps.append(frame(t, layers))
