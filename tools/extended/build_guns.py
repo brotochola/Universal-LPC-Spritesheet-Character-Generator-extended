@@ -848,10 +848,10 @@ class Author:
         torso and arms for aiming (`split`). (role, layer) pairs, the grip and the frame."""
         c = SHOOT["right"]; s = 1 if d == "right" else -1
         S = (c["S"][0], d, c["S"][2])
-        F = find_fist(self.bt, *S, c["fist"] if s > 0 else (63 - c["fist"][0], c["fist"][1]))
+        # the fists, and the hand at the cheek drawn again over the stock (LPC's face has
+        # a hole where that arm crosses it)
+        F, _, fist, near = self.side_hands(S, c, s)
         G = (F[0] - SIDE_REACH * s, F[1] - SIDE_LIFT)
-        fr = [F[0] - 5, F[1] - 4, F[0] + 6, F[1] + 5]
-        fist = self.named(pname(*S, "gunfist"), "arms", *S, rects=[fr], whole=[fr])
         P = [("back", L(self.piece("headback", *S, fill=FILL))), ("back", L(self.piece("gearback", *S, fill=FILL)))]
         gear = L(self.piece("gear", *S, fill=FILL))
         if split:
@@ -865,7 +865,7 @@ class Author:
         if f"{w}_forend" in self.props:
             _, fpv = self.props[f"{w}_forend"]
             P.append(("gun", L(f"{w}_forend", G[0] - fpv[0] + m1, G[1] - fpv[1], 0, s)))
-        P += [("arms", L(fist)), ("head", L(self.head_piece(S)))]
+        P += [("arms", L(fist)), ("arms", L(near)), ("head", L(self.head_piece(S)))]
         return P, G, S
 
     def shoot_vertical(self, c, script, d):
@@ -1698,7 +1698,7 @@ BUTT = {
         dict(f=("thrust", 3), at=(21, 29)),
         dict(f=("thrust", 4), at=(21, 22)),
         dict(f=("thrust", 5), at=(21, 12)),
-        dict(f=("thrust", 6), at=(21, 15)),
+        dict(f=("thrust", 6), at=(21, 16)),
         None,
     ],
 }
@@ -1812,9 +1812,9 @@ RUN = {
 # the barrel shows above it, like LPC's bow (`gunkick`: the muzzle rises when firing).
 # `at` is the centre of the gun.
 SHOOT = {
-    "right": dict(S=("shoot", "right", 6), fist=(49, 31)),
+    "right": dict(S=("shoot", "right", 6), front=(49, 31), rear=(30, 33)),
     "down": dict(S=("shoot", "down", 6), gun="aim", at=(27, 40), port=(23, 37), arms=None),
-    "up": dict(S=("shoot", "up", 6), gun="back", at=(41, 15), port=(43, 21), behind=True, arms=None,
+    "up": dict(S=("shoot", "up", 6), gun="back", at=(40, 15), port=(42, 21), behind=True, arms=None,
                gunkick=-1),
 }
 

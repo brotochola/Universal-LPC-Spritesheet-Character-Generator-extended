@@ -1718,6 +1718,19 @@
           "rects": [[10, 27, 21, 36]],
           "whole": [[10, 27, 21, 36]]
         },
+        "shoot_left_6.neararm": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 6,
+          "rects": [[32, 33, 46, 39]],
+          "whole": [
+            [39, 28, 41, 29],
+            [39, 29, 44, 30],
+            [39, 30, 45, 31],
+            [39, 31, 46, 33]
+          ]
+        },
         "shoot_left_6.headback": {
           "kind": "headback",
           "anim": "shoot",
@@ -1797,6 +1810,19 @@
           "frame": 6,
           "rects": [[43, 27, 54, 36]],
           "whole": [[43, 27, 54, 36]]
+        },
+        "shoot_right_6.neararm": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 6,
+          "rects": [[18, 33, 32, 39]],
+          "whole": [
+            [23, 28, 25, 29],
+            [20, 29, 25, 30],
+            [19, 30, 25, 31],
+            [18, 31, 25, 33]
+          ]
         },
         "shoot_right_6.headback": {
           "kind": "headback",
@@ -2456,19 +2482,6 @@
           "frame": 4,
           "onBody": 36
         },
-        "shoot_left_6.neararm": {
-          "kind": "arms",
-          "anim": "shoot",
-          "dir": "left",
-          "frame": 6,
-          "rects": [[32, 33, 46, 39]],
-          "whole": [
-            [39, 28, 41, 29],
-            [39, 29, 44, 30],
-            [39, 30, 45, 31],
-            [39, 31, 46, 33]
-          ]
-        },
         "thrust_down_3.gunhands": {
           "kind": "arms",
           "anim": "thrust",
@@ -2741,19 +2754,6 @@
           "dir": "right",
           "frame": 4,
           "onBody": 36
-        },
-        "shoot_right_6.neararm": {
-          "kind": "arms",
-          "anim": "shoot",
-          "dir": "right",
-          "frame": 6,
-          "rects": [[18, 33, 32, 39]],
-          "whole": [
-            [23, 28, 25, 29],
-            [20, 29, 25, 30],
-            [19, 30, 25, 31],
-            [18, 31, 25, 33]
-          ]
         }
       },
       "actions": {
@@ -5375,7 +5375,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 7
                   },
                   {
@@ -5404,7 +5404,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 7]
+                  "muzzle": [40, 7]
                 }
               },
               {
@@ -5412,7 +5412,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 6
                   },
                   {
@@ -5438,7 +5438,7 @@
                   },
                   {
                     "p": "m16_shell",
-                    "x": 42,
+                    "x": 41,
                     "y": 18
                   },
                   {
@@ -5452,7 +5452,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 6]
+                  "muzzle": [40, 6]
                 },
                 "events": ["fire", "eject"]
               },
@@ -5461,7 +5461,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 7
                   },
                   {
@@ -5482,7 +5482,7 @@
                   },
                   {
                     "p": "m16_shell",
-                    "x": 46,
+                    "x": 45,
                     "y": 14,
                     "r": 90
                   },
@@ -5496,7 +5496,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 7]
+                  "muzzle": [40, 7]
                 }
               },
               {
@@ -5504,7 +5504,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 6
                   },
                   {
@@ -5530,7 +5530,7 @@
                   },
                   {
                     "p": "m16_shell",
-                    "x": 42,
+                    "x": 41,
                     "y": 18
                   },
                   {
@@ -5544,7 +5544,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 6]
+                  "muzzle": [40, 6]
                 },
                 "events": ["fire", "eject"]
               },
@@ -5553,7 +5553,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 7
                   },
                   {
@@ -5574,7 +5574,7 @@
                   },
                   {
                     "p": "m16_shell",
-                    "x": 46,
+                    "x": 45,
                     "y": 14,
                     "r": 90
                   },
@@ -5588,7 +5588,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 7]
+                  "muzzle": [40, 7]
                 }
               },
               {
@@ -5596,7 +5596,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 6
                   },
                   {
@@ -5622,7 +5622,7 @@
                   },
                   {
                     "p": "m16_shell",
-                    "x": 42,
+                    "x": 41,
                     "y": 18
                   },
                   {
@@ -5636,7 +5636,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 6]
+                  "muzzle": [40, 6]
                 },
                 "events": ["fire", "eject"]
               },
@@ -5645,7 +5645,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 7
                   },
                   {
@@ -5666,7 +5666,7 @@
                   },
                   {
                     "p": "m16_shell",
-                    "x": 46,
+                    "x": 45,
                     "y": 14,
                     "r": 90
                   },
@@ -5680,7 +5680,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 7]
+                  "muzzle": [40, 7]
                 }
               },
               {
@@ -5688,7 +5688,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 7
                   },
                   {
@@ -5709,7 +5709,7 @@
                   },
                   {
                     "p": "m16_shell",
-                    "x": 50,
+                    "x": 49,
                     "y": 16,
                     "r": 180
                   },
@@ -5723,7 +5723,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 7]
+                  "muzzle": [40, 7]
                 }
               },
               {
@@ -5731,7 +5731,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 7
                   },
                   {
@@ -5760,7 +5760,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 7]
+                  "muzzle": [40, 7]
                 }
               }
             ],
@@ -5790,6 +5790,9 @@
                     "p": "shoot_left_6.gunfist"
                   },
                   {
+                    "p": "shoot_left_6.neararm"
+                  },
+                  {
                     "p": "shoot_left_6.head"
                   }
                 ],
@@ -5825,6 +5828,10 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_left_6.neararm",
                     "x": 1
                   },
                   {
@@ -5868,88 +5875,7 @@
                     "p": "shoot_left_6.gunfist"
                   },
                   {
-                    "p": "shoot_left_6.head"
-                  },
-                  {
-                    "p": "m16_shell",
-                    "x": 26,
-                    "y": 21,
-                    "r": 90
-                  }
-                ],
-                "points": {
-                  "muzzle": [8, 27]
-                }
-              },
-              {
-                "t": 55,
-                "layers": [
-                  {
-                    "p": "shoot_left_6.headback",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_left_6.gearback",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_left_6.body",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_left_6.gear",
-                    "x": 1
-                  },
-                  {
-                    "p": "m16",
-                    "x": 3,
-                    "y": 24,
-                    "r": 3,
-                    "sx": -1
-                  },
-                  {
-                    "p": "shoot_left_6.gunfist",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_left_6.head",
-                    "x": 1
-                  },
-                  {
-                    "p": "m16_shell",
-                    "x": 22,
-                    "y": 25
-                  }
-                ],
-                "points": {
-                  "muzzle": [9, 27]
-                },
-                "events": ["fire", "eject"]
-              },
-              {
-                "t": 55,
-                "layers": [
-                  {
-                    "p": "shoot_left_6.headback"
-                  },
-                  {
-                    "p": "shoot_left_6.gearback"
-                  },
-                  {
-                    "p": "shoot_left_6.body"
-                  },
-                  {
-                    "p": "shoot_left_6.gear"
-                  },
-                  {
-                    "p": "m16",
-                    "x": 2,
-                    "y": 25,
-                    "r": 1,
-                    "sx": -1
-                  },
-                  {
-                    "p": "shoot_left_6.gunfist"
+                    "p": "shoot_left_6.neararm"
                   },
                   {
                     "p": "shoot_left_6.head"
@@ -5996,6 +5922,10 @@
                     "x": 1
                   },
                   {
+                    "p": "shoot_left_6.neararm",
+                    "x": 1
+                  },
+                  {
                     "p": "shoot_left_6.head",
                     "x": 1
                   },
@@ -6034,6 +5964,100 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist"
+                  },
+                  {
+                    "p": "shoot_left_6.neararm"
+                  },
+                  {
+                    "p": "shoot_left_6.head"
+                  },
+                  {
+                    "p": "m16_shell",
+                    "x": 26,
+                    "y": 21,
+                    "r": 90
+                  }
+                ],
+                "points": {
+                  "muzzle": [8, 27]
+                }
+              },
+              {
+                "t": 55,
+                "layers": [
+                  {
+                    "p": "shoot_left_6.headback",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_left_6.gearback",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_left_6.body",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_left_6.gear",
+                    "x": 1
+                  },
+                  {
+                    "p": "m16",
+                    "x": 3,
+                    "y": 24,
+                    "r": 3,
+                    "sx": -1
+                  },
+                  {
+                    "p": "shoot_left_6.gunfist",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_left_6.neararm",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_left_6.head",
+                    "x": 1
+                  },
+                  {
+                    "p": "m16_shell",
+                    "x": 22,
+                    "y": 25
+                  }
+                ],
+                "points": {
+                  "muzzle": [9, 27]
+                },
+                "events": ["fire", "eject"]
+              },
+              {
+                "t": 55,
+                "layers": [
+                  {
+                    "p": "shoot_left_6.headback"
+                  },
+                  {
+                    "p": "shoot_left_6.gearback"
+                  },
+                  {
+                    "p": "shoot_left_6.body"
+                  },
+                  {
+                    "p": "shoot_left_6.gear"
+                  },
+                  {
+                    "p": "m16",
+                    "x": 2,
+                    "y": 25,
+                    "r": 1,
+                    "sx": -1
+                  },
+                  {
+                    "p": "shoot_left_6.gunfist"
+                  },
+                  {
+                    "p": "shoot_left_6.neararm"
                   },
                   {
                     "p": "shoot_left_6.head"
@@ -6072,6 +6096,9 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist"
+                  },
+                  {
+                    "p": "shoot_left_6.neararm"
                   },
                   {
                     "p": "shoot_left_6.head"
@@ -6110,6 +6137,9 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist"
+                  },
+                  {
+                    "p": "shoot_left_6.neararm"
                   },
                   {
                     "p": "shoot_left_6.head"
@@ -6456,6 +6486,9 @@
                     "p": "shoot_right_6.gunfist"
                   },
                   {
+                    "p": "shoot_right_6.neararm"
+                  },
+                  {
                     "p": "shoot_right_6.head"
                   }
                 ],
@@ -6490,6 +6523,10 @@
                   },
                   {
                     "p": "shoot_right_6.gunfist",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_right_6.neararm",
                     "x": -1
                   },
                   {
@@ -6532,86 +6569,7 @@
                     "p": "shoot_right_6.gunfist"
                   },
                   {
-                    "p": "shoot_right_6.head"
-                  },
-                  {
-                    "p": "m16_shell",
-                    "x": 35,
-                    "y": 21,
-                    "r": 90
-                  }
-                ],
-                "points": {
-                  "muzzle": [55, 27]
-                }
-              },
-              {
-                "t": 55,
-                "layers": [
-                  {
-                    "p": "shoot_right_6.headback",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_right_6.gearback",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_right_6.body",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_right_6.gear",
-                    "x": -1
-                  },
-                  {
-                    "p": "m16",
-                    "x": 27,
-                    "y": 24,
-                    "r": -3
-                  },
-                  {
-                    "p": "shoot_right_6.gunfist",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_right_6.head",
-                    "x": -1
-                  },
-                  {
-                    "p": "m16_shell",
-                    "x": 39,
-                    "y": 25
-                  }
-                ],
-                "points": {
-                  "muzzle": [54, 27]
-                },
-                "events": ["fire", "eject"]
-              },
-              {
-                "t": 55,
-                "layers": [
-                  {
-                    "p": "shoot_right_6.headback"
-                  },
-                  {
-                    "p": "shoot_right_6.gearback"
-                  },
-                  {
-                    "p": "shoot_right_6.body"
-                  },
-                  {
-                    "p": "shoot_right_6.gear"
-                  },
-                  {
-                    "p": "m16",
-                    "x": 28,
-                    "y": 25,
-                    "r": -1
-                  },
-                  {
-                    "p": "shoot_right_6.gunfist"
+                    "p": "shoot_right_6.neararm"
                   },
                   {
                     "p": "shoot_right_6.head"
@@ -6657,6 +6615,10 @@
                     "x": -1
                   },
                   {
+                    "p": "shoot_right_6.neararm",
+                    "x": -1
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "x": -1
                   },
@@ -6694,6 +6656,98 @@
                   },
                   {
                     "p": "shoot_right_6.gunfist"
+                  },
+                  {
+                    "p": "shoot_right_6.neararm"
+                  },
+                  {
+                    "p": "shoot_right_6.head"
+                  },
+                  {
+                    "p": "m16_shell",
+                    "x": 35,
+                    "y": 21,
+                    "r": 90
+                  }
+                ],
+                "points": {
+                  "muzzle": [55, 27]
+                }
+              },
+              {
+                "t": 55,
+                "layers": [
+                  {
+                    "p": "shoot_right_6.headback",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_right_6.gearback",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_right_6.body",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_right_6.gear",
+                    "x": -1
+                  },
+                  {
+                    "p": "m16",
+                    "x": 27,
+                    "y": 24,
+                    "r": -3
+                  },
+                  {
+                    "p": "shoot_right_6.gunfist",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_right_6.neararm",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_right_6.head",
+                    "x": -1
+                  },
+                  {
+                    "p": "m16_shell",
+                    "x": 39,
+                    "y": 25
+                  }
+                ],
+                "points": {
+                  "muzzle": [54, 27]
+                },
+                "events": ["fire", "eject"]
+              },
+              {
+                "t": 55,
+                "layers": [
+                  {
+                    "p": "shoot_right_6.headback"
+                  },
+                  {
+                    "p": "shoot_right_6.gearback"
+                  },
+                  {
+                    "p": "shoot_right_6.body"
+                  },
+                  {
+                    "p": "shoot_right_6.gear"
+                  },
+                  {
+                    "p": "m16",
+                    "x": 28,
+                    "y": 25,
+                    "r": -1
+                  },
+                  {
+                    "p": "shoot_right_6.gunfist"
+                  },
+                  {
+                    "p": "shoot_right_6.neararm"
                   },
                   {
                     "p": "shoot_right_6.head"
@@ -6733,6 +6787,9 @@
                     "p": "shoot_right_6.gunfist"
                   },
                   {
+                    "p": "shoot_right_6.neararm"
+                  },
+                  {
                     "p": "shoot_right_6.head"
                   },
                   {
@@ -6770,6 +6827,9 @@
                     "p": "shoot_right_6.gunfist"
                   },
                   {
+                    "p": "shoot_right_6.neararm"
+                  },
+                  {
                     "p": "shoot_right_6.head"
                   }
                 ],
@@ -6790,7 +6850,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 7
                   },
                   {
@@ -6825,7 +6885,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 7]
+                  "muzzle": [40, 7]
                 }
               },
               {
@@ -6833,7 +6893,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 7
                   },
                   {
@@ -6873,7 +6933,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 7]
+                  "muzzle": [40, 7]
                 }
               }
             ],
@@ -6907,6 +6967,9 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist"
+                  },
+                  {
+                    "p": "shoot_left_6.neararm"
                   },
                   {
                     "p": "shoot_left_6.head"
@@ -6949,6 +7012,9 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist"
+                  },
+                  {
+                    "p": "shoot_left_6.neararm"
                   },
                   {
                     "p": "shoot_left_6.head",
@@ -7066,6 +7132,9 @@
                     "p": "shoot_right_6.gunfist"
                   },
                   {
+                    "p": "shoot_right_6.neararm"
+                  },
+                  {
                     "p": "shoot_right_6.head"
                   }
                 ],
@@ -7107,6 +7176,9 @@
                     "p": "shoot_right_6.gunfist"
                   },
                   {
+                    "p": "shoot_right_6.neararm"
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "y": 1
                   }
@@ -7128,7 +7200,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -7168,7 +7240,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -7176,7 +7248,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -7216,7 +7288,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -7224,7 +7296,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -7264,7 +7336,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -7272,7 +7344,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -7312,7 +7384,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -7320,7 +7392,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -7360,7 +7432,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -7368,7 +7440,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -7408,7 +7480,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -7416,7 +7488,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -7456,7 +7528,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -7464,7 +7536,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -7504,7 +7576,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               }
             ],
@@ -7545,6 +7617,10 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist",
+                    "x": -2
+                  },
+                  {
+                    "p": "shoot_left_6.neararm",
                     "x": -2
                   },
                   {
@@ -7596,6 +7672,10 @@
                     "x": -2
                   },
                   {
+                    "p": "shoot_left_6.neararm",
+                    "x": -2
+                  },
+                  {
                     "p": "shoot_left_6.head",
                     "x": -2
                   }
@@ -7641,6 +7721,10 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist",
+                    "x": -2
+                  },
+                  {
+                    "p": "shoot_left_6.neararm",
                     "x": -2
                   },
                   {
@@ -7692,6 +7776,10 @@
                     "x": -2
                   },
                   {
+                    "p": "shoot_left_6.neararm",
+                    "x": -2
+                  },
+                  {
                     "p": "shoot_left_6.head",
                     "x": -2
                   }
@@ -7736,6 +7824,10 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist",
+                    "x": -2
+                  },
+                  {
+                    "p": "shoot_left_6.neararm",
                     "x": -2
                   },
                   {
@@ -7787,6 +7879,10 @@
                     "x": -2
                   },
                   {
+                    "p": "shoot_left_6.neararm",
+                    "x": -2
+                  },
+                  {
                     "p": "shoot_left_6.head",
                     "x": -2
                   }
@@ -7835,6 +7931,10 @@
                     "x": -2
                   },
                   {
+                    "p": "shoot_left_6.neararm",
+                    "x": -2
+                  },
+                  {
                     "p": "shoot_left_6.head",
                     "x": -2
                   }
@@ -7880,6 +7980,10 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist",
+                    "x": -2
+                  },
+                  {
+                    "p": "shoot_left_6.neararm",
                     "x": -2
                   },
                   {
@@ -8254,6 +8358,10 @@
                     "x": 2
                   },
                   {
+                    "p": "shoot_right_6.neararm",
+                    "x": 2
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "x": 2
                   }
@@ -8299,6 +8407,10 @@
                   },
                   {
                     "p": "shoot_right_6.gunfist",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_right_6.neararm",
                     "x": 2
                   },
                   {
@@ -8350,6 +8462,10 @@
                     "x": 2
                   },
                   {
+                    "p": "shoot_right_6.neararm",
+                    "x": 2
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "x": 2
                   }
@@ -8398,6 +8514,10 @@
                     "x": 2
                   },
                   {
+                    "p": "shoot_right_6.neararm",
+                    "x": 2
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "x": 2
                   }
@@ -8442,6 +8562,10 @@
                   },
                   {
                     "p": "shoot_right_6.gunfist",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_right_6.neararm",
                     "x": 2
                   },
                   {
@@ -8493,6 +8617,10 @@
                     "x": 2
                   },
                   {
+                    "p": "shoot_right_6.neararm",
+                    "x": 2
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "x": 2
                   }
@@ -8541,6 +8669,10 @@
                     "x": 2
                   },
                   {
+                    "p": "shoot_right_6.neararm",
+                    "x": 2
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "x": 2
                   }
@@ -8586,6 +8718,10 @@
                   },
                   {
                     "p": "shoot_right_6.gunfist",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_right_6.neararm",
                     "x": 2
                   },
                   {
@@ -8610,7 +8746,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -8650,7 +8786,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -8658,7 +8794,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -8698,7 +8834,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -8706,7 +8842,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -8746,7 +8882,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -8754,7 +8890,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -8794,7 +8930,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -8802,7 +8938,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -8842,7 +8978,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -8850,7 +8986,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -8890,7 +9026,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -8898,7 +9034,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -8938,7 +9074,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -8946,7 +9082,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -8986,7 +9122,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               }
             ],
@@ -9028,6 +9164,10 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist",
+                    "x": -2
+                  },
+                  {
+                    "p": "shoot_left_6.neararm",
                     "x": -2
                   },
                   {
@@ -9079,6 +9219,10 @@
                     "x": -2
                   },
                   {
+                    "p": "shoot_left_6.neararm",
+                    "x": -2
+                  },
+                  {
                     "p": "shoot_left_6.head",
                     "x": -2
                   }
@@ -9127,6 +9271,10 @@
                     "x": -2
                   },
                   {
+                    "p": "shoot_left_6.neararm",
+                    "x": -2
+                  },
+                  {
                     "p": "shoot_left_6.head",
                     "x": -2
                   }
@@ -9171,6 +9319,10 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist",
+                    "x": -2
+                  },
+                  {
+                    "p": "shoot_left_6.neararm",
                     "x": -2
                   },
                   {
@@ -9222,6 +9374,10 @@
                     "x": -2
                   },
                   {
+                    "p": "shoot_left_6.neararm",
+                    "x": -2
+                  },
+                  {
                     "p": "shoot_left_6.head",
                     "x": -2
                   }
@@ -9267,6 +9423,10 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist",
+                    "x": -2
+                  },
+                  {
+                    "p": "shoot_left_6.neararm",
                     "x": -2
                   },
                   {
@@ -9318,6 +9478,10 @@
                     "x": -2
                   },
                   {
+                    "p": "shoot_left_6.neararm",
+                    "x": -2
+                  },
+                  {
                     "p": "shoot_left_6.head",
                     "x": -2
                   }
@@ -9362,6 +9526,10 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist",
+                    "x": -2
+                  },
+                  {
+                    "p": "shoot_left_6.neararm",
                     "x": -2
                   },
                   {
@@ -9737,6 +9905,10 @@
                     "x": 2
                   },
                   {
+                    "p": "shoot_right_6.neararm",
+                    "x": 2
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "x": 2
                   }
@@ -9782,6 +9954,10 @@
                   },
                   {
                     "p": "shoot_right_6.gunfist",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_right_6.neararm",
                     "x": 2
                   },
                   {
@@ -9833,6 +10009,10 @@
                     "x": 2
                   },
                   {
+                    "p": "shoot_right_6.neararm",
+                    "x": 2
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "x": 2
                   }
@@ -9877,6 +10057,10 @@
                   },
                   {
                     "p": "shoot_right_6.gunfist",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_right_6.neararm",
                     "x": 2
                   },
                   {
@@ -9928,6 +10112,10 @@
                     "x": 2
                   },
                   {
+                    "p": "shoot_right_6.neararm",
+                    "x": 2
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "x": 2
                   }
@@ -9973,6 +10161,10 @@
                   },
                   {
                     "p": "shoot_right_6.gunfist",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_right_6.neararm",
                     "x": 2
                   },
                   {
@@ -10024,6 +10216,10 @@
                     "x": 2
                   },
                   {
+                    "p": "shoot_right_6.neararm",
+                    "x": 2
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "x": 2
                   }
@@ -10071,6 +10267,10 @@
                     "x": 2
                   },
                   {
+                    "p": "shoot_right_6.neararm",
+                    "x": 2
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "x": 2
                   }
@@ -10092,7 +10292,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 7
                   },
                   {
@@ -10127,7 +10327,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 7]
+                  "muzzle": [40, 7]
                 }
               },
               {
@@ -10222,7 +10422,7 @@
                   {
                     "p": "m16_front",
                     "x": 40,
-                    "y": 25
+                    "y": 26
                   },
                   {
                     "p": "thrust_up_6.headback"
@@ -10241,7 +10441,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [44, 39]
+                  "muzzle": [44, 40]
                 }
               },
               {
@@ -10249,7 +10449,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 7
                   },
                   {
@@ -10284,7 +10484,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 7]
+                  "muzzle": [40, 7]
                 }
               }
             ],
@@ -10318,6 +10518,9 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist"
+                  },
+                  {
+                    "p": "shoot_left_6.neararm"
                   },
                   {
                     "p": "shoot_left_6.head"
@@ -10514,6 +10717,9 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist"
+                  },
+                  {
+                    "p": "shoot_left_6.neararm"
                   },
                   {
                     "p": "shoot_left_6.head"
@@ -10751,6 +10957,9 @@
                     "p": "shoot_right_6.gunfist"
                   },
                   {
+                    "p": "shoot_right_6.neararm"
+                  },
+                  {
                     "p": "shoot_right_6.head"
                   }
                 ],
@@ -10946,6 +11155,9 @@
                   },
                   {
                     "p": "shoot_right_6.gunfist"
+                  },
+                  {
+                    "p": "shoot_right_6.neararm"
                   },
                   {
                     "p": "shoot_right_6.head"
@@ -12545,6 +12757,19 @@
           "rects": [[10, 27, 21, 36]],
           "whole": [[10, 27, 21, 36]]
         },
+        "shoot_left_6.neararm": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 6,
+          "rects": [[32, 33, 46, 44]],
+          "whole": [
+            [39, 28, 43, 29],
+            [39, 29, 44, 30],
+            [39, 30, 45, 31],
+            [39, 31, 46, 33]
+          ]
+        },
         "shoot_left_6.headback": {
           "kind": "headback",
           "anim": "shoot",
@@ -12624,6 +12849,19 @@
           "frame": 6,
           "rects": [[43, 27, 54, 36]],
           "whole": [[43, 27, 54, 36]]
+        },
+        "shoot_right_6.neararm": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 6,
+          "rects": [[18, 33, 32, 44]],
+          "whole": [
+            [21, 28, 25, 29],
+            [20, 29, 25, 30],
+            [19, 30, 25, 31],
+            [18, 31, 25, 33]
+          ]
         },
         "shoot_right_6.headback": {
           "kind": "headback",
@@ -13285,19 +13523,6 @@
           "frame": 4,
           "onBody": 36
         },
-        "shoot_left_6.neararm": {
-          "kind": "arms",
-          "anim": "shoot",
-          "dir": "left",
-          "frame": 6,
-          "rects": [[32, 33, 46, 44]],
-          "whole": [
-            [39, 28, 43, 29],
-            [39, 29, 44, 30],
-            [39, 30, 45, 31],
-            [39, 31, 46, 33]
-          ]
-        },
         "thrust_down_3.gunhands": {
           "kind": "arms",
           "anim": "thrust",
@@ -13572,19 +13797,6 @@
           "dir": "right",
           "frame": 4,
           "onBody": 36
-        },
-        "shoot_right_6.neararm": {
-          "kind": "arms",
-          "anim": "shoot",
-          "dir": "right",
-          "frame": 6,
-          "rects": [[18, 33, 32, 44]],
-          "whole": [
-            [21, 28, 25, 29],
-            [20, 29, 25, 30],
-            [19, 30, 25, 31],
-            [18, 31, 25, 33]
-          ]
         }
       },
       "actions": {
@@ -16206,7 +16418,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 7
                   },
                   {
@@ -16234,7 +16446,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 7]
+                  "muzzle": [40, 7]
                 }
               },
               {
@@ -16242,7 +16454,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 6
                   },
                   {
@@ -16267,7 +16479,7 @@
                   },
                   {
                     "p": "m16_shell",
-                    "x": 42,
+                    "x": 41,
                     "y": 18
                   },
                   {
@@ -16281,7 +16493,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 6]
+                  "muzzle": [40, 6]
                 },
                 "events": ["fire", "eject"]
               },
@@ -16290,7 +16502,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 7
                   },
                   {
@@ -16310,7 +16522,7 @@
                   },
                   {
                     "p": "m16_shell",
-                    "x": 46,
+                    "x": 45,
                     "y": 14,
                     "r": 90
                   },
@@ -16324,7 +16536,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 7]
+                  "muzzle": [40, 7]
                 }
               },
               {
@@ -16332,7 +16544,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 6
                   },
                   {
@@ -16357,7 +16569,7 @@
                   },
                   {
                     "p": "m16_shell",
-                    "x": 42,
+                    "x": 41,
                     "y": 18
                   },
                   {
@@ -16371,7 +16583,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 6]
+                  "muzzle": [40, 6]
                 },
                 "events": ["fire", "eject"]
               },
@@ -16380,7 +16592,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 7
                   },
                   {
@@ -16400,7 +16612,7 @@
                   },
                   {
                     "p": "m16_shell",
-                    "x": 46,
+                    "x": 45,
                     "y": 14,
                     "r": 90
                   },
@@ -16414,7 +16626,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 7]
+                  "muzzle": [40, 7]
                 }
               },
               {
@@ -16422,7 +16634,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 6
                   },
                   {
@@ -16447,7 +16659,7 @@
                   },
                   {
                     "p": "m16_shell",
-                    "x": 42,
+                    "x": 41,
                     "y": 18
                   },
                   {
@@ -16461,7 +16673,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 6]
+                  "muzzle": [40, 6]
                 },
                 "events": ["fire", "eject"]
               },
@@ -16470,7 +16682,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 7
                   },
                   {
@@ -16490,7 +16702,7 @@
                   },
                   {
                     "p": "m16_shell",
-                    "x": 46,
+                    "x": 45,
                     "y": 14,
                     "r": 90
                   },
@@ -16504,7 +16716,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 7]
+                  "muzzle": [40, 7]
                 }
               },
               {
@@ -16512,7 +16724,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 7
                   },
                   {
@@ -16532,7 +16744,7 @@
                   },
                   {
                     "p": "m16_shell",
-                    "x": 50,
+                    "x": 49,
                     "y": 16,
                     "r": 180
                   },
@@ -16546,7 +16758,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 7]
+                  "muzzle": [40, 7]
                 }
               },
               {
@@ -16554,7 +16766,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 7
                   },
                   {
@@ -16582,7 +16794,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 7]
+                  "muzzle": [40, 7]
                 }
               }
             ],
@@ -16612,6 +16824,9 @@
                     "p": "shoot_left_6.gunfist"
                   },
                   {
+                    "p": "shoot_left_6.neararm"
+                  },
+                  {
                     "p": "shoot_left_6.head"
                   }
                 ],
@@ -16647,6 +16862,10 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_left_6.neararm",
                     "x": 1
                   },
                   {
@@ -16690,88 +16909,7 @@
                     "p": "shoot_left_6.gunfist"
                   },
                   {
-                    "p": "shoot_left_6.head"
-                  },
-                  {
-                    "p": "m16_shell",
-                    "x": 26,
-                    "y": 21,
-                    "r": 90
-                  }
-                ],
-                "points": {
-                  "muzzle": [8, 27]
-                }
-              },
-              {
-                "t": 55,
-                "layers": [
-                  {
-                    "p": "shoot_left_6.headback",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_left_6.gearback",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_left_6.body",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_left_6.gear",
-                    "x": 1
-                  },
-                  {
-                    "p": "m16",
-                    "x": 3,
-                    "y": 24,
-                    "r": 3,
-                    "sx": -1
-                  },
-                  {
-                    "p": "shoot_left_6.gunfist",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_left_6.head",
-                    "x": 1
-                  },
-                  {
-                    "p": "m16_shell",
-                    "x": 22,
-                    "y": 25
-                  }
-                ],
-                "points": {
-                  "muzzle": [9, 27]
-                },
-                "events": ["fire", "eject"]
-              },
-              {
-                "t": 55,
-                "layers": [
-                  {
-                    "p": "shoot_left_6.headback"
-                  },
-                  {
-                    "p": "shoot_left_6.gearback"
-                  },
-                  {
-                    "p": "shoot_left_6.body"
-                  },
-                  {
-                    "p": "shoot_left_6.gear"
-                  },
-                  {
-                    "p": "m16",
-                    "x": 2,
-                    "y": 25,
-                    "r": 1,
-                    "sx": -1
-                  },
-                  {
-                    "p": "shoot_left_6.gunfist"
+                    "p": "shoot_left_6.neararm"
                   },
                   {
                     "p": "shoot_left_6.head"
@@ -16818,6 +16956,10 @@
                     "x": 1
                   },
                   {
+                    "p": "shoot_left_6.neararm",
+                    "x": 1
+                  },
+                  {
                     "p": "shoot_left_6.head",
                     "x": 1
                   },
@@ -16856,6 +16998,100 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist"
+                  },
+                  {
+                    "p": "shoot_left_6.neararm"
+                  },
+                  {
+                    "p": "shoot_left_6.head"
+                  },
+                  {
+                    "p": "m16_shell",
+                    "x": 26,
+                    "y": 21,
+                    "r": 90
+                  }
+                ],
+                "points": {
+                  "muzzle": [8, 27]
+                }
+              },
+              {
+                "t": 55,
+                "layers": [
+                  {
+                    "p": "shoot_left_6.headback",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_left_6.gearback",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_left_6.body",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_left_6.gear",
+                    "x": 1
+                  },
+                  {
+                    "p": "m16",
+                    "x": 3,
+                    "y": 24,
+                    "r": 3,
+                    "sx": -1
+                  },
+                  {
+                    "p": "shoot_left_6.gunfist",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_left_6.neararm",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_left_6.head",
+                    "x": 1
+                  },
+                  {
+                    "p": "m16_shell",
+                    "x": 22,
+                    "y": 25
+                  }
+                ],
+                "points": {
+                  "muzzle": [9, 27]
+                },
+                "events": ["fire", "eject"]
+              },
+              {
+                "t": 55,
+                "layers": [
+                  {
+                    "p": "shoot_left_6.headback"
+                  },
+                  {
+                    "p": "shoot_left_6.gearback"
+                  },
+                  {
+                    "p": "shoot_left_6.body"
+                  },
+                  {
+                    "p": "shoot_left_6.gear"
+                  },
+                  {
+                    "p": "m16",
+                    "x": 2,
+                    "y": 25,
+                    "r": 1,
+                    "sx": -1
+                  },
+                  {
+                    "p": "shoot_left_6.gunfist"
+                  },
+                  {
+                    "p": "shoot_left_6.neararm"
                   },
                   {
                     "p": "shoot_left_6.head"
@@ -16894,6 +17130,9 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist"
+                  },
+                  {
+                    "p": "shoot_left_6.neararm"
                   },
                   {
                     "p": "shoot_left_6.head"
@@ -16932,6 +17171,9 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist"
+                  },
+                  {
+                    "p": "shoot_left_6.neararm"
                   },
                   {
                     "p": "shoot_left_6.head"
@@ -17278,6 +17520,9 @@
                     "p": "shoot_right_6.gunfist"
                   },
                   {
+                    "p": "shoot_right_6.neararm"
+                  },
+                  {
                     "p": "shoot_right_6.head"
                   }
                 ],
@@ -17312,6 +17557,10 @@
                   },
                   {
                     "p": "shoot_right_6.gunfist",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_right_6.neararm",
                     "x": -1
                   },
                   {
@@ -17354,86 +17603,7 @@
                     "p": "shoot_right_6.gunfist"
                   },
                   {
-                    "p": "shoot_right_6.head"
-                  },
-                  {
-                    "p": "m16_shell",
-                    "x": 35,
-                    "y": 21,
-                    "r": 90
-                  }
-                ],
-                "points": {
-                  "muzzle": [55, 27]
-                }
-              },
-              {
-                "t": 55,
-                "layers": [
-                  {
-                    "p": "shoot_right_6.headback",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_right_6.gearback",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_right_6.body",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_right_6.gear",
-                    "x": -1
-                  },
-                  {
-                    "p": "m16",
-                    "x": 27,
-                    "y": 24,
-                    "r": -3
-                  },
-                  {
-                    "p": "shoot_right_6.gunfist",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_right_6.head",
-                    "x": -1
-                  },
-                  {
-                    "p": "m16_shell",
-                    "x": 39,
-                    "y": 25
-                  }
-                ],
-                "points": {
-                  "muzzle": [54, 27]
-                },
-                "events": ["fire", "eject"]
-              },
-              {
-                "t": 55,
-                "layers": [
-                  {
-                    "p": "shoot_right_6.headback"
-                  },
-                  {
-                    "p": "shoot_right_6.gearback"
-                  },
-                  {
-                    "p": "shoot_right_6.body"
-                  },
-                  {
-                    "p": "shoot_right_6.gear"
-                  },
-                  {
-                    "p": "m16",
-                    "x": 28,
-                    "y": 25,
-                    "r": -1
-                  },
-                  {
-                    "p": "shoot_right_6.gunfist"
+                    "p": "shoot_right_6.neararm"
                   },
                   {
                     "p": "shoot_right_6.head"
@@ -17479,6 +17649,10 @@
                     "x": -1
                   },
                   {
+                    "p": "shoot_right_6.neararm",
+                    "x": -1
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "x": -1
                   },
@@ -17516,6 +17690,98 @@
                   },
                   {
                     "p": "shoot_right_6.gunfist"
+                  },
+                  {
+                    "p": "shoot_right_6.neararm"
+                  },
+                  {
+                    "p": "shoot_right_6.head"
+                  },
+                  {
+                    "p": "m16_shell",
+                    "x": 35,
+                    "y": 21,
+                    "r": 90
+                  }
+                ],
+                "points": {
+                  "muzzle": [55, 27]
+                }
+              },
+              {
+                "t": 55,
+                "layers": [
+                  {
+                    "p": "shoot_right_6.headback",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_right_6.gearback",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_right_6.body",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_right_6.gear",
+                    "x": -1
+                  },
+                  {
+                    "p": "m16",
+                    "x": 27,
+                    "y": 24,
+                    "r": -3
+                  },
+                  {
+                    "p": "shoot_right_6.gunfist",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_right_6.neararm",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_right_6.head",
+                    "x": -1
+                  },
+                  {
+                    "p": "m16_shell",
+                    "x": 39,
+                    "y": 25
+                  }
+                ],
+                "points": {
+                  "muzzle": [54, 27]
+                },
+                "events": ["fire", "eject"]
+              },
+              {
+                "t": 55,
+                "layers": [
+                  {
+                    "p": "shoot_right_6.headback"
+                  },
+                  {
+                    "p": "shoot_right_6.gearback"
+                  },
+                  {
+                    "p": "shoot_right_6.body"
+                  },
+                  {
+                    "p": "shoot_right_6.gear"
+                  },
+                  {
+                    "p": "m16",
+                    "x": 28,
+                    "y": 25,
+                    "r": -1
+                  },
+                  {
+                    "p": "shoot_right_6.gunfist"
+                  },
+                  {
+                    "p": "shoot_right_6.neararm"
                   },
                   {
                     "p": "shoot_right_6.head"
@@ -17555,6 +17821,9 @@
                     "p": "shoot_right_6.gunfist"
                   },
                   {
+                    "p": "shoot_right_6.neararm"
+                  },
+                  {
                     "p": "shoot_right_6.head"
                   },
                   {
@@ -17592,6 +17861,9 @@
                     "p": "shoot_right_6.gunfist"
                   },
                   {
+                    "p": "shoot_right_6.neararm"
+                  },
+                  {
                     "p": "shoot_right_6.head"
                   }
                 ],
@@ -17612,7 +17884,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 7
                   },
                   {
@@ -17646,7 +17918,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 7]
+                  "muzzle": [40, 7]
                 }
               },
               {
@@ -17654,7 +17926,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 7
                   },
                   {
@@ -17693,7 +17965,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 7]
+                  "muzzle": [40, 7]
                 }
               }
             ],
@@ -17727,6 +17999,9 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist"
+                  },
+                  {
+                    "p": "shoot_left_6.neararm"
                   },
                   {
                     "p": "shoot_left_6.head"
@@ -17769,6 +18044,9 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist"
+                  },
+                  {
+                    "p": "shoot_left_6.neararm"
                   },
                   {
                     "p": "shoot_left_6.head",
@@ -17886,6 +18164,9 @@
                     "p": "shoot_right_6.gunfist"
                   },
                   {
+                    "p": "shoot_right_6.neararm"
+                  },
+                  {
                     "p": "shoot_right_6.head"
                   }
                 ],
@@ -17927,6 +18208,9 @@
                     "p": "shoot_right_6.gunfist"
                   },
                   {
+                    "p": "shoot_right_6.neararm"
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "y": 1
                   }
@@ -17948,7 +18232,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -17988,7 +18272,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -17996,7 +18280,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -18036,7 +18320,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -18044,7 +18328,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -18084,7 +18368,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -18092,7 +18376,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -18132,7 +18416,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -18140,7 +18424,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -18180,7 +18464,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -18188,7 +18472,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -18228,7 +18512,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -18236,7 +18520,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -18276,7 +18560,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -18284,7 +18568,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -18324,7 +18608,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               }
             ],
@@ -18366,6 +18650,10 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.neararm",
                     "x": -1
                   },
                   {
@@ -18418,6 +18706,10 @@
                     "x": -1
                   },
                   {
+                    "p": "shoot_left_6.neararm",
+                    "x": -1
+                  },
+                  {
                     "p": "shoot_left_6.head",
                     "x": -1
                   }
@@ -18464,6 +18756,10 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.neararm",
                     "x": -1
                   },
                   {
@@ -18516,6 +18812,10 @@
                     "x": -1
                   },
                   {
+                    "p": "shoot_left_6.neararm",
+                    "x": -1
+                  },
+                  {
                     "p": "shoot_left_6.head",
                     "x": -1
                   }
@@ -18561,6 +18861,10 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.neararm",
                     "x": -1
                   },
                   {
@@ -18613,6 +18917,10 @@
                     "x": -1
                   },
                   {
+                    "p": "shoot_left_6.neararm",
+                    "x": -1
+                  },
+                  {
                     "p": "shoot_left_6.head",
                     "x": -1
                   }
@@ -18662,6 +18970,10 @@
                     "x": -1
                   },
                   {
+                    "p": "shoot_left_6.neararm",
+                    "x": -1
+                  },
+                  {
                     "p": "shoot_left_6.head",
                     "x": -1
                   }
@@ -18708,6 +19020,10 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.neararm",
                     "x": -1
                   },
                   {
@@ -19082,6 +19398,10 @@
                     "x": 1
                   },
                   {
+                    "p": "shoot_right_6.neararm",
+                    "x": 1
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "x": 1
                   }
@@ -19127,6 +19447,10 @@
                   },
                   {
                     "p": "shoot_right_6.gunfist",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_6.neararm",
                     "x": 1
                   },
                   {
@@ -19178,6 +19502,10 @@
                     "x": 1
                   },
                   {
+                    "p": "shoot_right_6.neararm",
+                    "x": 1
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "x": 1
                   }
@@ -19226,6 +19554,10 @@
                     "x": 1
                   },
                   {
+                    "p": "shoot_right_6.neararm",
+                    "x": 1
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "x": 1
                   }
@@ -19270,6 +19602,10 @@
                   },
                   {
                     "p": "shoot_right_6.gunfist",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_6.neararm",
                     "x": 1
                   },
                   {
@@ -19321,6 +19657,10 @@
                     "x": 1
                   },
                   {
+                    "p": "shoot_right_6.neararm",
+                    "x": 1
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "x": 1
                   }
@@ -19369,6 +19709,10 @@
                     "x": 1
                   },
                   {
+                    "p": "shoot_right_6.neararm",
+                    "x": 1
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "x": 1
                   }
@@ -19414,6 +19758,10 @@
                   },
                   {
                     "p": "shoot_right_6.gunfist",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_6.neararm",
                     "x": 1
                   },
                   {
@@ -19438,7 +19786,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -19478,7 +19826,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -19486,7 +19834,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -19526,7 +19874,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -19534,7 +19882,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -19574,7 +19922,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -19582,7 +19930,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -19622,7 +19970,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -19630,7 +19978,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -19670,7 +20018,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -19678,7 +20026,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -19718,7 +20066,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -19726,7 +20074,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -19766,7 +20114,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -19774,7 +20122,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 39,
+                    "x": 38,
                     "y": 7
                   },
                   {
@@ -19814,7 +20162,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [42, 7]
+                  "muzzle": [41, 7]
                 }
               }
             ],
@@ -19857,6 +20205,10 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.neararm",
                     "x": -1
                   },
                   {
@@ -19909,6 +20261,10 @@
                     "x": -1
                   },
                   {
+                    "p": "shoot_left_6.neararm",
+                    "x": -1
+                  },
+                  {
                     "p": "shoot_left_6.head",
                     "x": -1
                   }
@@ -19958,6 +20314,10 @@
                     "x": -1
                   },
                   {
+                    "p": "shoot_left_6.neararm",
+                    "x": -1
+                  },
+                  {
                     "p": "shoot_left_6.head",
                     "x": -1
                   }
@@ -20003,6 +20363,10 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.neararm",
                     "x": -1
                   },
                   {
@@ -20055,6 +20419,10 @@
                     "x": -1
                   },
                   {
+                    "p": "shoot_left_6.neararm",
+                    "x": -1
+                  },
+                  {
                     "p": "shoot_left_6.head",
                     "x": -1
                   }
@@ -20101,6 +20469,10 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.neararm",
                     "x": -1
                   },
                   {
@@ -20153,6 +20525,10 @@
                     "x": -1
                   },
                   {
+                    "p": "shoot_left_6.neararm",
+                    "x": -1
+                  },
+                  {
                     "p": "shoot_left_6.head",
                     "x": -1
                   }
@@ -20198,6 +20574,10 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.neararm",
                     "x": -1
                   },
                   {
@@ -20573,6 +20953,10 @@
                     "x": 1
                   },
                   {
+                    "p": "shoot_right_6.neararm",
+                    "x": 1
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "x": 1
                   }
@@ -20618,6 +21002,10 @@
                   },
                   {
                     "p": "shoot_right_6.gunfist",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_6.neararm",
                     "x": 1
                   },
                   {
@@ -20669,6 +21057,10 @@
                     "x": 1
                   },
                   {
+                    "p": "shoot_right_6.neararm",
+                    "x": 1
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "x": 1
                   }
@@ -20713,6 +21105,10 @@
                   },
                   {
                     "p": "shoot_right_6.gunfist",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_6.neararm",
                     "x": 1
                   },
                   {
@@ -20764,6 +21160,10 @@
                     "x": 1
                   },
                   {
+                    "p": "shoot_right_6.neararm",
+                    "x": 1
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "x": 1
                   }
@@ -20809,6 +21209,10 @@
                   },
                   {
                     "p": "shoot_right_6.gunfist",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_6.neararm",
                     "x": 1
                   },
                   {
@@ -20860,6 +21264,10 @@
                     "x": 1
                   },
                   {
+                    "p": "shoot_right_6.neararm",
+                    "x": 1
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "x": 1
                   }
@@ -20907,6 +21315,10 @@
                     "x": 1
                   },
                   {
+                    "p": "shoot_right_6.neararm",
+                    "x": 1
+                  },
+                  {
                     "p": "shoot_right_6.head",
                     "x": 1
                   }
@@ -20928,7 +21340,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 7
                   },
                   {
@@ -20962,7 +21374,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 7]
+                  "muzzle": [40, 7]
                 }
               },
               {
@@ -21057,7 +21469,7 @@
                   {
                     "p": "m16_front",
                     "x": 40,
-                    "y": 25
+                    "y": 26
                   },
                   {
                     "p": "thrust_up_6.headback"
@@ -21076,7 +21488,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [44, 39]
+                  "muzzle": [44, 40]
                 }
               },
               {
@@ -21084,7 +21496,7 @@
                 "layers": [
                   {
                     "p": "m16_back",
-                    "x": 38,
+                    "x": 37,
                     "y": 7
                   },
                   {
@@ -21118,7 +21530,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 7]
+                  "muzzle": [40, 7]
                 }
               }
             ],
@@ -21152,6 +21564,9 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist"
+                  },
+                  {
+                    "p": "shoot_left_6.neararm"
                   },
                   {
                     "p": "shoot_left_6.head"
@@ -21348,6 +21763,9 @@
                   },
                   {
                     "p": "shoot_left_6.gunfist"
+                  },
+                  {
+                    "p": "shoot_left_6.neararm"
                   },
                   {
                     "p": "shoot_left_6.head"
@@ -21585,6 +22003,9 @@
                     "p": "shoot_right_6.gunfist"
                   },
                   {
+                    "p": "shoot_right_6.neararm"
+                  },
+                  {
                     "p": "shoot_right_6.head"
                   }
                 ],
@@ -21780,6 +22201,9 @@
                   },
                   {
                     "p": "shoot_right_6.gunfist"
+                  },
+                  {
+                    "p": "shoot_right_6.neararm"
                   },
                   {
                     "p": "shoot_right_6.head"

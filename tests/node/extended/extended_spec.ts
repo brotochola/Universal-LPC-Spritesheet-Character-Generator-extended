@@ -750,7 +750,7 @@ function walkLegs(layers: ExtendedLayer[]): string {
 const WALK_LEGS = /^walk_\w+_\d\.(lower|aim-hips)$/;
 
 /** Pieces that stay put while aiming breathes: legs, arms and hands. */
-const STEADY = /\.(aim-legs|aim-arms|gunfist|gunarm|elbow|gunhand)$/;
+const STEADY = /\.(aim-legs|aim-arms|gunfist|neararm|gunarm|elbow|gunhand)$/;
 
 for (const weapon of ["shotgun", "m16", "ak47", "pistol", "revolver"]) {
   test(`${weapon}: aiming, standing and walking, the upper body one rigid block`, () => {
