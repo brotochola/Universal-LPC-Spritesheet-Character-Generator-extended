@@ -314,44 +314,65 @@ So far, for the `male` and `female` body types:
   (`carry_panic.png`); everything else is LPC's own drawings:
   - `bag_walk` (*Carrying a bag*) and `bag_idle` (*Standing with a bag*): the bag
     hangs from the **right** hand, the handles' top inside the fist (the fist is
-    drawn again over them), its broad side seen from the side, its narrow side
-    (the gusset's crease) from the front and the back. Walking it is LPC's walk 1-8
-    at 125 ms with the carrying arm hanging still: facing right (the right hand is
-    the near one) the standing frame's torso with its hanging arm on the walk's
-    legs, bobbing with the walk, the far arm swinging as LPC draws it; facing left
-    the right hand is the far one, so LPC's walk with its near arm swinging and the
-    bag **behind the body**, only its bottom showing past the legs (the far arm,
-    which LPC swings out in front mid-stride, is taken out); from the front and the
-    back the walk with the standing frame's arm on that side. The bag sways 1 px
-    forward and back with the stride seen from the side, and lags the walk's dip by
-    a frame from the front and the back. Standing it is LPC's idle (frame 0 held,
-    then its 1 px breath) with the bag in the fist;
+    drawn again over them), its broad side seen from the side (mirrored facing
+    left), its narrow side (the gusset's crease) from the front and the back, its
+    bottom a few pixels above the soles. Walking it is LPC's walk 1-8 at 125 ms with
+    the carrying arm hanging still: facing right (the right hand is the near one)
+    the standing frame's torso with its hanging arm on the walk's legs, bobbing with
+    the walk, the far arm swinging as LPC draws it, and the standing hips drawn under
+    the walk's legs (taking the walk's swinging arm out of them leaves holes there);
+    facing left the right hand is the far one, so LPC's walk with its near arm
+    swinging and the bag **behind the body**, 3 px forward of the near hand's place
+    so that hand swinging back does not seem to hold it (the far arm, which LPC swings
+    out in front mid-stride, is taken out); from the front and the back the walk with
+    the standing frame's arm on that side, the bag a pixel clear of the foot. The
+    handles stay in the fist; the bag under them swings a pixel (forward and back
+    from the side, outwards from the front and the back) on frames 2-3 and 6-7, a
+    swung view of the prop (`_l`, `_r`: the rows from the rim down moved a pixel).
+    Standing it is LPC's idle, 4 frames (frame 0, its 1 px breath held over two
+    frames, the bag swinging on the second, frame 0), the bag going straight up and
+    down with the fist;
   - `panic_run` (*Running in panic*): LPC's run legs (frames 0-7, 100 ms) under an
-    upright upper body with the arms flailing, up by the head (`spellcast_*_5`) and
-    flung out (`spellcast_*_4`) every two frames, the run's own head and hair drawn
-    upright on it, a pixel of extra bounce at the top of each stride. The upright
-    hips cover the top 3 rows of the run's legs (they turn and narrow mid-stride);
-  - `cower` (*Cowering*): the hands go to the head standing (event `cower`), the
-    body drops onto the knees, the head sinks between the shoulders (event `hold`), then the
-    upper body trembles a pixel aside and back (90 ms). Facing the camera and away
-    from it, the gestures' kneeling legs (`hurt_2`, the seat of `sit_up_0`) under
-    `spellcast_*_5`'s torso with each raised arm turned 65° in around its shoulder,
-    so the hands land on the top of the head; the head (the standing frame's, no
-    spell wind in long hair) sinks 3 px between the shoulders. The underside of the
-    raised arm below the armpit is dropped (turned, it would stick out like a spike).
-    From the side, the standing torso without its arm bent 12° forward with the head
-    around the back of its waist (the back stays on the hips, the belly comes down
-    over the thighs), over the gestures' side kneel, and `spellcast_*_5`'s arm raised
-    behind turned 85° over the back of the head; the far arm is hidden behind the
-    head, long back hair hangs straight down from the bent head's nape;
-  - `hurt_walk` (*Wounded walk*): LPC's walk legs, slow and limping (the step onto
-    the good leg held 170-240 ms, the one onto the hurt leg 110 ms, the upper body
-    sinking a pixel more on it). From the side `spellcast_*_2`'s upper body (both
-    hands on the belly) bent 8° forward around the hips, long back hair hanging
-    straight down; from the front and the back the walk's upper body with the right
-    arm swapped for `spellcast_*_2`'s (the hand on the belly, from the back the elbow
-    out) and the head a pixel lower, looking down facing the camera (the eyes a pixel
-    lower).
+    upright upper body, the run's own head and hair drawn upright on it, a pixel of
+    lift eased in before the run's highest frames. From the front and the back the
+    arms go against each other: one of `spellcast_*_5`'s raised arms turned a quarter
+    turn over the head (drawn over it) while the other is up and out as drawn, then
+    the other way round, 45° on the frames between. From the side the arms flail up
+    by the head (`spellcast_*_5`) and flung out (`spellcast_*_4`) every two frames,
+    the far arm left out (LPC draws its hand as a dark blob in front of the face).
+    The upright hips cover the top 3 rows of the run's legs (they turn and narrow
+    mid-stride), and long back hair below the chin is drawn 10 px higher (14 from the
+    side), under the rest of the hair and the body, so it ends with its own tip
+    instead of streaming down to the feet;
+  - `cower` (*Cowering*), `loopFrom` 3: the way down plays once: standing with the
+    arms flung out (`spellcast_*_4`, event `cower`), crouching with the hands up by
+    the head (`spellcast_*_5`'s arms on the jump's crouch, `jump_*_1`), landing on the
+    knees with the arms over the head; then the head sinks 3 px between the shoulders
+    (event `hold`) and the upper body trembles a pixel aside and back (90 ms), looped.
+    Facing the camera and away from it, the gestures' kneeling legs (`hurt_2`, the
+    seat of `sit_up_0` with the soles) under `spellcast_*_5`'s torso (facing the
+    camera 2 px lower, hunched), each raised arm turned a quarter turn in around its
+    shoulder: the forearms cross over the top of the head. A quarter turn is exact,
+    so the arms keep their outlines; their root is trimmed at the shoulder (turned,
+    the sleeve's cut end would show beside the neck) and the arm's underside below
+    the armpit is dropped. The head is the standing frame's (no spell wind in long
+    hair); from behind, long hair below the neck (in the head layer there) is drawn
+    9 px higher kneeling, under the crown, so it ends above the soles. From the side,
+    the standing torso without its arm bent 12° forward with the head around the
+    back of its waist (6° in the crouch), over the gestures' side kneel, and
+    `spellcast_*_5`'s arm raised behind turned a quarter turn over the head; the far
+    arm is hidden behind the head, front strands of long hair end 6 px below the chin
+    kneeling, long back hair hangs straight down from the bent head's nape;
+  - `hurt_walk` (*Wounded walk*): LPC's walk legs, slow and limping: the step onto
+    the good leg held 170-240 ms, the one onto the hurt leg quick, the hurt leg's pose
+    held a frame (stiff), the upper body sinking 2 px on it. From the side
+    `spellcast_*_2`'s upper body (both hands on the belly) bent 8° forward around the
+    hips, the hands drawn again over long front hair, long back hair hanging straight
+    down; from the front and the back the walk's upper body with the right arm swapped
+    for `spellcast_*_2`'s (the hand on the belly, from the back the elbow out), the
+    head a pixel lower, looking down facing the camera (the eyes a pixel lower), and on
+    the hurt leg the upper body lurching a pixel towards the hurt side, the clutching
+    shoulder a pixel lower.
 
 ## What the generator does
 
@@ -951,19 +972,27 @@ python3 tools/extended/build_carry_panic.py
 
 The bag is drawn there as outlined pixel rows (`SIDE`: the broad side, 9 px of
 kraft paper inside the outline, the two handles meeting in the fist; `FRONT`: the
-narrow side with the crease; a leek and a baguette stick out of the top), its pivot
-the top of the handles. `grip_of` finds the right fist of a frame on the arm mask
+narrow side with the crease; a leek and a baguette lean out of the top), its pivot
+the top of the handles; `bag_view` also draws each view swung a pixel either way
+from the rim (`RIM`) down. `grip_of` finds the right fist of a frame on the arm mask
 (`hand_info` in `build_guns.py`) and puts that pivot on the middle of the fist's
 bottom row, so the handles go up into the fist and the fist (`<frame>.bag-fist`, arm
-pixels around it) is drawn again over them. `SWAY` is the bag's sway from the side,
-`CARRY` which arm holds it from the front and the back. The panic run's arms follow
-`FLAIL` (spellcast frame per run frame) and `BOUNCE`; the cower's arms turn
-`COWER_ARM` degrees (`SIDE_TILT`, `SIDE_ARM` from the side) and the head sinks
-`COWER_DUCK`; `TREMBLE` is the held loop. The wounded walk's timing is `WOUND_T`,
-its dip `WOUND_DIP`, its bend `WOUND_TILT`. The kneeling legs are the gestures'
+pixels around it) is drawn again over them. `SWAY` / `SWAY_FRONT` say which frames
+use a swung view, `CARRY` which arm holds the bag from the front and the back, `OUT`
+and `FAR_FORWARD` how far it moves off the fist there and facing left, `HIP_ROWS` the
+standing hips under the walk's legs, `IDLE` the standing frames. The panic run's
+arms follow `FLAIL` (spellcast frame per run frame, from the side) and `FLAIL_FRONT`
+(degrees each arm turns in, from the front and the back), its rise `BOUNCE`, its
+hair `TAIL_LIFT`. The cower's way down is `INTRO_T`, its arms turn `COWER_ARM`
+degrees (`SIDE_TILT`, `CROUCH_TILT`, `SIDE_ARM` from the side, `TURNED_ROOT` where a
+turned arm's root ends), the head sinks `COWER_DUCK` (`LANDING_DUCK` on the knees),
+long hair is moved by `HANG_LIFT`, `HAIR_LIFT` and `STRANDS`; `TREMBLE` is the held
+loop and `loopFrom` its first frame (the `hold` event, as in the gestures). The
+wounded walk's timing is `WOUND_T`, its legs `WOUND_LEGS`, its dip `WOUND_DIP`, its
+lurch `WOUND_LURCH`, its bend `WOUND_TILT`. The kneeling legs are the gestures'
 (`side_kneel`, `hurt_2`, `sit_up_0`), cut again under this definition's names. Piece
 names have a `bag-`, `panic-` or `wound-` part (`walk_right_0.bag-fist`,
-`spellcast_down_5.panic-leftarm`); whole frames reuse the recipe another definition
+`spellcast_down_5.panic-leftarmtop`); whole frames reuse the recipe another definition
 gave them.
 
 ### Weapons
