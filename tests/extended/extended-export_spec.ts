@@ -218,6 +218,9 @@ describe("extended export: Benchmark", () => {
       downloadCreditsCsv() {},
       exportJsonToClipboard: async () => ({ kind: "unavailable" }),
       importJsonFromClipboard: async () => ({ kind: "unavailable" }),
+      rotation: "rotsprite",
+      rotationOptions: [{ value: "rotsprite", label: "RotSprite" }],
+      setRotation() {},
       openViewerBench: async () => {
         benchmarks++;
       },
