@@ -290,14 +290,15 @@ test("shotgun definition is consistent", () => {
   }
 });
 
-test("hurt definition: existing frames and pieces of them, no new art", () => {
+test("fall definition: existing frames and pieces of them, no new art", () => {
   const file = fileURLToPath(
-    new URL("../../../sources/extended/definitions/hurt.json", import.meta.url),
+    new URL("../../../sources/extended/definitions/fall.json", import.meta.url),
   );
   const def = JSON.parse(fs.readFileSync(file, "utf8")) as ExtendedDefinition;
   assert.equal(def.props.image, "", "no new images");
   assert.deepEqual(def.actions, [
-    { id: "hurt_4dir", label: "Hurt (4 directions)", bake: false },
+    { id: "fall_forward", label: "Fall forward", bake: false },
+    { id: "fall_backward", label: "Fall backward", bake: false },
   ]);
   for (const btDef of Object.values(def.bodyTypes)) {
     for (const recipe of Object.values(btDef.pieces)) {
@@ -308,28 +309,46 @@ test("hurt definition: existing frames and pieces of them, no new art", () => {
         recipe.kind,
       );
     }
-    // nothing is stretched: only moves, rotations and flips
-    for (const dir of EXTENDED_DIRECTIONS) {
-      for (const frame of btDef.actions.hurt_4dir.directions[dir]) {
-        for (const layer of frame.layers) {
-          assert.ok([undefined, 1, -1].includes(layer.sx), "sx");
-          assert.ok([undefined, 1, -1].includes(layer.sy), "sy");
+    const forward = btDef.actions.fall_forward;
+    const backward = btDef.actions.fall_backward;
+    for (const action of [forward, backward]) {
+      assert.equal(action.loop, false);
+      for (const dir of EXTENDED_DIRECTIONS) {
+        const frames = action.directions[dir];
+        assert.equal(frames.length, 6, dir);
+        assert.deepEqual(frames[5].events, ["down"]);
+        for (const frame of frames) {
+          for (const layer of frame.layers) {
+            assert.ok(btDef.pieces[layer.p], layer.p);
+            // nothing is stretched: only moves, rotations and flips
+            assert.ok([undefined, 1, -1].includes(layer.sx), "sx");
+            assert.ok([undefined, 1, -1].includes(layer.sy), "sy");
+          }
         }
       }
     }
-    const action = btDef.actions.hurt_4dir;
-    for (const dir of EXTENDED_DIRECTIONS) {
-      assert.equal(action.directions[dir].length, 6, dir);
-      for (const frame of action.directions[dir]) {
-        for (const layer of frame.layers)
-          assert.ok(btDef.pieces[layer.p], layer.p);
-      }
-    }
-    // down is LPC's own hurt, untouched
+    // forward, down is LPC's own hurt, untouched
     assert.deepEqual(
-      action.directions.down.map((f) => f.layers),
+      forward.directions.down.map((f) => f.layers),
       [0, 1, 2, 3, 4, 5].map((i) => [{ p: `hurt_${i}` }]),
     );
+    // forward: lands seen from behind; left is right mirrored and turned the other way
+    const last = (dir: "left" | "right") =>
+      forward.directions[dir][5].layers[0];
+    assert.deepEqual(
+      { p: last("right").p, r: last("right").r, sx: last("right").sx },
+      { p: "thrust_up_5", r: 90, sx: undefined },
+    );
+    assert.deepEqual(
+      { p: last("left").p, r: last("left").r, sx: last("left").sx },
+      { p: "thrust_up_5", r: -90, sx: -1 },
+    );
+    // backward, sides and south: the drawing it falls with stays on the ground
+    for (const dir of ["left", "right", "down"] as const) {
+      const frames = backward.directions[dir];
+      assert.equal(frames[3].layers[0].p, frames[5].layers[0].p, dir);
+      assert.equal(Math.abs(frames[5].layers[0].r ?? 0), 90, dir);
+    }
   }
 });
 

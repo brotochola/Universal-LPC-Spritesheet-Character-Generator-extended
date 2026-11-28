@@ -10,13 +10,22 @@ Two sets so far, for the `male` and `female` body types:
 - **Shotgun**: walk, run and shoot (pump, recoil, ejected shell) in the 4
   directions. The shotgun art lives in
   [`spritesheets/extended/shotgun.png`](../../spritesheets/extended/shotgun.png).
-- **Hurt (4 directions)**: LPC's `hurt` only falls towards the camera. This one
-  falls in the 4 directions using only what the sheet already has, moved,
-  rotated and flipped (never stretched): `down` is LPC's own; `left`/`right` tip
-  the standing frame over around the feet (0° → 90°); `up` falls backwards and
-  ends face up, rebuilt from **pieces** (head, body, back hair, backpack) of
-  front-facing frames turned 180°. No new art and no baked rows: it exists only
-  in the JSON (plus the cut pieces in the atlas).
+- **Fall forward / fall backward**, each in the 4 directions the character can
+  be facing, ending face down or face up. Made only of drawings the sheet already
+  has, moved, rotated and mirrored (never stretched):
+  - forward, `down`: LPC's own `hurt`; `right`: tips over around the feet,
+    twists while falling (`1h_slash_right_2`) and lands **seen from behind**
+    (`shoot_up_2`, `shoot_up_11`, `thrust_up_5` turned 90°), so the face never
+    shows; `left`: the same drawings mirrored (`sx: -1`) and turned the other
+    way; `up`: arms up from behind, then LPC's `hurt_5` turned 180°;
+  - backward, `right`/`left`: tips over backwards with the arms flying up
+    (`spellcast_*_4`, `_5`) and stays on the ground like that, face up; `up`:
+    drops sitting and ends on the back, rebuilt from **pieces** (body, head,
+    back hair, backpack) of front-facing frames turned 180°; `down`: falls
+    backwards and to the side with the front frames (a body lying with the head
+    away from the camera is drawn like a standing one).
+
+  No new art and no baked rows: they only exist in the JSON.
 
 ## What the generator does
 
@@ -25,8 +34,7 @@ For male/female characters:
 1. **Spritesheet (PNG)** is LPC's standard sheet as always, plus the **baked
    rows** of the shotgun actions below it: ordinary 64x64 frames, one row per
    direction (`up`, `left`, `down`, `right`), so engines that only read a grid
-   can use them as is. Actions with `"bake": false` (the 4-direction hurt) get no
-   rows.
+   can use them as is. Actions with `"bake": false` (the falls) get no rows.
 2. **The extended export** (**Extended JSON**, **ZIP: PNG + extended JSON**,
    **View in Pixi**) is a separate PNG where **every drawing appears once**, plus
    the JSON that rebuilds every animation from it, LPC's own and the extended
@@ -51,7 +59,7 @@ For male/female characters:
 **Download → View in Pixi** opens the
 [reference reader](#reference-reader-pixi-v8) in a new tab with the current
 character already loaded (no files to download). The animation preview lists the
-new actions as `Shotgun walk (extended)`, `Hurt (4 directions) (extended)`… and
+new actions as `Shotgun walk (extended)`, `Fall forward (extended)`… and
 draws them from the same atlas and JSON, like a game would.
 
 ## How pieces are cut
@@ -175,8 +183,10 @@ python3 tools/extended-viewer/embed.py demo.html \
 
 ## Regenerating the definitions
 
-`python3 tools/extended/build_hurt.py` regenerates
-[`hurt.json`](../../sources/extended/definitions/hurt.json) the same way.
+`python3 tools/extended/build_fall.py` regenerates
+[`fall.json`](../../sources/extended/definitions/fall.json): which frame each
+step of each fall uses, its rotation, the pivot (the feet) and how far to lift
+it so it rests on the ground.
 
 ### Shotgun
 

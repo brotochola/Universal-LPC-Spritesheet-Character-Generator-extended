@@ -38,8 +38,8 @@ keeps every item and animation of the generator and adds:
 - **Extended actions** (male and female): *shotgun walk*, *shotgun run* and
   *shotgun shoot*, built by cutting the character into pieces (legs, upper body,
   arms, head...) and laying them out frame by frame with position, rotation and
-  scale, plus a *hurt in 4 directions* made only of frames already in the sheet,
-  rotated and composed (no new pixels). The shotgun ones are also baked as extra
+  scale, plus *fall forward* and *fall backward* in the 4 directions, made only
+  of frames already in the sheet, rotated, mirrored and composed (no new pixels). The shotgun ones are also baked as extra
   rows below the standard sheet. **Download → Extended JSON** / **ZIP: PNG +
   extended JSON** export a separate PNG where every drawing appears once and a
   JSON that rebuilds every animation (LPC's own too) from it; **View in Pixi**

@@ -87,10 +87,15 @@ describe("extended actions", () => {
       "shotgun_walk",
       "shotgun_run",
       "shotgun_shoot",
-      "hurt_4dir",
+      "fall_forward",
+      "fall_backward",
     ]);
-    // hurt is a composition of frames already in the sheet: no baked rows, no copies
-    expect(r.baked.hurt_4dir).to.equal(undefined);
+    // the falls are compositions of frames already in the sheet: no baked rows, no copies
+    expect(r.baked.fall_forward).to.equal(undefined);
+    expect(r.baked.fall_backward).to.equal(undefined);
+    expect(r.sheetPieces["1h_slash_right_2"].rect).to.deep.equal([
+      128, 3136, 64, 64,
+    ]);
     expect(r.sheetPieces.hurt_5.rect).to.deep.equal([320, 1280, 64, 64]);
     expect(r.sheetPieces.idle_right_0.rect).to.deep.equal([0, 1600, 64, 64]);
     expect(r.pieces["jump_down_4.body"]).to.not.equal(undefined);
@@ -119,7 +124,7 @@ describe("extended actions", () => {
     const standard = await drawBase(sheets);
     const r = (await buildExtendedRegion("male", sheets, 832, standard))!;
     const atlas = r.atlas!;
-    expect(atlas.order.slice(0, 4)).to.deep.equal(r.order);
+    expect(atlas.order.slice(0, r.order.length)).to.deep.equal(r.order);
     for (const id of ["walk", "run", "hurt", "idle", "sit", "1h_backslash"]) {
       expect(atlas.order.includes(id)).to.equal(true);
     }
@@ -147,9 +152,14 @@ describe("extended actions", () => {
         .some((p) => p.endsWith(".lower")),
     ).to.equal(true);
     // a rotated whole frame became its parts, each with the same rotation
-    const tipped = atlas.actions.hurt_4dir.directions.right[4].layers;
+    const tipped = atlas.actions.fall_forward.directions.right[4].layers;
     expect(tipped.length).to.be.greaterThan(1);
     expect(tipped.every((l) => l.r === 90)).to.equal(true);
+    // the mirrored side: same drawings, sx -1 and turned the other way
+    const mirroredSide = atlas.actions.fall_forward.directions.left[5].layers;
+    expect(mirroredSide.every((l) => l.sx === -1 && l.r === -90)).to.equal(
+      true,
+    );
 
     // every standard frame, drawn from the atlas, equals the standard sheet
     const sources: Record<string, PieceSource> = {};

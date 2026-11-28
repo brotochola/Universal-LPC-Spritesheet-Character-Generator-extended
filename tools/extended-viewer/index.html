@@ -421,7 +421,7 @@
         const anyBaked = ids.some((id) => doc.actions[id].baked);
         $("baked").parentElement.style.display = anyBaked ? "" : "none";
         if (!ids.includes(view.action))
-          view.action = ids.includes("hurt_4dir") ? "hurt_4dir" : ids[0];
+          view.action = ids.includes("fall_forward") ? "fall_forward" : ids[0];
         $("action").value = view.action;
       }
 

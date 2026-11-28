@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""
+Authoring tool for the falls: `fall_forward` (ends face down) and `fall_backward`
+(ends face up), each in the 4 directions the character can be facing.
+
+Everything is made of drawings that are already in the standard sheet: whole
+frames (`frame` pieces) and, for one fall, a body and a head from different
+frames. Frames are moved, rotated and mirrored, never stretched, and nothing is
+baked: the falls only exist as compositions in the JSON.
+
+fall_forward
+  down   LPC's own hurt: the character collapses towards the camera.
+  right  stands, tips over forward around the feet, twists while falling
+         (1h_slash right 2) and lands seen from behind (shoot up 2 / 11, then
+         thrust up 5), so the face never shows: those back views turned 90 degrees.
+  left   the same frames mirrored (sx = -1) and turned the other way.
+  up     raises the arms from behind (spellcast up 4, 5) and ends as LPC's hurt
+         5 turned 180 degrees: face down, head away from the camera.
+
+fall_backward
+  up     facing north, falls towards the camera and ends face up: knees bend
+         (jump up 1), drops sitting (sit up 2, 0), then on the back, rebuilt
+         from pieces turned 180 degrees (sit down 0 / jump down 4 bodies with the
+         tilted heads of hurt 4 / hurt 2).
+  right  tips over backwards around the feet with the arms flying up (spellcast
+  left   right 4, 5) and stays like that on the ground, face up.
+  down   facing the camera, falls backwards and to the side the same way with the
+         front frames (spellcast down 4, 5): a body lying with the head away from
+         the camera is drawn like a standing one, so it ends lying sideways.
+
+Writes sources/extended/definitions/fall.json. Run from the repo root:
+    python3 tools/extended/build_fall.py
+Requires Python 3 + Pillow + numpy (and `npx prettier`, used to format the JSON).
+"""
+import json, math, os, subprocess
+import numpy as np
+from PIL import Image
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+SHEETS = os.path.join(ROOT, "spritesheets")
+OUT_JSON = os.path.join(ROOT, "sources", "extended", "definitions", "fall.json")
+BODY_TYPES = ["male", "female"]
+DIRS = ["up", "left", "down", "right"]
+T = 125          # LPC previews its animations at 8 fps
+T_LAST = 600     # hold the body on the ground
+SINGLE_ROW = {"hurt", "climb"}
+# sheet file (ANIMATION_OFFSETS name) of the rows whose frame names differ
+SHEET_OF = {"1h_slash": "backslash", "1h_halfslash": "halfslash", "combat": "combat_idle"}
+
+
+def sheet_name(anim):
+    return SHEET_OF.get(anim, anim)
+
+
+def frame_name(anim, d, f):
+    return f"{anim}_{f}" if anim in SINGLE_ROW else f"{anim}_{d}_{f}"
+
+
+def base(bt, anim, d, f):
+    """Opaque pixels of the base body (+ head) in one standard frame."""
+    a = np.zeros((64, 64), bool)
+    for folder in (f"body/bodies/{bt}", f"head/heads/human/{bt}"):
+        img = np.array(Image.open(os.path.join(SHEETS, folder, sheet_name(anim) + ".png")).convert("RGBA"))
+        r = 0 if anim in SINGLE_ROW else DIRS.index(d)
+        a |= img[r * 64:(r + 1) * 64, f * 64:(f + 1) * 64, 3] > 0
+    return a
+
+
+def feet(mask):
+    """Bottom-centre of the figure: the point that stays planted."""
+    ys, xs = np.where(mask)
+    bottom = ys.max()
+    row = np.where(mask[bottom])[0]
+    return (int(round((row.min() + row.max() + 1) / 2)), int(bottom) + 1)
+
+
+def mirror(mask, pivot):
+    """The mask mirrored around the pivot's x, as `sx = -1` draws it."""
+    out = np.zeros_like(mask)
+    ys, xs = np.where(mask)
+    mx = 2 * pivot[0] - 1 - xs
+    ok = (mx >= 0) & (mx < mask.shape[1])
+    out[ys[ok], mx[ok]] = True
+    return out
+
+
+def ground_offset(mask, pivot, deg):
+    """How far to lift the figure rotated by `deg` around `pivot` so its lowest
+    pixel rests on the ground line (the pivot's y) instead of sinking into it."""
+    ys, xs = np.where(mask)
+    th = math.radians(deg)
+    px, py = pivot
+    # pixel corners, rotated clockwise (screen space) around the pivot
+    lowest = -1e9
+    for cx, cy in ((0, 0), (1, 0), (0, 1), (1, 1)):
+        dx = xs + cx - px; dy = ys + cy - py
+        lowest = max(lowest, float((dx * math.sin(th) + dy * math.cos(th)).max()))
+    return -int(math.ceil(lowest)) if lowest > 0 else 0
+
+
+# turning a front-facing frame 180 degrees around this point puts its head at
+# the bottom of the cell, resting on the ground line
+BACK_PIVOT = (32, 39)
+
+
+def head_anchor(bt, anim, d, f):
+    """Centre x and bottom (chin) y of the base head in a standard frame."""
+    img = np.array(Image.open(os.path.join(SHEETS, "head", "heads", "human", bt, sheet_name(anim) + ".png")).convert("RGBA"))
+    r = 0 if anim in SINGLE_ROW else DIRS.index(d)
+    a = img[r * 64:(r + 1) * 64, f * 64:(f + 1) * 64, 3] > 0
+    ys, xs = np.where(a)
+    return ((xs.min() + xs.max() + 1) / 2, int(ys.max()))
+
+
+def ground_drop(mask):
+    """Pixels to move a figure down so its lowest pixel touches the ground line."""
+    ys, _ = np.where(mask)
+    return max(0, 61 - int(ys.max()))
+
+
+def L(p, x=0, y=0, r=0, sx=1):
+    layer = {"p": p}
+    if x: layer["x"] = int(x)
+    if y: layer["y"] = int(y)
+    if r: layer["r"] = r
+    if sx != 1: layer["sx"] = sx
+    return layer
+
+
+def build(bt):
+    pieces = {}
+
+    def frame(anim, d, f, pivot=None):
+        """A whole standard frame. Its pivot is the point it turns around (the
+        feet by default); a frame keeps the first pivot it was given."""
+        name = frame_name(anim, d, f)
+        if name not in pieces:
+            pieces[name] = {"kind": "frame", "anim": sheet_name(anim), "dir": d, "frame": f,
+                            "pivot": list(pivot or feet(base(bt, anim, d, f)))}
+        return name
+
+    def tipping(steps, d, mirrored=False):
+        """Frames turning around their feet: (anim, frame, degrees, bounce) per step."""
+        seq = []
+        for anim, f, deg, bounce in steps:
+            name = frame(anim, d, f)
+            pivot = tuple(pieces[name]["pivot"])
+            m = base(bt, anim, d, f)
+            if mirrored:
+                m = mirror(m, pivot)
+            seq.append(L(name, y=ground_offset(m, pivot, deg) + bounce, r=deg, sx=-1 if mirrored else 1))
+        return seq
+
+    def timed(layer_lists):
+        frames = [{"t": T, "layers": [l] if isinstance(l, dict) else l} for l in layer_lists]
+        frames[-1]["t"] = T_LAST
+        frames[-1]["events"] = ["down"]
+        return frames
+
+    forward, backward = {}, {}
+
+    # ---- fall_forward ----------------------------------------------------------------
+    # up: from behind, arms up, then LPC's hurt 5 turned around, resting where the feet
+    # were. First, so hurt 5 keeps the feet as its pivot (down draws it unturned).
+    hurt5 = frame("hurt", "down", 5, (32, 62))
+    assert pieces[hurt5]["pivot"] == [32, 62]
+    lying = ground_offset(base(bt, "hurt", "down", 5), (32, 62), 180)
+    forward["up"] = timed([L(frame("idle", "up", 0)), L(frame("spellcast", "up", 4)),
+                           L(frame("spellcast", "up", 5), y=2), L(hurt5, y=lying - 1, r=180),
+                           L(hurt5, y=lying, r=180), L(hurt5, y=lying, r=180)])
+    forward["down"] = timed([L(frame("hurt", "down", i, (32, 32))) for i in range(6)])
+    # right: lands seen from behind; left: the same drawings mirrored
+    landing = [("1h_slash", "right", 2, 55, 0), ("shoot", "up", 2, 80, 0),
+               ("shoot", "up", 11, 90, -1), ("thrust", "up", 5, 90, 0)]
+    for d, sign in (("right", 1), ("left", -1)):
+        seq = tipping([("idle", 0, 0, 0), ("idle", 0, 25 * sign, 0)], d)
+        for anim, src, f, deg, bounce in landing:
+            seq += tipping([(anim, f, deg * sign, bounce)], src, mirrored=sign < 0)
+        forward[d] = timed(seq)
+
+    # ---- fall_backward ---------------------------------------------------------------
+    def turned(anim, d, f, head_from_hurt, head_dy=0):
+        """A front-facing frame rebuilt from its pieces, every piece turned 180
+        degrees around the same point so the head lands at the bottom, with the
+        tilted head (and back hair) of a hurt frame glued to this body's neck.
+        `head_dy`: extra screen offset for that head, by eye (negative = up)."""
+        layers = []
+        for kind in ("headback", "gearback", "body", "gear", "head"):
+            x = y = 0
+            if kind in ("head", "headback"):
+                hf = head_from_hurt
+                name = f"hurt_{hf}.{kind}"
+                pieces[name] = {"kind": kind, "anim": "hurt", "dir": "down", "frame": hf,
+                                "pivot": list(BACK_PIVOT)}
+                (bx, bb), (hx, hb) = head_anchor(bt, anim, d, f), head_anchor(bt, "hurt", "down", hf)
+                # upright offset from the hurt head to this body's neck; turned 180 degrees it flips sign
+                x, y = -int(round(bx - hx)), -(bb - hb) + head_dy
+            else:
+                name = f"{anim}_{d}_{f}.{kind}"
+                pieces[name] = {"kind": kind, "anim": anim, "dir": d, "frame": f, "pivot": list(BACK_PIVOT)}
+            layers.append(L(name, x=x, y=y, r=180))
+        return layers
+
+    sit_drop = ground_drop(base(bt, "sit", "up", 2))
+    backward["up"] = timed([L(frame("idle", "up", 0)), L(frame("jump", "up", 1)),
+                            L(frame("sit", "up", 2), y=sit_drop), L(frame("sit", "up", 0)),
+                            turned("sit", "down", 0, 4, head_dy=-2), turned("jump", "down", 4, 2)])
+    # right / left / down: tip over backwards with the arms flying up, and stay like that
+    falling = [("idle", 0, 0, 0), ("idle", 0, 20, 0), ("spellcast", 4, 45, 0),
+               ("spellcast", 5, 70, 0), ("spellcast", 5, 90, -1), ("spellcast", 5, 90, 0)]
+    for d, sign in (("right", -1), ("left", 1), ("down", -1)):
+        backward[d] = timed(tipping([(a, f, deg * sign, b) for a, f, deg, b in falling], d))
+
+    order = lambda frames: {d: frames[d] for d in DIRS}
+    return {"pieces": pieces, "actions": {
+        "fall_forward": {"label": "Fall forward", "loop": False, "directions": order(forward)},
+        "fall_backward": {"label": "Fall backward", "loop": False, "directions": order(backward)},
+    }}
+
+
+def main():
+    doc = {
+        "id": "fall",
+        "generatedBy": "tools/extended/build_fall.py",
+        "props": {"image": "", "pieces": {}, "credits": []},
+        "maskReference": {},
+        "actions": [{"id": "fall_forward", "label": "Fall forward", "bake": False},
+                    {"id": "fall_backward", "label": "Fall backward", "bake": False}],
+        "bodyTypes": {bt: build(bt) for bt in BODY_TYPES},
+    }
+    with open(OUT_JSON, "w") as fh:
+        json.dump(doc, fh, indent=1)
+        fh.write("\n")
+    try:
+        subprocess.run(["npx", "prettier", "--write", OUT_JSON], cwd=ROOT, check=False,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except OSError:
+        pass
+    print("wrote", OUT_JSON)
+
+
+if __name__ == "__main__":
+    main()
