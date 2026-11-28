@@ -56,13 +56,17 @@ test("melee: six actions, labelled, not baked; the baton credited", () => {
   const [w, h] = pngSize(
     new URL(`../../../spritesheets/${melee.props.image}`, import.meta.url),
   );
-  assert.deepEqual(Object.keys(melee.props.pieces), ["baton"]);
-  const { rect, pivot } = melee.props.pieces.baton;
-  const [x, y, rw, rh] = rect;
-  assert.ok(x >= 0 && y >= 0 && x + rw <= w && y + rh <= h);
-  // a short stick: 12-16 px long with its outline, the grip (pivot) at one end
-  assert.ok(rw >= 12 && rw <= 16 && rh <= 5, `${rw}x${rh}`);
-  assert.ok(pivot[0] <= 4, `${pivot[0]}`);
+  assert.deepEqual(Object.keys(melee.props.pieces), ["baton", "baton_short"]);
+  for (const [name, { rect, pivot }] of Object.entries(melee.props.pieces)) {
+    const [x, y, rw, rh] = rect;
+    assert.ok(x >= 0 && y >= 0 && x + rw <= w && y + rh <= h, name);
+    // a short stick, the grip (pivot) at one end
+    assert.ok(rh <= 5 && pivot[0] <= 4, name);
+  }
+  // 12-16 px with its outline; foreshortened, about half
+  const [, , bw] = melee.props.pieces.baton.rect;
+  assert.ok(bw >= 12 && bw <= 16, `${bw}`);
+  assert.ok(melee.props.pieces.baton_short.rect[2] < bw);
   assert.equal(melee.props.credits.length, 1);
   const [credit] = melee.props.credits;
   assert.equal(credit.file, "extended/melee");
@@ -112,6 +116,10 @@ test("melee: cut pieces have their own names, frames share the others' recipes",
       const prefix = `${FRAME_OF[anim] ?? anim}_${dir}_${frame}`;
       if (recipe.kind === "frame") {
         assert.equal(name, prefix);
+        // a frame drawn whole is never turned here: no pivot of its own, so it
+        // matches any other pack that draws it unturned
+        const shared = others.some((o) => o.bodyTypes[bt]?.pieces[name]);
+        if (!shared) assert.equal(recipe.pivot, undefined, name);
         // one name, one recipe: the build cuts a shared name once
         for (const other of others) {
           const theirs = other.bodyTypes[bt]?.pieces[name];
@@ -161,29 +169,42 @@ test("melee: the blows fire `hit` once, where they land, fast in and slower out"
   }
 });
 
-test("melee: the punches and the kick start and end on the guard", () => {
+test("melee: the guard bounces, the punches and the kick end on it", () => {
   for (const bt of ["male", "female"]) {
     const { actions, pieces } = melee.bodyTypes[bt];
     for (const d of DIRS) {
       const guard = actions.guard.directions[d];
-      // the guard bounces: the second frame is the first a pixel lower, legs aside
+      // the guard bounces: the second frame is the first a pixel lower but the shins
+      // (the thighs go down too: the knees bend)
       assert.equal(guard.length, 2);
       const [rest, sink] = guard;
       rest.layers.forEach((l, i) => {
         const lower = sink.layers[i];
         assert.equal(lower.p, l.p);
         const dy = (lower.y ?? 0) - (l.y ?? 0);
-        assert.equal(dy, l.p.endsWith(".melee-lower") ? 0 : 1, `${d} ${l.p}`);
+        assert.equal(dy, l.p.endsWith(".melee-shins") ? 0 : 1, `${d} ${l.p}`);
       });
-      assert.equal(pieces[rest.layers[0].p].anim, "halfslash");
+      assert.ok(rest.layers.every((l) => pieces[l.p].anim === "halfslash"));
       for (const id of FROM_GUARD) {
         const frames = actions[id].directions[d];
-        assert.deepEqual(frames[0].layers, rest.layers, `${bt} ${id} ${d}`);
+        // no guard frame first (chained, it would hold the pose a frame longer)
+        assert.notDeepEqual(frames[0].layers, rest.layers, `${bt} ${id} ${d}`);
         assert.deepEqual(
           frames.at(-1)!.layers,
           rest.layers,
           `${bt} ${id} ${d}`,
         );
+        // the way out is not the way in played back
+        const hit = hitIndex(frames);
+        assert.notDeepEqual(frames[hit - 1].layers, frames[hit + 1].layers);
+        // the guard's legs throughout
+        for (const f of frames.slice(0, -1)) {
+          const legs = f.layers.filter((l) =>
+            /\.melee-(shins|thighs|support)$/.test(l.p),
+          );
+          assert.ok(legs.length > 0, `${bt} ${id} ${d}`);
+          for (const l of legs) assert.equal(pieces[l.p].frame, 1, l.p);
+        }
       }
     }
   }
@@ -204,39 +225,52 @@ test("melee: how each blow is built", () => {
       const jab = actions.jab.directions[d];
       const out = jab[hitIndex(jab)].layers;
       const arm = out.findIndex((l) => l.p.endsWith(".melee-jabarm"));
-      const upper = out.findIndex((l) => l.p.endsWith(".melee-upper-noarm"));
+      const upper = out.findIndex((l) => l.p.endsWith(".melee-upper-nolead"));
       assert.ok(arm >= 0 && arm < upper, `${bt} ${d}`);
       assert.equal(src(out[arm].p), "shoot 10");
-      // the cross: LPC's halfslash thrust
+      // the cross: halfslash's turning upper body (2, 3, 2) over the guard's legs,
+      // the fist at least 2 px inside the cell
       const cross = actions.cross.directions[d];
       assert.deepEqual(
-        cross.slice(1, 4).map((f) => src(f.layers[0].p)),
+        cross.slice(0, 3).map((f) => {
+          const u = f.layers.find((l) => l.p.endsWith(".melee-upper-cross"))!;
+          return src(u.p);
+        }),
         ["halfslash 2", "halfslash 3", "halfslash 2"],
       );
-      // the kick: the lead leg turned a quarter turn forward (exact, no smearing)
+      const [hx] = cross[hitIndex(cross)].points!.hit;
+      assert.ok(hx >= 2 && hx <= 61, `${bt} ${d} ${hx}`);
+      // the kick: a straight leg seen from the front turned a quarter turn (exact),
+      // mirrored facing right so its lit side is on top
       const kick = actions.kick.directions[d];
       const leg = kick[hitIndex(kick)].layers.find((l) =>
-        l.p.endsWith(".melee-leadleg"),
+        l.p.endsWith(".melee-kickleg"),
       )!;
       assert.equal(leg.r, -90 * facing, `${bt} ${d}`);
-      // the baton: in the hand, turned with it, the fist over its grip
+      assert.equal(leg.sx ?? 1, -facing, `${bt} ${d}`);
+      assert.equal(pieces[leg.p].dir, "down");
+      // the baton: in the hand, turned with it; in front of the body the fist is drawn
+      // again over its grip, behind it the frame's own fist covers it
       for (const f of actions.baton_strike.directions[d]) {
-        const i = f.layers.findIndex((l) => l.p === "baton");
-        assert.ok(i >= 0);
-        assert.equal(f.layers[i].sx ?? 1, facing);
-        assert.match(f.layers[i + 1].p, /\.melee-batonfist$/);
+        const bats = f.layers
+          .map((l, i) => (l.p === "baton" ? i : -1))
+          .filter((i) => i >= 0);
+        assert.ok(bats.length >= 1 && bats.length <= 2);
+        for (const i of bats) assert.equal(f.layers[i].sx ?? 1, facing);
+        const next = f.layers[bats.at(-1)! + 1];
+        assert.ok(
+          next.p.endsWith(".melee-batonfist") ||
+            pieces[next.p]?.kind === "frame",
+          next.p,
+        );
       }
     }
-    // facing the camera or away from it the baton strike uses LPC's slash (and the
-    // backslash's wind-up facing the camera), one baton in every frame
+    // facing the camera or away from it, one baton (or its foreshortened view) in
+    // every frame
     for (const d of ["up", "down"] as const) {
       for (const f of actions.baton_strike.directions[d]) {
-        assert.equal(f.layers.filter((l) => l.p === "baton").length, 1);
-        const frame = f.layers.find((l) => pieces[l.p]?.kind === "frame")!;
-        assert.ok(
-          ["slash", "backslash"].includes(pieces[frame.p].anim),
-          `${bt} ${d} ${frame.p}`,
-        );
+        const bats = f.layers.filter((l) => l.p.startsWith("baton"));
+        assert.equal(bats.length, 1, `${bt} ${d}`);
       }
     }
   }
