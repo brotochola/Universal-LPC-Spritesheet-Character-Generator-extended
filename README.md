@@ -51,6 +51,11 @@ keeps every item and animation of the generator and adds:
 - **Urban characters only**: a checkbox above the item tree (on by default) hides
   fantasy and monster items (non-human heads, wings, tails, armour, medieval
   weapons...). Nothing is deleted; turn it off to see everything.
+- **Quick characters**: above the item tree, **Random man** and **Random woman**
+  make an everyday character (human skin tone, natural hair colour, urban
+  clothes in everyday colours, now and then a beard, cap or backpack; only items
+  drawn in every core animation), and **Buenos Aires police…** loads one of the
+  [police presets](#preset-policía-de-la-ciudad-de-buenos-aires).
 
 #### Preset: Policía de la Ciudad de Buenos Aires
 

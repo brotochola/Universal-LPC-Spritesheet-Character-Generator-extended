@@ -1,4 +1,11 @@
 import { isUrbanPath } from "../state/urban.ts";
+import { loadSelectionsFromHash } from "../state/hash.ts";
+import {
+  CHARACTER_PRESETS,
+  catalogItemSource,
+  randomCharacterHash,
+  type Sex,
+} from "../state/quick-characters.ts";
 import type {
   CatalogReader,
   CategoryTreeNode,
@@ -98,6 +105,11 @@ export type CategoryTreeModel =
       toggleCompactDisplay(): void;
       setMatchBodyColor(enabled: boolean): void;
       setUrbanOnly(enabled: boolean): void;
+      /** Ready-made outfits (the Buenos Aires City Police). */
+      readonly presets: readonly { id: string; label: string }[];
+      loadPreset(id: string): void;
+      /** A random everyday character (urban items only). */
+      randomCharacter(sex: Sex): void;
     };
 
 function itemTooltip(
@@ -338,6 +350,19 @@ export const categoryTreeModelFactory = {
       },
       setUrbanOnly: (enabled) => {
         state.urbanOnly = enabled;
+      },
+      presets: CHARACTER_PRESETS.map(({ id, label }) => ({ id, label })),
+      // both need the item list: the buttons stay disabled until it loads
+      loadPreset: (id) => {
+        const preset = CHARACTER_PRESETS.find((p) => p.id === id);
+        if (preset && catalog.isLiteReady()) {
+          loadSelectionsFromHash(catalog, state, preset.hash);
+        }
+      },
+      randomCharacter: (sex) => {
+        if (!catalog.isLiteReady()) return;
+        const hash = randomCharacterHash(catalogItemSource(catalog), sex);
+        loadSelectionsFromHash(catalog, state, hash);
       },
       setMatchBodyColor: (enabled) => {
         state.matchBodyColorEnabled = enabled;

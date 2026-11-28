@@ -87,6 +87,48 @@ export const CategoryTree: m.Component<{
           "Auto-update heads, ears, and other items when body color changes",
         ),
       ]),
+      m("div.buttons.mb-2", { id: "quick-characters" }, [
+        m(
+          "button.button.is-small",
+          {
+            id: "random-man",
+            title: "A random everyday man (urban items only)",
+            disabled: !model.liteReady,
+            onclick: () => model.randomCharacter("male"),
+          },
+          "Random man",
+        ),
+        m(
+          "button.button.is-small",
+          {
+            id: "random-woman",
+            title: "A random everyday woman (urban items only)",
+            disabled: !model.liteReady,
+            onclick: () => model.randomCharacter("female"),
+          },
+          "Random woman",
+        ),
+        m(
+          "div.select.is-small",
+          m(
+            "select",
+            {
+              id: "character-preset",
+              disabled: !model.liteReady,
+              title: "Policía de la Ciudad de Buenos Aires",
+              onchange: (event: Event) => {
+                const select = event.target as HTMLSelectElement;
+                model.loadPreset(select.value);
+                select.value = "";
+              },
+            },
+            [
+              m("option", { value: "" }, "Buenos Aires police…"),
+              model.presets.map((p) => m("option", { value: p.id }, p.label)),
+            ],
+          ),
+        ),
+      ]),
       m("div.mb-3", [
         m(
           "label.checkbox",
