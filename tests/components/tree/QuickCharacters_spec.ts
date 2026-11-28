@@ -63,6 +63,12 @@ const ITEMS = {
   pants: item("Pants", "legs", ["black"], ["legs", "pants"]),
   boots: item("Basic Boots", "shoes", ["black"], ["feet", "boots"]),
   belt: item("Leather Belt", "belt", ["charcoal"], ["torso", "waist"]),
+  hat_cap_police: item(
+    "Police Cap",
+    "hat",
+    ["black", "maroon"],
+    ["headwear", "hats", "caps"],
+  ),
 };
 
 describe("Quick characters (random man / woman, police presets)", () => {
@@ -148,11 +154,21 @@ describe("Quick characters (random man / woman, police presets)", () => {
     select.value = "police-woman";
     select.dispatchEvent(new Event("change"));
     expect(state.bodyType).to.equal("female");
-    for (const id of ["hair_ponytail", "polo", "belt"]) {
+    for (const id of ["hair_ponytail", "polo", "belt", "hat_cap_police"]) {
       expect(Object.values(state.selections).map((s) => s.itemId)).to.include(
         id,
       );
     }
+    const hat = Object.values(state.selections).find(
+      (s) => s.itemId === "hat_cap_police",
+    );
+    expect(hat?.variant).to.equal("black");
+    select.value = "police-classic-man";
+    select.dispatchEvent(new Event("change"));
+    expect(
+      Object.values(state.selections).find((s) => s.itemId === "hat_cap_police")
+        ?.variant,
+    ).to.equal("maroon");
     // the select goes back to its prompt
     expect(select.value).to.equal("");
   });

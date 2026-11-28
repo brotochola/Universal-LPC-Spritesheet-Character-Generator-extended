@@ -71,12 +71,13 @@ them too.
 
 | Uniform | Body | Fragment |
 | --- | --- | --- |
-| Current, black (since January 2026) | male | `#sex=male&body=Body_Color_light&head=Human_Male_light&expression=Neutral_light&hair=Buzzcut_black&clothes=Shortsleeve_Polo_black&legs=Pants_black&shoes=Basic_Boots_black&belt=Leather_Belt_charcoal` |
-| Current, black (since January 2026) | female | `#sex=female&body=Body_Color_light&head=Human_Female_light&expression=Neutral_light&hair=Ponytail_black&clothes=Shortsleeve_Polo_black&legs=Pants_black&shoes=Basic_Boots_black&belt=Leather_Belt_charcoal` |
-| Classic, bordó + celeste vest (2017–2025) | male | `#sex=male&body=Body_Color_light&head=Human_Male_light&expression=Neutral_light&hair=Buzzcut_black&clothes=Sleeveless_2_all.lpcr.cyan&sleeves=Longsleeves_2_Overlay_maroon&legs=Pants_black&shoes=Basic_Boots_black&belt=Leather_Belt_charcoal` |
-| Classic, bordó + celeste vest (2017–2025) | female | `#sex=female&body=Body_Color_light&head=Human_Female_light&expression=Neutral_light&hair=Ponytail_black&clothes=Sleeveless_2_all.lpcr.cyan&sleeves=Longsleeves_2_Overlay_maroon&legs=Pants_black&shoes=Basic_Boots_black&belt=Leather_Belt_charcoal` |
+| Current, black (since January 2026) | male | `#sex=male&body=Body_Color_light&head=Human_Male_light&expression=Neutral_light&hair=Buzzcut_black&clothes=Shortsleeve_Polo_black&legs=Pants_black&shoes=Basic_Boots_black&belt=Leather_Belt_charcoal&hat=Police_Cap_black` |
+| Current, black (since January 2026) | female | `#sex=female&body=Body_Color_light&head=Human_Female_light&expression=Neutral_light&hair=Ponytail_black&clothes=Shortsleeve_Polo_black&legs=Pants_black&shoes=Basic_Boots_black&belt=Leather_Belt_charcoal&hat=Police_Cap_black` |
+| Classic, bordó + celeste vest (2017–2025) | male | `#sex=male&body=Body_Color_light&head=Human_Male_light&expression=Neutral_light&hair=Buzzcut_black&clothes=Sleeveless_2_all.lpcr.cyan&sleeves=Longsleeves_2_Overlay_maroon&legs=Pants_black&shoes=Basic_Boots_black&belt=Leather_Belt_charcoal&hat=Police_Cap_maroon` |
+| Classic, bordó + celeste vest (2017–2025) | female | `#sex=female&body=Body_Color_light&head=Human_Female_light&expression=Neutral_light&hair=Ponytail_black&clothes=Sleeveless_2_all.lpcr.cyan&sleeves=Longsleeves_2_Overlay_maroon&legs=Pants_black&shoes=Basic_Boots_black&belt=Leather_Belt_charcoal&hat=Police_Cap_maroon` |
 
-The presets use only existing items and palette colors, with no new art.
+The presets use existing items and palette colors, plus one item drawn for this
+fork: the *Police Cap* (Headwear > Hats > Caps).
 
 - **Current uniform**: an all-black uniform was presented on 29 January 2026. It
   has a black polo shirt, black trousers, a black duty belt and black boots. The
@@ -87,12 +88,18 @@ The presets use only existing items and palette colors, with no new art.
   celeste vest and black trousers. The preset puts a *Sleeveless 2* top in
   `all.lpcr.cyan` over *Longsleeves 2 Overlay* in `maroon`. The top stands in for
   the vest and the overlay gives the bordó sleeves.
-- **What is missing**: LPC has no police cap, holster, sleeve patch or chest
-  lettering ("POLICÍA DE LA CIUDAD"), and at this size the lettering would only
-  be a couple of white pixels. The generator's belts have frames only for walk,
-  thrust, slash, shoot, spellcast and hurt. As a result, the duty belt disappears in
-  idle, run, jump, sit, emote and combat, including the extended *run* actions.
-  To keep the waist the same in every animation, remove the belt.
+- **Cap**: a peaked patrol cap with a small light-blue badge on the front, in
+  `black` for the current uniform and `maroon` (bordó) for the classic one. LPC
+  has no police cap, so the art was generated with PixelLab for this project and
+  placed on every frame of every animation by
+  [`tools/extended/build_police_cap.py`](tools/extended/build_police_cap.py),
+  which follows the head, as LPC's own hats do.
+- **What is missing**: there is no holster, sleeve patch or chest lettering
+  ("POLICÍA DE LA CIUDAD"), and at this size the lettering would only be a couple
+  of white pixels. The generator's belts have frames only for walk, thrust,
+  slash, shoot, spellcast and hurt. As a result, the duty belt disappears in idle,
+  run, jump, sit, emote and combat, including the extended *run* actions. To keep
+  the waist the same in every animation, remove the belt.
 
 Sources: [buenosaires.gob.ar, 29/01/2026](https://buenosaires.gob.ar/gcaba_historico/noticias/la-policia-de-la-ciudad-renueva-su-uniforme-y-presencia-territorial),
 [Sección Ciudad, 31/01/2026 (photos)](https://seccionciudad.com.ar/2026/01/31/la-policia-de-la-ciudad-renueva-su-uniforme-para-generar-mas-seriedad-y-autoridad/),

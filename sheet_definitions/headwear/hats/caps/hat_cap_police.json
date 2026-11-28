@@ -1,0 +1,51 @@
+{
+  "name": "Police Cap",
+  "layer_1": {
+    "zPos": 130,
+    "male": "hat/cloth/police_cap/adult/",
+    "female": "hat/cloth/police_cap/adult/",
+    "muscular": "hat/cloth/police_cap/adult/",
+    "pregnant": "hat/cloth/police_cap/adult/",
+    "teen": "hat/cloth/police_cap/adult/"
+  },
+  "variants": [
+    "black",
+    "maroon"
+  ],
+  "animations": [
+    "spellcast",
+    "thrust",
+    "walk",
+    "slash",
+    "shoot",
+    "hurt",
+    "watering",
+    "idle",
+    "jump",
+    "run",
+    "sit",
+    "emote",
+    "climb",
+    "combat",
+    "1h_slash",
+    "1h_backslash",
+    "1h_halfslash"
+  ],
+  "credits": [
+    {
+      "file": "hat/cloth/police_cap",
+      "notes": "Peaked cap for the Policía de la Ciudad de Buenos Aires presets: generated with PixelLab (pixellab.ai) for this fork, cleaned and placed by tools/extended/build_police_cap.py",
+      "authors": [
+        "brotochola"
+      ],
+      "licenses": [
+        "CC-BY-SA 3.0",
+        "GPL 3.0"
+      ],
+      "urls": [
+        "https://github.com/brotochola/Universal-LPC-Spritesheet-Character-Generator-extended"
+      ]
+    }
+  ],
+  "type_name": "hat"
+}

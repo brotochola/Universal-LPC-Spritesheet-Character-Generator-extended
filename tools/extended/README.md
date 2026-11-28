@@ -327,6 +327,23 @@ them: the build cuts it once. New actions can also be written by hand: any JSON 
 shape added to `EXTENDED_DEFINITIONS` in
 [`sources/extended/build.ts`](../../sources/extended/build.ts) shows up in the app.
 
+### Police cap
+
+The *Police Cap* hat (`hat_cap_police`, `black` and `maroon`, worn by the
+[police presets](../../README.md#preset-policía-de-la-ciudad-de-buenos-aires))
+is an ordinary LPC item, not an extended action: its spritesheets in
+`spritesheets/hat/cloth/police_cap/adult/` and its sheet definition are written
+by [`build_police_cap.py`](build_police_cap.py). The script holds the cap art
+(one PixelLab drawing per direction, as pixel rows of the five cloth-ramp
+shades plus the badge) and places it on every frame of every animation by
+matching each frame of the base heads against walk frame 0; `TILTED` lists the
+frames where the head pitches forward (hurt, landing a jump). The extended
+actions pick the cap up with the rest of the head.
+
+```bash
+python3 tools/extended/build_police_cap.py
+```
+
 ## Known limits
 
 - Only `male` and `female` are authored.
