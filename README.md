@@ -66,10 +66,9 @@ keeps every item and animation of the generator and adds:
   shopping bag with a leek and a baguette, hanging from the right hand), and
   the panic actions *running in panic* (arms flailing over LPC's run legs),
   *cowering* (on the knees, hands over the head, trembling) and a limping
-  *wounded walk* (bent forward, a hand on the belly). The shotgun ones are also baked as extra
-  rows below the standard sheet. **Download → Extended JSON** / **ZIP: PNG +
-  LPC's own drawings. The shotgun's walk, run and shoot are also baked as
-  extra rows below the standard sheet. **Download → Extended JSON** / **ZIP: PNG +
+  *wounded walk* (bent forward, a hand on the belly). The shotgun's walk, run
+  and shoot are also baked as extra rows below the standard sheet.
+  **Download → Extended JSON** / **ZIP: PNG +
   extended JSON** export a separate PNG where every drawing appears once and a
   JSON that rebuilds every animation (LPC's own too) from it; **View in Pixi**
   opens them in a Pixi v8 `ParticleContainer` reader
