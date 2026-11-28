@@ -11,15 +11,19 @@ So far, for the `male` and `female` body types:
   shotgun fires once, pumps and ejects a shell; the rifles fire a three-round
   burst, a casing per shot). The weapon art lives in
   [`spritesheets/extended/`](../../spritesheets/extended/) (`shotgun.png`,
-  `m16.png`, `ak47.png`). How the gun is held: always LPC poses with the arms as
-  drawn (none turned or moved), checked against how LPC's own artists hold the
-  crossbow and the bow, and against a PixelLab render of the character with a
-  rifle (used only as a reference):
-  - walking and running from the side, low ready; shooting from the side, LPC's
-    archer about to release (`shoot_*_6`): the support hand forward at the
-    shoulder under the handguard (drawn again over the gun), the other elbow up
-    and its hand at the cheek (drawn again over the stock: LPC's face has a hole
-    where that arm crosses it), the sight line at the eyes;
+  `m16.png`, `ak47.png`). How the gun is held: LPC poses with the arms as drawn
+  (none turned; from the side one moved), checked against how LPC's own artists
+  hold the crossbow and the bow, and against a PixelLab render of the character
+  with a rifle and an edit of an exported frame (used only as references):
+  - walking and running from the side, low ready; shooting from the side, at the
+    shoulder: the whole gun **in front of the face**, its top just under the eye
+    and the stock against the cheek, with the walk's head (`walk_*_0`, the eye
+    open; glued at the neck) on LPC's archer nocking (`shoot_*_4`): the far arm
+    forward under the handguard (that fist drawn again over the gun), the near
+    arm, folded at the chest, moved 8 px forward and 2 up, under the head, its
+    hand drawn again over the pistol grip. LPC never draws the back of the torso
+    behind that arm: the archer's back once the elbow is up (`shoot_*_6`, from
+    under the shoulder to the waist) goes under the body;
   - walking or running towards the viewer, the rifle **across the chest**, level,
     resting in both hands (right hand at the pistol grip, left hand under the
     handguard, muzzle to the shooter's left), from LPC's spellcast pose;
@@ -92,10 +96,11 @@ So far, for the `male` and `female` body types:
     wind-up, the gun pulled back to the hip still pointing forward (the torso a
     pixel back); the in-between, the gun turning, the stock low and forward, with a
     2 px light smear behind it; the hit, the gun reversed and the stock leading at
-    head height, both hands on it (LPC's archer, the torso two pixels forward); a
-    two-pixel recoil; the aiming pose. From the side every frame comes from LPC's
-    `shoot` row (frames 6, 3, 4, 6, 6, 6), so the legs do not change; the fists and
-    the near arm are drawn again over the gun. Towards the viewer LPC's thrust: the
+    the shoulder, both hands on it (from the side the aiming pose with the gun
+    turned round, the torso two pixels forward); a two-pixel recoil; the aiming
+    pose. From the side every frame comes from LPC's `shoot` row (frames 4, 3, 4,
+    4, 4, 4), so the legs do not change; the fists and the near hand are drawn
+    again over the gun. Towards the viewer LPC's thrust: the
     gun seen from its butt in the clasped hands, its far end behind the head like
     LPC's spear, then the stock end-on at the middle of the chest (`<w>_buttend`, a
     light butt plate in its rim); away from the viewer it is in front of the body,
@@ -1096,7 +1101,11 @@ shot's first frame exactly. The roles in `held` say what the breath moves (`BREA
 the back hair and gear, the torso, the head). `.aim-hips` is the hip band under the
 side walk legs (`HIPS_FRAME`, `HIPS_BAND`). `AIM_SCRIPT` is the breathing,
 `AIM_WALK_MS` the walk timing. From the side the long guns' pose is `Author.side_pose`
-(`SHOOT["right"]`: the frame and where its fists are), shared by the shot and the aim.
+(`SHOOT["right"]`: the frame, the head's frame, where the fists are, how far the near
+arm moves, where its hand is drawn again over the gun, and the frame and rows of the
+back under the torso), cut the same way for the shot and the aim (`split_side`:
+`.aim-far` and `.aim-near`, `.aim-nearhand`, `.aim-back`, the walk's `.aim-head` and
+`.aim-headback`).
 Borrowed arms (`Author.borrowed_arm`): the handguns' gun arm away from the viewer
 (`up_gun_arm`, `UP_ARM_INSET`, `UP_GUN`), the rifles' left elbow (`up_elbow`,
 `UP_ELBOW_OUT`) and the whip's arm across the chest; `Author.hair_fill`
