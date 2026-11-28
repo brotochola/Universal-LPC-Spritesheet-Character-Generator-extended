@@ -273,14 +273,18 @@ class Author:
 
     # ------------------------------------------------------------- one frame
     def frame(self, d, T, breath, screen, look, nod=0):
-        """Layers of one frame: legs from frame T (the pose frame when standing), the
-        upper body, gear and phone from the pose frame, moved with T's head, and the
-        head of T, looking down at the phone when `look`."""
+        """Layers of one frame: legs from frame T (the pose frame when standing); the
+        upper body, gear, phone and head from the pose frame, as one block that does
+        not bob while walking, so the head stays still; the head looks down at the
+        phone when `look`."""
         anim, f = POSE
         S = (anim, d, f)
         hxS, hyS = guns.head_anchor(self.bt, *S)
         hxT, hyT = guns.head_anchor(self.bt, *T)
-        dx, dy = hxT - hxS, hyT - hyS + breath
+        # walking, the upper body, the phone and the head glide: no bob, so the head
+        # stays still while the legs walk (someone reading a phone); standing, they
+        # breathe
+        dx, dy = (0, breath) if T == S else (0, 0)
         if T == S:
             # standing: the pose's own legs, with its hands and arms below the cut kept,
             # so breathing (the upper body a pixel lower) opens no holes around them
@@ -293,8 +297,8 @@ class Author:
         gearback = self.piece("gearback", *S, fill=guns.FILL)
         h = self.hold(d)
         side = d in ("left", "right")
-        neck = self.neck(*T) if side else None
-        headback = self.piece("headback", *T, fill=guns.FILL)
+        neck = self.neck(*S) if side else None
+        headback = self.piece("headback", *S, fill=guns.FILL)
         cx, cy = h["phone"]
         if d == "down":
             phone = self.prop_at("phone_back", (cx + dx, cy + dy))
@@ -304,28 +308,30 @@ class Author:
             phone = self.prop_at(f"phone_side_{screen}", (cx + dx, cy + dy), h["sx"])
         hands = (self.piece("arms", *S, rects=h["hands"], tag="hands") if h["hands"] else None)
 
-        # the head: T's own when looking ahead; looking at the phone, lower or tipped
-        hy = breath
+        # the head: the pose's own, moved with the upper body; looking at the phone,
+        # lower or tipped
+        hx, hy = dx, dy
         if not look:
-            heads = [guns.L(self.piece("head", *T), 0, hy)]
-            back = guns.L(headback, 0, hy)
+            heads = [guns.L(self.piece("head", *S), hx, hy)]
+            back = guns.L(headback, hx, hy)
         elif d == "up":
-            heads = [guns.L(self.piece("head", *T), 0, hy + 1 + nod)]
-            back = guns.L(headback, 0, hy + 1 + nod)
+            heads = [guns.L(self.piece("head", *S), hx, hy + 1 + nod)]
+            back = guns.L(headback, hx, hy + 1 + nod)
         elif d == "down":
-            face = self.piece("face", *T, shift={"rect": eyes(self.bt, *T), "dy": 1})
-            hair = self.piece("hair", *T)
-            heads = [guns.L(face, 0, hy + 1 + nod), guns.L(hair, 0, hy + 1 + nod)]
-            back = guns.L(headback, 0, hy + 1 + nod)
+            face = self.piece("face", *S, shift={"rect": eyes(self.bt, *S), "dy": 1})
+            hair = self.piece("hair", *S)
+            heads = [guns.L(face, hx, hy + 1 + nod), guns.L(hair, hx, hy + 1 + nod)]
+            back = guns.L(headback, hx, hy + 1 + nod)
         else:
             s = 1 if d == "right" else -1
-            face = self.piece("face", *T, shift={"rect": eyes(self.bt, *T), "dy": 1}, pivot=neck)
-            hair = self.piece("hair", *T, pivot=neck)
+            # the tip is the look down: the whole head turned (split into face and
+            # hair, the face part lacks the skin under a fringe that hangs forward)
+            head = self.piece("head", *S, pivot=neck, tag="head-tip")
             r = s * (TIP + NOD * nod)
-            heads = [guns.L(face, 0, hy, r), guns.L(hair, 0, hy, r)]
+            heads = [guns.L(head, hx, hy, r)]
             # the back hair hangs from the head but falls straight down: turned with it,
             # long hair would swing back at the bottom
-            back = guns.L(headback, 0, hy)
+            back = guns.L(headback, hx, hy)
 
         body = [guns.L(gearback, dx, dy), guns.L(lower), guns.L(upper, dx, dy), guns.L(gear, dx, dy)]
         held = [phone] + ([guns.L(hands, dx, dy)] if hands else [])

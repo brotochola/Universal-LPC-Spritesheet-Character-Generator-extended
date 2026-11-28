@@ -165,19 +165,8 @@
           "frame": 2,
           "rects": [[27, 38, 34, 47]]
         },
-        "spellcast_left_2.phone-face": {
-          "kind": "face",
-          "anim": "spellcast",
-          "dir": "left",
-          "frame": 2,
-          "shift": {
-            "rect": [28, 29, 34, 32],
-            "dy": 1
-          },
-          "pivot": [38, 34]
-        },
-        "spellcast_left_2.phone-hair": {
-          "kind": "hair",
+        "spellcast_left_2.phone-head-tip": {
+          "kind": "head",
           "anim": "spellcast",
           "dir": "left",
           "frame": 2,
@@ -283,19 +272,8 @@
           "frame": 2,
           "rects": [[30, 38, 37, 47]]
         },
-        "spellcast_right_2.phone-face": {
-          "kind": "face",
-          "anim": "spellcast",
-          "dir": "right",
-          "frame": 2,
-          "shift": {
-            "rect": [30, 29, 36, 32],
-            "dy": 1
-          },
-          "pivot": [26, 34]
-        },
-        "spellcast_right_2.phone-hair": {
-          "kind": "hair",
+        "spellcast_right_2.phone-head-tip": {
+          "kind": "head",
           "anim": "spellcast",
           "dir": "right",
           "frame": 2,
@@ -326,38 +304,12 @@
           "frame": 1,
           "cut": 43
         },
-        "walk_up_1.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 1,
-          "fill": 6
-        },
-        "walk_up_1.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 1
-        },
         "walk_up_2.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "up",
           "frame": 2,
           "cut": 43
-        },
-        "walk_up_2.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 2,
-          "fill": 6
-        },
-        "walk_up_2.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 2
         },
         "walk_up_3.phone-lower": {
           "kind": "lower",
@@ -366,38 +318,12 @@
           "frame": 3,
           "cut": 44
         },
-        "walk_up_3.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 3,
-          "fill": 6
-        },
-        "walk_up_3.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 3
-        },
         "walk_up_4.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "up",
           "frame": 4,
           "cut": 43
-        },
-        "walk_up_4.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 4,
-          "fill": 6
-        },
-        "walk_up_4.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 4
         },
         "walk_up_5.phone-lower": {
           "kind": "lower",
@@ -406,38 +332,12 @@
           "frame": 5,
           "cut": 43
         },
-        "walk_up_5.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 5,
-          "fill": 6
-        },
-        "walk_up_5.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 5
-        },
         "walk_up_6.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "up",
           "frame": 6,
           "cut": 43
-        },
-        "walk_up_6.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 6,
-          "fill": 6
-        },
-        "walk_up_6.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 6
         },
         "walk_up_7.phone-lower": {
           "kind": "lower",
@@ -446,38 +346,12 @@
           "frame": 7,
           "cut": 44
         },
-        "walk_up_7.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 7,
-          "fill": 6
-        },
-        "walk_up_7.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 7
-        },
         "walk_up_8.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "up",
           "frame": 8,
           "cut": 43
-        },
-        "walk_up_8.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 8,
-          "fill": 6
-        },
-        "walk_up_8.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 8
         },
         "walk_left_1.phone-lower": {
           "kind": "lower",
@@ -486,62 +360,12 @@
           "frame": 1,
           "cut": 44
         },
-        "walk_left_1.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 1,
-          "fill": 6
-        },
-        "walk_left_1.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 1,
-          "shift": {
-            "rect": [28, 30, 34, 33],
-            "dy": 1
-          },
-          "pivot": [38, 35]
-        },
-        "walk_left_1.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 1,
-          "pivot": [38, 35]
-        },
         "walk_left_2.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "left",
           "frame": 2,
           "cut": 43
-        },
-        "walk_left_2.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 2,
-          "fill": 6
-        },
-        "walk_left_2.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 2,
-          "shift": {
-            "rect": [28, 29, 34, 32],
-            "dy": 1
-          },
-          "pivot": [38, 34]
-        },
-        "walk_left_2.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 2,
-          "pivot": [38, 34]
         },
         "walk_left_3.phone-lower": {
           "kind": "lower",
@@ -550,62 +374,12 @@
           "frame": 3,
           "cut": 43
         },
-        "walk_left_3.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 3,
-          "fill": 6
-        },
-        "walk_left_3.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 3,
-          "shift": {
-            "rect": [28, 29, 34, 32],
-            "dy": 1
-          },
-          "pivot": [38, 34]
-        },
-        "walk_left_3.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 3,
-          "pivot": [38, 34]
-        },
         "walk_left_4.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "left",
           "frame": 4,
           "cut": 43
-        },
-        "walk_left_4.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 4,
-          "fill": 6
-        },
-        "walk_left_4.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 4,
-          "shift": {
-            "rect": [28, 29, 34, 32],
-            "dy": 1
-          },
-          "pivot": [38, 34]
-        },
-        "walk_left_4.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 4,
-          "pivot": [38, 34]
         },
         "walk_left_5.phone-lower": {
           "kind": "lower",
@@ -614,62 +388,12 @@
           "frame": 5,
           "cut": 44
         },
-        "walk_left_5.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 5,
-          "fill": 6
-        },
-        "walk_left_5.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 5,
-          "shift": {
-            "rect": [28, 30, 34, 33],
-            "dy": 1
-          },
-          "pivot": [38, 35]
-        },
-        "walk_left_5.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 5,
-          "pivot": [38, 35]
-        },
         "walk_left_6.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "left",
           "frame": 6,
           "cut": 43
-        },
-        "walk_left_6.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 6,
-          "fill": 6
-        },
-        "walk_left_6.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 6,
-          "shift": {
-            "rect": [28, 29, 34, 32],
-            "dy": 1
-          },
-          "pivot": [38, 34]
-        },
-        "walk_left_6.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 6,
-          "pivot": [38, 34]
         },
         "walk_left_7.phone-lower": {
           "kind": "lower",
@@ -678,62 +402,12 @@
           "frame": 7,
           "cut": 43
         },
-        "walk_left_7.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 7,
-          "fill": 6
-        },
-        "walk_left_7.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 7,
-          "shift": {
-            "rect": [28, 29, 34, 32],
-            "dy": 1
-          },
-          "pivot": [38, 34]
-        },
-        "walk_left_7.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 7,
-          "pivot": [38, 34]
-        },
         "walk_left_8.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "left",
           "frame": 8,
           "cut": 43
-        },
-        "walk_left_8.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 8,
-          "fill": 6
-        },
-        "walk_left_8.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 8,
-          "shift": {
-            "rect": [28, 29, 34, 32],
-            "dy": 1
-          },
-          "pivot": [38, 34]
-        },
-        "walk_left_8.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 8,
-          "pivot": [38, 34]
         },
         "walk_down_1.phone-lower": {
           "kind": "lower",
@@ -742,58 +416,12 @@
           "frame": 1,
           "cut": 43
         },
-        "walk_down_1.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 1,
-          "fill": 6
-        },
-        "walk_down_1.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 1,
-          "shift": {
-            "rect": [26, 29, 38, 32],
-            "dy": 1
-          }
-        },
-        "walk_down_1.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 1
-        },
         "walk_down_2.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "down",
           "frame": 2,
           "cut": 43
-        },
-        "walk_down_2.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 2,
-          "fill": 6
-        },
-        "walk_down_2.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 2,
-          "shift": {
-            "rect": [26, 29, 38, 32],
-            "dy": 1
-          }
-        },
-        "walk_down_2.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 2
         },
         "walk_down_3.phone-lower": {
           "kind": "lower",
@@ -802,58 +430,12 @@
           "frame": 3,
           "cut": 44
         },
-        "walk_down_3.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 3,
-          "fill": 6
-        },
-        "walk_down_3.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 3,
-          "shift": {
-            "rect": [26, 30, 38, 33],
-            "dy": 1
-          }
-        },
-        "walk_down_3.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 3
-        },
         "walk_down_4.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "down",
           "frame": 4,
           "cut": 43
-        },
-        "walk_down_4.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 4,
-          "fill": 6
-        },
-        "walk_down_4.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 4,
-          "shift": {
-            "rect": [26, 29, 38, 32],
-            "dy": 1
-          }
-        },
-        "walk_down_4.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 4
         },
         "walk_down_5.phone-lower": {
           "kind": "lower",
@@ -862,58 +444,12 @@
           "frame": 5,
           "cut": 43
         },
-        "walk_down_5.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 5,
-          "fill": 6
-        },
-        "walk_down_5.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 5,
-          "shift": {
-            "rect": [26, 29, 38, 32],
-            "dy": 1
-          }
-        },
-        "walk_down_5.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 5
-        },
         "walk_down_6.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "down",
           "frame": 6,
           "cut": 43
-        },
-        "walk_down_6.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 6,
-          "fill": 6
-        },
-        "walk_down_6.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 6,
-          "shift": {
-            "rect": [26, 29, 38, 32],
-            "dy": 1
-          }
-        },
-        "walk_down_6.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 6
         },
         "walk_down_7.phone-lower": {
           "kind": "lower",
@@ -922,58 +458,12 @@
           "frame": 7,
           "cut": 44
         },
-        "walk_down_7.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 7,
-          "fill": 6
-        },
-        "walk_down_7.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 7,
-          "shift": {
-            "rect": [26, 30, 38, 33],
-            "dy": 1
-          }
-        },
-        "walk_down_7.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 7
-        },
         "walk_down_8.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "down",
           "frame": 8,
           "cut": 43
-        },
-        "walk_down_8.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 8,
-          "fill": 6
-        },
-        "walk_down_8.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 8,
-          "shift": {
-            "rect": [26, 29, 38, 32],
-            "dy": 1
-          }
-        },
-        "walk_down_8.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 8
         },
         "walk_right_1.phone-lower": {
           "kind": "lower",
@@ -982,62 +472,12 @@
           "frame": 1,
           "cut": 44
         },
-        "walk_right_1.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 1,
-          "fill": 6
-        },
-        "walk_right_1.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 1,
-          "shift": {
-            "rect": [30, 30, 36, 33],
-            "dy": 1
-          },
-          "pivot": [26, 35]
-        },
-        "walk_right_1.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 1,
-          "pivot": [26, 35]
-        },
         "walk_right_2.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "right",
           "frame": 2,
           "cut": 43
-        },
-        "walk_right_2.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 2,
-          "fill": 6
-        },
-        "walk_right_2.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 2,
-          "shift": {
-            "rect": [30, 29, 36, 32],
-            "dy": 1
-          },
-          "pivot": [26, 34]
-        },
-        "walk_right_2.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 2,
-          "pivot": [26, 34]
         },
         "walk_right_3.phone-lower": {
           "kind": "lower",
@@ -1046,62 +486,12 @@
           "frame": 3,
           "cut": 43
         },
-        "walk_right_3.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 3,
-          "fill": 6
-        },
-        "walk_right_3.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 3,
-          "shift": {
-            "rect": [30, 29, 36, 32],
-            "dy": 1
-          },
-          "pivot": [26, 34]
-        },
-        "walk_right_3.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 3,
-          "pivot": [26, 34]
-        },
         "walk_right_4.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "right",
           "frame": 4,
           "cut": 43
-        },
-        "walk_right_4.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 4,
-          "fill": 6
-        },
-        "walk_right_4.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 4,
-          "shift": {
-            "rect": [30, 29, 36, 32],
-            "dy": 1
-          },
-          "pivot": [26, 34]
-        },
-        "walk_right_4.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 4,
-          "pivot": [26, 34]
         },
         "walk_right_5.phone-lower": {
           "kind": "lower",
@@ -1110,62 +500,12 @@
           "frame": 5,
           "cut": 44
         },
-        "walk_right_5.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 5,
-          "fill": 6
-        },
-        "walk_right_5.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 5,
-          "shift": {
-            "rect": [30, 30, 36, 33],
-            "dy": 1
-          },
-          "pivot": [26, 35]
-        },
-        "walk_right_5.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 5,
-          "pivot": [26, 35]
-        },
         "walk_right_6.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "right",
           "frame": 6,
           "cut": 43
-        },
-        "walk_right_6.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 6,
-          "fill": 6
-        },
-        "walk_right_6.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 6,
-          "shift": {
-            "rect": [30, 29, 36, 32],
-            "dy": 1
-          },
-          "pivot": [26, 34]
-        },
-        "walk_right_6.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 6,
-          "pivot": [26, 34]
         },
         "walk_right_7.phone-lower": {
           "kind": "lower",
@@ -1174,206 +514,12 @@
           "frame": 7,
           "cut": 43
         },
-        "walk_right_7.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 7,
-          "fill": 6
-        },
-        "walk_right_7.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 7,
-          "shift": {
-            "rect": [30, 29, 36, 32],
-            "dy": 1
-          },
-          "pivot": [26, 34]
-        },
-        "walk_right_7.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 7,
-          "pivot": [26, 34]
-        },
         "walk_right_8.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "right",
           "frame": 8,
           "cut": 43
-        },
-        "walk_right_8.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 8,
-          "fill": 6
-        },
-        "walk_right_8.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 8,
-          "shift": {
-            "rect": [30, 29, 36, 32],
-            "dy": 1
-          },
-          "pivot": [26, 34]
-        },
-        "walk_right_8.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 8,
-          "pivot": [26, 34]
-        },
-        "walk_left_1.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 1
-        },
-        "walk_left_2.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 2
-        },
-        "walk_left_3.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 3
-        },
-        "walk_left_4.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 4
-        },
-        "walk_left_5.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 5
-        },
-        "walk_left_6.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 6
-        },
-        "walk_left_7.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 7
-        },
-        "walk_left_8.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 8
-        },
-        "walk_down_1.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 1
-        },
-        "walk_down_2.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 2
-        },
-        "walk_down_3.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 3
-        },
-        "walk_down_4.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 4
-        },
-        "walk_down_5.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 5
-        },
-        "walk_down_6.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 6
-        },
-        "walk_down_7.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 7
-        },
-        "walk_down_8.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 8
-        },
-        "walk_right_1.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 1
-        },
-        "walk_right_2.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 2
-        },
-        "walk_right_3.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 3
-        },
-        "walk_right_4.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 4
-        },
-        "walk_right_5.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 5
-        },
-        "walk_right_6.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 6
-        },
-        "walk_right_7.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 7
-        },
-        "walk_right_8.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 8
         }
       },
       "actions": {
@@ -1601,11 +747,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "spellcast_left_2.phone-face",
-                    "r": -12
-                  },
-                  {
-                    "p": "spellcast_left_2.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
                 ]
@@ -1638,11 +780,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "spellcast_left_2.phone-face",
-                    "r": -12
-                  },
-                  {
-                    "p": "spellcast_left_2.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
                 ]
@@ -1680,12 +818,7 @@
                     "y": 1
                   },
                   {
-                    "p": "spellcast_left_2.phone-face",
-                    "y": 1,
-                    "r": -12
-                  },
-                  {
-                    "p": "spellcast_left_2.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "y": 1,
                     "r": -12
                   }
@@ -1724,12 +857,7 @@
                     "y": 1
                   },
                   {
-                    "p": "spellcast_left_2.phone-face",
-                    "y": 1,
-                    "r": -15
-                  },
-                  {
-                    "p": "spellcast_left_2.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "y": 1,
                     "r": -15
                   }
@@ -1768,12 +896,7 @@
                     "y": 1
                   },
                   {
-                    "p": "spellcast_left_2.phone-face",
-                    "y": 1,
-                    "r": -15
-                  },
-                  {
-                    "p": "spellcast_left_2.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "y": 1,
                     "r": -15
                   }
@@ -1807,11 +930,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "spellcast_left_2.phone-face",
-                    "r": -12
-                  },
-                  {
-                    "p": "spellcast_left_2.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
                 ]
@@ -2081,11 +1200,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "spellcast_right_2.phone-face",
-                    "r": 12
-                  },
-                  {
-                    "p": "spellcast_right_2.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
                 ]
@@ -2117,11 +1232,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "spellcast_right_2.phone-face",
-                    "r": 12
-                  },
-                  {
-                    "p": "spellcast_right_2.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
                 ]
@@ -2158,12 +1269,7 @@
                     "y": 1
                   },
                   {
-                    "p": "spellcast_right_2.phone-face",
-                    "y": 1,
-                    "r": 12
-                  },
-                  {
-                    "p": "spellcast_right_2.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "y": 1,
                     "r": 12
                   }
@@ -2201,12 +1307,7 @@
                     "y": 1
                   },
                   {
-                    "p": "spellcast_right_2.phone-face",
-                    "y": 1,
-                    "r": 15
-                  },
-                  {
-                    "p": "spellcast_right_2.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "y": 1,
                     "r": 15
                   }
@@ -2244,12 +1345,7 @@
                     "y": 1
                   },
                   {
-                    "p": "spellcast_right_2.phone-face",
-                    "y": 1,
-                    "r": 15
-                  },
-                  {
-                    "p": "spellcast_right_2.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "y": 1,
                     "r": 15
                   }
@@ -2282,11 +1378,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "spellcast_right_2.phone-face",
-                    "r": 12
-                  },
-                  {
-                    "p": "spellcast_right_2.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
                 ]
@@ -3120,62 +2212,26 @@
                   {
                     "p": "phone_screen_a",
                     "x": 40,
-                    "y": 30
+                    "y": 31
                   },
                   {
-                    "p": "walk_up_1.phone-headback",
+                    "p": "spellcast_up_2.phone-headback",
                     "y": 1
                   },
                   {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gearback"
                   },
                   {
                     "p": "walk_up_1.phone-lower"
                   },
                   {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gear"
                   },
                   {
-                    "p": "walk_up_1.phone-head",
-                    "y": 1
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "phone_screen_a",
-                    "x": 40,
-                    "y": 30
-                  },
-                  {
-                    "p": "walk_up_2.phone-headback",
-                    "y": 1
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_2.phone-lower"
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_2.phone-head",
+                    "p": "spellcast_up_2.phone-head",
                     "y": 1
                   }
                 ]
@@ -3189,7 +2245,37 @@
                     "y": 31
                   },
                   {
-                    "p": "walk_up_3.phone-headback",
+                    "p": "spellcast_up_2.phone-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gearback"
+                  },
+                  {
+                    "p": "walk_up_2.phone-lower"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-upper"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gear"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "phone_screen_a",
+                    "x": 40,
+                    "y": 31
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-headback",
                     "y": 1
                   },
                   {
@@ -3205,7 +2291,7 @@
                     "p": "spellcast_up_2.phone-gear"
                   },
                   {
-                    "p": "walk_up_3.phone-head",
+                    "p": "spellcast_up_2.phone-head",
                     "y": 1
                   }
                 ]
@@ -3216,95 +2302,26 @@
                   {
                     "p": "phone_screen_a",
                     "x": 40,
-                    "y": 30
+                    "y": 31
                   },
                   {
-                    "p": "walk_up_4.phone-headback",
+                    "p": "spellcast_up_2.phone-headback",
                     "y": 1
                   },
                   {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gearback"
                   },
                   {
                     "p": "walk_up_4.phone-lower"
                   },
                   {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gear"
                   },
                   {
-                    "p": "walk_up_4.phone-head",
-                    "y": 1
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "phone_screen_b",
-                    "x": 40,
-                    "y": 30
-                  },
-                  {
-                    "p": "walk_up_5.phone-headback",
-                    "y": 1
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_5.phone-lower"
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_5.phone-head",
-                    "y": 1
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "phone_screen_b",
-                    "x": 40,
-                    "y": 30
-                  },
-                  {
-                    "p": "walk_up_6.phone-headback",
-                    "y": 1
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_6.phone-lower"
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_6.phone-head",
+                    "p": "spellcast_up_2.phone-head",
                     "y": 1
                   }
                 ]
@@ -3318,7 +2335,67 @@
                     "y": 31
                   },
                   {
-                    "p": "walk_up_7.phone-headback",
+                    "p": "spellcast_up_2.phone-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gearback"
+                  },
+                  {
+                    "p": "walk_up_5.phone-lower"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-upper"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gear"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "phone_screen_b",
+                    "x": 40,
+                    "y": 31
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gearback"
+                  },
+                  {
+                    "p": "walk_up_6.phone-lower"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-upper"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gear"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "phone_screen_b",
+                    "x": 40,
+                    "y": 31
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-headback",
                     "y": 1
                   },
                   {
@@ -3334,7 +2411,7 @@
                     "p": "spellcast_up_2.phone-gear"
                   },
                   {
-                    "p": "walk_up_7.phone-head",
+                    "p": "spellcast_up_2.phone-head",
                     "y": 1
                   }
                 ]
@@ -3345,29 +2422,26 @@
                   {
                     "p": "phone_screen_b",
                     "x": 40,
-                    "y": 30
+                    "y": 31
                   },
                   {
-                    "p": "walk_up_8.phone-headback",
+                    "p": "spellcast_up_2.phone-headback",
                     "y": 1
                   },
                   {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gearback"
                   },
                   {
                     "p": "walk_up_8.phone-lower"
                   },
                   {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gear"
                   },
                   {
-                    "p": "walk_up_8.phone-head",
+                    "p": "spellcast_up_2.phone-head",
                     "y": 1
                   }
                 ]
@@ -3378,39 +2452,31 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_1.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_left_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-gearback"
                   },
                   {
                     "p": "walk_left_1.phone-lower"
                   },
                   {
-                    "p": "spellcast_left_2.phone-upper",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_left_2.phone-gear",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-gear"
                   },
                   {
                     "p": "phone_side_a",
                     "x": 25,
-                    "y": 37,
+                    "y": 36,
                     "sx": -1
                   },
                   {
-                    "p": "spellcast_left_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_1.phone-face",
-                    "r": -12
-                  },
-                  {
-                    "p": "walk_left_1.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
                 ]
@@ -3419,7 +2485,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_2.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -3443,11 +2509,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_2.phone-face",
-                    "r": -12
-                  },
-                  {
-                    "p": "walk_left_2.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
                 ]
@@ -3456,7 +2518,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_3.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -3480,11 +2542,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_3.phone-face",
-                    "r": -12
-                  },
-                  {
-                    "p": "walk_left_3.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
                 ]
@@ -3493,7 +2551,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_4.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -3517,11 +2575,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_4.phone-face",
-                    "r": -12
-                  },
-                  {
-                    "p": "walk_left_4.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
                 ]
@@ -3530,39 +2584,31 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_5.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_left_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-gearback"
                   },
                   {
                     "p": "walk_left_5.phone-lower"
                   },
                   {
-                    "p": "spellcast_left_2.phone-upper",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_left_2.phone-gear",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-gear"
                   },
                   {
                     "p": "phone_side_b",
                     "x": 25,
-                    "y": 37,
+                    "y": 36,
                     "sx": -1
                   },
                   {
-                    "p": "spellcast_left_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_5.phone-face",
-                    "r": -12
-                  },
-                  {
-                    "p": "walk_left_5.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
                 ]
@@ -3571,7 +2617,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_6.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -3595,11 +2641,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_6.phone-face",
-                    "r": -12
-                  },
-                  {
-                    "p": "walk_left_6.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
                 ]
@@ -3608,7 +2650,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_7.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -3632,11 +2674,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_7.phone-face",
-                    "r": -12
-                  },
-                  {
-                    "p": "walk_left_7.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
                 ]
@@ -3645,7 +2683,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_8.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -3669,11 +2707,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_8.phone-face",
-                    "r": -12
-                  },
-                  {
-                    "p": "walk_left_8.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
                 ]
@@ -3684,7 +2718,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_1.phone-headback",
+                    "p": "spellcast_down_2.phone-headback",
                     "y": 1
                   },
                   {
@@ -3700,11 +2734,11 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_1.phone-face",
+                    "p": "spellcast_down_2.phone-face",
                     "y": 1
                   },
                   {
-                    "p": "walk_down_1.phone-hair",
+                    "p": "spellcast_down_2.phone-hair",
                     "y": 1
                   },
                   {
@@ -3721,7 +2755,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_2.phone-headback",
+                    "p": "spellcast_down_2.phone-headback",
                     "y": 1
                   },
                   {
@@ -3737,11 +2771,11 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_2.phone-face",
+                    "p": "spellcast_down_2.phone-face",
                     "y": 1
                   },
                   {
-                    "p": "walk_down_2.phone-hair",
+                    "p": "spellcast_down_2.phone-hair",
                     "y": 1
                   },
                   {
@@ -3758,40 +2792,36 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_3.phone-headback",
+                    "p": "spellcast_down_2.phone-headback",
                     "y": 1
                   },
                   {
-                    "p": "spellcast_down_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-gearback"
                   },
                   {
                     "p": "walk_down_3.phone-lower"
                   },
                   {
-                    "p": "spellcast_down_2.phone-upper",
+                    "p": "spellcast_down_2.phone-upper"
+                  },
+                  {
+                    "p": "spellcast_down_2.phone-gear"
+                  },
+                  {
+                    "p": "spellcast_down_2.phone-face",
                     "y": 1
                   },
                   {
-                    "p": "spellcast_down_2.phone-gear",
-                    "y": 1
-                  },
-                  {
-                    "p": "walk_down_3.phone-face",
-                    "y": 1
-                  },
-                  {
-                    "p": "walk_down_3.phone-hair",
+                    "p": "spellcast_down_2.phone-hair",
                     "y": 1
                   },
                   {
                     "p": "phone_back",
                     "x": 30,
-                    "y": 38
+                    "y": 37
                   },
                   {
-                    "p": "spellcast_down_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-hands"
                   }
                 ]
               },
@@ -3799,7 +2829,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_4.phone-headback",
+                    "p": "spellcast_down_2.phone-headback",
                     "y": 1
                   },
                   {
@@ -3815,11 +2845,11 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_4.phone-face",
+                    "p": "spellcast_down_2.phone-face",
                     "y": 1
                   },
                   {
-                    "p": "walk_down_4.phone-hair",
+                    "p": "spellcast_down_2.phone-hair",
                     "y": 1
                   },
                   {
@@ -3836,7 +2866,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_5.phone-headback",
+                    "p": "spellcast_down_2.phone-headback",
                     "y": 1
                   },
                   {
@@ -3852,11 +2882,11 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_5.phone-face",
+                    "p": "spellcast_down_2.phone-face",
                     "y": 1
                   },
                   {
-                    "p": "walk_down_5.phone-hair",
+                    "p": "spellcast_down_2.phone-hair",
                     "y": 1
                   },
                   {
@@ -3873,7 +2903,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_6.phone-headback",
+                    "p": "spellcast_down_2.phone-headback",
                     "y": 1
                   },
                   {
@@ -3889,11 +2919,11 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_6.phone-face",
+                    "p": "spellcast_down_2.phone-face",
                     "y": 1
                   },
                   {
-                    "p": "walk_down_6.phone-hair",
+                    "p": "spellcast_down_2.phone-hair",
                     "y": 1
                   },
                   {
@@ -3910,40 +2940,36 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_7.phone-headback",
+                    "p": "spellcast_down_2.phone-headback",
                     "y": 1
                   },
                   {
-                    "p": "spellcast_down_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-gearback"
                   },
                   {
                     "p": "walk_down_7.phone-lower"
                   },
                   {
-                    "p": "spellcast_down_2.phone-upper",
+                    "p": "spellcast_down_2.phone-upper"
+                  },
+                  {
+                    "p": "spellcast_down_2.phone-gear"
+                  },
+                  {
+                    "p": "spellcast_down_2.phone-face",
                     "y": 1
                   },
                   {
-                    "p": "spellcast_down_2.phone-gear",
-                    "y": 1
-                  },
-                  {
-                    "p": "walk_down_7.phone-face",
-                    "y": 1
-                  },
-                  {
-                    "p": "walk_down_7.phone-hair",
+                    "p": "spellcast_down_2.phone-hair",
                     "y": 1
                   },
                   {
                     "p": "phone_back",
                     "x": 30,
-                    "y": 38
+                    "y": 37
                   },
                   {
-                    "p": "spellcast_down_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-hands"
                   }
                 ]
               },
@@ -3951,7 +2977,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_8.phone-headback",
+                    "p": "spellcast_down_2.phone-headback",
                     "y": 1
                   },
                   {
@@ -3967,11 +2993,11 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_8.phone-face",
+                    "p": "spellcast_down_2.phone-face",
                     "y": 1
                   },
                   {
-                    "p": "walk_down_8.phone-hair",
+                    "p": "spellcast_down_2.phone-hair",
                     "y": 1
                   },
                   {
@@ -3990,38 +3016,30 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_1.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_right_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-gearback"
                   },
                   {
                     "p": "walk_right_1.phone-lower"
                   },
                   {
-                    "p": "spellcast_right_2.phone-upper",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_right_2.phone-gear",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-gear"
                   },
                   {
                     "p": "phone_side_a",
                     "x": 33,
-                    "y": 37
+                    "y": 36
                   },
                   {
-                    "p": "spellcast_right_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_1.phone-face",
-                    "r": 12
-                  },
-                  {
-                    "p": "walk_right_1.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
                 ]
@@ -4030,7 +3048,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_2.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -4053,11 +3071,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_2.phone-face",
-                    "r": 12
-                  },
-                  {
-                    "p": "walk_right_2.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
                 ]
@@ -4066,7 +3080,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_3.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -4089,11 +3103,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_3.phone-face",
-                    "r": 12
-                  },
-                  {
-                    "p": "walk_right_3.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
                 ]
@@ -4102,7 +3112,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_4.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -4125,11 +3135,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_4.phone-face",
-                    "r": 12
-                  },
-                  {
-                    "p": "walk_right_4.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
                 ]
@@ -4138,38 +3144,30 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_5.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_right_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-gearback"
                   },
                   {
                     "p": "walk_right_5.phone-lower"
                   },
                   {
-                    "p": "spellcast_right_2.phone-upper",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_right_2.phone-gear",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-gear"
                   },
                   {
                     "p": "phone_side_b",
                     "x": 33,
-                    "y": 37
+                    "y": 36
                   },
                   {
-                    "p": "spellcast_right_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_5.phone-face",
-                    "r": 12
-                  },
-                  {
-                    "p": "walk_right_5.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
                 ]
@@ -4178,7 +3176,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_6.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -4201,11 +3199,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_6.phone-face",
-                    "r": 12
-                  },
-                  {
-                    "p": "walk_right_6.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
                 ]
@@ -4214,7 +3208,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_7.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -4237,11 +3231,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_7.phone-face",
-                    "r": 12
-                  },
-                  {
-                    "p": "walk_right_7.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
                 ]
@@ -4250,7 +3240,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_8.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -4273,11 +3263,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_8.phone-face",
-                    "r": 12
-                  },
-                  {
-                    "p": "walk_right_8.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
                 ]
@@ -4296,59 +3282,25 @@
                   {
                     "p": "phone_screen_a",
                     "x": 40,
-                    "y": 30
+                    "y": 31
                   },
                   {
-                    "p": "walk_up_1.phone-headback"
+                    "p": "spellcast_up_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gearback"
                   },
                   {
                     "p": "walk_up_1.phone-lower"
                   },
                   {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gear"
                   },
                   {
-                    "p": "walk_up_1.phone-head"
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "phone_screen_a",
-                    "x": 40,
-                    "y": 30
-                  },
-                  {
-                    "p": "walk_up_2.phone-headback"
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_2.phone-lower"
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_2.phone-head"
+                    "p": "spellcast_up_2.phone-head"
                   }
                 ]
               },
@@ -4361,7 +3313,35 @@
                     "y": 31
                   },
                   {
-                    "p": "walk_up_3.phone-headback"
+                    "p": "spellcast_up_2.phone-headback"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gearback"
+                  },
+                  {
+                    "p": "walk_up_2.phone-lower"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-upper"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gear"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-head"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "phone_screen_a",
+                    "x": 40,
+                    "y": 31
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-headback"
                   },
                   {
                     "p": "spellcast_up_2.phone-gearback"
@@ -4376,7 +3356,7 @@
                     "p": "spellcast_up_2.phone-gear"
                   },
                   {
-                    "p": "walk_up_3.phone-head"
+                    "p": "spellcast_up_2.phone-head"
                   }
                 ]
               },
@@ -4386,90 +3366,25 @@
                   {
                     "p": "phone_screen_a",
                     "x": 40,
-                    "y": 30
+                    "y": 31
                   },
                   {
-                    "p": "walk_up_4.phone-headback"
+                    "p": "spellcast_up_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gearback"
                   },
                   {
                     "p": "walk_up_4.phone-lower"
                   },
                   {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gear"
                   },
                   {
-                    "p": "walk_up_4.phone-head"
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "phone_screen_b",
-                    "x": 40,
-                    "y": 30
-                  },
-                  {
-                    "p": "walk_up_5.phone-headback"
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_5.phone-lower"
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_5.phone-head"
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "phone_screen_b",
-                    "x": 40,
-                    "y": 30
-                  },
-                  {
-                    "p": "walk_up_6.phone-headback"
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_6.phone-lower"
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_6.phone-head"
+                    "p": "spellcast_up_2.phone-head"
                   }
                 ]
               },
@@ -4482,7 +3397,63 @@
                     "y": 31
                   },
                   {
-                    "p": "walk_up_7.phone-headback"
+                    "p": "spellcast_up_2.phone-headback"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gearback"
+                  },
+                  {
+                    "p": "walk_up_5.phone-lower"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-upper"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gear"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-head"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "phone_screen_b",
+                    "x": 40,
+                    "y": 31
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-headback"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gearback"
+                  },
+                  {
+                    "p": "walk_up_6.phone-lower"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-upper"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gear"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-head"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "phone_screen_b",
+                    "x": 40,
+                    "y": 31
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-headback"
                   },
                   {
                     "p": "spellcast_up_2.phone-gearback"
@@ -4497,7 +3468,7 @@
                     "p": "spellcast_up_2.phone-gear"
                   },
                   {
-                    "p": "walk_up_7.phone-head"
+                    "p": "spellcast_up_2.phone-head"
                   }
                 ]
               },
@@ -4507,28 +3478,25 @@
                   {
                     "p": "phone_screen_b",
                     "x": 40,
-                    "y": 30
+                    "y": 31
                   },
                   {
-                    "p": "walk_up_8.phone-headback"
+                    "p": "spellcast_up_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gearback"
                   },
                   {
                     "p": "walk_up_8.phone-lower"
                   },
                   {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gear"
                   },
                   {
-                    "p": "walk_up_8.phone-head"
+                    "p": "spellcast_up_2.phone-head"
                   }
                 ]
               }
@@ -4538,35 +3506,31 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_1.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_left_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-gearback"
                   },
                   {
                     "p": "walk_left_1.phone-lower"
                   },
                   {
-                    "p": "spellcast_left_2.phone-upper",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_left_2.phone-gear",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-gear"
                   },
                   {
                     "p": "phone_side_a",
                     "x": 25,
-                    "y": 37,
+                    "y": 36,
                     "sx": -1
                   },
                   {
-                    "p": "spellcast_left_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_1.phone-head"
+                    "p": "spellcast_left_2.phone-head"
                   }
                 ]
               },
@@ -4574,7 +3538,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_2.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -4598,7 +3562,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_2.phone-head"
+                    "p": "spellcast_left_2.phone-head"
                   }
                 ]
               },
@@ -4606,7 +3570,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_3.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -4630,7 +3594,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_3.phone-head"
+                    "p": "spellcast_left_2.phone-head"
                   }
                 ]
               },
@@ -4638,7 +3602,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_4.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -4662,7 +3626,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_4.phone-head"
+                    "p": "spellcast_left_2.phone-head"
                   }
                 ]
               },
@@ -4670,35 +3634,31 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_5.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_left_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-gearback"
                   },
                   {
                     "p": "walk_left_5.phone-lower"
                   },
                   {
-                    "p": "spellcast_left_2.phone-upper",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_left_2.phone-gear",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-gear"
                   },
                   {
                     "p": "phone_side_b",
                     "x": 25,
-                    "y": 37,
+                    "y": 36,
                     "sx": -1
                   },
                   {
-                    "p": "spellcast_left_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_5.phone-head"
+                    "p": "spellcast_left_2.phone-head"
                   }
                 ]
               },
@@ -4706,7 +3666,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_6.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -4730,7 +3690,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_6.phone-head"
+                    "p": "spellcast_left_2.phone-head"
                   }
                 ]
               },
@@ -4738,7 +3698,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_7.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -4762,7 +3722,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_7.phone-head"
+                    "p": "spellcast_left_2.phone-head"
                   }
                 ]
               },
@@ -4770,7 +3730,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_8.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -4794,7 +3754,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_8.phone-head"
+                    "p": "spellcast_left_2.phone-head"
                   }
                 ]
               }
@@ -4804,7 +3764,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_1.phone-headback"
+                    "p": "spellcast_down_2.phone-headback"
                   },
                   {
                     "p": "spellcast_down_2.phone-gearback"
@@ -4819,7 +3779,7 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_1.phone-head"
+                    "p": "spellcast_down_2.phone-head"
                   },
                   {
                     "p": "phone_back",
@@ -4835,7 +3795,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_2.phone-headback"
+                    "p": "spellcast_down_2.phone-headback"
                   },
                   {
                     "p": "spellcast_down_2.phone-gearback"
@@ -4850,7 +3810,7 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_2.phone-head"
+                    "p": "spellcast_down_2.phone-head"
                   },
                   {
                     "p": "phone_back",
@@ -4866,34 +3826,30 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_3.phone-headback"
+                    "p": "spellcast_down_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_down_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-gearback"
                   },
                   {
                     "p": "walk_down_3.phone-lower"
                   },
                   {
-                    "p": "spellcast_down_2.phone-upper",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_down_2.phone-gear",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_3.phone-head"
+                    "p": "spellcast_down_2.phone-head"
                   },
                   {
                     "p": "phone_back",
                     "x": 30,
-                    "y": 38
+                    "y": 37
                   },
                   {
-                    "p": "spellcast_down_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-hands"
                   }
                 ]
               },
@@ -4901,7 +3857,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_4.phone-headback"
+                    "p": "spellcast_down_2.phone-headback"
                   },
                   {
                     "p": "spellcast_down_2.phone-gearback"
@@ -4916,7 +3872,7 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_4.phone-head"
+                    "p": "spellcast_down_2.phone-head"
                   },
                   {
                     "p": "phone_back",
@@ -4932,7 +3888,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_5.phone-headback"
+                    "p": "spellcast_down_2.phone-headback"
                   },
                   {
                     "p": "spellcast_down_2.phone-gearback"
@@ -4947,7 +3903,7 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_5.phone-head"
+                    "p": "spellcast_down_2.phone-head"
                   },
                   {
                     "p": "phone_back",
@@ -4963,7 +3919,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_6.phone-headback"
+                    "p": "spellcast_down_2.phone-headback"
                   },
                   {
                     "p": "spellcast_down_2.phone-gearback"
@@ -4978,7 +3934,7 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_6.phone-head"
+                    "p": "spellcast_down_2.phone-head"
                   },
                   {
                     "p": "phone_back",
@@ -4994,34 +3950,30 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_7.phone-headback"
+                    "p": "spellcast_down_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_down_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-gearback"
                   },
                   {
                     "p": "walk_down_7.phone-lower"
                   },
                   {
-                    "p": "spellcast_down_2.phone-upper",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_down_2.phone-gear",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_7.phone-head"
+                    "p": "spellcast_down_2.phone-head"
                   },
                   {
                     "p": "phone_back",
                     "x": 30,
-                    "y": 38
+                    "y": 37
                   },
                   {
-                    "p": "spellcast_down_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-hands"
                   }
                 ]
               },
@@ -5029,7 +3981,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_8.phone-headback"
+                    "p": "spellcast_down_2.phone-headback"
                   },
                   {
                     "p": "spellcast_down_2.phone-gearback"
@@ -5044,7 +3996,7 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_8.phone-head"
+                    "p": "spellcast_down_2.phone-head"
                   },
                   {
                     "p": "phone_back",
@@ -5062,34 +4014,30 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_1.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_right_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-gearback"
                   },
                   {
                     "p": "walk_right_1.phone-lower"
                   },
                   {
-                    "p": "spellcast_right_2.phone-upper",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_right_2.phone-gear",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-gear"
                   },
                   {
                     "p": "phone_side_a",
                     "x": 33,
-                    "y": 37
+                    "y": 36
                   },
                   {
-                    "p": "spellcast_right_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_1.phone-head"
+                    "p": "spellcast_right_2.phone-head"
                   }
                 ]
               },
@@ -5097,7 +4045,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_2.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -5120,7 +4068,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_2.phone-head"
+                    "p": "spellcast_right_2.phone-head"
                   }
                 ]
               },
@@ -5128,7 +4076,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_3.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -5151,7 +4099,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_3.phone-head"
+                    "p": "spellcast_right_2.phone-head"
                   }
                 ]
               },
@@ -5159,7 +4107,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_4.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -5182,7 +4130,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_4.phone-head"
+                    "p": "spellcast_right_2.phone-head"
                   }
                 ]
               },
@@ -5190,34 +4138,30 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_5.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_right_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-gearback"
                   },
                   {
                     "p": "walk_right_5.phone-lower"
                   },
                   {
-                    "p": "spellcast_right_2.phone-upper",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_right_2.phone-gear",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-gear"
                   },
                   {
                     "p": "phone_side_b",
                     "x": 33,
-                    "y": 37
+                    "y": 36
                   },
                   {
-                    "p": "spellcast_right_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_5.phone-head"
+                    "p": "spellcast_right_2.phone-head"
                   }
                 ]
               },
@@ -5225,7 +4169,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_6.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -5248,7 +4192,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_6.phone-head"
+                    "p": "spellcast_right_2.phone-head"
                   }
                 ]
               },
@@ -5256,7 +4200,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_7.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -5279,7 +4223,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_7.phone-head"
+                    "p": "spellcast_right_2.phone-head"
                   }
                 ]
               },
@@ -5287,7 +4231,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_8.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -5310,7 +4254,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_8.phone-head"
+                    "p": "spellcast_right_2.phone-head"
                   }
                 ]
               }
@@ -5404,19 +4348,8 @@
           "frame": 2,
           "rects": [[27, 40, 34, 49]]
         },
-        "spellcast_left_2.phone-face": {
-          "kind": "face",
-          "anim": "spellcast",
-          "dir": "left",
-          "frame": 2,
-          "shift": {
-            "rect": [28, 29, 34, 32],
-            "dy": 1
-          },
-          "pivot": [38, 34]
-        },
-        "spellcast_left_2.phone-hair": {
-          "kind": "hair",
+        "spellcast_left_2.phone-head-tip": {
+          "kind": "head",
           "anim": "spellcast",
           "dir": "left",
           "frame": 2,
@@ -5522,19 +4455,8 @@
           "frame": 2,
           "rects": [[30, 40, 37, 49]]
         },
-        "spellcast_right_2.phone-face": {
-          "kind": "face",
-          "anim": "spellcast",
-          "dir": "right",
-          "frame": 2,
-          "shift": {
-            "rect": [30, 29, 36, 32],
-            "dy": 1
-          },
-          "pivot": [26, 34]
-        },
-        "spellcast_right_2.phone-hair": {
-          "kind": "hair",
+        "spellcast_right_2.phone-head-tip": {
+          "kind": "head",
           "anim": "spellcast",
           "dir": "right",
           "frame": 2,
@@ -5565,38 +4487,12 @@
           "frame": 1,
           "cut": 43
         },
-        "walk_up_1.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 1,
-          "fill": 6
-        },
-        "walk_up_1.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 1
-        },
         "walk_up_2.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "up",
           "frame": 2,
           "cut": 43
-        },
-        "walk_up_2.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 2,
-          "fill": 6
-        },
-        "walk_up_2.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 2
         },
         "walk_up_3.phone-lower": {
           "kind": "lower",
@@ -5605,38 +4501,12 @@
           "frame": 3,
           "cut": 44
         },
-        "walk_up_3.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 3,
-          "fill": 6
-        },
-        "walk_up_3.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 3
-        },
         "walk_up_4.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "up",
           "frame": 4,
           "cut": 43
-        },
-        "walk_up_4.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 4,
-          "fill": 6
-        },
-        "walk_up_4.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 4
         },
         "walk_up_5.phone-lower": {
           "kind": "lower",
@@ -5645,38 +4515,12 @@
           "frame": 5,
           "cut": 43
         },
-        "walk_up_5.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 5,
-          "fill": 6
-        },
-        "walk_up_5.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 5
-        },
         "walk_up_6.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "up",
           "frame": 6,
           "cut": 43
-        },
-        "walk_up_6.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 6,
-          "fill": 6
-        },
-        "walk_up_6.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 6
         },
         "walk_up_7.phone-lower": {
           "kind": "lower",
@@ -5685,38 +4529,12 @@
           "frame": 7,
           "cut": 44
         },
-        "walk_up_7.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 7,
-          "fill": 6
-        },
-        "walk_up_7.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 7
-        },
         "walk_up_8.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "up",
           "frame": 8,
           "cut": 43
-        },
-        "walk_up_8.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 8,
-          "fill": 6
-        },
-        "walk_up_8.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "up",
-          "frame": 8
         },
         "walk_left_1.phone-lower": {
           "kind": "lower",
@@ -5725,62 +4543,12 @@
           "frame": 1,
           "cut": 44
         },
-        "walk_left_1.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 1,
-          "fill": 6
-        },
-        "walk_left_1.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 1,
-          "shift": {
-            "rect": [28, 30, 34, 33],
-            "dy": 1
-          },
-          "pivot": [38, 35]
-        },
-        "walk_left_1.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 1,
-          "pivot": [38, 35]
-        },
         "walk_left_2.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "left",
           "frame": 2,
           "cut": 43
-        },
-        "walk_left_2.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 2,
-          "fill": 6
-        },
-        "walk_left_2.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 2,
-          "shift": {
-            "rect": [28, 29, 34, 32],
-            "dy": 1
-          },
-          "pivot": [38, 34]
-        },
-        "walk_left_2.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 2,
-          "pivot": [38, 34]
         },
         "walk_left_3.phone-lower": {
           "kind": "lower",
@@ -5789,62 +4557,12 @@
           "frame": 3,
           "cut": 43
         },
-        "walk_left_3.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 3,
-          "fill": 6
-        },
-        "walk_left_3.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 3,
-          "shift": {
-            "rect": [28, 29, 34, 32],
-            "dy": 1
-          },
-          "pivot": [38, 34]
-        },
-        "walk_left_3.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 3,
-          "pivot": [38, 34]
-        },
         "walk_left_4.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "left",
           "frame": 4,
           "cut": 43
-        },
-        "walk_left_4.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 4,
-          "fill": 6
-        },
-        "walk_left_4.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 4,
-          "shift": {
-            "rect": [28, 29, 34, 32],
-            "dy": 1
-          },
-          "pivot": [38, 34]
-        },
-        "walk_left_4.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 4,
-          "pivot": [38, 34]
         },
         "walk_left_5.phone-lower": {
           "kind": "lower",
@@ -5853,62 +4571,12 @@
           "frame": 5,
           "cut": 44
         },
-        "walk_left_5.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 5,
-          "fill": 6
-        },
-        "walk_left_5.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 5,
-          "shift": {
-            "rect": [28, 30, 34, 33],
-            "dy": 1
-          },
-          "pivot": [38, 35]
-        },
-        "walk_left_5.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 5,
-          "pivot": [38, 35]
-        },
         "walk_left_6.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "left",
           "frame": 6,
           "cut": 43
-        },
-        "walk_left_6.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 6,
-          "fill": 6
-        },
-        "walk_left_6.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 6,
-          "shift": {
-            "rect": [28, 29, 34, 32],
-            "dy": 1
-          },
-          "pivot": [38, 34]
-        },
-        "walk_left_6.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 6,
-          "pivot": [38, 34]
         },
         "walk_left_7.phone-lower": {
           "kind": "lower",
@@ -5917,62 +4585,12 @@
           "frame": 7,
           "cut": 43
         },
-        "walk_left_7.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 7,
-          "fill": 6
-        },
-        "walk_left_7.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 7,
-          "shift": {
-            "rect": [28, 29, 34, 32],
-            "dy": 1
-          },
-          "pivot": [38, 34]
-        },
-        "walk_left_7.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 7,
-          "pivot": [38, 34]
-        },
         "walk_left_8.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "left",
           "frame": 8,
           "cut": 43
-        },
-        "walk_left_8.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 8,
-          "fill": 6
-        },
-        "walk_left_8.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 8,
-          "shift": {
-            "rect": [28, 29, 34, 32],
-            "dy": 1
-          },
-          "pivot": [38, 34]
-        },
-        "walk_left_8.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 8,
-          "pivot": [38, 34]
         },
         "walk_down_1.phone-lower": {
           "kind": "lower",
@@ -5981,58 +4599,12 @@
           "frame": 1,
           "cut": 43
         },
-        "walk_down_1.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 1,
-          "fill": 6
-        },
-        "walk_down_1.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 1,
-          "shift": {
-            "rect": [26, 29, 38, 32],
-            "dy": 1
-          }
-        },
-        "walk_down_1.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 1
-        },
         "walk_down_2.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "down",
           "frame": 2,
           "cut": 43
-        },
-        "walk_down_2.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 2,
-          "fill": 6
-        },
-        "walk_down_2.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 2,
-          "shift": {
-            "rect": [26, 29, 38, 32],
-            "dy": 1
-          }
-        },
-        "walk_down_2.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 2
         },
         "walk_down_3.phone-lower": {
           "kind": "lower",
@@ -6041,58 +4613,12 @@
           "frame": 3,
           "cut": 44
         },
-        "walk_down_3.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 3,
-          "fill": 6
-        },
-        "walk_down_3.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 3,
-          "shift": {
-            "rect": [26, 30, 38, 33],
-            "dy": 1
-          }
-        },
-        "walk_down_3.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 3
-        },
         "walk_down_4.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "down",
           "frame": 4,
           "cut": 43
-        },
-        "walk_down_4.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 4,
-          "fill": 6
-        },
-        "walk_down_4.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 4,
-          "shift": {
-            "rect": [26, 29, 38, 32],
-            "dy": 1
-          }
-        },
-        "walk_down_4.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 4
         },
         "walk_down_5.phone-lower": {
           "kind": "lower",
@@ -6101,58 +4627,12 @@
           "frame": 5,
           "cut": 43
         },
-        "walk_down_5.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 5,
-          "fill": 6
-        },
-        "walk_down_5.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 5,
-          "shift": {
-            "rect": [26, 29, 38, 32],
-            "dy": 1
-          }
-        },
-        "walk_down_5.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 5
-        },
         "walk_down_6.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "down",
           "frame": 6,
           "cut": 43
-        },
-        "walk_down_6.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 6,
-          "fill": 6
-        },
-        "walk_down_6.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 6,
-          "shift": {
-            "rect": [26, 29, 38, 32],
-            "dy": 1
-          }
-        },
-        "walk_down_6.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 6
         },
         "walk_down_7.phone-lower": {
           "kind": "lower",
@@ -6161,58 +4641,12 @@
           "frame": 7,
           "cut": 44
         },
-        "walk_down_7.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 7,
-          "fill": 6
-        },
-        "walk_down_7.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 7,
-          "shift": {
-            "rect": [26, 30, 38, 33],
-            "dy": 1
-          }
-        },
-        "walk_down_7.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 7
-        },
         "walk_down_8.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "down",
           "frame": 8,
           "cut": 43
-        },
-        "walk_down_8.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 8,
-          "fill": 6
-        },
-        "walk_down_8.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 8,
-          "shift": {
-            "rect": [26, 29, 38, 32],
-            "dy": 1
-          }
-        },
-        "walk_down_8.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 8
         },
         "walk_right_1.phone-lower": {
           "kind": "lower",
@@ -6221,62 +4655,12 @@
           "frame": 1,
           "cut": 44
         },
-        "walk_right_1.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 1,
-          "fill": 6
-        },
-        "walk_right_1.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 1,
-          "shift": {
-            "rect": [30, 30, 36, 33],
-            "dy": 1
-          },
-          "pivot": [26, 35]
-        },
-        "walk_right_1.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 1,
-          "pivot": [26, 35]
-        },
         "walk_right_2.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "right",
           "frame": 2,
           "cut": 43
-        },
-        "walk_right_2.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 2,
-          "fill": 6
-        },
-        "walk_right_2.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 2,
-          "shift": {
-            "rect": [30, 29, 36, 32],
-            "dy": 1
-          },
-          "pivot": [26, 34]
-        },
-        "walk_right_2.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 2,
-          "pivot": [26, 34]
         },
         "walk_right_3.phone-lower": {
           "kind": "lower",
@@ -6285,62 +4669,12 @@
           "frame": 3,
           "cut": 43
         },
-        "walk_right_3.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 3,
-          "fill": 6
-        },
-        "walk_right_3.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 3,
-          "shift": {
-            "rect": [30, 29, 36, 32],
-            "dy": 1
-          },
-          "pivot": [26, 34]
-        },
-        "walk_right_3.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 3,
-          "pivot": [26, 34]
-        },
         "walk_right_4.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "right",
           "frame": 4,
           "cut": 43
-        },
-        "walk_right_4.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 4,
-          "fill": 6
-        },
-        "walk_right_4.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 4,
-          "shift": {
-            "rect": [30, 29, 36, 32],
-            "dy": 1
-          },
-          "pivot": [26, 34]
-        },
-        "walk_right_4.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 4,
-          "pivot": [26, 34]
         },
         "walk_right_5.phone-lower": {
           "kind": "lower",
@@ -6349,62 +4683,12 @@
           "frame": 5,
           "cut": 44
         },
-        "walk_right_5.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 5,
-          "fill": 6
-        },
-        "walk_right_5.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 5,
-          "shift": {
-            "rect": [30, 30, 36, 33],
-            "dy": 1
-          },
-          "pivot": [26, 35]
-        },
-        "walk_right_5.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 5,
-          "pivot": [26, 35]
-        },
         "walk_right_6.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "right",
           "frame": 6,
           "cut": 43
-        },
-        "walk_right_6.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 6,
-          "fill": 6
-        },
-        "walk_right_6.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 6,
-          "shift": {
-            "rect": [30, 29, 36, 32],
-            "dy": 1
-          },
-          "pivot": [26, 34]
-        },
-        "walk_right_6.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 6,
-          "pivot": [26, 34]
         },
         "walk_right_7.phone-lower": {
           "kind": "lower",
@@ -6413,206 +4697,12 @@
           "frame": 7,
           "cut": 43
         },
-        "walk_right_7.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 7,
-          "fill": 6
-        },
-        "walk_right_7.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 7,
-          "shift": {
-            "rect": [30, 29, 36, 32],
-            "dy": 1
-          },
-          "pivot": [26, 34]
-        },
-        "walk_right_7.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 7,
-          "pivot": [26, 34]
-        },
         "walk_right_8.phone-lower": {
           "kind": "lower",
           "anim": "walk",
           "dir": "right",
           "frame": 8,
           "cut": 43
-        },
-        "walk_right_8.phone-headback": {
-          "kind": "headback",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 8,
-          "fill": 6
-        },
-        "walk_right_8.phone-face": {
-          "kind": "face",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 8,
-          "shift": {
-            "rect": [30, 29, 36, 32],
-            "dy": 1
-          },
-          "pivot": [26, 34]
-        },
-        "walk_right_8.phone-hair": {
-          "kind": "hair",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 8,
-          "pivot": [26, 34]
-        },
-        "walk_left_1.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 1
-        },
-        "walk_left_2.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 2
-        },
-        "walk_left_3.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 3
-        },
-        "walk_left_4.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 4
-        },
-        "walk_left_5.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 5
-        },
-        "walk_left_6.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 6
-        },
-        "walk_left_7.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 7
-        },
-        "walk_left_8.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 8
-        },
-        "walk_down_1.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 1
-        },
-        "walk_down_2.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 2
-        },
-        "walk_down_3.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 3
-        },
-        "walk_down_4.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 4
-        },
-        "walk_down_5.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 5
-        },
-        "walk_down_6.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 6
-        },
-        "walk_down_7.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 7
-        },
-        "walk_down_8.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 8
-        },
-        "walk_right_1.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 1
-        },
-        "walk_right_2.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 2
-        },
-        "walk_right_3.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 3
-        },
-        "walk_right_4.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 4
-        },
-        "walk_right_5.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 5
-        },
-        "walk_right_6.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 6
-        },
-        "walk_right_7.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 7
-        },
-        "walk_right_8.phone-head": {
-          "kind": "head",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 8
         }
       },
       "actions": {
@@ -6840,11 +4930,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "spellcast_left_2.phone-face",
-                    "r": -12
-                  },
-                  {
-                    "p": "spellcast_left_2.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
                 ]
@@ -6877,11 +4963,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "spellcast_left_2.phone-face",
-                    "r": -12
-                  },
-                  {
-                    "p": "spellcast_left_2.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
                 ]
@@ -6919,12 +5001,7 @@
                     "y": 1
                   },
                   {
-                    "p": "spellcast_left_2.phone-face",
-                    "y": 1,
-                    "r": -12
-                  },
-                  {
-                    "p": "spellcast_left_2.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "y": 1,
                     "r": -12
                   }
@@ -6963,12 +5040,7 @@
                     "y": 1
                   },
                   {
-                    "p": "spellcast_left_2.phone-face",
-                    "y": 1,
-                    "r": -15
-                  },
-                  {
-                    "p": "spellcast_left_2.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "y": 1,
                     "r": -15
                   }
@@ -7007,12 +5079,7 @@
                     "y": 1
                   },
                   {
-                    "p": "spellcast_left_2.phone-face",
-                    "y": 1,
-                    "r": -15
-                  },
-                  {
-                    "p": "spellcast_left_2.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "y": 1,
                     "r": -15
                   }
@@ -7046,11 +5113,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "spellcast_left_2.phone-face",
-                    "r": -12
-                  },
-                  {
-                    "p": "spellcast_left_2.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
                 ]
@@ -7320,11 +5383,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "spellcast_right_2.phone-face",
-                    "r": 12
-                  },
-                  {
-                    "p": "spellcast_right_2.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
                 ]
@@ -7356,11 +5415,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "spellcast_right_2.phone-face",
-                    "r": 12
-                  },
-                  {
-                    "p": "spellcast_right_2.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
                 ]
@@ -7397,12 +5452,7 @@
                     "y": 1
                   },
                   {
-                    "p": "spellcast_right_2.phone-face",
-                    "y": 1,
-                    "r": 12
-                  },
-                  {
-                    "p": "spellcast_right_2.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "y": 1,
                     "r": 12
                   }
@@ -7440,12 +5490,7 @@
                     "y": 1
                   },
                   {
-                    "p": "spellcast_right_2.phone-face",
-                    "y": 1,
-                    "r": 15
-                  },
-                  {
-                    "p": "spellcast_right_2.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "y": 1,
                     "r": 15
                   }
@@ -7483,12 +5528,7 @@
                     "y": 1
                   },
                   {
-                    "p": "spellcast_right_2.phone-face",
-                    "y": 1,
-                    "r": 15
-                  },
-                  {
-                    "p": "spellcast_right_2.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "y": 1,
                     "r": 15
                   }
@@ -7521,11 +5561,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "spellcast_right_2.phone-face",
-                    "r": 12
-                  },
-                  {
-                    "p": "spellcast_right_2.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
                 ]
@@ -8359,62 +6395,26 @@
                   {
                     "p": "phone_screen_a",
                     "x": 37,
-                    "y": 30
+                    "y": 31
                   },
                   {
-                    "p": "walk_up_1.phone-headback",
+                    "p": "spellcast_up_2.phone-headback",
                     "y": 1
                   },
                   {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gearback"
                   },
                   {
                     "p": "walk_up_1.phone-lower"
                   },
                   {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gear"
                   },
                   {
-                    "p": "walk_up_1.phone-head",
-                    "y": 1
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "phone_screen_a",
-                    "x": 37,
-                    "y": 30
-                  },
-                  {
-                    "p": "walk_up_2.phone-headback",
-                    "y": 1
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_2.phone-lower"
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_2.phone-head",
+                    "p": "spellcast_up_2.phone-head",
                     "y": 1
                   }
                 ]
@@ -8428,7 +6428,37 @@
                     "y": 31
                   },
                   {
-                    "p": "walk_up_3.phone-headback",
+                    "p": "spellcast_up_2.phone-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gearback"
+                  },
+                  {
+                    "p": "walk_up_2.phone-lower"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-upper"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gear"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "phone_screen_a",
+                    "x": 37,
+                    "y": 31
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-headback",
                     "y": 1
                   },
                   {
@@ -8444,7 +6474,7 @@
                     "p": "spellcast_up_2.phone-gear"
                   },
                   {
-                    "p": "walk_up_3.phone-head",
+                    "p": "spellcast_up_2.phone-head",
                     "y": 1
                   }
                 ]
@@ -8455,95 +6485,26 @@
                   {
                     "p": "phone_screen_a",
                     "x": 37,
-                    "y": 30
+                    "y": 31
                   },
                   {
-                    "p": "walk_up_4.phone-headback",
+                    "p": "spellcast_up_2.phone-headback",
                     "y": 1
                   },
                   {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gearback"
                   },
                   {
                     "p": "walk_up_4.phone-lower"
                   },
                   {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gear"
                   },
                   {
-                    "p": "walk_up_4.phone-head",
-                    "y": 1
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "phone_screen_b",
-                    "x": 37,
-                    "y": 30
-                  },
-                  {
-                    "p": "walk_up_5.phone-headback",
-                    "y": 1
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_5.phone-lower"
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_5.phone-head",
-                    "y": 1
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "phone_screen_b",
-                    "x": 37,
-                    "y": 30
-                  },
-                  {
-                    "p": "walk_up_6.phone-headback",
-                    "y": 1
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_6.phone-lower"
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_6.phone-head",
+                    "p": "spellcast_up_2.phone-head",
                     "y": 1
                   }
                 ]
@@ -8557,7 +6518,67 @@
                     "y": 31
                   },
                   {
-                    "p": "walk_up_7.phone-headback",
+                    "p": "spellcast_up_2.phone-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gearback"
+                  },
+                  {
+                    "p": "walk_up_5.phone-lower"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-upper"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gear"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "phone_screen_b",
+                    "x": 37,
+                    "y": 31
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gearback"
+                  },
+                  {
+                    "p": "walk_up_6.phone-lower"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-upper"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gear"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "phone_screen_b",
+                    "x": 37,
+                    "y": 31
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-headback",
                     "y": 1
                   },
                   {
@@ -8573,7 +6594,7 @@
                     "p": "spellcast_up_2.phone-gear"
                   },
                   {
-                    "p": "walk_up_7.phone-head",
+                    "p": "spellcast_up_2.phone-head",
                     "y": 1
                   }
                 ]
@@ -8584,29 +6605,26 @@
                   {
                     "p": "phone_screen_b",
                     "x": 37,
-                    "y": 30
+                    "y": 31
                   },
                   {
-                    "p": "walk_up_8.phone-headback",
+                    "p": "spellcast_up_2.phone-headback",
                     "y": 1
                   },
                   {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gearback"
                   },
                   {
                     "p": "walk_up_8.phone-lower"
                   },
                   {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gear"
                   },
                   {
-                    "p": "walk_up_8.phone-head",
+                    "p": "spellcast_up_2.phone-head",
                     "y": 1
                   }
                 ]
@@ -8617,39 +6635,31 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_1.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_left_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-gearback"
                   },
                   {
                     "p": "walk_left_1.phone-lower"
                   },
                   {
-                    "p": "spellcast_left_2.phone-upper",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_left_2.phone-gear",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-gear"
                   },
                   {
                     "p": "phone_side_a",
                     "x": 25,
-                    "y": 39,
+                    "y": 38,
                     "sx": -1
                   },
                   {
-                    "p": "spellcast_left_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_1.phone-face",
-                    "r": -12
-                  },
-                  {
-                    "p": "walk_left_1.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
                 ]
@@ -8658,7 +6668,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_2.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -8682,11 +6692,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_2.phone-face",
-                    "r": -12
-                  },
-                  {
-                    "p": "walk_left_2.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
                 ]
@@ -8695,7 +6701,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_3.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -8719,11 +6725,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_3.phone-face",
-                    "r": -12
-                  },
-                  {
-                    "p": "walk_left_3.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
                 ]
@@ -8732,7 +6734,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_4.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -8756,11 +6758,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_4.phone-face",
-                    "r": -12
-                  },
-                  {
-                    "p": "walk_left_4.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
                 ]
@@ -8769,39 +6767,31 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_5.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_left_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-gearback"
                   },
                   {
                     "p": "walk_left_5.phone-lower"
                   },
                   {
-                    "p": "spellcast_left_2.phone-upper",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_left_2.phone-gear",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-gear"
                   },
                   {
                     "p": "phone_side_b",
                     "x": 25,
-                    "y": 39,
+                    "y": 38,
                     "sx": -1
                   },
                   {
-                    "p": "spellcast_left_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_5.phone-face",
-                    "r": -12
-                  },
-                  {
-                    "p": "walk_left_5.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
                 ]
@@ -8810,7 +6800,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_6.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -8834,11 +6824,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_6.phone-face",
-                    "r": -12
-                  },
-                  {
-                    "p": "walk_left_6.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
                 ]
@@ -8847,7 +6833,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_7.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -8871,11 +6857,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_7.phone-face",
-                    "r": -12
-                  },
-                  {
-                    "p": "walk_left_7.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
                 ]
@@ -8884,7 +6866,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_8.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -8908,11 +6890,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_8.phone-face",
-                    "r": -12
-                  },
-                  {
-                    "p": "walk_left_8.phone-hair",
+                    "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
                 ]
@@ -8923,7 +6901,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_1.phone-headback",
+                    "p": "spellcast_down_2.phone-headback",
                     "y": 1
                   },
                   {
@@ -8939,11 +6917,11 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_1.phone-face",
+                    "p": "spellcast_down_2.phone-face",
                     "y": 1
                   },
                   {
-                    "p": "walk_down_1.phone-hair",
+                    "p": "spellcast_down_2.phone-hair",
                     "y": 1
                   },
                   {
@@ -8960,7 +6938,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_2.phone-headback",
+                    "p": "spellcast_down_2.phone-headback",
                     "y": 1
                   },
                   {
@@ -8976,11 +6954,11 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_2.phone-face",
+                    "p": "spellcast_down_2.phone-face",
                     "y": 1
                   },
                   {
-                    "p": "walk_down_2.phone-hair",
+                    "p": "spellcast_down_2.phone-hair",
                     "y": 1
                   },
                   {
@@ -8997,40 +6975,36 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_3.phone-headback",
+                    "p": "spellcast_down_2.phone-headback",
                     "y": 1
                   },
                   {
-                    "p": "spellcast_down_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-gearback"
                   },
                   {
                     "p": "walk_down_3.phone-lower"
                   },
                   {
-                    "p": "spellcast_down_2.phone-upper",
+                    "p": "spellcast_down_2.phone-upper"
+                  },
+                  {
+                    "p": "spellcast_down_2.phone-gear"
+                  },
+                  {
+                    "p": "spellcast_down_2.phone-face",
                     "y": 1
                   },
                   {
-                    "p": "spellcast_down_2.phone-gear",
-                    "y": 1
-                  },
-                  {
-                    "p": "walk_down_3.phone-face",
-                    "y": 1
-                  },
-                  {
-                    "p": "walk_down_3.phone-hair",
+                    "p": "spellcast_down_2.phone-hair",
                     "y": 1
                   },
                   {
                     "p": "phone_back",
                     "x": 30,
-                    "y": 38
+                    "y": 37
                   },
                   {
-                    "p": "spellcast_down_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-hands"
                   }
                 ]
               },
@@ -9038,7 +7012,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_4.phone-headback",
+                    "p": "spellcast_down_2.phone-headback",
                     "y": 1
                   },
                   {
@@ -9054,11 +7028,11 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_4.phone-face",
+                    "p": "spellcast_down_2.phone-face",
                     "y": 1
                   },
                   {
-                    "p": "walk_down_4.phone-hair",
+                    "p": "spellcast_down_2.phone-hair",
                     "y": 1
                   },
                   {
@@ -9075,7 +7049,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_5.phone-headback",
+                    "p": "spellcast_down_2.phone-headback",
                     "y": 1
                   },
                   {
@@ -9091,11 +7065,11 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_5.phone-face",
+                    "p": "spellcast_down_2.phone-face",
                     "y": 1
                   },
                   {
-                    "p": "walk_down_5.phone-hair",
+                    "p": "spellcast_down_2.phone-hair",
                     "y": 1
                   },
                   {
@@ -9112,7 +7086,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_6.phone-headback",
+                    "p": "spellcast_down_2.phone-headback",
                     "y": 1
                   },
                   {
@@ -9128,11 +7102,11 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_6.phone-face",
+                    "p": "spellcast_down_2.phone-face",
                     "y": 1
                   },
                   {
-                    "p": "walk_down_6.phone-hair",
+                    "p": "spellcast_down_2.phone-hair",
                     "y": 1
                   },
                   {
@@ -9149,40 +7123,36 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_7.phone-headback",
+                    "p": "spellcast_down_2.phone-headback",
                     "y": 1
                   },
                   {
-                    "p": "spellcast_down_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-gearback"
                   },
                   {
                     "p": "walk_down_7.phone-lower"
                   },
                   {
-                    "p": "spellcast_down_2.phone-upper",
+                    "p": "spellcast_down_2.phone-upper"
+                  },
+                  {
+                    "p": "spellcast_down_2.phone-gear"
+                  },
+                  {
+                    "p": "spellcast_down_2.phone-face",
                     "y": 1
                   },
                   {
-                    "p": "spellcast_down_2.phone-gear",
-                    "y": 1
-                  },
-                  {
-                    "p": "walk_down_7.phone-face",
-                    "y": 1
-                  },
-                  {
-                    "p": "walk_down_7.phone-hair",
+                    "p": "spellcast_down_2.phone-hair",
                     "y": 1
                   },
                   {
                     "p": "phone_back",
                     "x": 30,
-                    "y": 38
+                    "y": 37
                   },
                   {
-                    "p": "spellcast_down_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-hands"
                   }
                 ]
               },
@@ -9190,7 +7160,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_8.phone-headback",
+                    "p": "spellcast_down_2.phone-headback",
                     "y": 1
                   },
                   {
@@ -9206,11 +7176,11 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_8.phone-face",
+                    "p": "spellcast_down_2.phone-face",
                     "y": 1
                   },
                   {
-                    "p": "walk_down_8.phone-hair",
+                    "p": "spellcast_down_2.phone-hair",
                     "y": 1
                   },
                   {
@@ -9229,38 +7199,30 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_1.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_right_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-gearback"
                   },
                   {
                     "p": "walk_right_1.phone-lower"
                   },
                   {
-                    "p": "spellcast_right_2.phone-upper",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_right_2.phone-gear",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-gear"
                   },
                   {
                     "p": "phone_side_a",
                     "x": 33,
-                    "y": 39
+                    "y": 38
                   },
                   {
-                    "p": "spellcast_right_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_1.phone-face",
-                    "r": 12
-                  },
-                  {
-                    "p": "walk_right_1.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
                 ]
@@ -9269,7 +7231,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_2.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -9292,11 +7254,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_2.phone-face",
-                    "r": 12
-                  },
-                  {
-                    "p": "walk_right_2.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
                 ]
@@ -9305,7 +7263,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_3.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -9328,11 +7286,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_3.phone-face",
-                    "r": 12
-                  },
-                  {
-                    "p": "walk_right_3.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
                 ]
@@ -9341,7 +7295,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_4.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -9364,11 +7318,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_4.phone-face",
-                    "r": 12
-                  },
-                  {
-                    "p": "walk_right_4.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
                 ]
@@ -9377,38 +7327,30 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_5.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_right_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-gearback"
                   },
                   {
                     "p": "walk_right_5.phone-lower"
                   },
                   {
-                    "p": "spellcast_right_2.phone-upper",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_right_2.phone-gear",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-gear"
                   },
                   {
                     "p": "phone_side_b",
                     "x": 33,
-                    "y": 39
+                    "y": 38
                   },
                   {
-                    "p": "spellcast_right_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_5.phone-face",
-                    "r": 12
-                  },
-                  {
-                    "p": "walk_right_5.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
                 ]
@@ -9417,7 +7359,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_6.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -9440,11 +7382,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_6.phone-face",
-                    "r": 12
-                  },
-                  {
-                    "p": "walk_right_6.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
                 ]
@@ -9453,7 +7391,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_7.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -9476,11 +7414,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_7.phone-face",
-                    "r": 12
-                  },
-                  {
-                    "p": "walk_right_7.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
                 ]
@@ -9489,7 +7423,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_8.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -9512,11 +7446,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_8.phone-face",
-                    "r": 12
-                  },
-                  {
-                    "p": "walk_right_8.phone-hair",
+                    "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
                 ]
@@ -9535,59 +7465,25 @@
                   {
                     "p": "phone_screen_a",
                     "x": 37,
-                    "y": 30
+                    "y": 31
                   },
                   {
-                    "p": "walk_up_1.phone-headback"
+                    "p": "spellcast_up_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gearback"
                   },
                   {
                     "p": "walk_up_1.phone-lower"
                   },
                   {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gear"
                   },
                   {
-                    "p": "walk_up_1.phone-head"
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "phone_screen_a",
-                    "x": 37,
-                    "y": 30
-                  },
-                  {
-                    "p": "walk_up_2.phone-headback"
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_2.phone-lower"
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_2.phone-head"
+                    "p": "spellcast_up_2.phone-head"
                   }
                 ]
               },
@@ -9600,7 +7496,35 @@
                     "y": 31
                   },
                   {
-                    "p": "walk_up_3.phone-headback"
+                    "p": "spellcast_up_2.phone-headback"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gearback"
+                  },
+                  {
+                    "p": "walk_up_2.phone-lower"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-upper"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gear"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-head"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "phone_screen_a",
+                    "x": 37,
+                    "y": 31
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-headback"
                   },
                   {
                     "p": "spellcast_up_2.phone-gearback"
@@ -9615,7 +7539,7 @@
                     "p": "spellcast_up_2.phone-gear"
                   },
                   {
-                    "p": "walk_up_3.phone-head"
+                    "p": "spellcast_up_2.phone-head"
                   }
                 ]
               },
@@ -9625,90 +7549,25 @@
                   {
                     "p": "phone_screen_a",
                     "x": 37,
-                    "y": 30
+                    "y": 31
                   },
                   {
-                    "p": "walk_up_4.phone-headback"
+                    "p": "spellcast_up_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gearback"
                   },
                   {
                     "p": "walk_up_4.phone-lower"
                   },
                   {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gear"
                   },
                   {
-                    "p": "walk_up_4.phone-head"
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "phone_screen_b",
-                    "x": 37,
-                    "y": 30
-                  },
-                  {
-                    "p": "walk_up_5.phone-headback"
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_5.phone-lower"
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_5.phone-head"
-                  }
-                ]
-              },
-              {
-                "t": 125,
-                "layers": [
-                  {
-                    "p": "phone_screen_b",
-                    "x": 37,
-                    "y": 30
-                  },
-                  {
-                    "p": "walk_up_6.phone-headback"
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_6.phone-lower"
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
-                  },
-                  {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_up_6.phone-head"
+                    "p": "spellcast_up_2.phone-head"
                   }
                 ]
               },
@@ -9721,7 +7580,63 @@
                     "y": 31
                   },
                   {
-                    "p": "walk_up_7.phone-headback"
+                    "p": "spellcast_up_2.phone-headback"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gearback"
+                  },
+                  {
+                    "p": "walk_up_5.phone-lower"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-upper"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gear"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-head"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "phone_screen_b",
+                    "x": 37,
+                    "y": 31
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-headback"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gearback"
+                  },
+                  {
+                    "p": "walk_up_6.phone-lower"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-upper"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-gear"
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-head"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "phone_screen_b",
+                    "x": 37,
+                    "y": 31
+                  },
+                  {
+                    "p": "spellcast_up_2.phone-headback"
                   },
                   {
                     "p": "spellcast_up_2.phone-gearback"
@@ -9736,7 +7651,7 @@
                     "p": "spellcast_up_2.phone-gear"
                   },
                   {
-                    "p": "walk_up_7.phone-head"
+                    "p": "spellcast_up_2.phone-head"
                   }
                 ]
               },
@@ -9746,28 +7661,25 @@
                   {
                     "p": "phone_screen_b",
                     "x": 37,
-                    "y": 30
+                    "y": 31
                   },
                   {
-                    "p": "walk_up_8.phone-headback"
+                    "p": "spellcast_up_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_up_2.phone-gearback",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gearback"
                   },
                   {
                     "p": "walk_up_8.phone-lower"
                   },
                   {
-                    "p": "spellcast_up_2.phone-upper",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_up_2.phone-gear",
-                    "y": -1
+                    "p": "spellcast_up_2.phone-gear"
                   },
                   {
-                    "p": "walk_up_8.phone-head"
+                    "p": "spellcast_up_2.phone-head"
                   }
                 ]
               }
@@ -9777,35 +7689,31 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_1.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_left_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-gearback"
                   },
                   {
                     "p": "walk_left_1.phone-lower"
                   },
                   {
-                    "p": "spellcast_left_2.phone-upper",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_left_2.phone-gear",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-gear"
                   },
                   {
                     "p": "phone_side_a",
                     "x": 25,
-                    "y": 39,
+                    "y": 38,
                     "sx": -1
                   },
                   {
-                    "p": "spellcast_left_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_1.phone-head"
+                    "p": "spellcast_left_2.phone-head"
                   }
                 ]
               },
@@ -9813,7 +7721,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_2.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -9837,7 +7745,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_2.phone-head"
+                    "p": "spellcast_left_2.phone-head"
                   }
                 ]
               },
@@ -9845,7 +7753,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_3.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -9869,7 +7777,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_3.phone-head"
+                    "p": "spellcast_left_2.phone-head"
                   }
                 ]
               },
@@ -9877,7 +7785,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_4.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -9901,7 +7809,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_4.phone-head"
+                    "p": "spellcast_left_2.phone-head"
                   }
                 ]
               },
@@ -9909,35 +7817,31 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_5.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_left_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-gearback"
                   },
                   {
                     "p": "walk_left_5.phone-lower"
                   },
                   {
-                    "p": "spellcast_left_2.phone-upper",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_left_2.phone-gear",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-gear"
                   },
                   {
                     "p": "phone_side_b",
                     "x": 25,
-                    "y": 39,
+                    "y": 38,
                     "sx": -1
                   },
                   {
-                    "p": "spellcast_left_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_5.phone-head"
+                    "p": "spellcast_left_2.phone-head"
                   }
                 ]
               },
@@ -9945,7 +7849,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_6.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -9969,7 +7873,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_6.phone-head"
+                    "p": "spellcast_left_2.phone-head"
                   }
                 ]
               },
@@ -9977,7 +7881,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_7.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -10001,7 +7905,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_7.phone-head"
+                    "p": "spellcast_left_2.phone-head"
                   }
                 ]
               },
@@ -10009,7 +7913,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_left_8.phone-headback"
+                    "p": "spellcast_left_2.phone-headback"
                   },
                   {
                     "p": "spellcast_left_2.phone-gearback"
@@ -10033,7 +7937,7 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
-                    "p": "walk_left_8.phone-head"
+                    "p": "spellcast_left_2.phone-head"
                   }
                 ]
               }
@@ -10043,7 +7947,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_1.phone-headback"
+                    "p": "spellcast_down_2.phone-headback"
                   },
                   {
                     "p": "spellcast_down_2.phone-gearback"
@@ -10058,7 +7962,7 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_1.phone-head"
+                    "p": "spellcast_down_2.phone-head"
                   },
                   {
                     "p": "phone_back",
@@ -10074,7 +7978,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_2.phone-headback"
+                    "p": "spellcast_down_2.phone-headback"
                   },
                   {
                     "p": "spellcast_down_2.phone-gearback"
@@ -10089,7 +7993,7 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_2.phone-head"
+                    "p": "spellcast_down_2.phone-head"
                   },
                   {
                     "p": "phone_back",
@@ -10105,34 +8009,30 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_3.phone-headback"
+                    "p": "spellcast_down_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_down_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-gearback"
                   },
                   {
                     "p": "walk_down_3.phone-lower"
                   },
                   {
-                    "p": "spellcast_down_2.phone-upper",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_down_2.phone-gear",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_3.phone-head"
+                    "p": "spellcast_down_2.phone-head"
                   },
                   {
                     "p": "phone_back",
                     "x": 30,
-                    "y": 38
+                    "y": 37
                   },
                   {
-                    "p": "spellcast_down_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-hands"
                   }
                 ]
               },
@@ -10140,7 +8040,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_4.phone-headback"
+                    "p": "spellcast_down_2.phone-headback"
                   },
                   {
                     "p": "spellcast_down_2.phone-gearback"
@@ -10155,7 +8055,7 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_4.phone-head"
+                    "p": "spellcast_down_2.phone-head"
                   },
                   {
                     "p": "phone_back",
@@ -10171,7 +8071,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_5.phone-headback"
+                    "p": "spellcast_down_2.phone-headback"
                   },
                   {
                     "p": "spellcast_down_2.phone-gearback"
@@ -10186,7 +8086,7 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_5.phone-head"
+                    "p": "spellcast_down_2.phone-head"
                   },
                   {
                     "p": "phone_back",
@@ -10202,7 +8102,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_6.phone-headback"
+                    "p": "spellcast_down_2.phone-headback"
                   },
                   {
                     "p": "spellcast_down_2.phone-gearback"
@@ -10217,7 +8117,7 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_6.phone-head"
+                    "p": "spellcast_down_2.phone-head"
                   },
                   {
                     "p": "phone_back",
@@ -10233,34 +8133,30 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_7.phone-headback"
+                    "p": "spellcast_down_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_down_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-gearback"
                   },
                   {
                     "p": "walk_down_7.phone-lower"
                   },
                   {
-                    "p": "spellcast_down_2.phone-upper",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_down_2.phone-gear",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_7.phone-head"
+                    "p": "spellcast_down_2.phone-head"
                   },
                   {
                     "p": "phone_back",
                     "x": 30,
-                    "y": 38
+                    "y": 37
                   },
                   {
-                    "p": "spellcast_down_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_down_2.phone-hands"
                   }
                 ]
               },
@@ -10268,7 +8164,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_down_8.phone-headback"
+                    "p": "spellcast_down_2.phone-headback"
                   },
                   {
                     "p": "spellcast_down_2.phone-gearback"
@@ -10283,7 +8179,7 @@
                     "p": "spellcast_down_2.phone-gear"
                   },
                   {
-                    "p": "walk_down_8.phone-head"
+                    "p": "spellcast_down_2.phone-head"
                   },
                   {
                     "p": "phone_back",
@@ -10301,34 +8197,30 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_1.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_right_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-gearback"
                   },
                   {
                     "p": "walk_right_1.phone-lower"
                   },
                   {
-                    "p": "spellcast_right_2.phone-upper",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_right_2.phone-gear",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-gear"
                   },
                   {
                     "p": "phone_side_a",
                     "x": 33,
-                    "y": 39
+                    "y": 38
                   },
                   {
-                    "p": "spellcast_right_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_1.phone-head"
+                    "p": "spellcast_right_2.phone-head"
                   }
                 ]
               },
@@ -10336,7 +8228,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_2.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -10359,7 +8251,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_2.phone-head"
+                    "p": "spellcast_right_2.phone-head"
                   }
                 ]
               },
@@ -10367,7 +8259,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_3.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -10390,7 +8282,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_3.phone-head"
+                    "p": "spellcast_right_2.phone-head"
                   }
                 ]
               },
@@ -10398,7 +8290,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_4.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -10421,7 +8313,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_4.phone-head"
+                    "p": "spellcast_right_2.phone-head"
                   }
                 ]
               },
@@ -10429,34 +8321,30 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_5.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
-                    "p": "spellcast_right_2.phone-gearback",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-gearback"
                   },
                   {
                     "p": "walk_right_5.phone-lower"
                   },
                   {
-                    "p": "spellcast_right_2.phone-upper",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-upper"
                   },
                   {
-                    "p": "spellcast_right_2.phone-gear",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-gear"
                   },
                   {
                     "p": "phone_side_b",
                     "x": 33,
-                    "y": 39
+                    "y": 38
                   },
                   {
-                    "p": "spellcast_right_2.phone-hands",
-                    "y": 1
+                    "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_5.phone-head"
+                    "p": "spellcast_right_2.phone-head"
                   }
                 ]
               },
@@ -10464,7 +8352,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_6.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -10487,7 +8375,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_6.phone-head"
+                    "p": "spellcast_right_2.phone-head"
                   }
                 ]
               },
@@ -10495,7 +8383,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_7.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -10518,7 +8406,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_7.phone-head"
+                    "p": "spellcast_right_2.phone-head"
                   }
                 ]
               },
@@ -10526,7 +8414,7 @@
                 "t": 125,
                 "layers": [
                   {
-                    "p": "walk_right_8.phone-headback"
+                    "p": "spellcast_right_2.phone-headback"
                   },
                   {
                     "p": "spellcast_right_2.phone-gearback"
@@ -10549,7 +8437,7 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
-                    "p": "walk_right_8.phone-head"
+                    "p": "spellcast_right_2.phone-head"
                   }
                 ]
               }

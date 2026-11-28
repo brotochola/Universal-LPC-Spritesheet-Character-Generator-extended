@@ -112,7 +112,8 @@ So far, for the `male` and `female` body types:
   pairs: `phone_look_idle` / `phone_idle` (standing, 6 frames, 1.3 s loop:
   breathes a pixel, the screen scrolls, and looking at it, a small nod) and
   `phone_look_walk` / `phone_walk` (LPC's walk legs, frames 1-8 at 125 ms like
-  LPC's `walk`, the upper body bobbing with them). In each pair the first looks
+  LPC's `walk`; the upper body, the phone and the head are one block that does
+  not bob, so the head stays still while the legs walk). In each pair the first looks
   down at the phone and the second looks ahead; the two have the same frames,
   timing and layers but the head ones (`head`, `face`, `hair`, back hair), so a
   game can swap them on any frame and only the head moves. The phone
@@ -124,8 +125,10 @@ So far, for the `male` and `female` body types:
   the lit screen shows over the right shoulder, next to the neck (none under
   long hair). Looking down: facing the camera the eyes a pixel lower (`face`
   piece with `shift`) and the head 1 px lower; from behind the head 1 px lower;
-  from the side the face and hair tipped 12° forward around the nape (turned
-  with the app's rotation method), the back hair left hanging.
+  from the side the whole head tipped 12° forward around the nape (turned with
+  the app's rotation method), the back hair left hanging. The head is the pose
+  frame's own in every walk frame (LPC's walk heads lean back and forth a few
+  pixels, which over a still phone read as a nodding head).
 
 - **Gestures** for an urban or police game, no weapon, in the 4 directions, made
   of drawings the sheet already has (whole frames, and pieces of them cut with the

@@ -176,10 +176,15 @@ test("phone: each pair differs only in the head, so a game can swap on any frame
     const down = heads("phone_look_walk", "down");
     const face = down.find((l) => pieces[l.p].kind === "face")!;
     assert.equal(pieces[face.p].shift?.dy, 1);
-    assert.ok(down.every((l) => l.y === 1));
-    assert.ok(heads("phone_walk", "down").every((l) => !l.y));
+    const aheadY = (d: (typeof DIRS)[number]) =>
+      heads("phone_walk", d)[0].y ?? 0;
+    assert.ok(down.every((l) => (l.y ?? 0) === aheadY("down") + 1));
     // from behind: the head 1 px lower
-    assert.ok(heads("phone_look_walk", "up").every((l) => l.y === 1));
+    assert.ok(
+      heads("phone_look_walk", "up").every(
+        (l) => (l.y ?? 0) === aheadY("up") + 1,
+      ),
+    );
     // from the side: face and hair tipped forward around the nape, the back hair not
     for (const [d, sign] of [
       ["right", 1],
@@ -193,6 +198,29 @@ test("phone: each pair differs only in the head, so a game can swap on any frame
         }
         assert.ok(pivot, `${bt} ${d} ${l.p} turns around the nape`);
         assert.ok(Math.sign(l.r ?? 0) === sign && Math.abs(l.r!) < 20);
+      }
+    }
+  }
+});
+
+test("phone walk: the head stays on the shoulders, the same drawing every step", () => {
+  for (const { pieces, actions } of Object.values(phone.bodyTypes)) {
+    for (const id of ["phone_look_walk", "phone_walk"]) {
+      for (const d of DIRS) {
+        const heads = actions[id].directions[d].map((f: ExtendedFrame) =>
+          f.layers
+            .filter((l) => HEAD_KINDS.has(pieces[l.p]?.kind ?? ""))
+            .map((l) => l.p)
+            .join(),
+        );
+        assert.equal(new Set(heads).size, 1, `${id} ${d}`);
+        // and it moves at most a pixel up or down with the walk
+        const ys = actions[id].directions[d].map(
+          (f: ExtendedFrame) =>
+            f.layers.find((l) => HEAD_KINDS.has(pieces[l.p]?.kind ?? ""))?.y ??
+            0,
+        );
+        assert.ok(Math.max(...ys) - Math.min(...ys) <= 1, `${id} ${d} bob`);
       }
     }
   }
