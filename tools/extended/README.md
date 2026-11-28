@@ -172,6 +172,45 @@ So far, for the `male` and `female` body types:
   into the pose: a reader that loops the whole action plays them again every cycle,
   so a game that wants the pose held loops from the frame with the `hold` event.
 
+- **Social** actions, no weapon, in the 4 directions
+  ([`social.json`](../../sources/extended/definitions/social.json), no baked rows):
+  the standing frame (`idle_*_0`) with arms of other frames swapped in, cut with
+  the arm masks. The thumb and the middle finger are **the character's own hand
+  pixels**: a one-pixel column of the hand (its top outline, the tip, and the
+  skin under it) moved up over the fist, so they take the skin colour, or the
+  glove, of any character; only their sides are a drawn outline
+  (`spritesheets/extended/social.png`, LPC's skin outline colour), computed from
+  the base body so it never covers the hand. See [Social](#social) below.
+  - `thumbs_up` (*Thumbs up*): the fist held out, the thumb standing 3 px over
+    the middle of its top. From the side LPC's archer after the release
+    (`shoot_*_10`, the arm straight out at shoulder height, as `point`), the
+    raise is that arm turned down; facing the camera the slash wind-up's fist by
+    the face (`1h_slash_down_0`, the forearm towards the viewer), 2 px out from
+    the face, in front of the head and the hair, the raise is the archer's fist
+    at the shoulder; from behind the slash's arm bent out to the side
+    (`1h_slash_up_1`), the raise is that arm turned down.
+  - `flip_off` (*Middle finger*): an arm raised high with the open hand
+    (`spellcast_*_5`), its top 5 rows erased (the fingers folded) and an outline
+    drawn along the cut, the knuckle line, the middle finger standing 4 px over
+    its centre: beside the head on the viewer's left facing the camera (in front
+    of the hair), on the viewer's right from behind; the raise is the arm out at
+    shoulder height (`spellcast_*_4`). Seen edge-on from the side a raised finger
+    reads as a thumb, so the side view turns the hand to the camera: the archer's
+    arm without the end of its fist, raised 15°, with the front view's raised hand
+    (`spellcast_down_5`, folded the same way) at its wrist (its raise is the
+    thumbs up's).
+
+    Both gestures: the raise (event `raise`, 110 ms), then the gesture held
+    (event `hold`) with two one-pixel jabs, the hand, the digit and its outline
+    together (towards the target for the side thumbs up, up otherwise); 1.83 s.
+    A game that wants the gesture held loops from the `hold` frame.
+  - `talk` (*Talking*): 8 frames, 1.92 s, each arm taken from a frame whose torso
+    LPC draws like the standing one (spellcast 1-3, emote 0) or from the archer
+    pointing (`shoot_down_10`, as `point`): an open hand out to the side, both
+    hands in front, the hands together, a hand on the hip, pointing at the
+    listener; the head nods a pixel on three of them, nothing else moves. From the
+    side the far arm is behind the body.
+
 ## What the generator does
 
 For male/female characters:
@@ -180,8 +219,8 @@ For male/female characters:
    rows** of the shotgun actions below it: ordinary 64x64 frames, one row per
    direction (`up`, `left`, `down`, `right`), so engines that only read a grid
    can use them as is. Actions with `"bake": false` (the rifles, the handguns,
-   the falls, the deaths, the looks and the phone) get no rows, so the sheet
-   does not grow 12 rows per weapon.
+   the falls, the deaths, the looks, the phone, the gestures and the social
+   ones) get no rows, so the sheet does not grow 12 rows per weapon.
 2. **The extended export** (**Extended JSON**, **ZIP: PNG + extended JSON**,
    **View in Pixi**) is a separate PNG where **every drawing appears once**, plus
    the JSON that rebuilds every animation from it, LPC's own and the extended
@@ -676,6 +715,36 @@ and the timing. Cut pieces are named `<frame>.gesture-<part>`; whole frames
 reuse the recipe (the pivot) the falls, the deaths or the handguns gave them,
 so one name keeps one recipe.
 
+### Social
+
+`python3 tools/extended/build_social.py` regenerates
+[`social.json`](../../sources/extended/definitions/social.json) and
+`spritesheets/extended/social.png` (the outlines). Cut pieces are named
+`<frame>.social-<part>` (`1h_slash_down_0.social-thumbarm`), so they never
+clash with another definition's pieces of the same frame; the outlines are
+`social_outline_<n>`, one image per shape, shared by both body types.
+
+- `Author.finger` makes a digit over a fist: the drawn column is the middle of
+  the fist's top as the arm piece draws it; the column it takes its pixels from
+  is the nearest one (at most 2 px away) with a top outline and enough skin under
+  it, closest to the skin's mid tone (a fist has dark lines between its fingers).
+  The piece is at least `DIGIT_MIN` (6) pixels tall, so the clean-up of small
+  blobs keeps it: a short digit goes a row further into the fist. `THUMB` and
+  `FINGER` are the rows of skin over the fist (3 and 4). The outline is the ring
+  around the digit (and, on a folded hand, along the cut) wherever the arm draws
+  nothing.
+- Thumbs up: `THUMB_RAISE` / `THUMB_UP_RAISE` (how far the arm is turned down on
+  the raise), `THUMB_DOWN` (facing the camera: the arm's rect, the hand above the
+  arm mask's rows, the fist), `THUMB_DOWN_SHIFT` and `THUMB_DOWN_CAP` (the
+  standing frame keeps its shoulder from that row up), `THUMB_JAB`.
+- Middle finger: `FLIP_ARM` (which raised arm), `FLIP_TOP` (the raised hand is
+  taken whole from this row to the arm mask's first row), `FLIP_FOLD` (rows of
+  fingers erased), `FLIP_SIDE_RAISE`, `FLIP_SIDE_FIST`, `FLIP_SIDE_HAND` and
+  `FLIP_HAND_ROWS` (the side view's turned hand).
+- `GESTURE_T` is the timing of both gestures; `TALK` lists the talking frames
+  (an arm code for each arm, the head nod, the duration) and `TALK_SRC` the
+  frame of each arm code.
+
 ### Weapons
 
 The definitions (`shotgun.json`, `m16.json`, `ak47.json`, `pistol.json`,
@@ -763,6 +832,9 @@ python3 tools/extended/build_police_cap.py
 - The looks cut long hair at the neck: a back-view head on a side walker
   (`walk_look_up` facing left or right) or a front-view head on one ends in a
   straight line at the shoulders, with the body's own long hair behind it.
+- The middle finger from the side is the front view's hand on the side arm (seen
+  edge-on, a raised middle finger cannot be told from a thumb); its outline is one
+  dark colour, LPC's for most skins, a shade off for the darkest ones.
 - Pixel art rotated at arbitrary angles gets jagged; large angles use
   pre-rotated sprites (`shotgun_r20`, `shotgun_rn30`...) and runtime rotation is
   kept to small kicks and the spinning shell.
@@ -770,7 +842,8 @@ python3 tools/extended/build_police_cap.py
 ## Credits
 
 The weapon art (`spritesheets/extended/shotgun.png`, `m16.png`, `ak47.png`,
-`pistol.png`, `revolver.png`) and the phone (`phone.png`) are
+`pistol.png`, `revolver.png`), the phone (`phone.png`) and the outlines of the
+social actions' thumb and finger (`social.png`) are
 credited in each definition's `props.credits` (CC-BY-SA 3.0 / GPL 3.0,
 brotochola). The app adds it
 to the credits list and downloads whenever the extended actions are rendered.

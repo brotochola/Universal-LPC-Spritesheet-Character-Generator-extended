@@ -52,7 +52,10 @@ keeps every item and animation of the generator and adds:
   for the head so a game can switch between them on any frame; and gestures for
   an urban or police game: *hands up*, *kneeling, hands up*, *radio*, *point /
   stop* and a short *hit from the front* / *from behind*, also built only from
-  LPC's own drawings. The shotgun ones are also baked as extra
+  LPC's own drawings; and social ones: a *thumbs up*, the *middle finger* (the
+  arm raised, the fingers folded but one) and *talking* with small hand gestures,
+  the thumb and the finger made of the character's own hand pixels with a drawn
+  outline. The shotgun ones are also baked as extra
   rows below the standard sheet. **Download → Extended JSON** / **ZIP: PNG +
   extended JSON** export a separate PNG where every drawing appears once and a
   JSON that rebuilds every animation (LPC's own too) from it; **View in Pixi**
