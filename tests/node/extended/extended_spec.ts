@@ -14,11 +14,15 @@ import {
   type Rgba,
   type SourceCell,
 } from "../../../sources/extended/pixels.ts";
+import { bakedRowLayout, shelfPack } from "../../../sources/extended/layout.ts";
 import {
-  bakedRowLayout,
-  classicFrames,
-  shelfPack,
-} from "../../../sources/extended/layout.ts";
+  buildAtlas,
+  standardFrames,
+  STANDARD_FRAME_MS,
+  type AtlasInput,
+} from "../../../sources/extended/atlas.ts";
+import { ANIMATION_OFFSETS } from "../../../sources/state/constants.ts";
+import type { ExportedPiece } from "../../../sources/extended/format.ts";
 import { extendedGroupFor } from "../../../sources/extended/groups.ts";
 import {
   EXTENDED_DIRECTIONS,
@@ -179,24 +183,25 @@ test("shelfPack wraps rows and reports the height", () => {
   assert.equal(height, 28);
 });
 
-test("baked rows and classic frame names", () => {
+test("baked rows and standard frame names", () => {
   const rows = bakedRowLayout(["a", "b"]);
   assert.equal(rows.length, 8);
   assert.deepEqual(rows[5], { id: "b", dir: "left", row: 5 });
-  const { frames, animations } = classicFrames(64, [
-    { name: "a_up", y: 4000, frames: 2 },
-  ]);
-  assert.deepEqual(frames.walk_up_0.frame, { x: 0, y: 512, w: 64, h: 64 });
-  assert.equal(animations.shoot_right.length, 13);
-  assert.deepEqual(animations.hurt, [
-    "hurt_0",
-    "hurt_1",
-    "hurt_2",
-    "hurt_3",
-    "hurt_4",
-    "hurt_5",
-  ]);
-  assert.deepEqual(frames.a_up_1.frame, { x: 64, y: 4000, w: 64, h: 64 });
+  const frames = standardFrames();
+  const byName = new Map(frames.map((f) => [f.name, f]));
+  assert.deepEqual(
+    { x: byName.get("walk_up_0")!.x, y: byName.get("walk_up_0")!.y },
+    { x: 0, y: 512 },
+  );
+  assert.equal(byName.get("hurt_5")!.y, 1280);
+  assert.equal(byName.get("hurt_5")!.dirRow, 0);
+  assert.equal(byName.get("run_right_7")!.band, "run");
+  assert.equal(byName.get("combat_left_1")!.band, "combat_idle");
+  assert.equal(byName.get("1h_slash_down_12")!.band, "backslash");
+  assert.equal(
+    frames.filter((f) => f.name.startsWith("shoot_right_")).length,
+    13,
+  );
 });
 
 test("extendedGroupFor splits head, back hair, gear and body", () => {
@@ -324,6 +329,237 @@ test("hurt definition: existing frames and pieces of them, no new art", () => {
     assert.deepEqual(
       action.directions.down.map((f) => f.layers),
       [0, 1, 2, 3, 4, 5].map((i) => [{ p: `hurt_${i}` }]),
+    );
+  }
+});
+
+// ---- atlas: every drawing once ------------------------------------------------
+
+const BANDS = Object.keys(ANIMATION_OFFSETS);
+const WALK_DOWN_Y = 10 * 64; // walk row 8 + down (2)
+const RUN_DOWN_Y = 40 * 64; // run row 38 + down (2)
+
+/** Groups + standard sheet big enough for the walk and run rows. */
+function atlasInput(): AtlasInput & {
+  draw: (
+    group: "body" | "head" | "headBack",
+    band: string,
+    dirRow: number,
+    frame: number,
+    fill: (cell: Rgba) => void,
+  ) => void;
+} {
+  const width = 9 * 64;
+  const standard = makeRgba(width, 42 * 64);
+  const groups = {
+    head: makeRgba(width, BANDS.length * 256),
+    headBack: makeRgba(width, BANDS.length * 256),
+    body: makeRgba(width, BANDS.length * 256),
+    gear: makeRgba(width, BANDS.length * 256),
+    gearBack: makeRgba(width, BANDS.length * 256),
+  };
+  const bandY = (a: string): number | null =>
+    BANDS.includes(a) ? BANDS.indexOf(a) * 256 : null;
+  return {
+    standard,
+    groups,
+    bandY,
+    regionImage: null,
+    regionPieces: {},
+    framePieces: {},
+    extendedActions: [],
+    draw(group, band, dirRow, frame, fill) {
+      const cell = makeRgba(64, 64);
+      fill(cell);
+      const gy = bandY(band)! + dirRow * 64;
+      const sy =
+        ANIMATION_OFFSETS[band as keyof typeof ANIMATION_OFFSETS] + dirRow * 64;
+      for (let y = 0; y < 64; y++)
+        for (let x = 0; x < 64; x++) {
+          const i = (y * 64 + x) * 4;
+          if (cell.data[i + 3] === 0) continue;
+          const px = [...cell.data.subarray(i, i + 4)];
+          setPx(groups[group], frame * 64 + x, gy + y, px);
+          setPx(standard, frame * 64 + x, sy + y, px); // drawn in call order, like the renderer
+        }
+    },
+  };
+}
+
+/** Draw a frame of an action from the atlas (no transforms), like a game would. */
+function composeFrame(
+  image: Rgba,
+  pieces: Record<string, ExportedPiece>,
+  layers: { p: string }[],
+): Rgba {
+  const cell = makeRgba(64, 64);
+  for (const { p } of layers) {
+    const piece = pieces[p];
+    const [rx, ry, w, h] = piece.rect;
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        const s = ((ry + y) * image.width + rx + x) * 4;
+        if (image.data[s + 3] === 0) continue;
+        setPx(cell, piece.at[0] + x, piece.at[1] + y, [
+          ...image.data.subarray(s, s + 4),
+        ]);
+      }
+  }
+  return cell;
+}
+
+const RED = [200, 30, 30, 255];
+const BLUE = [30, 30, 200, 255];
+const SKIN = [230, 180, 150, 255];
+
+test("buildAtlas stores a head that only bobs once and rebuilds every frame exactly", () => {
+  const input = atlasInput();
+  for (let f = 0; f < 9; f++) {
+    input.draw("body", "walk", 2, f, (c) => {
+      fillRect(c, 24, 30, 40, 60, BLUE);
+      fillRect(c, 20 + (f % 3), 34, 22 + (f % 3), 44, SKIN); // a swinging arm
+    });
+    input.draw("head", "walk", 2, f, (c) =>
+      fillRect(c, 26, 12 + (f % 2), 38, 30 + (f % 2), RED),
+    );
+  }
+  const atlas = buildAtlas(input);
+  assert.equal(atlas.stats.frames, 9);
+  assert.equal(atlas.stats.whole, 0);
+  assert.equal(atlas.stats.images, 4); // 1 head + 3 bodies
+  const walk = atlas.actions.walk;
+  assert.equal(walk.label, "Walk");
+  assert.equal(walk.loop, true);
+  assert.equal(walk.directions.down.length, 8);
+  assert.equal(walk.directions.down[0].t, STANDARD_FRAME_MS);
+  assert.deepEqual(walk.directions.down[0].layers, [
+    { p: "walk_down_1.body" },
+    { p: "walk_down_1.head" },
+  ]);
+  assert.deepEqual(
+    atlas.pieces["walk_down_1.head"].rect,
+    atlas.pieces["walk_down_2.head"].rect,
+  );
+  assert.notDeepEqual(
+    atlas.pieces["walk_down_1.head"].at,
+    atlas.pieces["walk_down_2.head"].at,
+  );
+  assert.deepEqual(atlas.order, ["walk"]);
+  // the standing frame (not in the walk cycle) is still exported
+  assert.deepEqual(atlas.frames.walk_down_0, [
+    "walk_down_0.body",
+    "walk_down_0.head",
+  ]);
+  for (let f = 1; f <= 8; f++) {
+    const rebuilt = composeFrame(
+      atlas.image,
+      atlas.pieces,
+      walk.directions.down[f - 1].layers,
+    );
+    assert.deepEqual(
+      rebuilt.data,
+      extractCell(input.standard, f * 64, WALK_DOWN_Y).data,
+      `walk_down_${f}`,
+    );
+  }
+});
+
+test("buildAtlas reuses the legs cut for an extended action and expands frame layers", () => {
+  const input = atlasInput();
+  input.draw("body", "run", 2, 0, (c) => {
+    fillRect(c, 26, 44, 38, 62, BLUE); // legs
+    fillRect(c, 24, 28, 40, 44, RED); // torso
+    fillRect(c, 22, 40, 26, 50, SKIN); // arm over the legs
+  });
+  // the legs piece as the extended actions cut it: arm removed, hole filled
+  const legs = makeRgba(12, 18);
+  fillRect(legs, 0, 0, 12, 18, BLUE);
+  input.regionImage = legs;
+  input.regionPieces = {
+    "run_down_0.lower": { rect: [0, 0, 12, 18], at: [26, 44], pivot: [6, 9] },
+  };
+  input.framePieces = {
+    run_down_0: { rect: [0, 2560, 64, 64], at: [0, 0], pivot: [32, 62] },
+  };
+  const frame = {
+    t: 100,
+    layers: [
+      { p: "run_down_0", r: 90, y: -3 },
+      { p: "run_down_0.lower", x: 1 },
+      { p: "gone" },
+    ],
+  };
+  input.extendedActions = [
+    {
+      id: "fall",
+      action: {
+        label: "Fall",
+        loop: false,
+        directions: {
+          up: [frame],
+          left: [frame],
+          down: [frame],
+          right: [frame],
+        },
+      },
+    },
+  ];
+  const atlas = buildAtlas(input);
+  assert.deepEqual(atlas.order, ["fall", "run"]);
+  const run0 = atlas.actions.run.directions.down[0].layers.map((l) => l.p);
+  assert.deepEqual(run0, ["run_down_0.lower", "run_down_0.upper"]);
+  const rebuilt = composeFrame(
+    atlas.image,
+    atlas.pieces,
+    atlas.actions.run.directions.down[0].layers,
+  );
+  assert.deepEqual(
+    rebuilt.data,
+    extractCell(input.standard, 0, RUN_DOWN_Y).data,
+  );
+  // the extended action: whole-frame layer → one layer per part, same transform;
+  // those parts turn around the frame's pivot, so the legs get a variant (same drawing)
+  const fall = atlas.actions.fall.directions.down[0].layers;
+  assert.deepEqual(fall, [
+    { p: "run_down_0.lower#2", r: 90, y: -3 },
+    { p: "run_down_0.upper", r: 90, y: -3 },
+    { p: "run_down_0.lower", x: 1 },
+  ]);
+  for (const name of ["run_down_0.lower#2", "run_down_0.upper"]) {
+    const piece = atlas.pieces[name];
+    assert.deepEqual(
+      [piece.at[0] + piece.pivot[0], piece.at[1] + piece.pivot[1]],
+      [32, 62],
+    );
+  }
+  assert.deepEqual(
+    atlas.pieces["run_down_0.lower#2"].rect,
+    atlas.pieces["run_down_0.lower"].rect,
+  );
+  assert.equal(atlas.stats.images, 2);
+});
+
+test("buildAtlas keeps stray pixels in a rest layer and stores unbuildable frames whole", () => {
+  const input = atlasInput();
+  input.draw("body", "walk", 2, 1, (c) => fillRect(c, 24, 30, 40, 60, BLUE));
+  setPx(input.standard, 64 + 10, WALK_DOWN_Y + 10, [1, 2, 3, 255]); // a weapon pixel: no group
+  input.draw("body", "walk", 2, 2, (c) => fillRect(c, 24, 30, 40, 60, BLUE));
+  setPx(input.standard, 128 + 30, WALK_DOWN_Y + 40, [9, 9, 9, 100]); // translucent over the body
+  const atlas = buildAtlas(input);
+  const layers = (f: number) =>
+    atlas.actions.walk.directions.down[f - 1].layers.map((l) => l.p);
+  assert.deepEqual(layers(1), ["walk_down_1.body", "walk_down_1.rest"]);
+  assert.deepEqual(layers(2), ["walk_down_2"]);
+  assert.equal(atlas.stats.whole, 1);
+  for (const f of [1, 2]) {
+    const rebuilt = composeFrame(
+      atlas.image,
+      atlas.pieces,
+      atlas.actions.walk.directions.down[f - 1].layers,
+    );
+    assert.deepEqual(
+      rebuilt.data,
+      extractCell(input.standard, f * 64, WALK_DOWN_Y).data,
     );
   }
 });

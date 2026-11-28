@@ -5,14 +5,15 @@
 // * `ExtendedDefinition` — what lives in the repo (`definitions/*.json`). Character
 //   pieces are *recipes* (cut this part out of that source frame); props come from
 //   a small atlas PNG.
-// * `ExtendedDocument` — what the app exports next to the spritesheet PNG. Every
-//   piece is a rectangle inside the exported PNG.
+// * `ExtendedDocument` — what the app exports next to its own PNG, an atlas where
+//   every drawing appears once. Every piece is a rectangle inside that PNG, and
+//   every action (LPC's own and the extended ones) is layers over those pieces.
 //
 // Frames are explicit: no tweens and no keyframes. A frame lists layers in draw
 // order; each layer draws one piece with its own position, rotation and scale.
 
 export const EXTENDED_FORMAT = "lpc-extended";
-export const EXTENDED_FORMAT_VERSION = 1;
+export const EXTENDED_FORMAT_VERSION = 2;
 
 export const EXTENDED_DIRECTIONS = ["up", "left", "down", "right"] as const;
 export type ExtendedDirection = (typeof EXTENDED_DIRECTIONS)[number];
@@ -151,7 +152,7 @@ export type ExtendedDefinition = {
 // Exported document (game side)
 // ---------------------------------------------------------------------------
 
-/** A piece inside the exported PNG. */
+/** A piece inside the exported PNG. Several pieces can share a rect (same drawing). */
 export type ExportedPiece = {
   rect: RectXYWH;
   /** Rest position of the piece's top-left inside the 64x64 cell. */
@@ -160,15 +161,8 @@ export type ExportedPiece = {
 };
 
 export type ExportedAction = ExtendedAction & {
-  /**
-   * Where the pre-rendered ("baked") frames live in the PNG, one row per
-   * direction. Absent for actions that only exist as compositions in the JSON.
-   */
-  baked?: Record<ExtendedDirection, { y: number; frames: number }>;
-};
-
-export type ClassicFrame = {
-  frame: { x: number; y: number; w: number; h: number };
+  /** `lpc`: an animation of the standard sheet; `extended`: one of this fork's. */
+  source: "lpc" | "extended";
 };
 
 export type ExtendedDocument = {
@@ -181,13 +175,14 @@ export type ExtendedDocument = {
     bodyType: string;
     generator: string;
   };
-  /** TexturePacker-style frames: every standard and baked cell, by name. */
-  frames: Record<string, ClassicFrame>;
-  /** TexturePacker-style animations: lists of frame names. */
-  animations: Record<string, string[]>;
-  /** Pieces for the extended actions. */
+  /** Every piece, by name: `walk_up_3.head`, `run_left_2.lower`, `shotgun`... */
   pieces: Record<string, ExportedPiece>;
-  /** Extended actions, frame by frame. */
+  /**
+   * Every frame of the standard sheet by its usual name (`walk_down_0`, `hurt_3`...),
+   * as layers: also the ones no action plays (the standing `walk_*_0`).
+   */
+  frames: Record<string, ExtendedLayer[]>;
+  /** Every action, frame by frame: the extended ones first, then LPC's own. */
   actions: Record<string, ExportedAction>;
   credits: CreditEntry[];
 };

@@ -1,9 +1,8 @@
-// Pure layout helpers for the extended region of the spritesheet:
-// piece packing, baked rows and the TexturePacker-style frame names.
+// Pure layout helpers for the extended actions: piece packing, baked rows and
+// the names of the standard sheet rows.
 
 import {
   EXTENDED_DIRECTIONS,
-  type ClassicFrame,
   type ExtendedAction,
   type ExtendedDirection,
   type RectXYWH,
@@ -57,8 +56,8 @@ export function actionFrameCount(action: ExtendedAction): number {
 }
 
 /**
- * Standard LPC rows as TexturePacker frames, using the same names as the
- * universal-sheet JSONs in the wild (`walk_up_0`, `hurt_3`, `1h_slash_left_12`...).
+ * Standard LPC rows, named like the universal-sheet JSONs in the wild
+ * (`walk_up_0`, `hurt_3`, `1h_slash_left_12`...).
  */
 export const CLASSIC_ROWS: readonly {
   name: string;
@@ -82,34 +81,3 @@ export const CLASSIC_ROWS: readonly {
   { name: "1h_slash", row: 46, frames: 13, directional: true },
   { name: "1h_halfslash", row: 50, frames: 6, directional: true },
 ];
-
-export function classicFrames(
-  cell: number,
-  baked: readonly { name: string; y: number; frames: number }[],
-): {
-  frames: Record<string, ClassicFrame>;
-  animations: Record<string, string[]>;
-} {
-  const frames: Record<string, ClassicFrame> = {};
-  const animations: Record<string, string[]> = {};
-  const addRow = (anim: string, y: number, count: number): void => {
-    const names: string[] = [];
-    for (let i = 0; i < count; i++) {
-      const name = `${anim}_${i}`;
-      frames[name] = { frame: { x: i * cell, y, w: cell, h: cell } };
-      names.push(name);
-    }
-    animations[anim] = names;
-  };
-  for (const r of CLASSIC_ROWS) {
-    if (!r.directional) {
-      addRow(r.name, r.row * cell, r.frames);
-      continue;
-    }
-    EXTENDED_DIRECTIONS.forEach((dir, i) => {
-      addRow(`${r.name}_${dir}`, (r.row + i) * cell, r.frames);
-    });
-  }
-  for (const b of baked) addRow(b.name, b.y, b.frames);
-  return { frames, animations };
-}

@@ -152,19 +152,13 @@ describe("canvas/preview-canvas.ts", () => {
 
     it("sizes the preview to the wider extended slot", () => {
       const frames = [{ t: 100, layers: [] }];
-      setExtendedRender({
-        region: {
-          actions: {
-            fall: {
-              directions: {
-                up: frames,
-                left: frames,
-                down: frames,
-                right: frames,
-              },
-            },
-          },
+      const actions = {
+        fall: {
+          directions: { up: frames, left: frames, down: frames, right: frames },
         },
+      };
+      setExtendedRender({
+        region: { actions, atlas: { actions, pieces: {} } },
       });
       try {
         setPreviewAnimation("fall");

@@ -399,12 +399,27 @@
         const { doc } = current().sheet;
         const ids = Object.keys(doc.actions);
         $("action").innerHTML = "";
+        // v2 documents carry LPC's own animations too: group them apart
+        const groups = { extended: "Extended", lpc: "LPC" };
+        const parents = {};
         for (const id of ids) {
+          const source = doc.actions[id].source;
+          let parent = $("action");
+          if (groups[source]) {
+            parents[source] ??= Object.assign(
+              document.createElement("optgroup"),
+              { label: groups[source] },
+            );
+            parent = parents[source];
+            $("action").appendChild(parent);
+          }
           const opt = document.createElement("option");
           opt.value = id;
           opt.textContent = doc.actions[id].label ?? id;
-          $("action").appendChild(opt);
+          parent.appendChild(opt);
         }
+        const anyBaked = ids.some((id) => doc.actions[id].baked);
+        $("baked").parentElement.style.display = anyBaked ? "" : "none";
         if (!ids.includes(view.action))
           view.action = ids.includes("hurt_4dir") ? "hurt_4dir" : ids[0];
         $("action").value = view.action;
@@ -468,8 +483,11 @@
         scene = { root, live, baked, boxes, zoom };
         view.lastIndex = -1;
         $("action-json").textContent = prettyAction(action);
+        const drawings = new Set(
+          Object.values(sheet.doc.pieces).map((p) => p.rect.join(",")),
+        ).size;
         $("status").textContent =
-          `${current().name}: ${sheet.doc.meta.size.w}x${sheet.doc.meta.size.h} PNG, ${Object.keys(sheet.doc.pieces).length} pieces, ${sheet.maxLayers} particles per character`;
+          `${current().name}: ${sheet.doc.meta.size.w}x${sheet.doc.meta.size.h} PNG, ${Object.keys(sheet.doc.pieces).length} pieces over ${drawings} drawings, ${Object.keys(sheet.doc.actions).length} actions, ${sheet.maxLayers} particles per character`;
       }
 
       function frameIndex(dir) {
@@ -583,6 +601,26 @@
         return `{ ${JSON.stringify(rest).slice(1, -1)},\n "directions": {\n${dirs}\n } }`;
       }
 
+      /** Ids of the actions that draw a piece (cached per document). */
+      const pieceUsers = new WeakMap();
+      function actionsUsing(doc, piece) {
+        if (!pieceUsers.has(doc)) {
+          const users = new Map();
+          for (const [id, action] of Object.entries(doc.actions)) {
+            for (const frames of Object.values(action.directions)) {
+              for (const f of frames) {
+                for (const l of f.layers) {
+                  if (!users.has(l.p)) users.set(l.p, new Set());
+                  users.get(l.p).add(id);
+                }
+              }
+            }
+          }
+          pieceUsers.set(doc, users);
+        }
+        return [...(pieceUsers.get(doc).get(piece) ?? [])];
+      }
+
       function updatePanel() {
         const { sheet } = current();
         const doc = sheet.doc;
@@ -633,10 +671,19 @@
             w,
             h,
           );
+          const sharing = Object.values(doc.pieces).filter(
+            (o) => o.rect.join(",") === p.rect.join(","),
+          ).length;
+          const users = actionsUsing(doc, name);
           const kind =
-            y < STANDARD_SHEET_HEIGHT
-              ? "frame of the standard sheet"
-              : "separated piece";
+            doc.version >= 2
+              ? `used by ${users.join(", ")}<br>` +
+                (sharing > 1
+                  ? `same drawing as ${sharing - 1} other piece${sharing > 2 ? "s" : ""}`
+                  : "drawing used by this piece only")
+              : y < STANDARD_SHEET_HEIGHT
+                ? "frame of the standard sheet"
+                : "separated piece";
           const info = document.createElement("div");
           info.innerHTML = `<code>${name}</code><small>rect ${JSON.stringify(p.rect)}<br>at ${JSON.stringify(p.at)} · pivot ${JSON.stringify(p.pivot)}<br>${kind}</small>`;
           card.append(cv, info);

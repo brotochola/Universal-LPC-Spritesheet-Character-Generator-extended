@@ -9,7 +9,11 @@ import type { CustomAnimationDefinition } from "../custom-animations.ts";
 import { actionDurations } from "../extended/build.ts";
 import { EXTENDED_DIRECTIONS } from "../extended/format.ts";
 import { drawExtendedFrame } from "../extended/draw.ts";
-import { extendedPieceSources, getExtendedRender } from "../extended/state.ts";
+import {
+  extendedAction as exportedAction,
+  extendedPieceSources,
+  getExtendedRender,
+} from "../extended/state.ts";
 
 declare global {
   interface Window {
@@ -65,7 +69,9 @@ export function setPreviewAnimation(animationName: string): number[] {
 
   // Extended action: frames are composed live from the extended JSON layers
   const extended = getExtendedRender();
-  const extendedAction = extended?.region.actions[animationName];
+  const extendedAction = extended
+    ? exportedAction(extended, animationName)
+    : null;
   if (extendedAction) {
     activeCustomAnimation = null;
     activeExtendedAction = animationName;
@@ -154,9 +160,37 @@ function paintPreviewFrameForCycleIndex(
   let yOffset = 0;
 
   const extended = activeExtendedAction ? getExtendedRender() : null;
-  const extendedAction = extended?.region.actions[activeExtendedAction ?? ""];
+  const extendedAction = extended
+    ? exportedAction(extended, activeExtendedAction ?? "")
+    : null;
   if (activeExtendedAction && !extendedAction) {
     return; // region is being rebuilt; keep the last painted frame
+  }
+
+  // Extended action: compose every layer (position, rotation, scale) per direction,
+  // from the export atlas (what "View in Pixi" and the ZIP get)
+  if (extended && extendedAction) {
+    const ctx = previewCtx;
+    const sources = extendedPieceSources(extended);
+    const slot = EXTENDED_PREVIEW_SLOT;
+    const [cellX, cellY] = EXTENDED_PREVIEW_CELL_AT;
+    EXTENDED_DIRECTIONS.forEach((dir, i) => {
+      const frames = extendedAction.directions[dir];
+      if (!frames.length) return;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(i * slot, 0, slot, slot);
+      ctx.clip();
+      drawExtendedFrame(
+        ctx,
+        frames[currentFrame % frames.length],
+        sources,
+        i * slot + cellX,
+        cellY,
+      );
+      ctx.restore();
+    });
+    return;
   }
 
   if (activeCustomAnimation && customAnimations) {
@@ -179,31 +213,6 @@ function paintPreviewFrameForCycleIndex(
     applyTransparencyMaskToCanvas(tmpCanvas, tmpCtx);
   } else {
     tmpCanvas = canvas;
-  }
-
-  // Extended action: compose every layer (position, rotation, scale) per direction
-  if (extended && extendedAction) {
-    const ctx = previewCtx;
-    const sources = extendedPieceSources(extended, tmpCanvas);
-    const slot = EXTENDED_PREVIEW_SLOT;
-    const [cellX, cellY] = EXTENDED_PREVIEW_CELL_AT;
-    EXTENDED_DIRECTIONS.forEach((dir, i) => {
-      const frames = extendedAction.directions[dir];
-      if (!frames.length) return;
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(i * slot, 0, slot, slot);
-      ctx.clip();
-      drawExtendedFrame(
-        ctx,
-        frames[currentFrame % frames.length],
-        sources,
-        i * slot + cellX,
-        cellY,
-      );
-      ctx.restore();
-    });
-    return;
   }
 
   // Draw stacked rows from main canvas to preview

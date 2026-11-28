@@ -1,9 +1,8 @@
-// Downloads for the extended actions: the extended JSON alone, or a ZIP with the
-// spritesheet PNG, the JSON and the credits.
+// Downloads of the extended export: the JSON alone, or a ZIP with its atlas PNG,
+// the JSON and the credits; and "View in Pixi", which opens both in the reader.
 
 import { downloadFile } from "../canvas/download.ts";
 import { canvasToBlob } from "../canvas/canvas-utils.ts";
-import { getCanvas } from "../canvas/renderer.ts";
 import type { CatalogReader } from "../state/catalog.ts";
 import type { State } from "../state/state.ts";
 import { creditsToCsv, creditsToTxt, getAllCredits } from "../utils/credits.ts";
@@ -16,22 +15,19 @@ import {
 import { buildExtendedDocument } from "./document.ts";
 import { extendedCredits, getExtendedRender } from "./state.ts";
 
-export const EXTENDED_IMAGE_NAME = "character-spritesheet.png";
-export const EXTENDED_JSON_NAME = "character-spritesheet.json";
+export const EXTENDED_IMAGE_NAME = "character-extended.png";
+export const EXTENDED_JSON_NAME = "character-extended.json";
 
 export function isExtendedExportAvailable(bodyType: string): boolean {
-  return getExtendedRender()?.region.bodyType === bodyType;
+  const render = getExtendedRender();
+  return render?.region.bodyType === bodyType && render.region.atlas !== null;
 }
 
 /** The extended JSON for the current render, or null when there is none. */
 export function currentExtendedJson(): string | null {
   const render = getExtendedRender();
-  if (!render) return null;
-  return JSON.stringify(
-    buildExtendedDocument(render, EXTENDED_IMAGE_NAME),
-    null,
-    1,
-  );
+  const doc = render && buildExtendedDocument(render, EXTENDED_IMAGE_NAME);
+  return doc ? JSON.stringify(doc, null, 1) : null;
 }
 
 export function downloadExtendedJson(): void {
@@ -57,9 +53,9 @@ export async function extendedExportFiles(): Promise<{
   json: string;
 } | null> {
   const json = currentExtendedJson();
-  const canvasResult = getCanvas();
-  if (!json || canvasResult.isErr()) return null;
-  return { png: await canvasToBlob(canvasResult.value), json };
+  const atlas = getExtendedRender()?.region.atlas;
+  if (!json || !atlas) return null;
+  return { png: await canvasToBlob(atlas.canvas), json };
 }
 
 export async function exportExtendedZip(

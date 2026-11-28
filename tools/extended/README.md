@@ -20,23 +20,39 @@ Two sets so far, for the `male` and `female` body types:
 
 ## What the generator does
 
-For male/female characters the spritesheet gets an extra region below the
-standard sheet (and below any custom animation such as oversize weapons):
+For male/female characters:
 
-1. **Baked rows**: the shotgun actions rendered into ordinary 64x64 frames,
-   one row per direction (`up`, `left`, `down`, `right`), so engines that only
-   read a grid can use them as is. Actions with `"bake": false` (the 4-direction
-   hurt) get no rows: they only exist as compositions in the JSON.
-2. **Pieces atlas**: every piece the actions use, packed tightly. These are the
-   "separations": legs without the arms that swing in front of them, upper
-   bodies, whole arms, heads, back hair, backpacks, plus the shotgun props.
+1. **Spritesheet (PNG)** is LPC's standard sheet as always, plus the **baked
+   rows** of the shotgun actions below it: ordinary 64x64 frames, one row per
+   direction (`up`, `left`, `down`, `right`), so engines that only read a grid
+   can use them as is. Actions with `"bake": false` (the 4-direction hurt) get no
+   rows.
+2. **The extended export** (**Extended JSON**, **ZIP: PNG + extended JSON**,
+   **View in Pixi**) is a separate PNG where **every drawing appears once**, plus
+   the JSON that rebuilds every animation from it, LPC's own and the extended
+   ones ([`atlas.ts`](../../sources/extended/atlas.ts)):
+   - every frame of the standard sheet is split by layer group (back hair,
+     backpack, body, head...). Where an extended action already cut the legs of
+     that frame (`walk_*`, `run_*`), the body is split into those same legs plus
+     the rest, so `run` and `shotgun_run` share them;
+   - identical parts are stored once: a head that only bobs up and down is one
+     drawing used by dozens of frames (they share the `rect`, each has its `at`);
+   - when a name is already taken by a different drawing (the shotgun's
+     `run_right_3.upper` has its arms erased, LPC's own does not), the second one
+     is `run_right_3.upper#2`;
+   - anything outside the groups (a weapon) goes to a `rest` layer on top. Every
+     split is checked pixel by pixel against the original frame, and a frame
+     that cannot be rebuilt exactly is stored whole.
 
-**Download → Extended JSON** (or **ZIP: PNG + extended JSON**) exports the
-JSON that describes all of it. **Download → View in Pixi** opens the
+   For a typical character that is a ~600x600 PNG instead of the 832x3456
+   standard sheet, with all 15 LPC animations, the extended actions and every
+   standard frame by name.
+
+**Download → View in Pixi** opens the
 [reference reader](#reference-reader-pixi-v8) in a new tab with the current
-character already loaded (no files to download). The animation preview lists the new actions as
-`Shotgun walk (extended)`, `Hurt (4 directions) (extended)`… and composes them
-live from the JSON layers, like a game would.
+character already loaded (no files to download). The animation preview lists the
+new actions as `Shotgun walk (extended)`, `Hurt (4 directions) (extended)`… and
+draws them from the same atlas and JSON, like a game would.
 
 ## How pieces are cut
 
@@ -65,34 +81,43 @@ Piece kinds (`PieceRecipe.kind` in [`format.ts`](../../sources/extended/format.t
   for clothes wider than the arm, minus `erase`).
 - `body`: the whole body group minus arm pixels in `erase` and everything in `whole`.
 - `head`, `headback`, `gear`, `gearback`: the matching group as is.
-- `frame`: a whole frame of the standard sheet. Nothing is cut or copied: the
-  exported piece's `rect` points at that frame (e.g. `hurt_5` → `[320, 1280, 64, 64]`).
+- `frame`: a whole frame of the standard sheet. Nothing is cut: in the export, a
+  layer that draws it becomes one layer per part of that frame, with the same
+  position, rotation and scale (the parts turn around the frame's pivot).
 
 A tiny clean-up (`despeckle`) removes blobs smaller than 6 pixels left by the cuts.
 
-## The exported JSON (`format: "lpc-extended"`)
+## The exported JSON (`format: "lpc-extended"`, version 2)
 
 ```jsonc
 {
   "format": "lpc-extended",
-  "version": 1,
-  "meta": { "image": "character-spritesheet.png", "size": { "w": 832, "h": 4417 },
+  "version": 2,
+  "meta": { "image": "character-extended.png", "size": { "w": 624, "h": 575 },
             "cell": 64, "bodyType": "male", "generator": "…" },
 
-  // TexturePacker-style, same names as usual: walk_up_0 … plus the baked rows
-  "frames": { "walk_up_0": { "frame": { "x": 0, "y": 512, "w": 64, "h": 64 } }, "…": {} },
-  "animations": { "walk_up": ["walk_up_0", "…"], "shotgun_walk_up": ["…"] },
-
-  // pieces inside the PNG
+  // pieces inside the PNG; several pieces can share a rect (same drawing)
   "pieces": {
-    "walk_right_3.lower": { "rect": [x, y, w, h], "at": [ax, ay], "pivot": [px, py] },
+    "walk_down_1.head":   { "rect": [x, y, w, h], "at": [21, 14], "pivot": [11, 18] },
+    "walk_down_2.head":   { "rect": [x, y, w, h], "at": [21, 15], "pivot": [11, 17] },
+    "run_left_3.lower":   { "rect": [x, y, w, h], "at": [ax, ay], "pivot": [px, py] },
     "shotgun":            { "rect": [x, y, w, h], "at": [0, 0],   "pivot": [17, 3] }
   },
 
+  // every frame of the standard sheet by its usual name, also those no action plays
+  "frames": {
+    "walk_down_0": [ { "p": "walk_down_0.body" }, { "p": "walk_down_0.head" } ]
+  },
+
+  // every action, frame by frame: the extended ones first, then LPC's own
   "actions": {
+    "walk": {
+      "label": "Walk", "loop": true, "source": "lpc",
+      "directions": { "down": [ { "t": 125, "layers": [ { "p": "walk_down_1.body" },
+                                                          { "p": "walk_down_1.head" } ] } ] }
+    },
     "shotgun_shoot": {
-      "label": "Shotgun shoot", "loop": false,
-      "baked": { "up": { "y": 4096, "frames": 10 }, "…": {} },   // absent when not baked
+      "label": "Shotgun shoot", "loop": false, "source": "extended",
       "directions": {
         "right": [
           { "t": 60,                                   // duration (ms)
@@ -110,6 +135,10 @@ A tiny clean-up (`despeckle`) removes blobs smaller than 6 pixels left by the cu
   "credits": [ … ]
 }
 ```
+
+LPC's own animations use the app preview's frame cycles at 8 FPS (`walk` plays
+frames 1-8, `idle` holds frame 0 twice as long...); `hurt` and `climb` have one
+row, so their 4 directions are the same frames.
 
 **Layer semantics.** A piece rests at `at` (its top-left inside the 64x64 cell;
 character pieces keep the position they had in the source frame, props rest at

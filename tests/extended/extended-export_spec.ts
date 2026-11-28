@@ -4,6 +4,7 @@ import sinon, { type SinonSpy } from "sinon";
 import {
   EXTENDED_VIEWER_URL,
   extendedExportFiles,
+  isExtendedExportAvailable,
   extendedViewerUrl,
   openExtendedViewer,
 } from "../../sources/extended/export.ts";
@@ -21,18 +22,28 @@ function fakeRender(): ExtendedRenderState {
   const frames = [{ t: 100, layers: [] }];
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 1;
+  const actions = {
+    fall: {
+      label: "Fall",
+      loop: false,
+      directions: { up: frames, left: frames, down: frames, right: frames },
+    },
+  };
   return {
     region: {
       bodyType: "male",
       canvas,
-      order: ["fall"],
-      actions: {
-        fall: {
-          label: "Fall",
-          loop: false,
-          directions: { up: frames, left: frames, down: frames, right: frames },
-        },
+      bakedHeight: 0,
+      atlas: {
+        canvas,
+        pieces: {},
+        frames: {},
+        actions,
+        order: ["fall"],
+        stats: { frames: 0, whole: 0, images: 0 },
       },
+      order: ["fall"],
+      actions,
       baked: {},
       pieces: {},
       sheetPieces: {},
@@ -60,6 +71,16 @@ describe("extended export: View in Pixi", () => {
     expect(query.get("name")).to.equal("male character");
     expect(query.get("png")).to.equal("blob:a/1");
     expect(query.get("json")).to.equal("blob:a/2");
+  });
+
+  it("is available only for the body type of the render, once its atlas is built", () => {
+    expect(isExtendedExportAvailable("male")).to.equal(false);
+    const render = fakeRender();
+    setExtendedRender(render);
+    expect(isExtendedExportAvailable("male")).to.equal(true);
+    expect(isExtendedExportAvailable("female")).to.equal(false);
+    setExtendedRender({ ...render, region: { ...render.region, atlas: null } });
+    expect(isExtendedExportAvailable("male")).to.equal(false);
   });
 
   it("closes the tab it opened when there is nothing to show", async () => {

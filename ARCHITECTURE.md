@@ -137,14 +137,17 @@ offscreen canvas. `renderCharacter` awaits the layers chunk and delegates to
 
 When `setExtendedActionsEnabled(true)` has run (the bootstrap does it) and the
 body type has extended actions, `runRenderCharacter` also draws every layer of
-the source animations into per-group canvases (`createGroupSheets` in
+every standard animation into per-group canvases (`createGroupSheets` in
 [`sources/extended/build.ts`](sources/extended/build.ts)). After the custom
 animation regions, `appendExtendedRegion` cuts the pieces, bakes the extended
-action rows (for actions that are baked) and appends them below the sheet;
-pieces of kind `frame` are not copied, they point at the standard sheet. The
-result is kept in [`sources/extended/state.ts`](sources/extended/state.ts); the
-preview composes extended actions live from their layers, and the exporters
-write the extended JSON. A failure there only logs: the standard sheet never depends on it.
+action rows (for actions that are baked) and appends only those rows below the
+sheet. It also builds the extended export
+([`sources/extended/atlas.ts`](sources/extended/atlas.ts)): every standard frame
+split by group, each drawing stored once in a separate atlas canvas, and every
+action (LPC's own and the extended ones) as layers over it. The result is kept in
+[`sources/extended/state.ts`](sources/extended/state.ts); the preview draws
+extended actions from that atlas, and the exporters and "View in Pixi" ship it.
+A failure there only logs: the standard sheet never depends on it.
 Format and authoring: [tools/extended/README.md](tools/extended/README.md).
 
 ### The one WebGL/CPU branch

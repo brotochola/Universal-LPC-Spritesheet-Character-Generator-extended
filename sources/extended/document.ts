@@ -1,75 +1,48 @@
-// Builds the extended JSON that ships next to the spritesheet PNG.
+// Builds the extended JSON that ships next to the atlas PNG of the extended export.
 
 import {
-  EXTENDED_DIRECTIONS,
   EXTENDED_FORMAT,
   EXTENDED_FORMAT_VERSION,
-  type ExportedAction,
-  type ExportedPiece,
   type ExtendedDocument,
 } from "./format.ts";
-import { classicFrames } from "./layout.ts";
+import { CELL } from "./pixels.ts";
 import type { ExtendedRenderState } from "./state.ts";
 
 export const EXTENDED_GENERATOR =
   "Universal-LPC-Spritesheet-Character-Generator-extended";
 
+/** The document for the current render, or null when its atlas could not be built. */
 export function buildExtendedDocument(
   render: ExtendedRenderState,
   imageName: string,
-): ExtendedDocument {
-  const { region, offsetY } = render;
-  const cell = 64;
-
-  const baked: { name: string; y: number; frames: number }[] = [];
-  const actions: Record<string, ExportedAction> = {};
-  for (const id of region.order) {
-    const action = region.actions[id];
-    const positions = region.baked[id];
-    if (!positions) {
-      // composition only: the JSON is the animation, there is no baked row
-      actions[id] = { ...action };
-      continue;
-    }
-    const shifted = {} as NonNullable<ExportedAction["baked"]>;
-    for (const dir of EXTENDED_DIRECTIONS) {
-      shifted[dir] = {
-        y: positions[dir].y + offsetY,
-        frames: positions[dir].frames,
-      };
-      baked.push({
-        name: `${id}_${dir}`,
-        y: shifted[dir].y,
-        frames: positions[dir].frames,
-      });
-    }
-    actions[id] = { ...action, baked: shifted };
-  }
-
-  // frames of the standard sheet are referenced where they already are
-  const pieces: Record<string, ExportedPiece> = { ...region.sheetPieces };
-  for (const [name, p] of Object.entries(region.pieces)) {
-    pieces[name] = {
-      rect: [p.rect[0], p.rect[1] + offsetY, p.rect[2], p.rect[3]],
-      at: p.at,
-      pivot: p.pivot,
+): ExtendedDocument | null {
+  const { region } = render;
+  const atlas = region.atlas;
+  if (!atlas) return null;
+  const actions: ExtendedDocument["actions"] = {};
+  for (const id of atlas.order) {
+    actions[id] = {
+      ...atlas.actions[id],
+      source: region.actions[id] ? "extended" : "lpc",
     };
   }
-
-  const { frames, animations } = classicFrames(cell, baked);
   return {
     format: EXTENDED_FORMAT,
     version: EXTENDED_FORMAT_VERSION,
     meta: {
       image: imageName,
-      size: { w: render.sheetWidth, h: render.sheetHeight },
-      cell,
+      size: { w: atlas.canvas.width, h: atlas.canvas.height },
+      cell: CELL,
       bodyType: region.bodyType,
       generator: EXTENDED_GENERATOR,
     },
-    frames,
-    animations,
-    pieces,
+    pieces: atlas.pieces,
+    frames: Object.fromEntries(
+      Object.entries(atlas.frames).map(([name, parts]) => [
+        name,
+        parts.map((p) => ({ p })),
+      ]),
+    ),
     actions,
     credits: region.credits,
   };

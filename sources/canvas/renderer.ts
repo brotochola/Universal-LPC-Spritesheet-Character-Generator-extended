@@ -777,16 +777,30 @@ async function appendExtendedRegion(
       destCanvas,
     );
     if (!region) return;
+    // only the baked rows go into the spritesheet; the pieces live in the export atlas
     const offsetY = destCanvas.height;
-    const previous = document.createElement("canvas");
-    previous.width = destCanvas.width;
-    previous.height = destCanvas.height;
-    get2DContext(previous).drawImage(destCanvas, 0, 0);
-    destCanvas.height = offsetY + region.canvas.height;
-    destCtx.imageSmoothingEnabled = false;
-    destCtx.clearRect(0, 0, destCanvas.width, destCanvas.height);
-    destCtx.drawImage(previous, 0, 0);
-    destCtx.drawImage(region.canvas, 0, offsetY);
+    const { bakedHeight } = region;
+    if (bakedHeight > 0) {
+      const previous = document.createElement("canvas");
+      previous.width = destCanvas.width;
+      previous.height = destCanvas.height;
+      get2DContext(previous).drawImage(destCanvas, 0, 0);
+      destCanvas.height = offsetY + bakedHeight;
+      destCtx.imageSmoothingEnabled = false;
+      destCtx.clearRect(0, 0, destCanvas.width, destCanvas.height);
+      destCtx.drawImage(previous, 0, 0);
+      destCtx.drawImage(
+        region.canvas,
+        0,
+        0,
+        region.canvas.width,
+        bakedHeight,
+        0,
+        offsetY,
+        region.canvas.width,
+        bakedHeight,
+      );
+    }
     setExtendedRender({
       region,
       offsetY,

@@ -38,14 +38,14 @@ keeps every item and animation of the generator and adds:
 - **Extended actions** (male and female): *shotgun walk*, *shotgun run* and
   *shotgun shoot*, built by cutting the character into pieces (legs, upper body,
   arms, head...) and laying them out frame by frame with position, rotation and
-  scale. They are baked as extra rows below the standard sheet, followed by an
-  atlas with the separated pieces, and described by an extended JSON
-  (**Download → Extended JSON** / **ZIP: PNG + extended JSON**). Also a
-  *hurt in 4 directions* made only of frames already in the sheet, rotated and
-  composed by the JSON (no new pixels). See
-  [tools/extended/README.md](tools/extended/README.md) for the format and
-  [tools/extended-viewer/index.html](tools/extended-viewer/index.html) for a Pixi v8
-  `ParticleContainer` reader.
+  scale, plus a *hurt in 4 directions* made only of frames already in the sheet,
+  rotated and composed (no new pixels). The shotgun ones are also baked as extra
+  rows below the standard sheet. **Download → Extended JSON** / **ZIP: PNG +
+  extended JSON** export a separate PNG where every drawing appears once and a
+  JSON that rebuilds every animation (LPC's own too) from it; **View in Pixi**
+  opens them in a Pixi v8 `ParticleContainer` reader
+  ([tools/extended-viewer/index.html](tools/extended-viewer/index.html)). See
+  [tools/extended/README.md](tools/extended/README.md) for the format.
 - **Urban characters only**: a checkbox above the item tree (on by default) hides
   fantasy and monster items (non-human heads, wings, tails, armour, medieval
   weapons...). Nothing is deleted; turn it off to see everything.

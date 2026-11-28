@@ -3,7 +3,7 @@
 
 import type { ExtendedRegion } from "./build.ts";
 import type { PieceSource } from "./draw.ts";
-import type { CreditEntry } from "./format.ts";
+import type { CreditEntry, ExtendedAction } from "./format.ts";
 
 export type ExtendedRenderState = {
   region: ExtendedRegion;
@@ -50,25 +50,25 @@ export function extendedCredits(
 }
 
 /**
- * Every piece of the current render as a drawable source inside `image` (the
- * full spritesheet canvas): standard-sheet frames where they are, cut pieces
- * inside the extended region.
+ * An extended action of the current render as exported: layers over the atlas
+ * pieces (frames of the standard sheet already split into parts).
  */
+export function extendedAction(
+  render: ExtendedRenderState,
+  id: string,
+): ExtendedAction | null {
+  return render.region.atlas?.actions[id] ?? null;
+}
+
+/** Every piece of the extended export as a drawable source inside the atlas canvas. */
 export function extendedPieceSources(
   render: ExtendedRenderState,
-  image: CanvasImageSource,
 ): Record<string, PieceSource> {
+  const atlas = render.region.atlas;
   const sources: Record<string, PieceSource> = {};
-  for (const [name, p] of Object.entries(render.region.sheetPieces)) {
-    sources[name] = { image, rect: p.rect, at: p.at, pivot: p.pivot };
-  }
-  for (const [name, p] of Object.entries(render.region.pieces)) {
-    sources[name] = {
-      image,
-      rect: [p.rect[0], p.rect[1] + render.offsetY, p.rect[2], p.rect[3]],
-      at: p.at,
-      pivot: p.pivot,
-    };
+  if (!atlas) return sources;
+  for (const [name, p] of Object.entries(atlas.pieces)) {
+    sources[name] = { image: atlas.canvas, ...p };
   }
   return sources;
 }

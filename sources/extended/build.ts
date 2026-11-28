@@ -1,13 +1,21 @@
-// Builds the extended region of the spritesheet: pre-rendered ("baked") rows for
-// the extended actions that ask for them, followed by an atlas with every piece
-// cut out of the character. Pieces of kind `frame` are not copied anywhere:
-// they point at frames already in the standard sheet.
+// Builds the extended actions of a character:
+//
+// * the region below the standard sheet: pre-rendered ("baked") rows for the
+//   extended actions that ask for them (only those rows go into the spritesheet);
+// * the cut pieces those actions use, packed under the baked rows of `canvas`;
+// * the atlas of the extended export (`atlas.ts`): every standard frame split into
+//   parts and every drawing stored once, with all the actions as layers over it.
 //
 // Inputs are the character rendered by layer group (head, head layers behind
-// the body, gear, body), with the standard universal-sheet layout.
+// the body, gear, body), one band of 4 rows per standard animation.
 
 import { loadImage } from "../canvas/load-image.ts";
 import { ANIMATION_OFFSETS } from "../state/constants.ts";
+import {
+  buildAtlas,
+  STANDARD_SHEET_HEIGHT,
+  type AtlasResult,
+} from "./atlas.ts";
 import { drawExtendedFrame, type PieceSource } from "./draw.ts";
 import {
   EXTENDED_DIRECTIONS,
@@ -37,8 +45,6 @@ type DefinitionEntry = {
   id: string;
   /** Body types authored in the definition (checked when it loads). */
   bodyTypes: readonly string[];
-  /** Standard animations the pieces are cut from. */
-  sourceAnimations: readonly string[];
   load: () => Promise<ExtendedDefinition>;
 };
 
@@ -50,7 +56,6 @@ export const EXTENDED_DEFINITIONS: readonly DefinitionEntry[] = [
   {
     id: "shotgun",
     bodyTypes: ["male", "female"],
-    sourceAnimations: ["thrust", "walk", "shoot", "run"],
     load: async () =>
       (await import("./definitions/shotgun.json"))
         .default as unknown as ExtendedDefinition,
@@ -58,7 +63,6 @@ export const EXTENDED_DEFINITIONS: readonly DefinitionEntry[] = [
   {
     id: "hurt",
     bodyTypes: ["male", "female"],
-    sourceAnimations: ["sit", "jump", "hurt"],
     load: async () =>
       (await import("./definitions/hurt.json"))
         .default as unknown as ExtendedDefinition,
@@ -91,10 +95,20 @@ export type ExtendedBaked = Record<
   { y: number; frames: number }
 >;
 
+/** The extended export: one image with every drawing once, and the actions over it. */
+export type ExtendedAtlas = Omit<AtlasResult, "image"> & {
+  canvas: HTMLCanvasElement;
+};
+
 /** Result of {@link buildExtendedRegion}. Every `y` is relative to the region top. */
 export type ExtendedRegion = {
   bodyType: string;
+  /** Baked rows (`bakedHeight` px) followed by the cut pieces. */
   canvas: HTMLCanvasElement;
+  /** Height of the baked rows: the only part that goes into the spritesheet. */
+  bakedHeight: number;
+  /** The extended export, built when the standard sheet was given. */
+  atlas: ExtendedAtlas | null;
   /** Action ids in display order. */
   order: string[];
   actions: Record<string, ExtendedAction>;
@@ -108,8 +122,8 @@ export type ExtendedRegion = {
 };
 
 /**
- * The character drawn once per layer group. Only the source animations are kept,
- * one band of 4 directions each, stacked in `animations` order.
+ * The character drawn once per layer group: every standard animation, one band
+ * of 4 directions each, stacked in `animations` order.
  */
 export type GroupSheets = {
   canvases: Record<ExtendedGroup, HTMLCanvasElement>;
@@ -136,13 +150,10 @@ export function createGroupSheets(
   bodyType: string,
   width: number,
 ): GroupSheets {
-  const animations = [
-    ...new Set(
-      EXTENDED_DEFINITIONS.filter((d) =>
-        d.bodyTypes.includes(bodyType),
-      ).flatMap((d) => d.sourceAnimations),
-    ),
-  ];
+  // the extended actions cut from their source animations; the export splits all of them
+  const animations = supportsExtended(bodyType)
+    ? Object.keys(ANIMATION_OFFSETS)
+    : [];
   const height = Math.max(1, animations.length * BAND);
   const canvases = {} as Record<ExtendedGroup, HTMLCanvasElement>;
   for (const g of EXTENDED_GROUPS) canvases[g] = newCanvas(width, height);
@@ -158,8 +169,18 @@ export function groupBandY(
   return i < 0 ? null : i * BAND;
 }
 
-function canvasToRgba(canvas: HTMLCanvasElement): Rgba {
-  const data = context(canvas).getImageData(0, 0, canvas.width, canvas.height);
+/** Pixels of the top-left `width` x `height` of a canvas (all of it by default). */
+function canvasToRgba(
+  canvas: HTMLCanvasElement,
+  width: number = canvas.width,
+  height: number = canvas.height,
+): Rgba {
+  const data = context(canvas).getImageData(
+    0,
+    0,
+    Math.min(width, canvas.width),
+    Math.min(height, canvas.height),
+  );
   return { width: data.width, height: data.height, data: data.data };
 }
 
@@ -451,6 +472,16 @@ export async function buildExtendedRegion(
   return {
     bodyType,
     canvas: region,
+    bakedHeight,
+    atlas:
+      standard instanceof HTMLCanvasElement
+        ? exportAtlas(standard, sheets, groups, region, {
+            order,
+            actions,
+            pieces,
+            sheetPieces,
+          })
+        : null,
     order,
     actions,
     baked,
@@ -458,6 +489,40 @@ export async function buildExtendedRegion(
     sheetPieces,
     credits,
   };
+}
+
+/** The extended export of this character (see `atlas.ts`). */
+function exportAtlas(
+  standard: HTMLCanvasElement,
+  sheets: Record<ExtendedGroup, Rgba>,
+  groups: GroupSheets,
+  region: HTMLCanvasElement,
+  built: Pick<ExtendedRegion, "order" | "actions" | "pieces" | "sheetPieces">,
+): ExtendedAtlas {
+  const { image, ...result } = buildAtlas({
+    // only the standard rows: custom animations below them are not split
+    standard: canvasToRgba(
+      standard,
+      groups.canvases.body.width,
+      STANDARD_SHEET_HEIGHT,
+    ),
+    groups: sheets,
+    bandY: (animation) => groupBandY(groups, animation),
+    regionImage: canvasToRgba(region),
+    regionPieces: built.pieces,
+    framePieces: built.sheetPieces,
+    extendedActions: built.order.map((id) => ({
+      id,
+      action: built.actions[id],
+    })),
+  });
+  const canvas = newCanvas(image.width, image.height);
+  context(canvas).putImageData(
+    new ImageData(new Uint8ClampedArray(image.data), image.width, image.height),
+    0,
+    0,
+  );
+  return { ...result, canvas };
 }
 
 /** Frame durations of an action (all directions share the same timing). */

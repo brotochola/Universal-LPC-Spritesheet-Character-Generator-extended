@@ -17,11 +17,22 @@ import {
   setExtendedRender,
 } from "../../sources/extended/state.ts";
 import { loadImage } from "../../sources/canvas/load-image.ts";
+import { ANIMATION_OFFSETS } from "../../sources/state/constants.ts";
+import { buildAtlas, standardFrames } from "../../sources/extended/atlas.ts";
+import { makeRgba, type Rgba } from "../../sources/extended/pixels.ts";
+import type { PieceSource } from "../../sources/extended/draw.ts";
 
-/** Draw the real base body/head sheets into the group bands, like the renderer does. */
+/**
+ * Draw the real base body/head sheets like the renderer does: into the group
+ * bands, and composited (body, then head) into a standard sheet.
+ */
 async function drawBase(
   sheets: ReturnType<typeof createGroupSheets>,
-): Promise<void> {
+): Promise<HTMLCanvasElement> {
+  const standard = document.createElement("canvas");
+  standard.width = 832;
+  standard.height = 54 * 64;
+  const ctx = standard.getContext("2d")!;
   for (const anim of sheets.animations) {
     const y = groupBandY(sheets, anim)!;
     const body = await loadImage(`spritesheets/body/bodies/male/${anim}.png`);
@@ -30,7 +41,11 @@ async function drawBase(
     );
     sheets.canvases.body.getContext("2d")!.drawImage(body, 0, y);
     sheets.canvases.head.getContext("2d")!.drawImage(head, 0, y);
+    const offset = ANIMATION_OFFSETS[anim as keyof typeof ANIMATION_OFFSETS];
+    ctx.drawImage(body, 0, offset);
+    ctx.drawImage(head, 0, offset);
   }
+  return standard;
 }
 
 describe("extended actions", () => {
@@ -46,16 +61,15 @@ describe("extended actions", () => {
     expect(isExtendedActionsEnabled()).to.equal(false);
   });
 
-  it("keeps one band per source animation", () => {
+  it("keeps one band per standard animation", () => {
     const sheets = createGroupSheets("male", 832);
-    for (const a of ["walk", "run", "thrust", "shoot"]) {
-      expect(sheets.animations.includes(a)).to.equal(true);
-    }
+    expect(sheets.animations).to.deep.equal(Object.keys(ANIMATION_OFFSETS));
     expect(sheets.canvases.body.height).to.equal(
       sheets.animations.length * 256,
     );
     expect(groupBandY(sheets, "walk")).to.be.a("number");
-    expect(groupBandY(sheets, "slash")).to.equal(null);
+    expect(groupBandY(sheets, "watering")).to.equal(null);
+    expect(createGroupSheets("child", 832).animations).to.deep.equal([]);
   });
 
   it("returns null for a body type without extended actions", async () => {
@@ -84,10 +98,12 @@ describe("extended actions", () => {
     expect(r.pieces.hurt_5).to.equal(undefined);
     expect(r.baked.shotgun_walk.up.y).to.equal(0);
     expect(r.baked.shotgun_shoot.right.y).to.equal(11 * 64);
+    expect(r.bakedHeight).to.equal(12 * 64);
     expect(r.canvas.height).to.be.greaterThan(12 * 64);
     expect(r.pieces.shotgun.rect[1]).to.be.at.least(12 * 64);
     expect(r.pieces["walk_down_1.lower"]).to.not.equal(undefined);
     expect(r.credits.length).to.be.greaterThan(0);
+    expect(r.atlas).to.equal(null); // no standard sheet given
     // something opaque was baked in the first walk frame
     const px = r.canvas.getContext("2d")!.getImageData(0, 0, 64, 64).data;
     let opaque = 0;
@@ -96,29 +112,149 @@ describe("extended actions", () => {
     expect(actionDurations(r.actions.shotgun_shoot).length).to.equal(
       r.actions.shotgun_shoot.directions.right.length,
     );
+  });
+
+  it("exports every drawing once and rebuilds every standard frame exactly", async () => {
+    const sheets = createGroupSheets("male", 832);
+    const standard = await drawBase(sheets);
+    const r = (await buildExtendedRegion("male", sheets, 832, standard))!;
+    const atlas = r.atlas!;
+    expect(atlas.order.slice(0, 4)).to.deep.equal(r.order);
+    for (const id of ["walk", "run", "hurt", "idle", "sit", "1h_backslash"]) {
+      expect(atlas.order.includes(id)).to.equal(true);
+    }
+    expect(atlas.stats.whole).to.equal(0);
+    expect(atlas.stats.frames).to.equal(standardFrames().length);
+    // far smaller than the standard sheet it replaces
+    expect(
+      atlas.canvas.width * atlas.canvas.height < (832 * 54 * 64) / 2,
+    ).to.equal(true);
+
+    // a head that only bobs is stored once per direction
+    const walkHeads = new Set(
+      Object.entries(atlas.pieces)
+        .filter(([name]) => /^walk_\w+_\d\.head$/.test(name))
+        .map(([, p]) => p.rect.join(",")),
+    );
+    expect(walkHeads.size <= 8).to.equal(true);
+    // run uses the legs the shotgun run is built from
+    expect(
+      atlas.actions.run.directions.down[0].layers.map((l) => l.p),
+    ).to.include("run_down_0.lower");
+    expect(
+      atlas.actions.shotgun_run.directions.down
+        .flatMap((f) => f.layers.map((l) => l.p))
+        .some((p) => p.endsWith(".lower")),
+    ).to.equal(true);
+    // a rotated whole frame became its parts, each with the same rotation
+    const tipped = atlas.actions.hurt_4dir.directions.right[4].layers;
+    expect(tipped.length).to.be.greaterThan(1);
+    expect(tipped.every((l) => l.r === 90)).to.equal(true);
+
+    // every standard frame, drawn from the atlas, equals the standard sheet
+    const sources: Record<string, PieceSource> = {};
+    for (const [name, p] of Object.entries(atlas.pieces)) {
+      sources[name] = { image: atlas.canvas, ...p };
+    }
+    const cell = document.createElement("canvas");
+    cell.width = cell.height = 64;
+    const ctx = cell.getContext("2d", { willReadFrequently: true })!;
+    const sheet = standard
+      .getContext("2d")!
+      .getImageData(0, 0, standard.width, standard.height);
+    let checked = 0;
+    for (const frame of standardFrames()) {
+      const layers = (atlas.frames[frame.name] ?? []).map((p) => ({ p }));
+      ctx.clearRect(0, 0, 64, 64);
+      drawExtendedFrame(ctx, { t: 1, layers }, sources, 0, 0);
+      const got = ctx.getImageData(0, 0, 64, 64).data;
+      let diff = 0;
+      for (let y = 0; y < 64; y++) {
+        for (let x = 0; x < 64; x++) {
+          const g = (y * 64 + x) * 4;
+          const s = ((frame.y + y) * sheet.width + frame.x + x) * 4;
+          for (let c = 0; c < 4; c++)
+            if (got[g + c] !== sheet.data[s + c]) diff++;
+        }
+      }
+      expect(`${frame.name}: ${diff}`).to.equal(`${frame.name}: 0`);
+      checked++;
+    }
+    expect(checked).to.equal(standardFrames().length);
+    // the standing frame no action plays is still there
+    expect(atlas.frames.walk_down_0.length).to.be.greaterThan(0);
 
     setExtendedRender({
       region: r,
       offsetY: 3456,
       sheetWidth: 832,
-      sheetHeight: 3456 + r.canvas.height,
+      sheetHeight: 3456 + r.bakedHeight,
     });
     expect(getExtendedRender()?.region).to.equal(r);
     expect(extendedCredits("male")[0].fileName).to.match(/\.png$/);
     expect(extendedCredits("female")).to.deep.equal([]);
-    const doc = buildExtendedDocument(getExtendedRender()!, "sheet.png");
+    const doc = buildExtendedDocument(getExtendedRender()!, "x.png")!;
     expect(doc.format).to.equal("lpc-extended");
-    expect(doc.meta.image).to.equal("sheet.png");
-    expect(doc.frames.walk_up_0.frame.y).to.equal(512);
-    expect(doc.frames.shotgun_walk_up_0.frame.y).to.equal(3456);
-    expect(doc.pieces.shotgun.rect[1]).to.equal(
-      r.pieces.shotgun.rect[1] + 3456,
+    expect(doc.version).to.equal(2);
+    expect(doc.meta.image).to.equal("x.png");
+    expect(doc.meta.size).to.deep.equal({
+      w: atlas.canvas.width,
+      h: atlas.canvas.height,
+    });
+    expect(Object.keys(doc.actions)).to.deep.equal(atlas.order);
+    expect(doc.actions.shotgun_walk.source).to.equal("extended");
+    expect(doc.actions.walk.source).to.equal("lpc");
+    expect(doc.pieces).to.equal(atlas.pieces);
+    expect(doc.frames.walk_down_0).to.deep.equal(
+      atlas.frames.walk_down_0.map((p) => ({ p })),
     );
-    expect(doc.actions.shotgun_run.baked?.down.y).to.equal(3456 + 6 * 64);
-    expect(doc.actions.hurt_4dir.baked).to.equal(undefined);
-    expect(doc.pieces.hurt_5.rect).to.deep.equal([320, 1280, 64, 64]);
-    expect(doc.frames.hurt_4dir_up_0).to.equal(undefined);
-    expect(doc.actions.hurt_4dir.directions.right[4].layers[0].r).to.equal(90);
+    setExtendedRender({
+      ...getExtendedRender()!,
+      region: { ...r, atlas: null },
+    });
+    expect(buildExtendedDocument(getExtendedRender()!, "x.png")).to.equal(null);
+  });
+
+  it("splits frames outside the groups into a rest layer or keeps them whole", () => {
+    const bands = Object.keys(ANIMATION_OFFSETS);
+    const empty = () => makeRgba(9 * 64, bands.length * 256);
+    const groups = {
+      head: empty(),
+      headBack: empty(),
+      body: empty(),
+      gear: empty(),
+      gearBack: empty(),
+    };
+    const standard = makeRgba(9 * 64, 54 * 64);
+    const put = (img: Rgba, x: number, y: number, px: number[]) =>
+      img.data.set(px, (y * img.width + x) * 4);
+    const walkDown = ANIMATION_OFFSETS.walk + 2 * 64;
+    const band = bands.indexOf("walk") * 256 + 2 * 64;
+    for (const f of [1, 2]) {
+      for (let y = 30; y < 60; y++)
+        for (let x = 24; x < 40; x++) {
+          put(groups.body, f * 64 + x, band + y, [30, 30, 200, 255]);
+          put(standard, f * 64 + x, walkDown + y, [30, 30, 200, 255]);
+        }
+    }
+    put(standard, 64 + 10, walkDown + 10, [1, 2, 3, 255]); // a weapon pixel
+    put(standard, 128 + 30, walkDown + 40, [9, 9, 9, 100]); // translucent over the body
+    const atlas = buildAtlas({
+      standard,
+      groups,
+      bandY: (a) => (bands.includes(a) ? bands.indexOf(a) * 256 : null),
+      regionImage: null,
+      regionPieces: {},
+      framePieces: {},
+      extendedActions: [],
+    });
+    expect(atlas.frames.walk_down_1).to.deep.equal([
+      "walk_down_1.body",
+      "walk_down_1.rest",
+    ]);
+    expect(atlas.frames.walk_down_2).to.deep.equal(["walk_down_2"]);
+    expect(atlas.stats).to.deep.equal({ frames: 2, whole: 1, images: 3 });
+    expect(atlas.pieces["walk_down_1.rest"].at).to.deep.equal([10, 10]);
   });
 
   it("draws layers with position, rotation, scale and alpha", () => {
