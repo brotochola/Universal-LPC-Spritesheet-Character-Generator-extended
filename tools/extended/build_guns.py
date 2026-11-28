@@ -1105,12 +1105,15 @@ class Author:
             dx = head_anchor(self.bt, *S)[0] - head_anchor(self.bt, *W)[0]
         dy = hyS - hyW
         # from a little above the waist, but not over the pose's arms (drawn over it, the
-        # hair would hide them): the arms with a pixel around, where they land in the fill
+        # hair would hide them): the arms with a pixel around, where they land in the fill;
+        # the pixel around only inside the body's outline (outside it nothing else is drawn)
         arms = bare_arms(self.bt, *S)
         ring = arms.copy()
         for oy in (-1, 0, 1):
             for ox in (-1, 0, 1):
                 ring |= np.roll(np.roll(arms, oy, 0), ox, 1)
+        body = base_cell(os.path.join(SHEETS, mask_reference(self.bt)["body"], S[0] + ".png"), S[1], S[2])[..., 3] > 0
+        ring &= body | arms
         ys, xs = np.where(ring)
         hole = np.zeros((64, 64), bool)
         xw = xs + dx if sx < 0 else xs - dx; yw = ys - dy

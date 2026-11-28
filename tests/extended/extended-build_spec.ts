@@ -186,7 +186,7 @@ describe("extended actions", function () {
     }
     // the aimed upper body is cut at the waist, so it rides the walk legs
     expect(r.pieces["shoot_right_10.aim-arms"]).to.not.equal(undefined);
-    expect(r.pieces["thrust_right_4.aim-torso"]).to.not.equal(undefined);
+    expect(r.pieces["shoot_right_6.aim-torso"]).to.not.equal(undefined);
     expect(r.sheetPieces["1h_slash_right_2"].rect).to.deep.equal([
       128, 3136, 64, 64,
     ]);
