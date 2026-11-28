@@ -78,6 +78,30 @@ const DownloadContent: m.Component<{
               "View in Pixi",
             )
           : null,
+        model.extendedAvailable
+          ? m(
+              "div.select.is-small",
+              {
+                title:
+                  "How the extended actions draw body parts and guns turned by an angle (falls, aimed guns). RotSprite and cleanEdge keep the pixel art crisp; bilinear smooths it; nearest leaves the turning to the canvas or the game.",
+              },
+              m(
+                "select",
+                {
+                  id: "extended-rotation",
+                  "aria-label": "Rotation method",
+                  value: model.rotation,
+                  onchange: (event: Event) =>
+                    model.setRotation(
+                      (event.target as HTMLSelectElement).value,
+                    ),
+                },
+                model.rotationOptions.map(({ value, label }) =>
+                  m("option", { value }, `Rotation: ${label}`),
+                ),
+              ),
+            )
+          : null,
         m(
           "button.button.is-small",
           { onclick: model.downloadCreditsTxt },

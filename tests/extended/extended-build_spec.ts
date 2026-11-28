@@ -245,6 +245,56 @@ describe("extended actions", () => {
     expect(buildExtendedDocument(getExtendedRender()!, "x.png")).to.equal(null);
   });
 
+  it("bakes turned layers into pre-turned pieces unless the method is nearest", async () => {
+    const sheets = createGroupSheets("male", 832);
+    const standard = await drawBase(sheets);
+    const turnedLayers = (r: Awaited<ReturnType<typeof buildExtendedRegion>>) =>
+      r!
+        .atlas!.order.slice(0, r!.order.length)
+        .flatMap((id) =>
+          Object.values(r!.atlas!.actions[id].directions).flatMap((frames) =>
+            frames.flatMap((f) => f.layers),
+          ),
+        )
+        .filter((l) => l.r && l.r % 90 !== 0);
+    const nearest = await buildExtendedRegion(
+      "male",
+      sheets,
+      832,
+      standard,
+      "nearest",
+    );
+    expect(nearest!.rotation).to.equal("nearest");
+    expect(turnedLayers(nearest).length).to.be.greaterThan(0);
+    const fall = nearest!.atlas!.actions.fall_forward.directions.right[2];
+    expect(fall.layers.every((l) => l.r === 55)).to.equal(true);
+
+    const baked = await buildExtendedRegion(
+      "male",
+      sheets,
+      832,
+      standard,
+      "rotsprite",
+    );
+    expect(baked!.rotation).to.equal("rotsprite");
+    // no layer is turned by other than a quarter turn any more
+    expect(turnedLayers(baked)).to.deep.equal([]);
+    const tipped = baked!.atlas!.actions.fall_forward.directions.right[2];
+    expect(tipped.layers.length).to.equal(fall.layers.length);
+    expect(tipped.layers.every((l) => l.p.endsWith("@rotsprite55"))).to.equal(
+      true,
+    );
+    // quarter turns are left to the reader, exact as they are
+    const lying = baked!.atlas!.actions.fall_forward.directions.right[4];
+    expect(lying.layers.every((l) => l.r === 90)).to.equal(true);
+    // the turned guns of the baked rows are pre-turned too
+    expect(
+      Object.keys(baked!.atlas!.pieces).some((n) =>
+        /^shotgun.*@rotsprite/.test(n),
+      ),
+    ).to.equal(true);
+  });
+
   it("splits frames outside the groups into a rest layer or keeps them whole", () => {
     const bands = Object.keys(ANIMATION_OFFSETS);
     const empty = () => makeRgba(9 * 64, bands.length * 256);

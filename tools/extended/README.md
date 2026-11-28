@@ -183,7 +183,7 @@ Two things keep transparent pixels from showing between pieces:
   "format": "lpc-extended",
   "version": 2,
   "meta": { "image": "character-extended.png", "size": { "w": 624, "h": 575 },
-            "cell": 64, "bodyType": "male", "generator": "…" },
+            "cell": 64, "bodyType": "male", "generator": "…", "rotation": "rotsprite" },
 
   // pieces inside the PNG; several pieces can share a rect (same drawing)
   "pieces": {
@@ -240,6 +240,29 @@ scale mirrors. `a` is alpha. Omitted values are `0` / `1`.
 
 Every piece is a rectangle of the same PNG, so a whole crowd can be drawn with a
 single Pixi `ParticleContainer` (one `Particle` per layer).
+
+## Turned layers (rotation methods)
+
+Most layers are drawn as cut, mirrored or turned by quarter turns, which are
+exact. Some are turned by other angles: the falls seen from the side (20°-80°)
+and some gun views. Nearest-neighbour turning breaks 1 px outlines into steps,
+so the **Rotation** select in the Download panel offers several ways to draw them:
+
+| Method | What the export holds | Look |
+| --- | --- | --- |
+| Nearest | the layer keeps its `r`; the canvas or the game turns it | crisp, broken outlines |
+| Bilinear | pieces turned once with bilinear filtering | smooth, soft edges, new colours |
+| RotSprite (default) | pieces turned once with RotSprite: Scale2x three times (8x), sampled at the turned position | crisp, palette kept, continuous outlines |
+
+Every method but nearest bakes the turn: the layer draws a pre-turned piece
+(`idle_right_0.body@rotsprite25`) without `r`, `sx` or `sy`, so every reader
+(the canvas preview, the baked rows, Pixi, a `.lpc` file in a game) shows it with
+no rotation at runtime and no filtering choice to make. The parts of one frame
+that turn together (the body and head of a fall) are turned as one image and
+split again, so their edges still match ([`prerotate.ts`](../../sources/extended/prerotate.ts),
+[`rotate.ts`](../../sources/extended/rotate.ts)). The cost is a few dozen more
+pieces (about 6% more atlas). `meta.rotation` names the method, and the choice
+is saved with the character (clipboard JSON and `.lpc`).
 
 ## The `.lpc` file
 

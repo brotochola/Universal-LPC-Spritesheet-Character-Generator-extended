@@ -22,6 +22,7 @@ import {
 import type { ExtendedGroup } from "./groups.ts";
 import { CLASSIC_ROWS, shelfPack } from "./layout.ts";
 import { CELL, makeRgba, type Rgba } from "./pixels.ts";
+import { preRotateActions, type RotateFn } from "./prerotate.ts";
 
 /** LPC's own animations play at 8 FPS in the app preview. */
 export const STANDARD_FRAME_MS = 125;
@@ -43,6 +44,12 @@ export type AtlasInput = {
   extendedActions: readonly { id: string; action: ExtendedAction }[];
   /** Atlas width (default: about square). */
   width?: number;
+  /**
+   * Bake turned layers of the extended actions as pre-turned pieces with this
+   * function (see prerotate.ts); `tag` names the method in the piece names.
+   * Without it the layers keep their angle.
+   */
+  rotate?: { tag: string; fn: RotateFn };
 };
 
 export type AtlasResult = {
@@ -574,6 +581,27 @@ export function buildAtlas(input: AtlasInput): AtlasResult {
       pieces.defs,
     );
     order.push(id);
+  }
+  if (input.rotate) {
+    const { tag, fn } = input.rotate;
+    preRotateActions(
+      actions,
+      [...order],
+      (name) => {
+        const def = pieces.defs[name];
+        return def
+          ? { image: images.images[def.image], at: def.at, pivot: def.pivot }
+          : null;
+      },
+      (base, piece) =>
+        pieces.add(
+          base,
+          { image: images.add(piece.image), at: piece.at, pivot: piece.pivot },
+          true,
+        ),
+      fn,
+      tag,
+    );
   }
   for (const [id, action] of Object.entries(standardActions(frameLayers))) {
     if (actions[id]) continue;

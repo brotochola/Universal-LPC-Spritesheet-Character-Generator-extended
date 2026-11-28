@@ -35,6 +35,9 @@ import {
   type HeadPart,
 } from "./groups.ts";
 import { layerMap, seamPatch, type BodyPiece } from "./seams.ts";
+import type { RotateFn } from "./prerotate.ts";
+import type { RotationMethod } from "./rotate.ts";
+import { APP_DEFAULT_ROTATION, ROTATORS } from "./rotators.ts";
 import { actionFrameCount, bakedRowLayout, shelfPack } from "./layout.ts";
 import {
   CELL,
@@ -143,6 +146,11 @@ export type ExtendedRegion = {
   bakedHeight: number;
   /** The extended export, built when the standard sheet was given. */
   atlas: ExtendedAtlas | null;
+  /**
+   * How turned layers are drawn: "nearest" keeps their angle; any other method
+   * turned them once into pre-turned atlas pieces (and the baked rows use those).
+   */
+  rotation: RotationMethod;
   /** Action ids in display order. */
   order: string[];
   actions: Record<string, ExtendedAction>;
@@ -428,6 +436,8 @@ export async function buildExtendedRegion(
   width: number,
   /** The canvas holding the standard sheet (source of `frame` pieces when baking). */
   standard: CanvasImageSource | null = null,
+  /** How layers turned by other than quarter turns are drawn (see rotate.ts). */
+  rotation: RotationMethod = APP_DEFAULT_ROTATION,
 ): Promise<ExtendedRegion | null> {
   const defs = (
     await Promise.all(
@@ -609,19 +619,44 @@ export async function buildExtendedRegion(
     });
   }
 
+  const baker = rotation === "nearest" ? undefined : ROTATORS[rotation];
+  const exported =
+    standard instanceof HTMLCanvasElement
+      ? exportAtlas(
+          standard,
+          sheets,
+          groups,
+          region,
+          { order, actions, pieces, sheetPieces },
+          baker && { tag: rotation, fn: baker },
+        )
+      : null;
+  // the baked rows show the turned layers the way the export draws them
+  if (exported && baker) {
+    const turned: Record<string, PieceSource> = {};
+    for (const [name, p] of Object.entries(exported.pieces)) {
+      turned[name] = { image: exported.canvas, ...p };
+    }
+    for (const { id, dir, row } of rows) {
+      exported.actions[id].directions[dir].forEach((frame, i) => {
+        if ((i + 1) * CELL > width) return;
+        ctx.clearRect(i * CELL, row * CELL, CELL, CELL);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(i * CELL, row * CELL, CELL, CELL);
+        ctx.clip();
+        drawExtendedFrame(ctx, frame, turned, i * CELL, row * CELL);
+        ctx.restore();
+      });
+    }
+  }
+
   return {
     bodyType,
     canvas: region,
     bakedHeight,
-    atlas:
-      standard instanceof HTMLCanvasElement
-        ? exportAtlas(standard, sheets, groups, region, {
-            order,
-            actions,
-            pieces,
-            sheetPieces,
-          })
-        : null,
+    atlas: exported,
+    rotation: baker ? rotation : "nearest",
     order,
     actions,
     baked,
@@ -638,6 +673,7 @@ function exportAtlas(
   groups: GroupSheets,
   region: HTMLCanvasElement,
   built: Pick<ExtendedRegion, "order" | "actions" | "pieces" | "sheetPieces">,
+  rotate?: { tag: string; fn: RotateFn },
 ): ExtendedAtlas {
   const { image, ...result } = buildAtlas({
     // only the standard rows: custom animations below them are not split
@@ -655,6 +691,7 @@ function exportAtlas(
       id,
       action: built.actions[id],
     })),
+    rotate,
   });
   const canvas = newCanvas(image.width, image.height);
   context(canvas).putImageData(

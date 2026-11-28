@@ -38,6 +38,9 @@ function createModel(overrides = {}) {
     exportZipByAnimationAndFrame: async () => {},
     exportJsonToClipboard: async () => ({ kind: "unavailable" }),
     importJsonFromClipboard: async () => ({ kind: "unavailable" }),
+    rotation: "rotsprite",
+    rotationOptions: [{ value: "rotsprite", label: "RotSprite" }],
+    setRotation() {},
     ...overrides,
   };
 }

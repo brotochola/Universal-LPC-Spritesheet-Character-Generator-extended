@@ -195,6 +195,9 @@ describe(".lpc character file", () => {
       downloadCreditsCsv() {},
       exportJsonToClipboard: async () => ({ kind: "unavailable" }),
       importJsonFromClipboard: async () => ({ kind: "unavailable" }),
+      rotation: "rotsprite",
+      rotationOptions: [{ value: "rotsprite", label: "RotSprite" }],
+      setRotation() {},
       downloadLpc,
       openLpc,
     } as unknown as DownloadModel;

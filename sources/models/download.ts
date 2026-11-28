@@ -24,6 +24,12 @@ import {
 } from "../extended/export.ts";
 import { debugLog } from "../utils/debug.ts";
 import { decodeLpc } from "../extended/lpc-file.ts";
+import type { RotationMethod } from "../extended/rotate.ts";
+import {
+  availableRotationMethods,
+  ROTATION_LABELS,
+  usableRotation,
+} from "../extended/rotators.ts";
 
 export type ClipboardCommandResult =
   | { readonly kind: "success" }
@@ -39,6 +45,11 @@ export type DownloadModel = {
   readonly zipIndividualFramesRunning: boolean;
   /** True when the current render has the extended actions region. */
   readonly extendedAvailable: boolean;
+  /** How the extended actions draw layers turned by an angle (see `rotate.ts`). */
+  readonly rotation: RotationMethod;
+  readonly rotationOptions: readonly { value: RotationMethod; label: string }[];
+  /** Pick a rotation method; the character is drawn again with it. */
+  setRotation(method: string): void;
   saveSpritesheet(): void;
   downloadExtendedJson(): void;
   exportExtendedZip(): Promise<void>;
@@ -71,6 +82,14 @@ export const downloadModelFactory = {
       zipByAnimationAndItemRunning: state.zipByAnimationAndItem.isRunning,
       zipIndividualFramesRunning: state.zipIndividualFrames.isRunning,
       extendedAvailable: isExtendedExportAvailable(state.bodyType),
+      rotation: state.extendedRotation,
+      rotationOptions: availableRotationMethods().map((value) => ({
+        value,
+        label: ROTATION_LABELS[value],
+      })),
+      setRotation(method) {
+        state.extendedRotation = usableRotation(method);
+      },
       saveSpritesheet() {
         if (!window.canvasRenderer) return;
         downloadAsPNG("character-spritesheet.png");

@@ -1,3 +1,4 @@
+import { usableRotation } from "../extended/rotators.ts";
 import {
   createHashStringFromParams,
   getHashParamsforSelections,
@@ -151,6 +152,7 @@ export function exportStateAsJSON(
     compactDisplay: state.compactDisplay,
     enabledLicenses: state.enabledLicenses,
     enabledAnimations: state.enabledAnimations,
+    extendedRotation: state.extendedRotation,
     url,
     layers,
     credits: jsonDeps.getAllCredits(catalog, state.selections, state.bodyType),
@@ -169,6 +171,7 @@ type ImportedV2 = {
   compactDisplay?: boolean;
   enabledLicenses?: Record<string, boolean>;
   enabledAnimations?: Record<string, boolean>;
+  extendedRotation?: string;
 };
 
 type ImportedV1 = {
@@ -215,6 +218,10 @@ export function importStateFromJSON(
         enabledLicenses: importedState.enabledLicenses ?? state.enabledLicenses,
         enabledAnimations:
           importedState.enabledAnimations ?? state.enabledAnimations,
+        extendedRotation:
+          importedState.extendedRotation === undefined
+            ? state.extendedRotation
+            : usableRotation(importedState.extendedRotation),
       };
       return newState;
     } else if (importedState.version === 1) {

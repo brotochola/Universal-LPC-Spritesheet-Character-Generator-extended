@@ -35,6 +35,7 @@ export function buildExtendedDocument(
       cell: CELL,
       bodyType: region.bodyType,
       generator: EXTENDED_GENERATOR,
+      rotation: region.rotation,
     },
     pieces: atlas.pieces,
     frames: Object.fromEntries(

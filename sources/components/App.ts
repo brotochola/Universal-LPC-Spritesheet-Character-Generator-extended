@@ -22,6 +22,7 @@ type AppState = {
   prevBodyType: string;
   prevCustomImage: HTMLImageElement | null;
   prevCustomZPos: number;
+  prevRotation: string;
 };
 
 export const App: m.Component<AppAttrs, AppState> = {
@@ -32,6 +33,7 @@ export const App: m.Component<AppAttrs, AppState> = {
     vnode.state.prevBodyType = state.bodyType;
     vnode.state.prevCustomImage = state.customUploadedImage;
     vnode.state.prevCustomZPos = state.customImageZPos;
+    vnode.state.prevRotation = state.extendedRotation;
   },
   onupdate(vnode) {
     const { catalog, state } = vnode.attrs;
@@ -40,12 +42,14 @@ export const App: m.Component<AppAttrs, AppState> = {
     const currentBodyType = state.bodyType;
     const currentCustomImage = state.customUploadedImage;
     const currentCustomZPos = state.customImageZPos;
+    const currentRotation = state.extendedRotation;
 
     if (
       currentSelections !== vnode.state.prevSelections ||
       currentBodyType !== vnode.state.prevBodyType ||
       currentCustomImage !== vnode.state.prevCustomImage ||
-      currentCustomZPos !== vnode.state.prevCustomZPos
+      currentCustomZPos !== vnode.state.prevCustomZPos ||
+      currentRotation !== vnode.state.prevRotation
     ) {
       syncSelectionsToHash(catalog, state);
       if (window.canvasRenderer) {
@@ -63,6 +67,7 @@ export const App: m.Component<AppAttrs, AppState> = {
       vnode.state.prevBodyType = currentBodyType;
       vnode.state.prevCustomImage = currentCustomImage;
       vnode.state.prevCustomZPos = currentCustomZPos;
+      vnode.state.prevRotation = currentRotation;
     }
   },
   view(vnode) {

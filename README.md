@@ -50,8 +50,10 @@ keeps every item and animation of the generator and adds:
   **Character file (.lpc)** puts that PNG, that JSON and the character's own
   configuration in one compact file: the reader plays it
   (`ExtendedCharacter.fromLpc`), and **Open .lpc** brings the character back
-  into the editor. See [tools/extended/README.md](tools/extended/README.md) for
-  the formats.
+  into the editor. **Rotation** picks how body parts turned by an angle (the
+  falls, some gun views) are drawn: RotSprite (default, crisp pixel art),
+  bilinear (smooth) or nearest (turned while drawing). See
+  [tools/extended/README.md](tools/extended/README.md) for the formats.
 - **Urban characters only**: a checkbox above the item tree (on by default) hides
   fantasy and monster items (non-human heads, wings, tails, armour, medieval
   weapons...). Nothing is deleted; turn it off to see everything.

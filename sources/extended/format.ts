@@ -193,6 +193,11 @@ export type ExtendedDocument = {
     cell: number;
     bodyType: string;
     generator: string;
+    /**
+     * How layers turned by other than quarter turns were drawn: "nearest" (they
+     * keep `r`), or the method that pre-turned them into pieces ("rotsprite"...).
+     */
+    rotation?: string;
   };
   /** Every piece, by name: `walk_up_3.head`, `run_left_2.lower`, `shotgun`... */
   pieces: Record<string, ExportedPiece>;

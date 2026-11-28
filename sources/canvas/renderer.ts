@@ -1,6 +1,7 @@
 // Canvas rendering module for Mithril UI
 // Simplified renderer that draws character sprites based on selections
 
+import type { RotationMethod } from "../extended/rotate.ts";
 import { ok, err, type Result } from "neverthrow";
 import {
   loadImage,
@@ -734,7 +735,13 @@ async function runRenderCharacter(
       setExtendedRender(null);
       if (extendedGroups) {
         await span.async("extendedBuild", () =>
-          appendExtendedRegion(bodyType, extendedGroups, destCanvas, destCtx),
+          appendExtendedRegion(
+            bodyType,
+            extendedGroups,
+            destCanvas,
+            destCtx,
+            state.extendedRotation,
+          ),
         );
       }
     }
@@ -789,6 +796,7 @@ async function appendExtendedRegion(
   groups: GroupSheets,
   destCanvas: HTMLCanvasElement,
   destCtx: CanvasRenderingContext2D,
+  rotation: RotationMethod,
 ): Promise<void> {
   try {
     const region = await buildExtendedRegion(
@@ -796,6 +804,7 @@ async function appendExtendedRegion(
       groups,
       destCanvas.width,
       destCanvas,
+      rotation,
     );
     if (!region) return;
     // only the baked rows go into the spritesheet; the pieces live in the export atlas

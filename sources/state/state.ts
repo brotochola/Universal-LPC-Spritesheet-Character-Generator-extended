@@ -1,4 +1,6 @@
 // Global state and state operations
+import type { RotationMethod } from "../extended/rotate.ts";
+import { APP_DEFAULT_ROTATION } from "../extended/rotators.ts";
 import m from "mithril";
 import { LICENSE_CONFIG, ANIMATIONS, BODY_TYPES } from "./constants.ts";
 import { syncSelectionsToHash, loadSelectionsFromHash } from "./hash.ts";
@@ -45,6 +47,8 @@ export type State = {
   matchBodyColorEnabled: boolean;
   /** Hide fantasy and monster items from the item tree (see `urban.ts`). */
   urbanOnly: boolean;
+  /** How the extended actions draw layers turned by an angle (see `rotate.ts`). */
+  extendedRotation: RotationMethod;
   compactDisplay: boolean;
   customUploadedImage: HTMLImageElement | null;
   customImageZPos: number;
@@ -142,6 +146,7 @@ export function createState(): State {
     applyTransparencyMask: false,
     matchBodyColorEnabled: true,
     urbanOnly: true,
+    extendedRotation: APP_DEFAULT_ROTATION,
     compactDisplay: false,
     customUploadedImage: null,
     customImageZPos: 0,
