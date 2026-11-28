@@ -55,8 +55,7 @@ keeps every item and animation of the generator and adds:
   LPC's own drawings; and social ones: a *thumbs up*, the *middle finger* (the
   arm raised, the fingers folded but one) and *talking* with small hand gestures,
   the thumb and the finger made of the character's own hand pixels with a drawn
-  outline. The shotgun ones are also baked as extra
-  LPC's own drawings; and hand-to-hand combat for brawls and arrests: a *guard*
+  outline; and hand-to-hand combat for brawls and arrests: a *guard*
   (fists up, bouncing), *jab*, *cross*, *kick*, *shove* and a police *baton
   strike* (a black nightstick, the only new drawing), each firing a `hit` event
   where the blow lands, the punches and the kick ending on the
