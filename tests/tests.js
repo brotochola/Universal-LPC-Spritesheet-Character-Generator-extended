@@ -22,6 +22,7 @@ import "./canvas/preview-animation_spec.js";
 import "./canvas/renderer_spec.ts";
 import "./extended/extended-build_spec.ts";
 import "./extended/extended-export_spec.ts";
+import "./extended/pack2_spec.ts";
 import "./canvas/renderer-composite_spec.ts";
 import "./canvas/render-work_spec.ts";
 import "./canvas/render-call-count_spec.ts";
