@@ -59,7 +59,7 @@ keeps every item and animation of the generator and adds:
   LPC's own drawings; and hand-to-hand combat for brawls and arrests: a *guard*
   (fists up, bouncing), *jab*, *cross*, *kick*, *shove* and a police *baton
   strike* (a black nightstick, the only new drawing), each firing a `hit` event
-  where the blow lands, the punches and the kick starting and ending on the
+  where the blow lands, the punches and the kick ending on the
   guard so they chain. The shotgun ones are also baked as extra
   rows below the standard sheet. **Download → Extended JSON** / **ZIP: PNG +
   extended JSON** export a separate PNG where every drawing appears once and a

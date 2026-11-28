@@ -224,68 +224,89 @@ So far, for the `male` and `female` body types:
 - **Melee**, hand-to-hand combat for brawls, thugs and arrests, no gun, in the 4
   directions ([`melee.json`](../../sources/extended/definitions/melee.json), no
   baked rows). Made of drawings the sheet already has (whole frames, and pieces cut
-  with the arm masks: the upper body, one arm, one leg cut at the hip and the knee,
-  the head, back hair and gear); the only new art is the baton (`melee.png`). What
-  LPC already offers and where it is used: `halfslash` (a lunging one-handed
-  thrust) is the cross and gives the guard and the shove's lunge, `shoot` 10 (the
-  archer's straight bow arm) the jab's arm, `slash` (a short weapon swung up from
-  the side, across the body facing the camera) and the `backslash` wind-up the
-  baton strike, `spellcast` 2 (the hands together at the chest) the shove's way
-  in. LPC's `combat_idle` is a crouch with both hands together at the belt (a
-  weapon's hilt), not fists up, so the guard is an action of its own. The repo has
-  no baton, club or nightstick that fits: its club is a fantasy wooden club with
-  oversized frames and only a reversed slash, and weapons are never cut into the
-  pieces (the actions bring their own props), so the baton is drawn:
+  with the arm masks: the upper body, one arm, a fist, a leg, the head, back hair
+  and gear); the only new art is the baton (`melee.png`). What LPC already offers
+  and where it is used: `halfslash` (a lunging one-handed thrust) gives the guard,
+  the cross's turning upper body and the shove's lunge, `shoot` 10 (the archer's
+  straight bow arm) the jab's arm, a straight leg of the standing frame seen from
+  the front the kicking leg, `spellcast` (2: the hands together at the chest; up 5
+  and down 4: raised hands and open palms) the shove and the punches away from the
+  camera, `slash` (a short weapon swung up from the side) and `spellcast down 5`'s
+  raised arm the baton strike. LPC's `combat_idle` is a crouch with both hands
+  together at the belt (a weapon's hilt), not fists up, so the guard is an action of
+  its own. The repo has no baton, club or nightstick that fits: its club is a
+  fantasy wooden club with oversized frames and only a reversed slash, and weapons
+  are never cut into the pieces (the actions bring their own props), so the baton is
+  drawn. Whole frames are never turned here, so they carry no pivot of their own
+  (the same recipe as any other pack that draws them unturned):
   - `guard` (*Guard*): the fighting stance, fists up in front of the chest
-    (`1h_halfslash_*_1`, legs apart), the upper body, arms and head bouncing a
-    pixel (2 frames, 220 ms each, `loop: true`);
+    (`1h_halfslash_*_1`, legs apart), bouncing a pixel (2 frames, 200 ms each,
+    `loop: true`): the upper body, arms and head sink, and the legs are in two
+    (`-thighs`, `-shins`) so the thighs sink with them and the knees bend. From the
+    side the lead fist is drawn again over the head (`-leadfist`), so a strand of
+    hair in front of the shoulder does not hide it;
   - `jab` (*Jab*): the lead hand out and back. From the side the guard with its
     lead fist (the far arm, ahead of the chest) swapped for `shoot_*_10`'s straight
     arm, drawn behind the torso: half way it is still partly behind it, out it
-    reaches 5-6 px past the guard's fist with the upper body 2 px into the punch.
-    Facing the camera and away from it, halfslash's thrust (`1h_halfslash_*_2`,
-    `_3`) mirrored, so the left hand goes: the body, back hair and gear mirrored,
-    the head the frame's own, moved where the mirrored head would be;
-  - `cross` (*Cross*): the rear hand with the torso turning into it, LPC's own
-    `1h_halfslash_*_2`, `_3`, `_2` between two guard frames (from the side the rear
-    arm straight out at shoulder height and the far shoulder pulled back, the body
-    lunging a few pixels; facing the camera the arm thrust at the viewer, which LPC
-    draws coming down in front of the body);
-  - `kick` (*Kick*): a front kick. From the side, a push kick with the lead leg:
-    the guard's front leg is cut at the hip and the knee (`<frame>.melee-thigh`,
-    `-shin`, `-leadleg`), chambered (the thigh turned level, the shin hanging under
-    the knee), then the whole leg straight out, sole first, 2 px forward and up,
-    the upper body leaning back 2 px over the rear leg (`-support`). Every turn is
-    snapped to a quarter turn, so it is exact and no rotation method smears the
-    leg. Facing the camera the rear leg comes up over the body (the knee raised),
-    then the sole comes at the viewer: the matching shoe seen from behind
-    (`idle_up_0`) at the end of the raised leg. Away from the camera the rear foot
-    comes up under the seat, then the leg is hidden in front of the body;
-  - `shove` (*Shove*): from the standing frame, both hands come together in front
-    of the chest (`spellcast_*_2`), then push. From the side halfslash 3's lunge
-    with a copy of its straight near arm as the far arm, 2 px higher and behind the
-    torso (its own pulled-back far elbow taken out); facing the camera and away
-    from it spellcast 2's arms cut out and moved 2 px towards the target (down
-    towards the viewer, up away from it) with the upper body leaning in a pixel;
-    then the standing frame again;
-  - `baton_strike` (*Baton strike*): a black nightstick held in the swinging fist,
-    turned with it, the fist (`-batonfist`) drawn again over the grip. From the
-    side LPC's `slash` played backwards (it swings up; backwards it comes down):
-    ready low in front, raised back over the head, the hit level in front at the
-    waist, the follow-through down. Facing the camera raised by the face (the
-    backslash's wind-up, `1h_slash_down_3`), then brought down on the right
-    (`slash_down_3` to `_5`). Away from the camera raised over the right shoulder,
-    then brought down in front of the body, hidden by it, following through low
-    on the left (the baton drawn behind the body: the frame's own fist covers the
-    grip). Any character can use it: the police presets do not need a weapon item.
+    reaches 5-6 px past the guard's fist with the upper body 2 px into the punch,
+    back a pixel short. Facing the camera the guard with the left arm cut out: half
+    way that arm moves in, out only its fist is there, in front of the chest under
+    the chin (the arm foreshortened behind it), the shoulders turned a pixel. Away
+    from the camera the fist shows beside the head, 3-4 px clear of it (a raised
+    hand of `spellcast_up_5`, behind the head and body, its forearm hidden by them);
+  - `cross` (*Cross*): the rear hand with the torso turning into it. From the side
+    the guard's legs throughout and halfslash's turning upper body (frame 2 half
+    way, frame 3 with the rear arm straight out at shoulder height) on its hips, the
+    backs of the waists matched, without halfslash's pulled-back far arm: the
+    guard's lead fist stays up, pulled back to the chin, and the guard's back hair is
+    kept (halfslash's flies back with a lunge these legs do not make); the fist stays
+    2 px inside the cell. Facing the camera and away from it, the jab's construction
+    with the right hand (no mirrored torso);
+  - `kick` (*Kick*): a front kick. From the side, a push kick with the lead leg: the
+    guard without its front leg stands on the rear leg (`-support`); the kicking leg
+    is the standing frame's straight leg seen from the front (`idle_down_0`, from the
+    hip to the shoe, `-kickleg`) turned a quarter turn, mirrored facing right so its
+    lit side is on top, level at hip height, its cut hip end hidden behind the hips:
+    thigh, shin and foot, the toe at x 57 facing right (6 facing left), the upper
+    body leaning back 2 px. Chambered, only its thigh is turned (`-kickthigh`) and
+    the guard's own shin and foot hang under the knee. Quarter turns are exact: no
+    rotation method smears the leg. Facing the camera the rear leg comes up over the
+    body (the knee raised), then a sole comes at the viewer in front of the belly
+    (the matching shoe seen from behind, `idle_up_0`), the leg rising under it. Away
+    from the camera the rear leg rises behind the body (it is in front of it), its
+    foot under the seat;
+  - `shove` (*Shove*): from the standing frame, the hands come together in front of
+    the chest (`spellcast_*_2`, half a step in), push, and go back the same way. From
+    the side halfslash 3's lunge put only 4 px ahead of the standing frame, its
+    straight near arm and a copy of it 3 px higher behind the torso as the far arm
+    (its own pulled-back far elbow taken out), the follow-through a pixel further.
+    Facing the camera the standing frame without its arms and two open palms
+    (`spellcast_down_4`'s) spread in front of the chest, the upper body leaning in a
+    pixel; away from the camera the hands (`spellcast_up_5`'s) show past the
+    shoulders, the arms hidden in front of the body;
+  - `baton_strike` (*Baton strike*): a black nightstick (a light grey fill and
+    highlight, so it shows on a black uniform), held in the swinging fist and turned
+    with it; in front of the body the fist (`-batonfist`) is drawn again over the
+    grip, behind it the frame's own fist covers it. From the side LPC's `slash`
+    played backwards (it swings up; backwards it comes down): ready low in front,
+    cocked back behind the head, a smear frame (a second, faint baton), the hit
+    angled 25° down at head height, the follow-through down. Away from the camera
+    always in the right hand: raised over the right shoulder, the hit showing the
+    elbow and the baton's end over the shoulder, following through in front of the
+    body. Facing the camera on the standing frame: raised overhead (`spellcast_down_5`'s
+    raised arm moved in by the head, the foreshortened baton cocked behind the head),
+    the hit with the fist in front of the middle of the chest and the foreshortened
+    baton coming at the viewer, then the fist lower and the whole baton down the
+    middle. Any character can use it: the police presets need no weapon item.
 
   Every blow fires `hit` on one frame and gives `points.hit`, where it lands (the
-  fist, the sole, the baton's tip; cell pixels), and the way in is quicker than the
-  way back (jab 70+50 ms in, 120 ms out, 80+130 ms back; cross 70+50, 130, 80+140;
-  kick 70+80, 150, 90+140; shove 90+80, 130, 110+150; baton 100+110+50, 130,
-  120+180). The jab, the cross and the kick start and end on exactly the guard's
-  layers, so a game chains guard, jab, cross, kick and back to the guard on any
-  frame boundary. None of them loops but the guard.
+  fist, the sole, the baton's tip; cell pixels). The way in is quicker than the way
+  back and the hit is held longest (jab 50 ms in, 100 out, 70 + 130 back; cross 50,
+  100, 80 + 130; kick 80, 150, 90 + 140; shove 90 + 70, 120, 120 + 90 + 140; baton
+  from the side 100 + 120 + 40, 110, 100 + 180). The jab, the cross and the kick end
+  on exactly the guard's layers and start on their first move (no guard frame in
+  front), so a game chains guard, jab, cross, kick and back to the guard without a
+  held frame. None of them loops but the guard.
 
 ## What the generator does
 
@@ -849,20 +870,26 @@ python3 tools/extended/build_melee.py            # --debug prints the measuremen
 ```
 
 The baton is drawn as pixel rows (`BATON`, 13 px pointing forward, the grip at the
-left end, `PAL`: black polymer with a grey light along it so it shows on a black
-uniform), outlined like the weapons. Where things go is measured on the base
-sprites, per body type and direction: the guard's lead fist and the jab arm's
-shoulder end (kept hidden behind the torso, `torso_front`; `JAB_REACH`,
-`JAB_LEAN`, `JAB_HALF`), the legs' crotch (where the reference pants part) and the
-lead leg's hip, knee and foot (`KICK_CHAMBER`, `KICK_OUT`, `KICK_PUSH`,
-`KICK_RISE`, `KICK_LEAN`; `KICK_UP` and `SOLE` facing the camera or away), and the
-baton's fist in every frame (`fist_near`: the arm-mask pixel nearest a hint, with
-an offset where the raised fist is above the mask's rows). `BATON_SIDE`,
-`BATON_DOWN` and `BATON_UP` list the frames of the strike (animation, frame, the
-fist hint, the baton's angle, behind the body or not, duration, hit); the other
-timings are `BOUNCE`, `JAB_T`, `CROSS_T`, `KICK_T` and `SHOVE_T`. Cut pieces are
-named `<frame>.melee-<part>`; whole frames reuse the recipe another definition
-gave them, so one name keeps one recipe.
+left end; `BATON_SHORT`, foreshortened; `PAL`), outlined like the weapons. A
+`Pose` is a frame in pieces that move apart (legs in two, upper body without some
+arms, head, back hair, gear); `Guard` is the guard's pose per direction. Where
+things go is measured on the base sprites, per body type and direction: the guard's
+lead fist and the jab arm's shoulder end (kept hidden behind the torso,
+`torso_front`; `JAB_REACH`, `JAB_LEAN`, `JAB_HALF`), where the fist goes facing the
+camera and away from it (`FIST_DOWN`, `FIST_UP`, `RAISED_HANDS`), the backs of the
+waists the cross matches (`back_edge_at`; `CROSS_MARGIN`, `CROSS_LEAD_BACK`), the
+legs' crotch and the hips' front where the kicking leg goes (`KICK_ROOT`,
+`FRONT_LEG_RECT`, `FRONT_THIGH_END`, `KICK_LEAN`; `SOLE_RECT`, `KICK_UP` facing the
+camera or away), the shove's step and palms (`SHOVE_STEP`, `SHOVE_GAP`,
+`PALM_RECTS`, `UP_HANDS`), and the baton's fist in every frame (`fist_near`: the
+arm-mask pixel nearest a hint, with an offset where the raised fist is above the
+mask's rows). `BATON_SIDE` and `BATON_UP` list the frames of the strike (frame, the
+fist hint, the baton's angle, behind the body or not, duration, hit, a smear);
+`BATON_RAISED`, `BATON_RAISE_SHIFT` and `BATON_DOWN_FIST` place it facing the
+camera. The other timings are `BOUNCE`, `JAB_T`, `CROSS_T`, `KICK_T` and `SHOVE_T`.
+Cut pieces are named `<frame>.melee-<part>` and only the ones some frame draws are
+kept; whole frames reuse the recipe another definition gave them, or have none of
+their own (no pivot), so one name keeps one recipe across the packs.
 
 ### Weapons
 
