@@ -172,9 +172,10 @@ WEAPONS = {
         port=(2, -4),
         front=[".k.", "QQQ", "QXQ", "BBB", "bbb"], frontgrip=(2, 5), bore=(2, 3),
         back=["k.k", "QQQ", "BBB", ".b."], backgrip=(2, 4),
-        # edge-on, hanging from the relaxed hand towards or away from the viewer: the grip
-        # at the top (inside the fist), the slide down to the muzzle
-        edge=["bb", "bb", "bb", "BB", "QB", "QB", "QB", "QB", "kk"], edgegrip=(1, 2),
+        # edge-on, hanging from the relaxed hand towards or away from the viewer, without
+        # its grip (that is inside the fist): from the trigger guard down to the muzzle;
+        # `edgecenter` is the column (inner pixels) centred under the fist
+        edge=["BB", "QB", "QB", "QB", "QB", "kk"], edgecenter=0.5,
         shell=["yY"],
         flips=(-12, -5),
     ),
@@ -199,7 +200,7 @@ WEAPONS = {
         port=None,                                   # nothing is ejected
         front=["..h..", ".MXM.", "MhMhM", "mMMMm", ".mWm."], frontgrip=(3, 5), bore=(3, 2),
         back=[".k.", "MhM", "MMM", "mmm", ".W."], backgrip=(2, 5),
-        edge=["Ww.", "Ww.", "Wd.", "MmM", "MmM", "hM.", "hM.", "hM.", "hM.", "kk."], edgegrip=(1, 2),
+        edge=["MmM", "MmM", "hM.", "hM.", "hM.", "hM.", "kk."], edgecenter=1,
         shell=None,
         flips=(-20, -10, -4),
     ),
@@ -209,8 +210,6 @@ ROTATIONS = {"r20": 20, "r30": 30, "rn30": -30}
 # degrees (`<w>_d45`...); the one for each frame follows the forearm (`carry_angle`).
 CARRY_ANGLES = (45, 60, 75, 90)
 CARRY_FORWARD = 15  # ...a little more forward than the forearm
-HANG_OUT = 1        # towards or away from the viewer, the gun hangs this far out of the fist's centre
-HANG_UP = 1         # ...and its grip this far up, inside the fist
 AIM = -35  # shooting towards the viewer, the gun goes from the right shoulder down to the support hand
 
 
@@ -312,8 +311,9 @@ def build_hand_props(w):
         props[f"{w}_u{-a}"] = rotate_ss(inner, a, spec["grip"])
     props[f"{w}_front"] = (outline(grid(spec["front"])), spec["frontgrip"])
     props[f"{w}_back"] = (outline(grid(spec["back"])), spec["backgrip"])
-    eg = spec["edgegrip"]
-    props[f"{w}_edge"] = (outline(grid(spec["edge"])), (eg[0] + 1, eg[1] + 1))
+    # pivot: the first inner column, on the top outline row (that row goes on the fist's
+    # bottom row, so the gun comes out of the fist)
+    props[f"{w}_edge"] = (outline(grid(spec["edge"])), (1, 0))
     if spec["shell"]:
         props[shell_name(w)] = (grid(spec["shell"]), (1, 1))
     return props
@@ -473,7 +473,10 @@ def hand_info(bt, anim, d, f):
     ay, ax = fore.mean(0) if len(fore) else (sy, sx)
     s = -1 if d == "left" else 1
     ang = math.degrees(math.atan2(fy - ay, (fx - ax) * s))
-    return {"fist": (int(round(fx)), int(round(fy))), "forearm": ang, "size": len(part)}
+    by = int(fist[:, 0].max())
+    bx = float(fist[fist[:, 0] >= by - 1][:, 1].mean())
+    return {"fist": (int(round(fx)), int(round(fy))), "forearm": ang, "size": len(part),
+            "bottom": (bx, by)}
 
 
 def carry_angle(forearm):
@@ -726,9 +729,15 @@ class Author:
         my = mx0 * math.sin(th) + my0 * math.cos(th)
         return [int(round(G[0] + mx * sx)), int(round(G[1] + my))]
 
+    def edge_place(self, hand):
+        """Where the edge-on view goes: its pivot (first inner column, top outline row) on
+        the fist's bottom row, the view centred under the fist's bottom."""
+        bx, by = hand["bottom"]
+        return (math.floor(bx - self.spec["edgecenter"] + 0.5), by)
+
     def edge_muzzle(self, G):
-        """Muzzle of the edge-on view hanging from grip point G: its bottom end."""
-        return [G[0], G[1] + len(self.spec["edge"]) - self.spec["edgegrip"][1]]
+        """Muzzle of the edge-on view placed at G (`edge_place`): its bottom end."""
+        return [G[0] + int(self.spec["edgecenter"]), G[1] + len(self.spec["edge"])]
 
     def carry(self, action, anim, frames, ms):
         """Walking or running with a handgun: LPC's own frames, arms swinging as drawn, and
@@ -759,13 +768,12 @@ class Author:
                     grip = G
                 else:
                     # straight down, seen edge-on (its flat side faces the leg): the grip
-                    # inside the fist, the slide down the outside of the leg. Away from the
-                    # viewer the gun is in front of the body and the hand, so drawn behind
-                    # them: only the part that sticks out shows.
-                    s = -1 if d == "down" else 1
+                    # is inside the fist, so only the rest shows, coming out of the bottom
+                    # of the fist. Away from the viewer the gun is in front of the body and
+                    # the hand, so drawn behind them: only the part that sticks out shows.
                     ang = None
                     behind = hand["size"] < HIDDEN_ARM or d == "up"
-                    grip = (G[0] + s * HANG_OUT, G[1] - HANG_UP)
+                    grip = self.edge_place(hand)
                 if ang is None:
                     gun = self.gun_layer(f"{self.w}_edge", grip, 1)
                 else:
