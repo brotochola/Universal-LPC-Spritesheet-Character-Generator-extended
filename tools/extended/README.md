@@ -308,6 +308,50 @@ So far, for the `male` and `female` body types:
   front), so a game chains guard, jab, cross, kick and back to the guard without a
   held frame. None of them loops but the guard.
 
+- **Carrying a bag and panic** for an urban game, in the 4 directions, all looping,
+  `bake: false` ([`carry_panic.json`](../../sources/extended/definitions/carry_panic.json)).
+  One new prop, a paper shopping bag with a leek and a baguette sticking out
+  (`carry_panic.png`); everything else is LPC's own drawings:
+  - `bag_walk` (*Carrying a bag*) and `bag_idle` (*Standing with a bag*): the bag
+    hangs from the **right** hand, the handles' top inside the fist (the fist is
+    drawn again over them), its broad side seen from the side, its narrow side
+    (the gusset's crease) from the front and the back. Walking it is LPC's walk 1-8
+    at 125 ms with the carrying arm hanging still: facing right (the right hand is
+    the near one) the standing frame's torso with its hanging arm on the walk's
+    legs, bobbing with the walk, the far arm swinging as LPC draws it; facing left
+    the right hand is the far one, so LPC's walk with its near arm swinging and the
+    bag **behind the body**, only its bottom showing past the legs (the far arm,
+    which LPC swings out in front mid-stride, is taken out); from the front and the
+    back the walk with the standing frame's arm on that side. The bag sways 1 px
+    forward and back with the stride seen from the side, and lags the walk's dip by
+    a frame from the front and the back. Standing it is LPC's idle (frame 0 held,
+    then its 1 px breath) with the bag in the fist;
+  - `panic_run` (*Running in panic*): LPC's run legs (frames 0-7, 100 ms) under an
+    upright upper body with the arms flailing, up by the head (`spellcast_*_5`) and
+    flung out (`spellcast_*_4`) every two frames, the run's own head and hair drawn
+    upright on it, a pixel of extra bounce at the top of each stride. The upright
+    hips cover the top 3 rows of the run's legs (they turn and narrow mid-stride);
+  - `cower` (*Cowering*): the hands go to the head standing (event `cower`), the
+    body drops onto the knees, lands 2 px high and settles (event `hold`), then the
+    upper body trembles a pixel aside and back (90 ms). Facing the camera and away
+    from it, the gestures' kneeling legs (`hurt_2`, the seat of `sit_up_0`) under
+    `spellcast_*_5`'s torso with each raised arm turned 65° in around its shoulder,
+    so the hands land on the top of the head; the head (the standing frame's, no
+    spell wind in long hair) sinks 3 px between the shoulders. The underside of the
+    raised arm below the armpit is dropped (turned, it would stick out like a spike).
+    From the side, the standing torso without its arm bent 12° forward around the
+    hips with the head, over the gestures' side kneel (whose hips start 3 rows higher
+    so the bend opens no gap), and `spellcast_*_5`'s arm raised behind turned 85°
+    over the back of the head; the far arm is hidden behind the head;
+  - `hurt_walk` (*Wounded walk*): LPC's walk legs, slow and limping (the step onto
+    the good leg held 170-240 ms, the one onto the hurt leg 110 ms, the upper body
+    sinking a pixel more on it). From the side `spellcast_*_2`'s upper body (both
+    hands on the belly) bent 8° forward around the hips, long back hair hanging
+    straight down; from the front and the back the walk's upper body with the right
+    arm swapped for `spellcast_*_2`'s (the hand on the belly, from the back the elbow
+    out) and the head a pixel lower, looking down facing the camera (the eyes a pixel
+    lower).
+
 ## What the generator does
 
 For male/female characters:
@@ -318,6 +362,9 @@ For male/female characters:
    can use them as is. Actions with `"bake": false` (the rifles, the handguns,
    the falls, the deaths, the looks, the phone, the gestures and the social
    ones) get no rows, so the sheet does not grow 12 rows per weapon.
+
+   the falls, the deaths, the looks, the phone, the gestures, the bag and the
+   panic actions) get no rows, so the sheet does not grow 12 rows per weapon.
 2. **The extended export** (**Extended JSON**, **ZIP: PNG + extended JSON**,
    **View in Pixi**) is a separate PNG where **every drawing appears once**, plus
    the JSON that rebuilds every animation from it, LPC's own and the extended
@@ -891,6 +938,33 @@ Cut pieces are named `<frame>.melee-<part>` and only the ones some frame draws a
 kept; whole frames reuse the recipe another definition gave them, or have none of
 their own (no pivot), so one name keeps one recipe across the packs.
 
+### Carrying and panic
+
+[`carry_panic.json`](../../sources/extended/definitions/carry_panic.json) and
+`spritesheets/extended/carry_panic.png` are written by
+[`build_carry_panic.py`](build_carry_panic.py):
+
+```bash
+python3 tools/extended/build_carry_panic.py
+```
+
+The bag is drawn there as outlined pixel rows (`SIDE`: the broad side, 9 px of
+kraft paper inside the outline, the two handles meeting in the fist; `FRONT`: the
+narrow side with the crease; a leek and a baguette stick out of the top), its pivot
+the top of the handles. `grip_of` finds the right fist of a frame on the arm mask
+(`hand_info` in `build_guns.py`) and puts that pivot on the middle of the fist's
+bottom row, so the handles go up into the fist and the fist (`<frame>.bag-fist`, arm
+pixels around it) is drawn again over them. `SWAY` is the bag's sway from the side,
+`CARRY` which arm holds it from the front and the back. The panic run's arms follow
+`FLAIL` (spellcast frame per run frame) and `BOUNCE`; the cower's arms turn
+`COWER_ARM` degrees (`SIDE_TILT`, `SIDE_ARM` from the side) and the head sinks
+`COWER_DUCK`; `TREMBLE` is the held loop. The wounded walk's timing is `WOUND_T`,
+its dip `WOUND_DIP`, its bend `WOUND_TILT`. The kneeling legs are the gestures'
+(`side_kneel`, `hurt_2`, `sit_up_0`), cut again under this definition's names. Piece
+names have a `bag-`, `panic-` or `wound-` part (`walk_right_0.bag-fist`,
+`spellcast_down_5.panic-leftarm`); whole frames reuse the recipe another definition
+gave them.
+
 ### Weapons
 
 The definitions (`shotgun.json`, `m16.json`, `ak47.json`, `pistol.json`,
@@ -994,6 +1068,10 @@ The weapon art (`spritesheets/extended/shotgun.png`, `m16.png`, `ak47.png`,
 social actions' thumb and finger (`social.png`) and the baton (`melee.png`) are
 credited in each definition's `props.credits` (CC-BY-SA 3.0 / GPL 3.0,
 brotochola). The app adds it
+
+`pistol.png`, `revolver.png`), the phone (`phone.png`) and the shopping bag
+(`carry_panic.png`) are credited in each definition's `props.credits` (CC-BY-SA
+3.0 / GPL 3.0, brotochola). The app adds it
 to the credits list and downloads whenever the extended actions are rendered.
 Everything else in the extended region is cut from the selected LPC items, whose
 credits already apply.

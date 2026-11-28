@@ -60,6 +60,11 @@ keeps every item and animation of the generator and adds:
   strike* (a black nightstick, the only new drawing), each firing a `hit` event
   where the blow lands, the punches and the kick ending on the
   guard so they chain. The shotgun ones are also baked as extra
+  LPC's own drawings; *carrying a bag* and *standing with a bag* (a paper
+  shopping bag with a leek and a baguette, hanging from the right hand), and
+  the panic actions *running in panic* (arms flailing over LPC's run legs),
+  *cowering* (on the knees, hands over the head, trembling) and a limping
+  *wounded walk* (bent forward, a hand on the belly). The shotgun ones are also baked as extra
   rows below the standard sheet. **Download → Extended JSON** / **ZIP: PNG +
   extended JSON** export a separate PNG where every drawing appears once and a
   JSON that rebuilds every animation (LPC's own too) from it; **View in Pixi**
