@@ -97,18 +97,38 @@ describe("extended actions", function () {
       "shotgun_walk",
       "shotgun_run",
       "shotgun_shoot",
+      "shotgun_aim",
+      "shotgun_aim_walk",
+      "shotgun_aim_back",
+      "shotgun_butt",
       "m16_walk",
       "m16_run",
       "m16_shoot",
+      "m16_aim",
+      "m16_aim_walk",
+      "m16_aim_back",
+      "m16_butt",
       "ak47_walk",
       "ak47_run",
       "ak47_shoot",
+      "ak47_aim",
+      "ak47_aim_walk",
+      "ak47_aim_back",
+      "ak47_butt",
       "pistol_walk",
       "pistol_run",
       "pistol_shoot",
+      "pistol_aim",
+      "pistol_aim_walk",
+      "pistol_aim_back",
+      "pistol_whip",
       "revolver_walk",
       "revolver_run",
       "revolver_shoot",
+      "revolver_aim",
+      "revolver_aim_walk",
+      "revolver_aim_back",
+      "revolver_whip",
       "fall_forward",
       "fall_backward",
       "die_blown",
@@ -155,6 +175,18 @@ describe("extended actions", function () {
     // the falls are compositions of frames already in the sheet: no baked rows, no copies
     expect(r.baked.fall_forward).to.equal(undefined);
     expect(r.baked.fall_backward).to.equal(undefined);
+    // aiming and the melee strikes have no baked rows either (not even the shotgun's)
+    for (const id of [
+      "shotgun_aim",
+      "shotgun_butt",
+      "m16_aim_walk",
+      "pistol_whip",
+    ]) {
+      expect(r.baked[id]).to.equal(undefined);
+    }
+    // the aimed upper body is cut at the waist, so it rides the walk legs
+    expect(r.pieces["shoot_right_10.aim-upper"]).to.not.equal(undefined);
+    expect(r.pieces["thrust_right_4.aim-torso"]).to.not.equal(undefined);
     expect(r.sheetPieces["1h_slash_right_2"].rect).to.deep.equal([
       128, 3136, 64, 64,
     ]);
@@ -275,6 +307,10 @@ describe("extended actions", function () {
     });
     expect(Object.keys(doc.actions)).to.deep.equal(atlas.order);
     expect(doc.actions.shotgun_walk.source).to.equal("extended");
+    expect(doc.actions.pistol_whip.source).to.equal("extended");
+    expect(doc.actions.m16_butt.directions.right[3].events).to.deep.equal([
+      "hit",
+    ]);
     expect(doc.actions.walk.source).to.equal("lpc");
     expect(doc.pieces).to.equal(atlas.pieces);
     expect(doc.frames.walk_down_0).to.deep.equal(
