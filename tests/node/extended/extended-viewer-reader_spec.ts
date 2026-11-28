@@ -22,8 +22,15 @@ class Rectangle {
     this.height = height;
   }
 }
+class TextureStyle {
+  updates = 0;
+  update(): void {
+    this.updates++;
+  }
+}
 class TextureSource {
   scaleMode = "linear";
+  style = new TextureStyle();
 }
 class Texture {
   static EMPTY = new Texture({ source: new TextureSource() });
@@ -81,6 +88,7 @@ type Frame = { t: number; layers: { p: string }[]; events?: string[] };
 type Clip = { duration: number; loop: boolean; frames: Frame[] };
 type Piece = { texture: Texture };
 type Sheet = {
+  scaleMode: string;
   texture: Texture;
   source: TextureSource;
   maxLayers: number;
@@ -219,6 +227,20 @@ test("pieces that share a rect share one Texture", () => {
     sheet.pieces["a.body"].texture,
   );
   assert.equal(sheet.pieces["gun"].texture.source, sheet.source);
+});
+
+test("pixel art by default; scaleMode switches the filter of a texture already uploaded", () => {
+  const { sheet } = setup();
+  assert.equal(sheet.scaleMode, "nearest");
+  assert.equal(sheet.source.style.updates, 0);
+  sheet.scaleMode = "linear";
+  assert.equal(sheet.source.scaleMode, "linear");
+  assert.equal(sheet.scaleMode, "linear");
+  assert.equal(
+    sheet.source.style.updates,
+    1,
+    "the style tells the GPU texture",
+  );
 });
 
 test("show() places every layer as the format says and collapses the spare particles", () => {

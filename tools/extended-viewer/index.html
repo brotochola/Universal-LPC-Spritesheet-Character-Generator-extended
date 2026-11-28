@@ -196,6 +196,13 @@
       <label
         >Zoom <input id="zoom" type="range" min="1" max="5" step="1" value="2"
       /></label>
+      <label
+        >Filter
+        <select id="filter">
+          <option value="nearest">nearest</option>
+          <option value="linear">bilinear</option>
+        </select></label
+      >
       <label><input id="boxes" type="checkbox" /> Piece boxes</label>
       <label><input id="baked" type="checkbox" checked /> Baked frames</label>
       <label>.lpc <input id="lpc" type="file" accept=".lpc" /></label>
@@ -357,6 +364,16 @@
                 layers = Math.max(layers, f.layers.length);
           return layers;
         }
+
+        /** Texture filtering of every piece: "nearest" (pixel art, the default) or "linear" (bilinear). */
+        get scaleMode() {
+          return this.source.scaleMode;
+        }
+
+        set scaleMode(mode) {
+          this.source.scaleMode = mode;
+          this.source.style.update(); // applies it to a texture already on the GPU
+        }
       }
 
       /**
@@ -446,7 +463,10 @@
           return this.clip ? this.clip.frames[this.index] : null;
         }
 
-        /** Draws one JSON frame, e.g. `sheet.frames("walk", "down")[2]`. */
+        /**
+         * Draws one JSON frame, e.g. `sheet.frames("walk", "down")[2]`. A frame is read the first
+         * time it is shown: to draw a changed frame, pass a new object.
+         */
         show(frame) {
           const { clip, index } = this.sheet.locate(frame);
           this.#draw(clip, index);
@@ -687,9 +707,10 @@
         const labelH = 18;
         app.renderer.resize(4 * SLOT * zoom, rows * (SLOT * zoom + labelH));
 
+        sheet.scaleMode = $("filter").value;
         const root = new Container();
         const grid = new Graphics();
-        const layers = createLayerContainer();
+        const layers = createLayerContainer(sheet);
         const boxes = new Graphics();
         root.addChild(grid, layers, boxes);
         const live = [];
@@ -978,6 +999,9 @@
       });
       for (const id of ["zoom", "baked"])
         $(id).addEventListener("change", rebuild);
+      $("filter").addEventListener("change", () => {
+        if (characters.length) current().sheet.scaleMode = $("filter").value;
+      });
       $("play").addEventListener("click", () => {
         if (view.playing) view.step = frameIndex("down");
         else view.ms = 0;
