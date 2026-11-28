@@ -127,6 +127,10 @@ describe("extended actions", function () {
       "idle_look_left",
       "idle_look_down",
       "idle_look_right",
+      "phone_look_idle",
+      "phone_idle",
+      "phone_look_walk",
+      "phone_walk",
     ]);
     // the falls are compositions of frames already in the sheet: no baked rows, no copies
     expect(r.baked.fall_forward).to.equal(undefined);
