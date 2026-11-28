@@ -101,6 +101,12 @@ describe("extended actions", () => {
       "ak47_walk",
       "ak47_run",
       "ak47_shoot",
+      "pistol_walk",
+      "pistol_run",
+      "pistol_shoot",
+      "revolver_walk",
+      "revolver_run",
+      "revolver_shoot",
       "fall_forward",
       "fall_backward",
     ]);

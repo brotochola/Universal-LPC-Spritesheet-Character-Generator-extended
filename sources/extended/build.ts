@@ -81,6 +81,20 @@ export const EXTENDED_DEFINITIONS: readonly DefinitionEntry[] = [
         .default as unknown as ExtendedDefinition,
   },
   {
+    id: "pistol",
+    bodyTypes: ["male", "female"],
+    load: async () =>
+      (await import("./definitions/pistol.json"))
+        .default as unknown as ExtendedDefinition,
+  },
+  {
+    id: "revolver",
+    bodyTypes: ["male", "female"],
+    load: async () =>
+      (await import("./definitions/revolver.json"))
+        .default as unknown as ExtendedDefinition,
+  },
+  {
     id: "fall",
     bodyTypes: ["male", "female"],
     load: async () =>

@@ -38,7 +38,9 @@ keeps every item and animation of the generator and adds:
 - **Extended actions** (male and female): *walk*, *run* and *shoot* with a
   shotgun, an M16 and an AK47, built by cutting the character into pieces (legs, upper body,
   arms, head...) and laying them out frame by frame with position, rotation and
-  scale, plus *fall forward* and *fall backward* in the 4 directions, made only
+  scale; the same with two one-handed handguns, a pistol and a revolver (LPC's
+  own walk and run with the gun in the swinging right hand, a one-handed shot
+  with the arm out towards the target); plus *fall forward* and *fall backward* in the 4 directions, made only
   of frames already in the sheet, rotated, mirrored and composed (no new pixels). The shotgun ones are also baked as extra
   rows below the standard sheet. **Download → Extended JSON** / **ZIP: PNG +
   extended JSON** export a separate PNG where every drawing appears once and a
@@ -54,8 +56,9 @@ keeps every item and animation of the generator and adds:
 
 To dress a character as an officer of the Buenos Aires City Police, paste one of
 these fragments after the generator's address (for example
-`http://localhost:5173/` + fragment). The extended shotgun, M16 and AK47 actions
-are added to any male or female character, so these officers get them too.
+`http://localhost:5173/` + fragment). The extended shotgun, M16, AK47, pistol and
+revolver actions are added to any male or female character, so these officers get
+them too.
 
 | Uniform | Body | Fragment |
 | --- | --- | --- |

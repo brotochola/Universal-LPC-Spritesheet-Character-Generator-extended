@@ -31,6 +31,9 @@ import {
 import {
   EXTENDED_DIRECTIONS,
   type ExtendedDefinition,
+  type ExtendedLayer,
+  type Point,
+  type RectBounds,
 } from "../../../sources/extended/format.ts";
 
 function setPx(img: Rgba, x: number, y: number, rgba: number[]): void {
@@ -465,6 +468,197 @@ for (const weapon of ["shotgun", "m16", "ak47"]) {
       ),
     );
     for (const name of Object.keys(def.props.pieces)) {
+      assert.ok(drawn.has(name), `${weapon}: prop ${name} is drawn`);
+    }
+  });
+}
+
+for (const weapon of ["pistol", "revolver"]) {
+  test(`${weapon}: one-handed, LPC's own walk and run, the gun in the right hand`, () => {
+    const file = fileURLToPath(
+      new URL(
+        `../../../sources/extended/definitions/${weapon}.json`,
+        import.meta.url,
+      ),
+    );
+    const def = JSON.parse(fs.readFileSync(file, "utf8")) as ExtendedDefinition;
+    const propsPng = fileURLToPath(
+      new URL(`../../../spritesheets/${def.props.image}`, import.meta.url),
+    );
+    assert.ok(fs.existsSync(propsPng), "props image exists");
+    assert.ok(def.props.credits.length > 0, "props have credits");
+    // exported with the other weapons, no baked rows
+    assert.deepEqual(
+      def.actions.map((a) => `${a.id} ${a.bake}`),
+      [`${weapon}_walk false`, `${weapon}_run false`, `${weapon}_shoot false`],
+    );
+    assert.deepEqual(Object.keys(def.bodyTypes).sort(), ["female", "male"]);
+    const props = def.props.pieces;
+    assert.ok(
+      Object.keys(props).every((p) => !p.includes("flash")),
+      "no muzzle flash",
+    );
+    // the pistol ejects a casing per shot, the revolver nothing
+    assert.equal(Boolean(props[`${weapon}_shell`]), weapon === "pistol");
+    // where the gun's grip lands in the cell
+    const grip = (l: ExtendedLayer): Point => {
+      const pv = props[l.p].pivot;
+      return [
+        (l.x ?? 0) + pv[0] - ((l.sx ?? 1) < 0 ? 1 : 0),
+        (l.y ?? 0) + pv[1],
+      ];
+    };
+    const inside = ([x, y]: Point, [x0, y0, x1, y1]: RectBounds) =>
+      x >= x0 && x < x1 && y >= y0 && y < y1;
+    for (const [bt, btDef] of Object.entries(def.bodyTypes)) {
+      assert.ok(def.maskReference[bt], `mask reference for ${bt}`);
+      // the character is LPC's frames as drawn: whole frames, and the fist cut
+      // out of them to go over the grip
+      for (const [name, recipe] of Object.entries(btDef.pieces)) {
+        if (recipe.kind === "frame") {
+          assert.equal(name, `${recipe.anim}_${recipe.dir}_${recipe.frame}`);
+        } else {
+          assert.equal(recipe.kind, "arms", `${bt} ${name}`);
+          assert.match(name, /\.gunhand$/);
+          assert.equal(recipe.rects!.length, 1);
+        }
+      }
+      for (const { id } of def.actions) {
+        for (const dir of EXTENDED_DIRECTIONS) {
+          const frames = btDef.actions[id].directions[dir];
+          assert.ok(
+            frames.length > 0 && frames.length <= 13,
+            `${bt} ${id} ${dir}`,
+          );
+          for (const frame of frames) {
+            assert.ok(
+              frame.t > 0 && frame.points?.muzzle,
+              `${bt} ${id} ${dir}`,
+            );
+            const guns = frame.layers.filter((l) => props[l.p]);
+            assert.ok(guns.length >= 1, `${bt} ${id} ${dir}: a gun`);
+            for (const layer of frame.layers) {
+              assert.ok(
+                btDef.pieces[layer.p] || props[layer.p],
+                `${bt} ${id} ${dir}: unknown piece ${layer.p}`,
+              );
+              // arms are never turned
+              if (btDef.pieces[layer.p]) assert.equal(layer.r ?? 0, 0);
+            }
+          }
+        }
+      }
+      // walking and running are LPC's own cycles, arms swinging as drawn
+      const cycles = {
+        walk: [1, 2, 3, 4, 5, 6, 7, 8],
+        run: [0, 1, 2, 3, 4, 5, 6, 7],
+      };
+      for (const [anim, cycle] of Object.entries(cycles)) {
+        for (const dir of EXTENDED_DIRECTIONS) {
+          const frames = btDef.actions[`${weapon}_${anim}`].directions[dir];
+          assert.deepEqual(
+            frames.map(
+              (f) =>
+                f.layers.find((l) => btDef.pieces[l.p]?.kind === "frame")!.p,
+            ),
+            cycle.map((f) => `${anim}_${dir}_${f}`),
+            `${bt} ${anim} ${dir}`,
+          );
+          for (const frame of frames) {
+            const names = frame.layers.map((l) => l.p);
+            const gunAt = names.findIndex((p) => props[p]);
+            const gun = frame.layers[gunAt];
+            // hanging from the relaxed hand, pointing down (and forward)
+            assert.match(gun.p, new RegExp(`^${weapon}_d(45|60|75|90)$`));
+            const g = grip(gun);
+            const m = frame.points!.muzzle;
+            assert.ok(m[1] > g[1], `${bt} ${anim} ${dir}: muzzle down`);
+            if (dir === "right")
+              assert.ok(m[0] >= g[0], `${bt} ${anim}: forward`);
+            if (dir === "left")
+              assert.ok(m[0] <= g[0], `${bt} ${anim}: forward`);
+            // right hand: the viewer's left towards the viewer (running, the fist
+            // swings in to the middle), the viewer's right away from the viewer,
+            // where the gun is in front of the body, hidden
+            if (dir === "down")
+              assert.ok(g[0] <= 32, `${bt} ${anim} down: right hand`);
+            if (dir === "up") {
+              assert.ok(g[0] > 32, `${bt} ${anim} up: right hand`);
+              assert.equal(gunAt, 0, `${bt} ${anim} up: behind the body`);
+            }
+            if (gunAt > 0) {
+              // the fist is drawn again over the grip
+              const fist = names[gunAt + 1];
+              assert.match(fist, /\.gunhand$/);
+              assert.ok(inside(g, btDef.pieces[fist].rects![0] as RectBounds));
+            }
+          }
+        }
+      }
+      // shooting: LPC's archer after the release (`shoot_*_10`), one arm out
+      // towards the target, the other hand on the hip
+      const shoot = btDef.actions[`${weapon}_shoot`].directions;
+      for (const dir of EXTENDED_DIRECTIONS) {
+        const fired = shoot[dir].filter((f) => f.events?.includes("fire"));
+        assert.equal(fired.length, 2, `${bt} shoot ${dir}: two shots`);
+        assert.ok(
+          fired.every(
+            (f) => f.events!.includes("eject") === (weapon === "pistol"),
+          ),
+        );
+        for (const frame of shoot[dir]) {
+          const names = frame.layers.map((l) => l.p);
+          const body = frame.layers.filter(
+            (l) => btDef.pieces[l.p]?.kind === "frame",
+          );
+          assert.deepEqual(
+            body.map((l) => l.p),
+            [`shoot_${dir}_10`],
+          );
+          const gunAt = names.findIndex(
+            (p) => props[p] && !p.endsWith("_shell"),
+          );
+          const gun = frame.layers[gunAt];
+          const m = frame.points!.muzzle;
+          if (dir === "left" || dir === "right") {
+            // the arm straight out at shoulder height, the gun level in the
+            // fist (or flipped up by the shot), muzzle towards the target
+            assert.match(gun.p, new RegExp(`^${weapon}(_u\\d+)?$`));
+            assert.ok(gunAt > names.indexOf(body[0].p));
+            assert.match(names[gunAt + 1], /\.gunhand$/);
+            const g = grip(gun);
+            assert.ok(dir === "right" ? m[0] > g[0] + 4 : m[0] < g[0] - 4);
+            assert.ok(
+              m[1] > 24 && m[1] < 40,
+              `${bt} shoot ${dir}: shoulder height`,
+            );
+          } else if (dir === "down") {
+            // pointing at the viewer, in front of the right fist
+            assert.equal(gun.p, `${weapon}_front`);
+            assert.ok(gunAt > names.indexOf(body[0].p));
+            assert.ok(grip(gun)[0] < 32);
+          } else {
+            // away from the viewer: the frame mirrored so the arm hidden in
+            // front is the right one, the gun behind the head
+            assert.equal(gunAt, 0);
+            assert.equal(gun.p, `${weapon}_back`);
+            assert.equal(body[0].sx, -1);
+            assert.ok(grip(gun)[0] > 32);
+          }
+        }
+      }
+    }
+    // the props image only holds views some frame draws
+    const drawn = new Set(
+      Object.values(def.bodyTypes).flatMap((b) =>
+        Object.values(b.actions).flatMap((a) =>
+          Object.values(a.directions).flatMap((frames) =>
+            frames.flatMap((f) => f.layers.map((l) => l.p)),
+          ),
+        ),
+      ),
+    );
+    for (const name of Object.keys(props)) {
       assert.ok(drawn.has(name), `${weapon}: prop ${name} is drawn`);
     }
   });
