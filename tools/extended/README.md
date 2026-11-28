@@ -11,20 +11,24 @@ So far, for the `male` and `female` body types:
   shotgun fires once, pumps and ejects a shell; the rifles fire a three-round
   burst, a casing per shot). The weapon art lives in
   [`spritesheets/extended/`](../../spritesheets/extended/) (`shotgun.png`,
-  `m16.png`, `ak47.png`). How the gun is held:
-  - from the side the gun goes **between the arms**: torso, far arm, gun, near
-    arm, head. Shooting, the near arm (cut from the bow pose) is turned up
-    around the shoulder so the hand reaches the grip;
+  `m16.png`, `ak47.png`). How the gun is held (checked against how LPC's own
+  artists hold the crossbow and the bow):
+  - from the side the gun goes **between the arms**: torso, far arm, gun,
+    support hand, near arm, head. Shooting uses LPC's bow pose as drawn, no arm
+    moved: the far arm reaches the front of the handguard, the near arm's elbow
+    is up and back with the hand at the cheek, on the stock;
   - walking or running towards the viewer, **across the chest** (port arms):
     stock at the right hip, muzzle up at the left shoulder. The spear pose it
     comes from holds the spear the other way round, so its torso and arms are
-    drawn mirrored (`sx: -1`) and the gun is not;
-  - shooting towards the viewer, the **bow pose** (right hand at the cheek,
-    left hand forward) with the gun leaning from the shoulder to the support
-    hand, muzzle towards the camera;
+    drawn mirrored (`sx: -1`) and the gun is not. Both arms go over the gun, so
+    it never seems to cross an arm;
+  - shooting towards the viewer, the bow pose seen from the front (right hand at
+    the cheek, left hand forward) with the gun leaning from the cheek to the
+    support hand, muzzle towards the camera;
   - from the back the gun is **behind the body**: walking, only the muzzle
-    shows over the left shoulder (the same port arms); shooting, the barrel
-    shows over the right shoulder, the elbow up.
+    shows over the left shoulder (the same port arms); shooting, it is hidden by
+    the head and only the barrel shows above it, in line with the right eye,
+    like LPC's bow (the elbow up; the muzzle rises when firing).
 - **Fall forward / fall backward**, each in the 4 directions the character can
   be facing, ending face down or face up. Made only of drawings the sheet already
   has, moved, rotated and mirrored (never stretched):
