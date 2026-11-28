@@ -153,6 +153,13 @@ export const EXTENDED_DEFINITIONS: readonly DefinitionEntry[] = [
       (await import("./definitions/carry_panic.json"))
         .default as unknown as ExtendedDefinition,
   },
+  {
+    id: "blast",
+    bodyTypes: ["male", "female"],
+    load: async () =>
+      (await import("./definitions/blast.json"))
+        .default as unknown as ExtendedDefinition,
+  },
 ];
 
 const loadedDefinitions = new Map<string, Promise<ExtendedDefinition>>();

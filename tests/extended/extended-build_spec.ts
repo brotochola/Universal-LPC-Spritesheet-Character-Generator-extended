@@ -171,6 +171,9 @@ describe("extended actions", function () {
       "panic_run",
       "cower",
       "hurt_walk",
+      "blast_launch",
+      "blast_fly",
+      "blast_land",
     ]);
     // the falls are compositions of frames already in the sheet: no baked rows, no copies
     expect(r.baked.fall_forward).to.equal(undefined);
