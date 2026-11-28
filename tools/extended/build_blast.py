@@ -21,9 +21,12 @@ frame's soles), which never moves.
 
   right  the side frames tip over around the feet (spellcast 4: the arms flung; jump 4: the
   left   feet leave the ground; 1h_slash 2, as in fall_forward, twisting towards a back view),
-         then the flying body is spellcast up 5 seen from behind (the arms raised, a V ahead
-         of the head) turned a quarter turn, mirrored flying left as fall_forward is; it
-         lands as fall_forward's shoot up 11 and thrust up 5.
+         then the flying body is seen from behind with the arms held out (spellcast up 4)
+         and the standing frame's head and hair (idle up 0: long hair hangs straight, with
+         none of the spell's wind), turned a quarter turn, mirrored flying left as
+         fall_forward is. Flailing, an arm is swapped for spellcast up 5's raised one (up
+         ahead of the head) while the other swings back; coming down both are raised
+         (bracing). It lands as fall_forward's shoot up 11 and thrust up 5.
   down   LPC's jolt (hurt 1), in the air with the arms flung out (jump down 4), diving
          forward (hurt 4), then LPC's hurt 5 (lying face down, the head towards the camera)
          in the air; it lands as hurt 5.
@@ -36,7 +39,8 @@ torso and hips, gear, head) and four limbs (arms and legs). Every piece turns ar
 point, the middle of the body (`Q`), so a frame with no swing turns the whole body as one image
 (RotSprite keeps its outline); a swinging limb is placed so its joint stays where the body
 puts it, and it is drawn under the core with a few pixels of overlap at the joint, so turning
-it never opens a gap there.
+it never opens a gap there. The gap between a swung arm and the body is meant: the actions
+have `seams: false`.
 
 Writes sources/extended/definitions/blast.json. Run from the repo root:
     python3 tools/extended/build_blast.py
@@ -64,9 +68,10 @@ LIFT = 14         # px the flying body is above where it lies on the ground
 LAUNCH_SIDE = [(80, 0, 0), (60, 3, 25), (60, 7, 55), (70, 11, 75), (80, LIFT, 90)]
 LAUNCH_FRONT = [(80, 0), (70, 5), (70, 10), (80, LIFT)]
 # the flight loop, per frame: (bob px, wobble: units of WOBBLE degrees, how far each limb
-# turns outwards around its joint: units of ARM_SWING / LEG_SWING degrees). One arm swings out
-# while the other comes in a little, and the legs the other way round; frames 0 and 2 are the
-# body as the launch leaves it
+# turns outwards around its joint: units of ARM_SWING / LEG_SWING degrees, which arms are
+# swapped for a raised one). From the side one arm is raised ahead while the other swings
+# back; lying, one arm swings out while the other comes in a little; the legs the other way
+# round. Frames 0 and 2 are the body as the launch leaves it
 FLY_MS = 100
 UP_L, UP_R, UP = {"arml": "up"}, {"armr": "up"}, {"arml": "up", "armr": "up"}
 FLY = {"side": [(0, 0, {}, {}),
@@ -84,18 +89,21 @@ BOTH = lambda arms, legs: {"arml": arms, "armr": arms, "legl": legs, "legr": leg
 # the landing, per step: (ms, height px, wobble units, limb units, arm drawings, event); then
 # the last two frames of fall_forward (from the side shoot up 11, then thrust up 5: the arms
 # ahead, under the body), or hurt 5 a pixel up and then fall_forward's last frame. From the
-# side the arms come up ahead as the body comes down (bracing); the hit flings the limbs out
+# side the arms come up ahead as the body comes down (bracing: the raised arms, unturned, so
+# they turn with the body as one image) and the hit flings the legs apart; lying, the hit
+# flings the arms and legs out
 LAND = {"side": [(70, LIFT, 0, {}, {}, None),
                  (60, 7, 1, BOTH(0, 0.5), UP, None),          # dropping, the head first
-                 (80, -1, 0, BOTH(-0.6, 1), UP, "land"),      # the hit: a pixel into the ground
-                 (80, 3, 0, BOTH(0.5, 0.3), UP, None)],       # the bounce
+                 (80, -1, 0, BOTH(0, 1), UP, "land"),         # the hit: a pixel into the ground
+                 (80, 3, 0, BOTH(0, 0.3), UP, None)],         # the bounce
         "front": [(70, LIFT, 0, {}, {}, None),
                   (60, 7, 1, BOTH(0.5, 0.5), {}, None),
-                  (80, -1, 0, BOTH(1.3, 1.2), {}, "land"),
+                  (80, -1, 0, BOTH(1.3, 0.9), {}, "land"),
                   (80, 3, 0, BOTH(0.4, 0.3), {}, None)]}
-T_SETTLE = 80
+T_SETTLE = 80     # the frame before the last: a pixel over the ground
 
 OVERLAP = 3       # px a limb reaches under the core at its joint
+ARM_ROOT = 2      # columns of an arm the core keeps at the shoulder, over the arm's root
 
 # flying from the side: seen from behind with the arms held out (spellcast up 4) and the
 # standing frame's head (idle up 0, its head at the same place), turned a quarter turn
@@ -161,8 +169,7 @@ class Author:
             doc = json.load(open(os.path.join(DEF_DIR, name)))
             for n, rec in doc["bodyTypes"].get(bt, {}).get("pieces", {}).items():
                 self.shared.setdefault(n, rec)
-        falls = json.load(open(os.path.join(DEF_DIR, "fall.json")))["bodyTypes"][bt]
-        self.fall_pieces, self.falls = falls["pieces"], falls["actions"]
+        self.falls = json.load(open(os.path.join(DEF_DIR, "fall.json")))["bodyTypes"][bt]["actions"]
 
     def use(self, name):
         """A piece another definition has: the same recipe (one name, one recipe)."""
@@ -236,7 +243,7 @@ def arm_cut(a, src, part, side, q):
     """An arm of frame `src` held out to the side (arm mask pixels `part`): its pixels, the hand
     above the mask's rows, the sleeve pixels around it and OVERLAP px of the torso at the
     shoulder, so drawn under the core it turns without opening a gap there. Returns (piece,
-    rect of its mask pixels, the shoulder, what the core loses besides the mask pixels)."""
+    the rect of mask pixels the core loses, the shoulder, what else the core loses)."""
     bt = a.bt
     rect = social.rect_of(part, pad=1)
     raised = guns.bare_arms(bt, fall.sheet_name(src[0]), src[1], src[2])
@@ -255,6 +262,14 @@ def arm_cut(a, src, part, side, q):
             else [inner - OVERLAP, y0, inner, y1])
     name = a.cut(f"arm{side[0]}", "arms", *src, rects=[rect],
                  whole=social.runs(gone) + [over], pivot=list(q))
+    # the core keeps the arm's last ARM_ROOT columns at the shoulder: drawn over the arm's root,
+    # they cover the sliver a turned arm leaves there
+    if side == "left":
+        rect = [rect[0], rect[1], inner + 1 - ARM_ROOT, rect[3]]
+        gone = gone & rect_mask([[0, 0, inner + 1 - ARM_ROOT, 64]])
+    else:
+        rect = [inner + ARM_ROOT, rect[1], rect[2], rect[3]]
+        gone = gone & rect_mask([[inner + ARM_ROOT, 0, 64, 64]])
     return name, rect, joint, gone
 
 
@@ -360,7 +375,7 @@ def swings(kind, k):
 
 
 # ----------------------------------------------------------------------------- the actions
-def head_top_at(layer, piece, bt, mirror_src=None):
+def head_top_at(layer, piece, bt):
     """Where a whole frame's head top lands when the layer draws it turned around its pivot."""
     anim, d, f = piece["anim"], piece["dir"], piece["frame"]
     hx, hy = fall.head_top(bt, anim, d, f)

@@ -443,6 +443,48 @@ So far, for the `male` and `female` body types:
     the hurt leg the upper body lurching a pixel towards the hurt side, the clutching
     shoulder a pixel lower.
 
+- **Explosion knock-back** (*blast*): a blast throws the character into the air, it
+  flies and lands face down, in three actions a game chains
+  ([`blast.json`](../../sources/extended/definitions/blast.json), `bake: false`, no
+  new art). The direction is the way the character **flies**: thrown that way, head
+  first, it lands with the head that way, in the last pose of *fall forward* for that
+  direction. The frames only draw the body (its height in the layers' `y`, its turn in
+  `r`); the game moves the character across the map. See
+  [Blast knock-back in a game](#blast-knock-back-in-a-game) below.
+  - `blast_launch` (*Blast: thrown up*), not looping, the jolt on its first frame
+    (event `launch`): from the side LPC's arms flung out (`spellcast_*_4`), the feet
+    leaving the ground tipped 25° (`jump_*_4`), *fall forward*'s twisting frame
+    (`1h_slash_*_2`, 55°), then the flying body turned 75° and 90°; facing the camera
+    LPC's jolt (`hurt_1`), the arms flung out in the air (`jump_down_4`), diving
+    (`hurt_4`), then the flying body; away from the camera the arms flung out
+    (`spellcast_up_4`), in the air (`jump_up_4`), the arms up (`spellcast_up_5`), then
+    the flying body. It rises to 14 px above where the body will lie, in 60-80 ms
+    steps (350 ms from the side, 300 facing or away from the camera);
+  - `blast_fly` (*Blast: flying*), looping, 4 frames of 100 ms at that height: the
+    launch's last frame, then a pixel up with the body turned 5-6° and the limbs
+    swung, the same frame again, and a pixel down turned the other way with the
+    other limbs swung. From the side one arm is up ahead (the raised arm of
+    `spellcast_up_5`) while the other swings back 8°, and one leg kicks 8° out while
+    the other comes in 3°; facing the camera or away from it each arm swings 12°
+    out (the other 5° in) and each leg 14° (6°);
+  - `blast_land` (*Blast: landing*), not looping: the flight's first frame, half way
+    down with the head dipping first (from the side both arms up ahead, bracing), the
+    hit a pixel into the ground with the legs flung apart (lying, the arms too; event
+    `land`), a 3 px bounce, a pixel over the ground (from the side *fall forward*'s
+    `shoot_up_11`), then *fall forward*'s last frame, held 600 ms (event `down`).
+
+  Every frame has `points.ground`. From the side the flying body is the back view
+  with the arms held out (`spellcast_up_4`) and the standing frame's head and hair
+  (`idle_up_0`: long hair hangs straight along the back, without the spell's wind),
+  turned a quarter turn (mirrored flying left, as *fall forward* is); facing the
+  camera or away from it it is LPC's `hurt_5` (face down, the head towards the camera),
+  turned half a turn away from it. It is cut into a core (back hair and gear, torso
+  and hips, gear, head) and four limbs, all turning around the middle of the body,
+  so a frame with no swing is turned as one image; the limbs are drawn under the
+  core with a few pixels of it at their joints, so a swing never opens a gap there,
+  and the actions have `seams: false` (the gap between a swung arm and the body is
+  meant).
+
 ## What the generator does
 
 For male/female characters:
@@ -450,15 +492,11 @@ For male/female characters:
 1. **Spritesheet (PNG)** is LPC's standard sheet as always, plus the **baked
    rows** of the shotgun's walk, run and shoot below it: ordinary 64x64 frames, one row per
    direction (`up`, `left`, `down`, `right`), so engines that only read a grid
-   can use them as is. Actions with `"bake": false` (the rifles, the handguns,
-   the falls, the deaths, the looks, the phone, the gestures and the social
-   ones) get no rows, so the sheet does not grow 12 rows per weapon.
-
-   the falls, the deaths, the looks, the phone, the gestures, the bag and the
-   panic actions) get no rows, so the sheet does not grow 12 rows per weapon.
-
-   every gun's aiming and melee actions, the falls, the deaths, the looks and the
-   phone) get no rows, so the sheet does not grow 12 rows per weapon.
+   can use them as is. Actions with `"bake": false` (every other one: the
+   rifles, the handguns, every gun's aiming and melee actions, the falls, the
+   deaths, the looks, the phone, the gestures, the social ones, the melee, the
+   bag and the panic actions, and the blast) get no rows, so the sheet does not
+   grow 12 rows per weapon.
 2. **The extended export** (**Extended JSON**, **ZIP: PNG + extended JSON**,
    **View in Pixi**) is a separate PNG where **every drawing appears once**, plus
    the JSON that rebuilds every animation from it, LPC's own and the extended
@@ -734,6 +772,58 @@ of the whole sheet (`sheet.maxLayers`, 8 to 10 for a typical character); a
 character that only plays some actions can take what they need:
 `new ExtendedCharacter(sheet, layer, sheet.layersFor("walk", "run"))` (a walker
 draws 3 to 5 layers). Frames with more layers than the pool lose the last ones.
+
+### Blast knock-back in a game
+
+The three blast actions draw a body thrown up, flying and landing **where it is**:
+none of their frames moves the body across the ground. The game moves the
+character (its `x`, `y`) along the flight, as far and as fast as it wants, and
+picks the direction closest to the way it flies (away from the blast):
+
+```js
+let phase = "launch";
+c.play("blast_launch", dir); // `launch` fires on its first frame: the jolt
+app.ticker.add(({ deltaMS: dt }) => {
+  const events = c.update(dt) ? (c.frame.events ?? []) : [];
+  if (phase === "launch" && c.time >= c.clip.duration) {
+    phase = "fly";
+    c.play("blast_fly", dir); // loops as long as the flight lasts
+  } else if (phase === "fly" && flown >= distance) {
+    phase = "land";
+    c.play("blast_land", dir);
+  }
+  if (events.includes("land")) phase = "down"; // the hit: it stops there
+  if (phase !== "down") {
+    c.x += vx * dt; // the flight is code: the frames never move the body
+    c.y += vy * dt;
+    flown += speed * dt;
+  }
+  const [gx, gy] = c.frame.points.ground; // the shadow, under the body
+  shadow.position.set(c.x + gx, c.y + gy);
+});
+```
+
+The launch's last frame is the flight's first, and the landing starts on it, so
+switching on any frame of the loop shows no pop. The landing ends on *fall forward*'s
+last frame (`down`, held 600 ms), so the game can stop there or go on with whatever
+it plays after a fall.
+
+`points.ground` is the same in every frame of the three actions in a direction: the
+point on the ground where the standing frame's soles were (`[32, 62]` facing the
+camera or away from it; from the side `[30, 62]` / `[34, 62]` for the male body,
+`[29, 62]` / `[35, 62]` for the female one). The body is drawn above its place on the
+ground by its height: 0 standing and lying, 3-11 px in the launch, 14 px flying (a
+pixel more or less as it bobs), 7 px half way down, a pixel into the ground on the
+hit and 3 px on the bounce. The lying body is *fall forward*'s, so it does not
+centre on that point: from the side and away from the camera its feet are at it and
+it stretches about 50 px (from the side) or 35 px (away from the camera) the way it
+flew; facing the camera it is LPC's `hurt`, whose head lies on that point with the
+body 35 px behind it. A game that draws one round shadow puts it at `points.ground`;
+a shadow under the whole body runs from there along the body. Every frame stays
+inside the 128 px slot the preview and the Pixi viewer give an extended action (x
+-32 to 96 and y -48 to 80 in cell pixels): the frames reach x -23 to 86 (the body
+lying across, as *fall forward*'s) and y 3 to 78 (on the hit, the near arm out
+towards the camera).
 
 ### Benchmark
 
@@ -1069,6 +1159,37 @@ lurch `WOUND_LURCH`, its bend `WOUND_TILT`. The kneeling legs are the gestures'
 names have a `bag-`, `panic-` or `wound-` part (`walk_right_0.bag-fist`,
 `spellcast_down_5.panic-leftarmtop`); whole frames reuse the recipe another definition
 gave them.
+
+### Blast
+
+[`blast.json`](../../sources/extended/definitions/blast.json) is written by
+[`build_blast.py`](build_blast.py):
+
+```bash
+python3 tools/extended/build_blast.py
+```
+
+`LIFT` is how high the body flies over where it lies; `LAUNCH_SIDE` (duration, height,
+turn) and `LAUNCH_FRONT` (duration, height) are the launch's steps, the side ones
+whole frames turned around their feet and kept on the ground as the falls do
+(`ground_offset`) before they are lifted; `FLY` (bob, wobble, limb swings, arm
+drawings) is the loop, `WOBBLE`, `ARM_SWING` and `LEG_SWING` the degrees one unit of
+them turns; `LAND` (duration, height, wobble, swings, arm drawings, event) is the
+landing before *fall forward*'s last frame (from the side its last two). The flying
+body is a `Flyer`: from the side `SIDE_SRC` (`spellcast_up_4`, the arms held out)
+with the head and back hair of `SIDE_HEAD` (`idle_up_0`) and the raised arms of
+`SIDE_RAISED` (`spellcast_up_5`) swapped in, facing the camera `FRONT_SRC`
+(`hurt_5`), its legs above `FRONT_LEG_ROW` (the feet beside the hips on the next
+rows too) and its arms from `FRONT_ARM_ROW` beside the head (`FRONT_ARM_X`). Every
+piece turns around the middle of the body (`SIDE_Q`, `FRONT_Q`), each limb around its
+joint (an arm's shoulder, a leg's hip: from the side the middle of the leg at the
+crotch, the first row where the reference pants part; lying the leg's inner corner);
+a limb reaches `OVERLAP` px under the core at its joint and the core keeps an arm's
+last `ARM_ROOT` columns over it. The flying body rests where *fall forward*'s last
+frame lies: from the side its head on that frame's head (`head_top_at`), facing the
+camera or away from it the same `hurt_5` turned the same way. Cut pieces are named
+`<frame>.blast-<part>` (`spellcast_up_4.blast-arml`, `hurt_5.blast-core`); whole
+frames reuse the recipe another definition gave them (`SHARED`).
 
 ### Weapons
 

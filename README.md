@@ -66,7 +66,11 @@ keeps every item and animation of the generator and adds:
   shopping bag with a leek and a baguette, hanging from the right hand), and
   the panic actions *running in panic* (arms flailing over LPC's run legs),
   *cowering* (on the knees, hands over the head, trembling) and a limping
-  *wounded walk* (bent forward, a hand on the belly). The shotgun's walk, run
+  *wounded walk* (bent forward, a hand on the belly); and an explosion
+  knock-back in three actions a game chains: *thrown up* by the blast, *flying*
+  (looping, the arms and legs flailing) and *landing* face down in *fall
+  forward*'s last pose, the game moving the character across the map while every
+  frame gives the point on the ground where its feet stood. The shotgun's walk, run
   and shoot are also baked as extra rows below the standard sheet.
   **Download → Extended JSON** / **ZIP: PNG +
   extended JSON** export a separate PNG where every drawing appears once and a
