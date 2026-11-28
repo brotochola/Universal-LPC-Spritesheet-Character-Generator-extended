@@ -40,7 +40,10 @@ keeps every item and animation of the generator and adds:
   arms, head...) and laying them out frame by frame with position, rotation and
   scale; the same with two one-handed handguns, a pistol and a revolver (LPC's
   own walk and run with the gun in the swinging right hand, a one-handed shot
-  with the arm out towards the target); plus *fall forward* and *fall backward* in the 4 directions, made only
+  with the arm out towards the target); with every gun, *aim* standing (breathing)
+  and *aim walk* forwards or backwards (the aimed upper body, gun in hand, one rigid
+  block over LPC's walk legs, so the head does not bob), and a melee strike: a
+  rifle-butt jab with the long guns, a pistol-whip with the handguns; plus *fall forward* and *fall backward* in the 4 directions, made only
   of frames already in the sheet, rotated, mirrored and composed (no new pixels),
   and *blown apart*: the character cut into a dozen pieces that fly apart and
   land scattered (no explosion, particles or blood); and three gunshot deaths:
@@ -65,6 +68,8 @@ keeps every item and animation of the generator and adds:
   *cowering* (on the knees, hands over the head, trembling) and a limping
   *wounded walk* (bent forward, a hand on the belly). The shotgun ones are also baked as extra
   rows below the standard sheet. **Download → Extended JSON** / **ZIP: PNG +
+  LPC's own drawings. The shotgun's walk, run and shoot are also baked as
+  extra rows below the standard sheet. **Download → Extended JSON** / **ZIP: PNG +
   extended JSON** export a separate PNG where every drawing appears once and a
   JSON that rebuilds every animation (LPC's own too) from it; **View in Pixi**
   opens them in a Pixi v8 `ParticleContainer` reader

@@ -55,6 +55,45 @@ So far, for the `male` and `female` body types:
     the viewer) is drawn over it. Away from the viewer the frame is mirrored (so
     the arm hidden in front of the body is the right one) and the gun peeks out
     from behind the right side of the head.
+- **Aiming and melee with every gun**, in the 4 directions, made of the shots' own
+  poses and LPC's frames (no new art but a few more turned views of the guns), all
+  `bake: false` (the shotgun's too):
+  - `<w>_aim` (*Pistol aim*...): standing in the shot's held pose (the shotgun,
+    M16 and AK47 in the spear pose from the side, the bow pose towards and away
+    from the viewer; the handguns in the archer's pose after the release), with no
+    recoil, flash or casing, breathing: the pose is cut at the waist and everything
+    above it (torso, arms, gun, head) sinks a pixel and comes back, the legs still
+    (2 frames, 650 ms each, `loop: true`, the muzzle point moving with it);
+  - `<w>_aim_walk` (*aim walk*): that upper body as one rigid block over LPC's walk
+    legs (frames 1-8 at 100 ms, like `<w>_walk`), the arms and the gun with it, so
+    the hands never leave the gun and the head never bobs; its waist is set on the
+    walk's hips (`waist_dx`). From the side the walk's near hand swings over the back
+    of the hip in frames 1-2 and cut out it leaves a notch, so the hips of walk frame
+    5 (the hand behind them) go under the legs. Towards and away from the viewer the
+    aiming torso is turned a little (the bow pose) over legs that walk straight;
+    `<w>_aim_back` (*aim walk backwards*) is the same frames in reverse, for
+    retreating. A 4-direction game strafes with `<w>_aim_walk` while the sprite moves
+    across;
+  - `<w>_butt` (shotgun, M16, AK47, *butt strike*): a rifle-butt jab, LPC's thrust
+    (frames 4, 3, 4, 5, 6, 4: ready, wind-up, jab, hit, recover), the gun reversed so
+    the stock leads. From the side the leading hand holds the stock's wrist and the
+    gun points back through the near hand, both fists on it (drawn again over it);
+    towards the viewer it is seen from its butt in the clasped hands, its far end
+    behind the head like LPC's spear, pushed at the viewer on the hit; away from the
+    viewer it is in front of the body, so drawn behind it, and only the stock shows,
+    over the right shoulder on the hit;
+  - `<w>_whip` (pistol, revolver, *whip*): a pistol-whip, a downward chop of the gun
+    hand, LPC's frames as drawn and the gun turned with the swing (cocked up over the
+    raised fist, swung over on the hit, pointing down after it). From the side LPC's
+    slash played backwards from its raised arm (frames 1, 5, 4, 3, 2, 1); away from
+    the viewer slash too (0, 4, 3, 2, 1, 0), the arm raised beside the head and then
+    coming down in front of the body, the gun behind it; towards the viewer the
+    archer's right hand (`shoot_down_*`), out at the shoulder, raised by the head,
+    chopping down in front of the body.
+
+  The strikes have `loop: false` and an event `hit` on the strike (the fourth frame
+  of the butt, the third of the whip), with a `hit` point where it lands; every frame
+  keeps its `muzzle` point.
 - **Fall forward / fall backward**, each in the 4 directions the character can
   be facing, ending face down or face up. Made only of drawings the sheet already
   has, moved, rotated and mirrored (never stretched):
@@ -380,7 +419,7 @@ So far, for the `male` and `female` body types:
 For male/female characters:
 
 1. **Spritesheet (PNG)** is LPC's standard sheet as always, plus the **baked
-   rows** of the shotgun actions below it: ordinary 64x64 frames, one row per
+   rows** of the shotgun's walk, run and shoot below it: ordinary 64x64 frames, one row per
    direction (`up`, `left`, `down`, `right`), so engines that only read a grid
    can use them as is. Actions with `"bake": false` (the rifles, the handguns,
    the falls, the deaths, the looks, the phone, the gestures and the social
@@ -388,6 +427,9 @@ For male/female characters:
 
    the falls, the deaths, the looks, the phone, the gestures, the bag and the
    panic actions) get no rows, so the sheet does not grow 12 rows per weapon.
+
+   every gun's aiming and melee actions, the falls, the deaths, the looks and the
+   phone) get no rows, so the sheet does not grow 12 rows per weapon.
 2. **The extended export** (**Extended JSON**, **ZIP: PNG + extended JSON**,
    **View in Pixi**) is a separate PNG where **every drawing appears once**, plus
    the JSON that rebuilds every animation from it, LPC's own and the extended
@@ -1017,7 +1059,33 @@ timing, regenerate, and check the result in the app's preview. The handguns
 of every walk/run frame (`CARRY_ANGLES`, `CARRY_FORWARD`, `HANG_INWARD`) and
 `Author.shoot_hand` uses `HAND_SHOOT_FRAME` with the `PISTOL_SCRIPT` /
 `REVOLVER_SCRIPT` timing. Only the views of
-a weapon that some frame draws go into its PNG. A piece name used by several
+a weapon that some frame draws go into its PNG.
+
+Aiming (`Author.held`, `Author.aim`, `Author.aim_walk`) reuses the shot's pieces and
+cuts the pose at the waist (`cut`, the head top + 30, as in the walks): `.aim-torso` /
+`.aim-legs` from the side for the long guns (the shot's body split, its sleeves left to
+the arms), `.aim-upper` (every arm) / `.aim-legs` (the arms and a pixel around low
+hands left out) otherwise; `.aim-hips` is the hip band under the side walk legs
+(`HIPS_FRAME`, `HIPS_BAND`). `AIM_SCRIPT` is the breathing, `AIM_WALK_MS` the walk
+timing. The strikes are `Author.butt` (`BUTT_FRAMES`, `BUTT_SCRIPT`; where the hands
+are in each thrust frame, `BUTT_SIDE`, `BUTT_DOWN`, and the gun seen from the back,
+`BUTT_UP`; where the leading hand holds the stock and the butt plate, `BUTT_HOLD`,
+`BUTT_END`) and `Author.whip` (`WHIP`: the frame, the fist and the view of the gun of
+each step; `WHIP_SCRIPT`). The fists are given for the male body and found again on
+each body's bare arms (`find_fist`, which also sees a fist raised above the rows the
+arm mask covers); the hands drawn again over the gun are `.gunfist`, `.gunhands` and
+`.gunhand` pieces. More views are turned the first time a frame needs one
+(`Author.view`: `<w>_u45`, `_u90`, `_d20`, `_d80` for the handguns, `<w>_r5` and the
+upright `<w>_front` for the long guns) and go into the PNG after the old ones, which
+keep their place. Whole frames take the recipe another definition gave the same name
+(`OTHER_FRAMES`: `thrust_up_5` has the falls' pivot). `STRAFE_ACTIONS` writes
+`<w>_aim_strafe_right` / `_left` (the walk legs of the perpendicular direction under
+the aimed upper body); it is off: the twist reads at full size, but zoomed in the waist
+does not match (a torso facing the viewer is 4-5 px wider than hips seen from the side,
+and the other way round) and those walk legs keep bits of their swinging arms at the
+hips.
+
+A piece name used by several
 definitions (the weapons share their poses) must have the same recipe in all of
 them: the build cuts it once. New actions can also be written by hand: any JSON with the same
 shape added to `EXTENDED_DEFINITIONS` in
