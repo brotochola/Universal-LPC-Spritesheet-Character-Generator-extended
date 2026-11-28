@@ -32,7 +32,9 @@ standard sheet (and below any custom animation such as oversize weapons):
    bodies, whole arms, heads, back hair, backpacks, plus the shotgun props.
 
 **Download → Extended JSON** (or **ZIP: PNG + extended JSON**) exports the
-JSON that describes all of it. The animation preview lists the new actions as
+JSON that describes all of it. **Download → View in Pixi** opens the
+[reference reader](#reference-reader-pixi-v8) in a new tab with the current
+character already loaded (no files to download). The animation preview lists the new actions as
 `Shotgun walk (extended)`, `Hurt (4 directions) (extended)`… and composes them
 live from the JSON layers, like a game would.
 
@@ -123,7 +125,9 @@ single Pixi `ParticleContainer` (one `Particle` per layer).
 
 ## Reference reader (Pixi v8)
 
-[`tools/extended-viewer/index.html`](../extended-viewer/index.html) is a single
+[`tools/extended-viewer/index.html`](../extended-viewer/index.html) (published next
+to the app as `extended-viewer.html` by
+[`vite/vite-plugin-extended-viewer.ts`](../../vite/vite-plugin-extended-viewer.ts)) is a single
 HTML page with the reader (`ExtendedSheet` + `ExtendedCharacter`, ~100 lines,
 shown in the page itself) and a viewer around it. It loads the PNG and the JSON
 (file pickers or `?png=…&json=…`), plays every action in the 4 directions with

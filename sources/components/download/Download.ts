@@ -55,6 +55,17 @@ const DownloadContent: m.Component<{
               "ZIP: PNG + extended JSON",
             )
           : null,
+        model.extendedAvailable
+          ? m(
+              "button.button.is-small.is-primary.is-light",
+              {
+                title:
+                  "Open the extended JSON in a Pixi v8 reader (new tab): every action, its frame JSON and the pieces it uses",
+                onclick: model.openExtendedViewer,
+              },
+              "View in Pixi",
+            )
+          : null,
         m(
           "button.button.is-small",
           { onclick: model.downloadCreditsTxt },

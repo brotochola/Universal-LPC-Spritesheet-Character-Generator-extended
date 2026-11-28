@@ -2,6 +2,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import { getSpritesheetsPlugin } from "./vite/get-spritesheets-plugin.ts";
+import { vitePluginExtendedViewer } from "./vite/vite-plugin-extended-viewer.ts";
 import { vitePluginPreviewServeDistSpritesheets } from "./vite/vite-plugin-preview-serve-dist-spritesheets.ts";
 import { vitePluginBundledCssAfterBulma } from "./vite/vite-plugin-bundled-css-after-bulma.ts";
 import { vitePluginPurgeCriticalCss } from "./vite/vite-plugin-purge-critical-css.ts";
@@ -74,6 +75,7 @@ export default defineConfig(({ command }) => ({
     vitePluginMetadataModulePreload(),
     vitePluginBundledCssAfterBulma(),
     getSpritesheetsPlugin(command),
+    vitePluginExtendedViewer(),
     vitePluginPurgeCriticalCss(),
     ...(coverageEnabled
       ? [

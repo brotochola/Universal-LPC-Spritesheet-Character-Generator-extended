@@ -727,7 +727,11 @@
       const params = new URLSearchParams(location.search);
       if (params.get("png") && params.get("json")) {
         const doc = await (await fetch(params.get("json"))).json();
-        await addCharacter(params.get("json"), params.get("png"), doc);
+        await addCharacter(
+          params.get("name") ?? params.get("json"),
+          params.get("png"),
+          doc,
+        );
       }
       if (characters.length) {
         fillActions();

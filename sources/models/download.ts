@@ -19,6 +19,7 @@ import {
   downloadExtendedJson,
   exportExtendedZip,
   isExtendedExportAvailable,
+  openExtendedViewer,
 } from "../extended/export.ts";
 import { debugLog } from "../utils/debug.ts";
 
@@ -39,6 +40,8 @@ export type DownloadModel = {
   saveSpritesheet(): void;
   downloadExtendedJson(): void;
   exportExtendedZip(): Promise<void>;
+  /** Opens the Pixi v8 reader in a new tab with the current character. */
+  openExtendedViewer(): Promise<void>;
   downloadCreditsTxt(): void;
   downloadCreditsCsv(): void;
   exportZipByAnimation(): Promise<void>;
@@ -71,6 +74,8 @@ export const downloadModelFactory = {
         downloadExtendedJson();
       },
       exportExtendedZip: () => exportExtendedZip(catalog, state),
+      openExtendedViewer: () =>
+        openExtendedViewer(`${state.bodyType} character`),
       downloadCreditsTxt() {
         const credits = creditsWithExtended(catalog, state);
         downloadFile(creditsToTxt(credits), "credits.txt", "text/plain");
