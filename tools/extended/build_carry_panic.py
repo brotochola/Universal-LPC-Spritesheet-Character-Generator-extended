@@ -53,7 +53,7 @@ STRAP = (146, 102, 58)      # twisted paper handle: one pixel wide, not outlined
 SIDE = ["....h....",
         ".g.h.h...",
         "gG.h.h.b.",
-        "gGh...hBb",
+        "wGh...hBb",
         "KKKKKKKKK",
         "kkkkkkkkd",
         "kkkkkkkkd",
@@ -64,7 +64,7 @@ SIDE = ["....h....",
 FRONT = ["..h..",
          "g.h..",
          "gGh.b",
-         "gGhBb",
+         "wGhBb",
          "KKKKK",
          "kkdkk",
          "kkdkk",
@@ -72,12 +72,12 @@ FRONT = ["..h..",
          "ddddd"]
 
 
-def grid(rows, skip=""):
+def grid(rows):
     h = len(rows); w = max(len(r) for r in rows)
     a = np.zeros((h, w, 4), np.uint8)
     for y, row in enumerate(rows):
         for x, ch in enumerate(row):
-            if ch in PAL and ch not in skip:
+            if ch in PAL:
                 a[y, x] = (*PAL[ch], 255)
     return a
 
@@ -94,15 +94,14 @@ def outline(a):
 
 
 def bag_view(rows):
-    """The bag outlined, the handles drawn over it as thin dark straps. Pivot: the top of
-    the handles (it goes inside the fist)."""
+    """The bag outlined, then the handles drawn as one-pixel straps (not outlined, so they
+    stay thin). Pivot: the top of the handles, which goes inside the fist."""
     img = outline(grid(rows))
     for y, row in enumerate(rows):
         for x, ch in enumerate(row):
             if ch == "h":
                 img[y + 1, x + 1] = (*STRAP, 255)
-    # nothing above the handle top: the outline row over it goes
-    top = [x for x, ch in enumerate(rows[0]) if ch == "h"][0]
+    top = rows[0].index("h")
     return img, (top + 1, 1)
 
 
@@ -324,8 +323,9 @@ def torso_cols(bt, anim, d, f, row=37):
     return int(xs.min()), int(xs.max()) + 1
 
 
-# the raised upper arm's underside, from the armpit down, stays with the torso (its side):
-# turned with the arm it would stick out at the shoulder like a spike
+# the arms are cut off the torso above this row; the raised upper arm's underside below it
+# goes with neither (turned with the arm it would stick out at the shoulder like a spike,
+# left on the torso like a wing)
 ARMPIT = 37
 
 
@@ -397,17 +397,12 @@ def panic_run(a):
 
 # ----------------------------------------------------------------------------- cower
 class Prefixed:
-    """The gestures' kneeling legs, cut under this definition's names; the hips (`kneel`)
-    start `hips_up` rows higher, so a torso bent over them opens no gap at the back."""
+    """The gestures' kneeling legs, cut under this definition's names."""
 
-    def __init__(self, a, prefix, hips_up=0):
-        self.a, self.bt, self.prefix, self.hips_up = a, a.bt, prefix, hips_up
+    def __init__(self, a, prefix):
+        self.a, self.bt, self.prefix = a, a.bt, prefix
 
     def cut(self, tag, kind, anim, d, f, **kw):
-        if tag == "kneel" and self.hips_up:
-            whole = [list(r) for r in kw["whole"]]
-            whole[0][3] -= self.hips_up       # [0, 0, 64, waist]: the rows above the hips
-            kw = dict(kw, whole=whole)
         return self.a.cut(f"{self.prefix}-{tag}", kind, anim, d, f, **kw)
 
 
@@ -420,8 +415,7 @@ SIDE_TILT = 12
 SIDE_ARM = 85
 SIDE_HEAD = 1        # ...the head a pixel further forward over the chest
 HAIR_LIFT = 3        # long back hair rests on the legs instead of crossing the ground
-HAIR_HANG = 14       # rows from the hips to where long hair hangs from (it follows the bend)
-BEND_HIPS = 3        # rows a bent torso and the hips under it overlap (no gap opens at the back)
+BEND_HIPS = 3        # rows of hips a bent upper body keeps (they overlap the legs: no gap opens)
 TREMBLE = [(0, 90), (1, 90)] * 3   # (x of the upper body, ms), looped
 
 
@@ -430,6 +424,17 @@ def turned(p, pivot, deg):
     th = np.radians(deg)
     dx, dy = p[0] - pivot[0], p[1] - pivot[1]
     return (pivot[0] + dx * np.cos(th) - dy * np.sin(th), pivot[1] + dx * np.sin(th) + dy * np.cos(th))
+
+
+def nape_of(bt, anim, d, f):
+    """Where long back hair hangs from: the middle of the base head, NAPE rows above its
+    bottom."""
+    head = cell_mask(f"head/heads/human/{bt}", anim, d, f)
+    ys, xs = np.where(head)
+    return ((int(xs.min()) + int(xs.max()) + 1) / 2, int(ys.max()) - NAPE)
+
+
+NAPE = 4
 
 
 def cower_pose(a, d):
@@ -460,10 +465,10 @@ def cower_pose(a, d):
     # standing (the first frame): the standing frame's legs under the same upper body
     stand = [L(a.cut("panic-stand", "lower", *H, cut=guns.head_anchor(bt, *H)[1] + 28))]
 
-    def upper(x, u, kneeling=True):
-        """The upper body `u` px lower than standing, `x` px aside: (layers behind the legs,
-        layers in front of them)."""
-        hu = u + (COWER_DUCK if kneeling else 0)
+    def upper(x, u, kneeling=True, duck=COWER_DUCK):
+        """The upper body `u` px lower than standing, `x` px aside, the head `duck` px lower
+        still: (layers behind the legs, layers in front of them)."""
+        hu = u + (duck if kneeling else 0)
         hl = lift if kneeling else 0
         return ([L(headback, x, hu - hl), L(gearback, x, u)],
                 [L(torso, x, u), L(gear, x, u), L(head, x, hu), L(left, x, u, COWER_ARM),
@@ -480,17 +485,20 @@ def side_cower(a, d):
     S = ("spellcast", d, 5)
     H = ("idle", d, 0)
     iw = waist(bt, *H)
-    xs = np.where(cell_mask(pants_path(bt), *H)[iw])[0]
-    hip = [int(xs.min() + xs.max() + 1) // 2, iw]
     near = arm_of(bt, *H, "near")
+    # the torso bends around the back of its waist: the back stays on the hips (no gap opens
+    # there) and the belly comes down over the thighs
+    body = cell_mask(f"body/bodies/{bt}", *H) & ~guns.arm_mask(bt, *H)
+    xs = np.where(body[iw - 1])[0]
+    hip = [int(xs.min()) if s > 0 else int(xs.max()) + 1, iw]
     # the arm hangs at the back of the torso: without it the torso is whole (no fill: it would
-    # smear the edge). The kneeling hips start a few rows higher, under the torso, so the bend
-    # opens no gap at the back
+    # smear the edge)
     torso = a.cut("panic-torso", "body", *H, erase=[rect_of(near)], whole=[[0, iw, 64, 64]], pivot=hip)
     head = a.cut("panic-head", "head", *H, pivot=hip)
     gear = a.cut("panic-gear", "gear", *H, fill=FILL, pivot=hip)
     gearback = a.cut("panic-gearback", "gearback", *H, fill=FILL, pivot=hip)
     headback = a.cut("panic-headback", "headback", *H, fill=FILL)
+    nape = nape_of(bt, *H)
     # spellcast 5's arm raised behind the back, pivoting at its shoulder
     xl, xr = torso_cols(bt, *S, ARMPIT)
     if s > 0:
@@ -500,39 +508,41 @@ def side_cower(a, d):
         shoulder = [xr - 1, 33]
         arm = a.cut("panic-neararm", "arms", *S, rects=[[xr, 33, 64, ARMPIT]], whole=[[xr, 14, 64, ARMPIT]],
                     pivot=shoulder)
-    legs, behind, kdrop = gest.side_kneel(Prefixed(a, "panic", BEND_HIPS), d)
+    legs, behind, kdrop = gest.side_kneel(Prefixed(a, "panic"), d)
     drop = kdrop + waist(bt, *S) - iw      # side_kneel's drop is for spellcast 5's waist
     stand = [L(a.cut("panic-stand", "lower", *H, cut=guns.head_anchor(bt, *H)[1] + 28))]
 
-    def upper(x, u, kneeling=True):
+    def upper(x, u, kneeling=True, duck=COWER_DUCK):
         tilt = SIDE_TILT * s if kneeling else 0
-        duck = COWER_DUCK if kneeling else 0
+        duck = duck if kneeling else 0
         hx = x + (SIDE_HEAD * s if kneeling else 0)
         # the arm's shoulder goes where the bent torso takes it
         sx, sy = turned(shoulder, hip, tilt)
         ax, ay = round(sx - shoulder[0]), round(sy - shoulder[1])
-        # long back hair hangs from the bent head but straight down, a little higher
-        hang = round(np.sin(np.radians(tilt)) * HAIR_HANG)
-        return ([L(headback, hx + hang, u + duck - (HAIR_LIFT if kneeling else 0)), L(gearback, x, u, tilt)],
+        # long back hair goes with the bent head's nape but hangs straight down, a little higher
+        nx, ny = turned(nape, hip, tilt)
+        hbx, hby = round(nx - nape[0]), round(ny - nape[1]) - (HAIR_LIFT if kneeling else 0)
+        return ([L(headback, hx + hbx, u + duck + hby), L(gearback, x, u, tilt)],
                 [L(torso, x, u, tilt), L(gear, x, u, tilt), L(head, hx, u + duck, tilt),
                  L(arm, x + ax, u + ay, (SIDE_ARM * s) if kneeling else (SIDE_ARM - SIDE_TILT) * s)])
 
     return behind, legs, stand, upper, drop
 
 
-COWER_SETTLE = 2     # the body lands this much higher, then settles
+LANDING_DUCK = 1     # landing on the knees the head has only begun to sink
 
 
 def cower(a):
     """Down on the knees with the hands over the head: the hands go to the head standing, the
-    body drops onto the knees and settles, then trembles a pixel (looped)."""
+    body drops onto the knees, the head sinks between the shoulders, then the upper body
+    trembles a pixel (looped)."""
     out = {}
     for d in DIRS:
         behind, legs, stand, upper, drop = cower_pose(a, d)
         b, f = upper(0, 0, kneeling=False)
         steps = [(b + stand + f, 110)]
-        b, f = upper(0, drop - COWER_SETTLE)
-        steps.append((b + behind + legs + f, 70))
+        b, f = upper(0, drop, duck=LANDING_DUCK)
+        steps.append((b + behind + legs + f, 80))
         for x, t in TREMBLE:
             b, f = upper(x, drop)
             steps.append((b + behind + legs + f, t))
@@ -581,9 +591,10 @@ def hurt_walk(a):
                 gearback = a.cut("wound-gearback", "gearback", *C, fill=FILL, pivot=hip)
                 lower = a.cut("wound-lower", "lower", *T, cut=hyT + 28)
                 r = WOUND_TILT * s
-                # long back hair hangs from the bent head but straight down
-                nx, ny = turned((hxC, hyC + HAIR_HANG), hip, r)
-                hang = (round(nx - hxC), round(ny - hyC - HAIR_HANG))
+                # long back hair goes with the bent head's nape but hangs straight down
+                nape = nape_of(bt, *C)
+                nx, ny = turned(nape, hip, r)
+                hang = (round(nx - nape[0]), round(ny - nape[1]))
                 layers = [L(headback, hang[0], dy + hang[1]), L(gearback, 0, dy, r), L(lower), L(upper, 0, dy, r),
                           L(gear, 0, dy, r), L(head, 0, dy, r)]
             else:

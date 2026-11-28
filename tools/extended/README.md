@@ -332,17 +332,18 @@ So far, for the `male` and `female` body types:
     upright on it, a pixel of extra bounce at the top of each stride. The upright
     hips cover the top 3 rows of the run's legs (they turn and narrow mid-stride);
   - `cower` (*Cowering*): the hands go to the head standing (event `cower`), the
-    body drops onto the knees, lands 2 px high and settles (event `hold`), then the
+    body drops onto the knees, the head sinks between the shoulders (event `hold`), then the
     upper body trembles a pixel aside and back (90 ms). Facing the camera and away
     from it, the gestures' kneeling legs (`hurt_2`, the seat of `sit_up_0`) under
     `spellcast_*_5`'s torso with each raised arm turned 65° in around its shoulder,
     so the hands land on the top of the head; the head (the standing frame's, no
     spell wind in long hair) sinks 3 px between the shoulders. The underside of the
     raised arm below the armpit is dropped (turned, it would stick out like a spike).
-    From the side, the standing torso without its arm bent 12° forward around the
-    hips with the head, over the gestures' side kneel (whose hips start 3 rows higher
-    so the bend opens no gap), and `spellcast_*_5`'s arm raised behind turned 85°
-    over the back of the head; the far arm is hidden behind the head;
+    From the side, the standing torso without its arm bent 12° forward with the head
+    around the back of its waist (the back stays on the hips, the belly comes down
+    over the thighs), over the gestures' side kneel, and `spellcast_*_5`'s arm raised
+    behind turned 85° over the back of the head; the far arm is hidden behind the
+    head, long back hair hangs straight down from the bent head's nape;
   - `hurt_walk` (*Wounded walk*): LPC's walk legs, slow and limping (the step onto
     the good leg held 170-240 ms, the one onto the hurt leg 110 ms, the upper body
     sinking a pixel more on it). From the side `spellcast_*_2`'s upper body (both

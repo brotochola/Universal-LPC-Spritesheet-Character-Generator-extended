@@ -213,10 +213,12 @@ test("carry_panic: cowering drops onto the knees, then trembles a pixel", () => 
       assert.equal(hold, 2, `${bt} ${d}`);
       const torso = (f: ExtendedFrame): ExtendedLayer =>
         f.layers.find((l) => l.p.endsWith(".panic-torso"))!;
-      // standing, landing on the knees, then a little lower (it settles)
+      // standing, then on the knees; the head sinks between the shoulders once there
       const y = seq.map((f) => torso(f).y ?? 0);
-      assert.ok(y[1] > y[0] && y[hold] > y[1], `${bt} ${d}: ${y}`);
-      assert.ok(y[hold] - y[0] >= 4, `${bt} ${d}: ${y}`);
+      assert.ok(y[1] - y[0] >= 4 && y[hold] === y[1], `${bt} ${d}: ${y}`);
+      const head = (f: ExtendedFrame): number =>
+        f.layers.find((l) => l.p.endsWith(".panic-head"))!.y ?? 0;
+      assert.ok(head(seq[hold]) > head(seq[1]), `${bt} ${d}: head`);
       // the held loop: the upper body shifts 1 px aside and back, the legs stay
       const xs = seq.slice(hold).map((f) => torso(f).x ?? 0);
       assert.deepEqual([...new Set(xs)].sort(), [0, 1], `${bt} ${d}`);

@@ -1989,14 +1989,14 @@
           "frame": 0,
           "erase": [[33, 32, 44, 52]],
           "whole": [[0, 44, 64, 64]],
-          "pivot": [25, 44]
+          "pivot": [37, 44]
         },
         "idle_left_0.panic-head": {
           "kind": "head",
           "anim": "idle",
           "dir": "left",
           "frame": 0,
-          "pivot": [25, 44]
+          "pivot": [37, 44]
         },
         "idle_left_0.panic-gear": {
           "kind": "gear",
@@ -2004,7 +2004,7 @@
           "dir": "left",
           "frame": 0,
           "fill": 6,
-          "pivot": [25, 44]
+          "pivot": [37, 44]
         },
         "idle_left_0.panic-gearback": {
           "kind": "gearback",
@@ -2012,7 +2012,7 @@
           "dir": "left",
           "frame": 0,
           "fill": 6,
-          "pivot": [25, 44]
+          "pivot": [37, 44]
         },
         "idle_left_0.panic-headback": {
           "kind": "headback",
@@ -2037,7 +2037,7 @@
           "frame": 0,
           "erase": [[0, 0, 64, 64]],
           "whole": [
-            [0, 0, 64, 41],
+            [0, 0, 64, 44],
             [0, 50, 64, 64]
           ],
           "fill": 6
@@ -2178,14 +2178,14 @@
           "frame": 0,
           "erase": [[20, 32, 31, 52]],
           "whole": [[0, 45, 64, 64]],
-          "pivot": [37, 45]
+          "pivot": [27, 45]
         },
         "idle_right_0.panic-head": {
           "kind": "head",
           "anim": "idle",
           "dir": "right",
           "frame": 0,
-          "pivot": [37, 45]
+          "pivot": [27, 45]
         },
         "idle_right_0.panic-gear": {
           "kind": "gear",
@@ -2193,7 +2193,7 @@
           "dir": "right",
           "frame": 0,
           "fill": 6,
-          "pivot": [37, 45]
+          "pivot": [27, 45]
         },
         "idle_right_0.panic-gearback": {
           "kind": "gearback",
@@ -2201,7 +2201,7 @@
           "dir": "right",
           "frame": 0,
           "fill": 6,
-          "pivot": [37, 45]
+          "pivot": [27, 45]
         },
         "idle_right_0.panic-headback": {
           "kind": "headback",
@@ -2226,7 +2226,7 @@
           "frame": 0,
           "erase": [[0, 0, 64, 64]],
           "whole": [
-            [0, 0, 64, 42],
+            [0, 0, 64, 45],
             [0, 50, 64, 64]
           ],
           "fill": 6
@@ -5235,7 +5235,7 @@
                 "events": ["cower"]
               },
               {
-                "t": 70,
+                "t": 80,
                 "layers": [
                   {
                     "p": "idle_up_0.panic-headback",
@@ -5243,7 +5243,7 @@
                   },
                   {
                     "p": "spellcast_up_5.panic-gearback",
-                    "y": 8
+                    "y": 10
                   },
                   {
                     "p": "idle_up_0.panic-soles",
@@ -5254,11 +5254,11 @@
                   },
                   {
                     "p": "spellcast_up_5.panic-torso",
-                    "y": 8
+                    "y": 10
                   },
                   {
                     "p": "spellcast_up_5.panic-gear",
-                    "y": 8
+                    "y": 10
                   },
                   {
                     "p": "idle_up_0.panic-head",
@@ -5266,12 +5266,12 @@
                   },
                   {
                     "p": "spellcast_up_5.panic-leftarm",
-                    "y": 8,
+                    "y": 10,
                     "r": 65
                   },
                   {
                     "p": "spellcast_up_5.panic-rightarm",
-                    "y": 8,
+                    "y": 10,
                     "r": -65
                   }
                 ]
@@ -5581,16 +5581,16 @@
                 "events": ["cower"]
               },
               {
-                "t": 70,
+                "t": 80,
                 "layers": [
                   {
                     "p": "idle_left_0.panic-headback",
                     "x": -4,
-                    "y": 4
+                    "y": 5
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
-                    "y": 4,
+                    "y": 6,
                     "r": -12
                   },
                   {
@@ -5615,12 +5615,12 @@
                   },
                   {
                     "p": "idle_left_0.panic-torso",
-                    "y": 4,
+                    "y": 6,
                     "r": -12
                   },
                   {
                     "p": "idle_left_0.panic-gear",
-                    "y": 4,
+                    "y": 6,
                     "r": -12
                   },
                   {
@@ -5631,8 +5631,8 @@
                   },
                   {
                     "p": "spellcast_left_5.panic-neararm",
-                    "x": -3,
-                    "y": 2,
+                    "x": -2,
+                    "y": 6,
                     "r": -85
                   }
                 ]
@@ -5643,7 +5643,7 @@
                   {
                     "p": "idle_left_0.panic-headback",
                     "x": -4,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
@@ -5688,8 +5688,8 @@
                   },
                   {
                     "p": "spellcast_left_5.panic-neararm",
-                    "x": -3,
-                    "y": 4,
+                    "x": -2,
+                    "y": 6,
                     "r": -85
                   }
                 ],
@@ -5701,7 +5701,7 @@
                   {
                     "p": "idle_left_0.panic-headback",
                     "x": -3,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
@@ -5748,8 +5748,8 @@
                   },
                   {
                     "p": "spellcast_left_5.panic-neararm",
-                    "x": -2,
-                    "y": 4,
+                    "x": -1,
+                    "y": 6,
                     "r": -85
                   }
                 ]
@@ -5760,7 +5760,7 @@
                   {
                     "p": "idle_left_0.panic-headback",
                     "x": -4,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
@@ -5805,8 +5805,8 @@
                   },
                   {
                     "p": "spellcast_left_5.panic-neararm",
-                    "x": -3,
-                    "y": 4,
+                    "x": -2,
+                    "y": 6,
                     "r": -85
                   }
                 ]
@@ -5817,7 +5817,7 @@
                   {
                     "p": "idle_left_0.panic-headback",
                     "x": -3,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
@@ -5864,8 +5864,8 @@
                   },
                   {
                     "p": "spellcast_left_5.panic-neararm",
-                    "x": -2,
-                    "y": 4,
+                    "x": -1,
+                    "y": 6,
                     "r": -85
                   }
                 ]
@@ -5876,7 +5876,7 @@
                   {
                     "p": "idle_left_0.panic-headback",
                     "x": -4,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
@@ -5921,8 +5921,8 @@
                   },
                   {
                     "p": "spellcast_left_5.panic-neararm",
-                    "x": -3,
-                    "y": 4,
+                    "x": -2,
+                    "y": 6,
                     "r": -85
                   }
                 ]
@@ -5933,7 +5933,7 @@
                   {
                     "p": "idle_left_0.panic-headback",
                     "x": -3,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
@@ -5980,8 +5980,8 @@
                   },
                   {
                     "p": "spellcast_left_5.panic-neararm",
-                    "x": -2,
-                    "y": 4,
+                    "x": -1,
+                    "y": 6,
                     "r": -85
                   }
                 ]
@@ -6021,7 +6021,7 @@
                 "events": ["cower"]
               },
               {
-                "t": 70,
+                "t": 80,
                 "layers": [
                   {
                     "p": "idle_down_0.panic-headback",
@@ -6029,18 +6029,18 @@
                   },
                   {
                     "p": "spellcast_down_5.panic-gearback",
-                    "y": 3
+                    "y": 5
                   },
                   {
                     "p": "hurt_2.panic-kneel"
                   },
                   {
                     "p": "spellcast_down_5.panic-torso",
-                    "y": 3
+                    "y": 5
                   },
                   {
                     "p": "spellcast_down_5.panic-gear",
-                    "y": 3
+                    "y": 5
                   },
                   {
                     "p": "idle_down_0.panic-head",
@@ -6048,12 +6048,12 @@
                   },
                   {
                     "p": "spellcast_down_5.panic-leftarm",
-                    "y": 3,
+                    "y": 5,
                     "r": 65
                   },
                   {
                     "p": "spellcast_down_5.panic-rightarm",
-                    "y": 3,
+                    "y": 5,
                     "r": -65
                   }
                 ]
@@ -6339,16 +6339,16 @@
                 "events": ["cower"]
               },
               {
-                "t": 70,
+                "t": 80,
                 "layers": [
                   {
                     "p": "idle_right_0.panic-headback",
                     "x": 4,
-                    "y": 4
+                    "y": 5
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
-                    "y": 4,
+                    "y": 6,
                     "r": 12
                   },
                   {
@@ -6373,12 +6373,12 @@
                   },
                   {
                     "p": "idle_right_0.panic-torso",
-                    "y": 4,
+                    "y": 6,
                     "r": 12
                   },
                   {
                     "p": "idle_right_0.panic-gear",
-                    "y": 4,
+                    "y": 6,
                     "r": 12
                   },
                   {
@@ -6390,7 +6390,7 @@
                   {
                     "p": "spellcast_right_5.panic-neararm",
                     "x": 3,
-                    "y": 2,
+                    "y": 6,
                     "r": 85
                   }
                 ]
@@ -6401,7 +6401,7 @@
                   {
                     "p": "idle_right_0.panic-headback",
                     "x": 4,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
@@ -6447,7 +6447,7 @@
                   {
                     "p": "spellcast_right_5.panic-neararm",
                     "x": 3,
-                    "y": 4,
+                    "y": 6,
                     "r": 85
                   }
                 ],
@@ -6459,7 +6459,7 @@
                   {
                     "p": "idle_right_0.panic-headback",
                     "x": 5,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
@@ -6508,7 +6508,7 @@
                   {
                     "p": "spellcast_right_5.panic-neararm",
                     "x": 4,
-                    "y": 4,
+                    "y": 6,
                     "r": 85
                   }
                 ]
@@ -6519,7 +6519,7 @@
                   {
                     "p": "idle_right_0.panic-headback",
                     "x": 4,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
@@ -6565,7 +6565,7 @@
                   {
                     "p": "spellcast_right_5.panic-neararm",
                     "x": 3,
-                    "y": 4,
+                    "y": 6,
                     "r": 85
                   }
                 ]
@@ -6576,7 +6576,7 @@
                   {
                     "p": "idle_right_0.panic-headback",
                     "x": 5,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
@@ -6625,7 +6625,7 @@
                   {
                     "p": "spellcast_right_5.panic-neararm",
                     "x": 4,
-                    "y": 4,
+                    "y": 6,
                     "r": 85
                   }
                 ]
@@ -6636,7 +6636,7 @@
                   {
                     "p": "idle_right_0.panic-headback",
                     "x": 4,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
@@ -6682,7 +6682,7 @@
                   {
                     "p": "spellcast_right_5.panic-neararm",
                     "x": 3,
-                    "y": 4,
+                    "y": 6,
                     "r": 85
                   }
                 ]
@@ -6693,7 +6693,7 @@
                   {
                     "p": "idle_right_0.panic-headback",
                     "x": 5,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
@@ -6742,7 +6742,7 @@
                   {
                     "p": "spellcast_right_5.panic-neararm",
                     "x": 4,
-                    "y": 4,
+                    "y": 6,
                     "r": 85
                   }
                 ]
@@ -6999,7 +6999,7 @@
                   {
                     "p": "spellcast_left_2.wound-headback",
                     "x": -2,
-                    "y": 2
+                    "y": 1
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
@@ -7031,8 +7031,7 @@
                 "layers": [
                   {
                     "p": "spellcast_left_2.wound-headback",
-                    "x": -2,
-                    "y": 1
+                    "x": -2
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
@@ -7060,8 +7059,7 @@
                 "layers": [
                   {
                     "p": "spellcast_left_2.wound-headback",
-                    "x": -2,
-                    "y": 1
+                    "x": -2
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
@@ -7089,8 +7087,7 @@
                 "layers": [
                   {
                     "p": "spellcast_left_2.wound-headback",
-                    "x": -2,
-                    "y": 1
+                    "x": -2
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
@@ -7119,7 +7116,7 @@
                   {
                     "p": "spellcast_left_2.wound-headback",
                     "x": -2,
-                    "y": 2
+                    "y": 1
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
@@ -7152,7 +7149,7 @@
                   {
                     "p": "spellcast_left_2.wound-headback",
                     "x": -2,
-                    "y": 2
+                    "y": 1
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
@@ -7185,7 +7182,7 @@
                   {
                     "p": "spellcast_left_2.wound-headback",
                     "x": -2,
-                    "y": 2
+                    "y": 1
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
@@ -7217,8 +7214,7 @@
                 "layers": [
                   {
                     "p": "spellcast_left_2.wound-headback",
-                    "x": -2,
-                    "y": 1
+                    "x": -2
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
@@ -7516,7 +7512,7 @@
                   {
                     "p": "spellcast_right_2.wound-headback",
                     "x": 2,
-                    "y": -1
+                    "y": 1
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
@@ -7548,8 +7544,7 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 2,
-                    "y": -2
+                    "x": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
@@ -7577,8 +7572,7 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 2,
-                    "y": -2
+                    "x": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
@@ -7606,8 +7600,7 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 2,
-                    "y": -2
+                    "x": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
@@ -7636,7 +7629,7 @@
                   {
                     "p": "spellcast_right_2.wound-headback",
                     "x": 2,
-                    "y": -1
+                    "y": 1
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
@@ -7669,7 +7662,7 @@
                   {
                     "p": "spellcast_right_2.wound-headback",
                     "x": 2,
-                    "y": -1
+                    "y": 1
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
@@ -7702,7 +7695,7 @@
                   {
                     "p": "spellcast_right_2.wound-headback",
                     "x": 2,
-                    "y": -1
+                    "y": 1
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
@@ -7734,8 +7727,7 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 2,
-                    "y": -2
+                    "x": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
@@ -9715,14 +9707,14 @@
           "frame": 0,
           "erase": [[35, 33, 44, 52]],
           "whole": [[0, 46, 64, 64]],
-          "pivot": [30, 46]
+          "pivot": [37, 46]
         },
         "idle_left_0.panic-head": {
           "kind": "head",
           "anim": "idle",
           "dir": "left",
           "frame": 0,
-          "pivot": [30, 46]
+          "pivot": [37, 46]
         },
         "idle_left_0.panic-gear": {
           "kind": "gear",
@@ -9730,7 +9722,7 @@
           "dir": "left",
           "frame": 0,
           "fill": 6,
-          "pivot": [30, 46]
+          "pivot": [37, 46]
         },
         "idle_left_0.panic-gearback": {
           "kind": "gearback",
@@ -9738,7 +9730,7 @@
           "dir": "left",
           "frame": 0,
           "fill": 6,
-          "pivot": [30, 46]
+          "pivot": [37, 46]
         },
         "idle_left_0.panic-headback": {
           "kind": "headback",
@@ -9763,7 +9755,7 @@
           "frame": 0,
           "erase": [[0, 0, 64, 64]],
           "whole": [
-            [0, 0, 64, 43],
+            [0, 0, 64, 46],
             [0, 50, 64, 64]
           ],
           "fill": 6
@@ -9902,14 +9894,14 @@
           "frame": 0,
           "erase": [[20, 33, 29, 52]],
           "whole": [[0, 46, 64, 64]],
-          "pivot": [33, 46]
+          "pivot": [27, 46]
         },
         "idle_right_0.panic-head": {
           "kind": "head",
           "anim": "idle",
           "dir": "right",
           "frame": 0,
-          "pivot": [33, 46]
+          "pivot": [27, 46]
         },
         "idle_right_0.panic-gear": {
           "kind": "gear",
@@ -9917,7 +9909,7 @@
           "dir": "right",
           "frame": 0,
           "fill": 6,
-          "pivot": [33, 46]
+          "pivot": [27, 46]
         },
         "idle_right_0.panic-gearback": {
           "kind": "gearback",
@@ -9925,7 +9917,7 @@
           "dir": "right",
           "frame": 0,
           "fill": 6,
-          "pivot": [33, 46]
+          "pivot": [27, 46]
         },
         "idle_right_0.panic-headback": {
           "kind": "headback",
@@ -9950,7 +9942,7 @@
           "frame": 0,
           "erase": [[0, 0, 64, 64]],
           "whole": [
-            [0, 0, 64, 43],
+            [0, 0, 64, 46],
             [0, 50, 64, 64]
           ],
           "fill": 6
@@ -12974,7 +12966,7 @@
                 "events": ["cower"]
               },
               {
-                "t": 70,
+                "t": 80,
                 "layers": [
                   {
                     "p": "idle_up_0.panic-headback",
@@ -12982,7 +12974,7 @@
                   },
                   {
                     "p": "spellcast_up_5.panic-gearback",
-                    "y": 7
+                    "y": 9
                   },
                   {
                     "p": "idle_up_0.panic-soles",
@@ -12993,11 +12985,11 @@
                   },
                   {
                     "p": "spellcast_up_5.panic-torso",
-                    "y": 7
+                    "y": 9
                   },
                   {
                     "p": "spellcast_up_5.panic-gear",
-                    "y": 7
+                    "y": 9
                   },
                   {
                     "p": "idle_up_0.panic-head",
@@ -13005,12 +12997,12 @@
                   },
                   {
                     "p": "spellcast_up_5.panic-leftarm",
-                    "y": 7,
+                    "y": 9,
                     "r": 65
                   },
                   {
                     "p": "spellcast_up_5.panic-rightarm",
-                    "y": 7,
+                    "y": 9,
                     "r": -65
                   }
                 ]
@@ -13320,16 +13312,16 @@
                 "events": ["cower"]
               },
               {
-                "t": 70,
+                "t": 80,
                 "layers": [
                   {
                     "p": "idle_left_0.panic-headback",
                     "x": -4,
-                    "y": 4
+                    "y": 5
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
-                    "y": 4,
+                    "y": 6,
                     "r": -12
                   },
                   {
@@ -13354,12 +13346,12 @@
                   },
                   {
                     "p": "idle_left_0.panic-torso",
-                    "y": 4,
+                    "y": 6,
                     "r": -12
                   },
                   {
                     "p": "idle_left_0.panic-gear",
-                    "y": 4,
+                    "y": 6,
                     "r": -12
                   },
                   {
@@ -13371,7 +13363,7 @@
                   {
                     "p": "spellcast_left_5.panic-neararm",
                     "x": -3,
-                    "y": 3,
+                    "y": 7,
                     "r": -85
                   }
                 ]
@@ -13382,7 +13374,7 @@
                   {
                     "p": "idle_left_0.panic-headback",
                     "x": -4,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
@@ -13428,7 +13420,7 @@
                   {
                     "p": "spellcast_left_5.panic-neararm",
                     "x": -3,
-                    "y": 5,
+                    "y": 7,
                     "r": -85
                   }
                 ],
@@ -13440,7 +13432,7 @@
                   {
                     "p": "idle_left_0.panic-headback",
                     "x": -3,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
@@ -13488,7 +13480,7 @@
                   {
                     "p": "spellcast_left_5.panic-neararm",
                     "x": -2,
-                    "y": 5,
+                    "y": 7,
                     "r": -85
                   }
                 ]
@@ -13499,7 +13491,7 @@
                   {
                     "p": "idle_left_0.panic-headback",
                     "x": -4,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
@@ -13545,7 +13537,7 @@
                   {
                     "p": "spellcast_left_5.panic-neararm",
                     "x": -3,
-                    "y": 5,
+                    "y": 7,
                     "r": -85
                   }
                 ]
@@ -13556,7 +13548,7 @@
                   {
                     "p": "idle_left_0.panic-headback",
                     "x": -3,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
@@ -13604,7 +13596,7 @@
                   {
                     "p": "spellcast_left_5.panic-neararm",
                     "x": -2,
-                    "y": 5,
+                    "y": 7,
                     "r": -85
                   }
                 ]
@@ -13615,7 +13607,7 @@
                   {
                     "p": "idle_left_0.panic-headback",
                     "x": -4,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
@@ -13661,7 +13653,7 @@
                   {
                     "p": "spellcast_left_5.panic-neararm",
                     "x": -3,
-                    "y": 5,
+                    "y": 7,
                     "r": -85
                   }
                 ]
@@ -13672,7 +13664,7 @@
                   {
                     "p": "idle_left_0.panic-headback",
                     "x": -3,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
@@ -13720,7 +13712,7 @@
                   {
                     "p": "spellcast_left_5.panic-neararm",
                     "x": -2,
-                    "y": 5,
+                    "y": 7,
                     "r": -85
                   }
                 ]
@@ -13760,7 +13752,7 @@
                 "events": ["cower"]
               },
               {
-                "t": 70,
+                "t": 80,
                 "layers": [
                   {
                     "p": "idle_down_0.panic-headback",
@@ -13768,18 +13760,18 @@
                   },
                   {
                     "p": "spellcast_down_5.panic-gearback",
-                    "y": 2
+                    "y": 4
                   },
                   {
                     "p": "hurt_2.panic-kneel"
                   },
                   {
                     "p": "spellcast_down_5.panic-torso",
-                    "y": 2
+                    "y": 4
                   },
                   {
                     "p": "spellcast_down_5.panic-gear",
-                    "y": 2
+                    "y": 4
                   },
                   {
                     "p": "idle_down_0.panic-head",
@@ -13787,12 +13779,12 @@
                   },
                   {
                     "p": "spellcast_down_5.panic-leftarm",
-                    "y": 2,
+                    "y": 4,
                     "r": 65
                   },
                   {
                     "p": "spellcast_down_5.panic-rightarm",
-                    "y": 2,
+                    "y": 4,
                     "r": -65
                   }
                 ]
@@ -14078,16 +14070,16 @@
                 "events": ["cower"]
               },
               {
-                "t": 70,
+                "t": 80,
                 "layers": [
                   {
                     "p": "idle_right_0.panic-headback",
                     "x": 4,
-                    "y": 4
+                    "y": 5
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
-                    "y": 4,
+                    "y": 6,
                     "r": 12
                   },
                   {
@@ -14112,12 +14104,12 @@
                   },
                   {
                     "p": "idle_right_0.panic-torso",
-                    "y": 4,
+                    "y": 6,
                     "r": 12
                   },
                   {
                     "p": "idle_right_0.panic-gear",
-                    "y": 4,
+                    "y": 6,
                     "r": 12
                   },
                   {
@@ -14129,7 +14121,7 @@
                   {
                     "p": "spellcast_right_5.panic-neararm",
                     "x": 3,
-                    "y": 3,
+                    "y": 6,
                     "r": 85
                   }
                 ]
@@ -14140,7 +14132,7 @@
                   {
                     "p": "idle_right_0.panic-headback",
                     "x": 4,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
@@ -14186,7 +14178,7 @@
                   {
                     "p": "spellcast_right_5.panic-neararm",
                     "x": 3,
-                    "y": 5,
+                    "y": 6,
                     "r": 85
                   }
                 ],
@@ -14198,7 +14190,7 @@
                   {
                     "p": "idle_right_0.panic-headback",
                     "x": 5,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
@@ -14247,7 +14239,7 @@
                   {
                     "p": "spellcast_right_5.panic-neararm",
                     "x": 4,
-                    "y": 5,
+                    "y": 6,
                     "r": 85
                   }
                 ]
@@ -14258,7 +14250,7 @@
                   {
                     "p": "idle_right_0.panic-headback",
                     "x": 4,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
@@ -14304,7 +14296,7 @@
                   {
                     "p": "spellcast_right_5.panic-neararm",
                     "x": 3,
-                    "y": 5,
+                    "y": 6,
                     "r": 85
                   }
                 ]
@@ -14315,7 +14307,7 @@
                   {
                     "p": "idle_right_0.panic-headback",
                     "x": 5,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
@@ -14364,7 +14356,7 @@
                   {
                     "p": "spellcast_right_5.panic-neararm",
                     "x": 4,
-                    "y": 5,
+                    "y": 6,
                     "r": 85
                   }
                 ]
@@ -14375,7 +14367,7 @@
                   {
                     "p": "idle_right_0.panic-headback",
                     "x": 4,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
@@ -14421,7 +14413,7 @@
                   {
                     "p": "spellcast_right_5.panic-neararm",
                     "x": 3,
-                    "y": 5,
+                    "y": 6,
                     "r": 85
                   }
                 ]
@@ -14432,7 +14424,7 @@
                   {
                     "p": "idle_right_0.panic-headback",
                     "x": 5,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
@@ -14481,7 +14473,7 @@
                   {
                     "p": "spellcast_right_5.panic-neararm",
                     "x": 4,
-                    "y": 5,
+                    "y": 6,
                     "r": 85
                   }
                 ]
@@ -14738,7 +14730,7 @@
                   {
                     "p": "spellcast_left_2.wound-headback",
                     "x": -2,
-                    "y": 2
+                    "y": 1
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
@@ -14770,8 +14762,7 @@
                 "layers": [
                   {
                     "p": "spellcast_left_2.wound-headback",
-                    "x": -2,
-                    "y": 1
+                    "x": -2
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
@@ -14799,8 +14790,7 @@
                 "layers": [
                   {
                     "p": "spellcast_left_2.wound-headback",
-                    "x": -2,
-                    "y": 1
+                    "x": -2
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
@@ -14828,8 +14818,7 @@
                 "layers": [
                   {
                     "p": "spellcast_left_2.wound-headback",
-                    "x": -2,
-                    "y": 1
+                    "x": -2
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
@@ -14858,7 +14847,7 @@
                   {
                     "p": "spellcast_left_2.wound-headback",
                     "x": -2,
-                    "y": 2
+                    "y": 1
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
@@ -14891,7 +14880,7 @@
                   {
                     "p": "spellcast_left_2.wound-headback",
                     "x": -2,
-                    "y": 2
+                    "y": 1
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
@@ -14924,7 +14913,7 @@
                   {
                     "p": "spellcast_left_2.wound-headback",
                     "x": -2,
-                    "y": 2
+                    "y": 1
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
@@ -14956,8 +14945,7 @@
                 "layers": [
                   {
                     "p": "spellcast_left_2.wound-headback",
-                    "x": -2,
-                    "y": 1
+                    "x": -2
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
@@ -15254,8 +15242,8 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 3,
-                    "y": -1
+                    "x": 2,
+                    "y": 1
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
@@ -15287,8 +15275,7 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 3,
-                    "y": -2
+                    "x": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
@@ -15316,8 +15303,7 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 3,
-                    "y": -2
+                    "x": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
@@ -15345,8 +15331,7 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 3,
-                    "y": -2
+                    "x": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
@@ -15374,8 +15359,8 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 3,
-                    "y": -1
+                    "x": 2,
+                    "y": 1
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
@@ -15407,8 +15392,8 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 3,
-                    "y": -1
+                    "x": 2,
+                    "y": 1
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
@@ -15440,8 +15425,8 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 3,
-                    "y": -1
+                    "x": 2,
+                    "y": 1
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
@@ -15473,8 +15458,7 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 3,
-                    "y": -2
+                    "x": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
