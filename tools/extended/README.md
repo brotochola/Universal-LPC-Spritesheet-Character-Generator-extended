@@ -127,6 +127,48 @@ So far, for the `male` and `female` body types:
   from the side the face and hair tipped 12° forward around the nape (turned
   with the app's rotation method), the back hair left hanging.
 
+- **Gestures** for an urban or police game, no weapon, in the 4 directions, made
+  of drawings the sheet already has (whole frames, and pieces of them cut with the
+  arm masks: legs, upper body, one arm, head, back hair, gear). No new art, no
+  baked rows ([`gestures.json`](../../sources/extended/definitions/gestures.json)):
+  - `hands_up` (*Hands up*): the arms go up spread (`spellcast_*_4`, event
+    `raise`), then the hands stay up by the head (`spellcast_*_5`, cut at the
+    waist), breathing: the upper body, the arms and the head sink a pixel and come
+    back (event `hold` where the held loop starts);
+  - `kneel_hands_up` (*Kneeling, hands up*): standing with the hands up, then on
+    the knees (event `kneel`), the same raised-arms upper body lowered onto kneeling
+    legs, breathing (`hold`). Facing the camera, LPC's own kneeling legs
+    (`hurt_2`, its arms and the hands it leans on taken out) and the upper body 5
+    px lower; from the side, the standing legs rebuilt: the hips and the front
+    thigh go down until the knee is on the ground, the back leg's shin turns a
+    quarter turn around the knee to lie back along the ground and a foot (`walk_*_2`,
+    half a turn) lies behind it, sole up; from behind, sitting back on the heels:
+    the seat of `sit_up_0` on the ground with the soles of the standing frame under
+    it. Long back hair is drawn 3 px higher kneeling, so it rests on the legs;
+  - `radio` (*Radio*): the standing frame (`idle_*_0`) with one arm swapped for an
+    archer's drawing arm (`shoot_*_4`, `shoot_up_6`): the hand at the chin and
+    shoulder facing the camera, by the head from behind; from the side that arm
+    points its elbow backwards, so it is drawn mirrored around the shoulder (the
+    elbow up in front of the chest, the hand under the chin). The head leans a pixel
+    towards the radio and back, the hand keys it;
+  - `point` (*Point / stop*): from the side LPC's archer after the release
+    (`shoot_*_10`, the arm straight out, like the one-handed guns); facing the
+    camera the same arm on the standing frame (the fist out at the shoulder);
+    away from the camera, an arm pointing ahead rises past the shoulder, so
+    `spellcast_up_5`'s raised arm on the standing frame. The arm pushes out a pixel
+    twice ("stop!") and holds;
+  - `hit_front` / `hit_back` (*Hit from the front* / *from behind*): a short jolt
+    without falling, event `hit` on the first frame, not looping: from the side the
+    standing frame tips 7-9° around its feet (back from the front, forward from
+    behind) and is pushed 1-2 px, then stands again; facing the camera LPC's jolt
+    (`hurt_1`), facing away a flinch (`jump_up_1`), pushed 1-2 px towards or away
+    from the camera.
+
+  The loops (`hands_up`, `kneel_hands_up`, `radio`, `point`) have `loop: true`.
+  The first frame of `hands_up` and the first two of `kneel_hands_up` are the way
+  into the pose: a reader that loops the whole action plays them again every cycle,
+  so a game that wants the pose held loops from the frame with the `hold` event.
+
 ## What the generator does
 
 For male/female characters:
@@ -621,6 +663,15 @@ head faces), each in the 4 directions `d` the character moves or faces, all
   camera (`down`) the `left` head, walking away (`up`) the `right` head, both
   moved 1 px towards that shoulder. So `walk_look_up` facing `down` is the same
   profile as `walk_look_left` facing `down`, a pixel lower and further out.
+
+`python3 tools/extended/build_gestures.py` regenerates
+[`gestures.json`](../../sources/extended/definitions/gestures.json): which frame
+each gesture takes its pieces from and how they move (`RADIO_ARM`,
+`RADIO_SHIFT`, `POINT_PUSH`), where the side kneel cuts the standing legs
+(`KNEE_SEP`, `KNEE_ROW`, `SHIN_END`, `FOOT_ROW`), the hit tilts (`HIT_TILT`)
+and the timing. Cut pieces are named `<frame>.gesture-<part>`; whole frames
+reuse the recipe (the pivot) the falls, the deaths or the handguns gave them,
+so one name keeps one recipe.
 
 ### Weapons
 

@@ -47,9 +47,12 @@ keeps every item and animation of the generator and adds:
   *shot in the gut* (clutches the wound and goes down), *shot, thrown back* and
   *shot, spins and drops*; *walk*, *run* and *idle* while looking to one
   side (the head of another direction glued at the neck, frame by frame; behind
-  the character it looks back over the shoulder); and a phone held in both
-  hands, standing or walking, looking at it or looking ahead, the two drawn
-  alike but for the head so a game can switch between them on any frame. The shotgun ones are also baked as extra
+  the character it looks back over the shoulder); a phone held in both hands,
+  standing or walking, looking at it or looking ahead, the two drawn alike but
+  for the head so a game can switch between them on any frame; and gestures for
+  an urban or police game: *hands up*, *kneeling, hands up*, *radio*, *point /
+  stop* and a short *hit from the front* / *from behind*, also built only from
+  LPC's own drawings. The shotgun ones are also baked as extra
   rows below the standard sheet. **Download → Extended JSON** / **ZIP: PNG +
   extended JSON** export a separate PNG where every drawing appears once and a
   JSON that rebuilds every animation (LPC's own too) from it; **View in Pixi**
