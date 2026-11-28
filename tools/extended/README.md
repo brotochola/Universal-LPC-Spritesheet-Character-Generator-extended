@@ -1096,13 +1096,9 @@ python3 tools/extended/build_police_cap.py
 
 The weapon art (`spritesheets/extended/shotgun.png`, `m16.png`, `ak47.png`,
 `pistol.png`, `revolver.png`), the phone (`phone.png`), the outlines of the
-social actions' thumb and finger (`social.png`) and the baton (`melee.png`) are
-credited in each definition's `props.credits` (CC-BY-SA 3.0 / GPL 3.0,
-brotochola). The app adds it
-
-`pistol.png`, `revolver.png`), the phone (`phone.png`) and the shopping bag
-(`carry_panic.png`) are credited in each definition's `props.credits` (CC-BY-SA
-3.0 / GPL 3.0, brotochola). The app adds it
+social actions' thumb and finger (`social.png`), the baton (`melee.png`) and the
+shopping bag (`carry_panic.png`) are credited in each definition's
+`props.credits` (CC-BY-SA 3.0 / GPL 3.0, brotochola). The app adds it
 to the credits list and downloads whenever the extended actions are rendered.
 Everything else in the extended region is cut from the selected LPC items, whose
 credits already apply.
