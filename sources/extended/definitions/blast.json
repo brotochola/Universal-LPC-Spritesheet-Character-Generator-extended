@@ -978,49 +978,49 @@
                   {
                     "p": "hurt_5.blast-headback",
                     "y": -15,
-                    "r": 184
+                    "r": 185
                   },
                   {
                     "p": "hurt_5.blast-gearback",
                     "y": -15,
-                    "r": 184
+                    "r": 185
                   },
                   {
                     "p": "hurt_5.blast-legl",
                     "x": 1,
                     "y": -15,
-                    "r": 190
+                    "r": 191
                   },
                   {
                     "p": "hurt_5.blast-legr",
                     "x": 2,
                     "y": -13,
-                    "r": 198
+                    "r": 199
                   },
                   {
                     "p": "hurt_5.blast-arml",
                     "y": -16,
-                    "r": 196
+                    "r": 197
                   },
                   {
                     "p": "hurt_5.blast-armr",
                     "y": -14,
-                    "r": 189
+                    "r": 190
                   },
                   {
                     "p": "hurt_5.blast-core",
                     "y": -15,
-                    "r": 184
+                    "r": 185
                   },
                   {
                     "p": "hurt_5.blast-gear",
                     "y": -15,
-                    "r": 184
+                    "r": 185
                   },
                   {
                     "p": "hurt_5.blast-head",
                     "y": -15,
-                    "r": 184
+                    "r": 185
                   }
                 ],
                 "points": {
@@ -1086,50 +1086,50 @@
                   {
                     "p": "hurt_5.blast-headback",
                     "y": -13,
-                    "r": 176
+                    "r": 175
                   },
                   {
                     "p": "hurt_5.blast-gearback",
                     "y": -13,
-                    "r": 176
+                    "r": 175
                   },
                   {
                     "p": "hurt_5.blast-legl",
                     "x": -2,
-                    "y": -13,
-                    "r": 162
+                    "y": -12,
+                    "r": 161
                   },
                   {
                     "p": "hurt_5.blast-legr",
                     "x": -1,
                     "y": -13,
-                    "r": 170
+                    "r": 169
                   },
                   {
                     "p": "hurt_5.blast-arml",
                     "y": -13,
-                    "r": 171
+                    "r": 170
                   },
                   {
                     "p": "hurt_5.blast-armr",
                     "x": -1,
                     "y": -15,
-                    "r": 164
+                    "r": 163
                   },
                   {
                     "p": "hurt_5.blast-core",
                     "y": -13,
-                    "r": 176
+                    "r": 175
                   },
                   {
                     "p": "hurt_5.blast-gear",
                     "y": -13,
-                    "r": 176
+                    "r": 175
                   },
                   {
                     "p": "hurt_5.blast-head",
                     "y": -13,
-                    "r": 176
+                    "r": 175
                   }
                 ],
                 "points": {
@@ -1216,63 +1216,63 @@
                     "p": "idle_up_0.blast-headback",
                     "x": -15,
                     "y": -6,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-gearback",
                     "x": -15,
                     "y": -6,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-legl",
                     "x": -15,
                     "y": -6,
-                    "r": -92,
+                    "r": -93,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-legr",
                     "x": -14,
                     "y": -7,
-                    "r": -87,
+                    "r": -88,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_5.blast-arml",
                     "x": -15,
                     "y": -6,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-armr",
                     "x": -16,
                     "y": -7,
-                    "r": -103,
+                    "r": -104,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-core",
                     "x": -15,
                     "y": -6,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-gear",
                     "x": -15,
                     "y": -6,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   },
                   {
                     "p": "idle_up_0.blast-head",
                     "x": -15,
                     "y": -6,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   }
                 ],
@@ -1358,63 +1358,63 @@
                     "p": "idle_up_0.blast-headback",
                     "x": -15,
                     "y": -4,
-                    "r": -85,
+                    "r": -84,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-gearback",
                     "x": -15,
                     "y": -4,
-                    "r": -85,
+                    "r": -84,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-legl",
                     "x": -14,
                     "y": -3,
-                    "r": -93,
+                    "r": -92,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-legr",
                     "x": -15,
                     "y": -4,
-                    "r": -88,
+                    "r": -87,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-arml",
                     "x": -16,
                     "y": -3,
-                    "r": -77,
+                    "r": -76,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_5.blast-armr",
                     "x": -15,
                     "y": -4,
-                    "r": -85,
+                    "r": -84,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-core",
                     "x": -15,
                     "y": -4,
-                    "r": -85,
+                    "r": -84,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-gear",
                     "x": -15,
                     "y": -4,
-                    "r": -85,
+                    "r": -84,
                     "sx": -1
                   },
                   {
                     "p": "idle_up_0.blast-head",
                     "x": -15,
                     "y": -4,
-                    "r": -85,
+                    "r": -84,
                     "sx": -1
                   }
                 ],
@@ -1474,49 +1474,49 @@
                   {
                     "p": "hurt_5.blast-headback",
                     "y": -15,
-                    "r": 4
+                    "r": 5
                   },
                   {
                     "p": "hurt_5.blast-gearback",
                     "y": -15,
-                    "r": 4
+                    "r": 5
                   },
                   {
                     "p": "hurt_5.blast-legl",
                     "x": -1,
                     "y": -15,
-                    "r": 10
+                    "r": 11
                   },
                   {
                     "p": "hurt_5.blast-legr",
                     "x": -2,
                     "y": -17,
-                    "r": 18
+                    "r": 19
                   },
                   {
                     "p": "hurt_5.blast-arml",
                     "y": -14,
-                    "r": 16
+                    "r": 17
                   },
                   {
                     "p": "hurt_5.blast-armr",
                     "y": -16,
-                    "r": 9
+                    "r": 10
                   },
                   {
                     "p": "hurt_5.blast-core",
                     "y": -15,
-                    "r": 4
+                    "r": 5
                   },
                   {
                     "p": "hurt_5.blast-gear",
                     "y": -15,
-                    "r": 4
+                    "r": 5
                   },
                   {
                     "p": "hurt_5.blast-head",
                     "y": -15,
-                    "r": 4
+                    "r": 5
                   }
                 ],
                 "points": {
@@ -1573,50 +1573,50 @@
                   {
                     "p": "hurt_5.blast-headback",
                     "y": -13,
-                    "r": -4
+                    "r": -5
                   },
                   {
                     "p": "hurt_5.blast-gearback",
                     "y": -13,
-                    "r": -4
+                    "r": -5
                   },
                   {
                     "p": "hurt_5.blast-legl",
                     "x": 2,
-                    "y": -13,
-                    "r": -18
+                    "y": -14,
+                    "r": -19
                   },
                   {
                     "p": "hurt_5.blast-legr",
                     "x": 1,
                     "y": -13,
-                    "r": -10
+                    "r": -11
                   },
                   {
                     "p": "hurt_5.blast-arml",
                     "y": -13,
-                    "r": -9
+                    "r": -10
                   },
                   {
                     "p": "hurt_5.blast-armr",
                     "x": 1,
                     "y": -11,
-                    "r": -16
+                    "r": -17
                   },
                   {
                     "p": "hurt_5.blast-core",
                     "y": -13,
-                    "r": -4
+                    "r": -5
                   },
                   {
                     "p": "hurt_5.blast-gear",
                     "y": -13,
-                    "r": -4
+                    "r": -5
                   },
                   {
                     "p": "hurt_5.blast-head",
                     "y": -13,
-                    "r": -4
+                    "r": -5
                   }
                 ],
                 "points": {
@@ -1694,55 +1694,55 @@
                     "p": "idle_up_0.blast-headback",
                     "x": 23,
                     "y": -6,
-                    "r": 95
+                    "r": 96
                   },
                   {
                     "p": "spellcast_up_4.blast-gearback",
                     "x": 23,
                     "y": -6,
-                    "r": 95
+                    "r": 96
                   },
                   {
                     "p": "spellcast_up_4.blast-legl",
                     "x": 23,
                     "y": -6,
-                    "r": 92
+                    "r": 93
                   },
                   {
                     "p": "spellcast_up_4.blast-legr",
                     "x": 22,
                     "y": -7,
-                    "r": 87
+                    "r": 88
                   },
                   {
                     "p": "spellcast_up_5.blast-arml",
                     "x": 23,
                     "y": -6,
-                    "r": 95
+                    "r": 96
                   },
                   {
                     "p": "spellcast_up_4.blast-armr",
                     "x": 24,
                     "y": -7,
-                    "r": 103
+                    "r": 104
                   },
                   {
                     "p": "spellcast_up_4.blast-core",
                     "x": 23,
                     "y": -6,
-                    "r": 95
+                    "r": 96
                   },
                   {
                     "p": "spellcast_up_4.blast-gear",
                     "x": 23,
                     "y": -6,
-                    "r": 95
+                    "r": 96
                   },
                   {
                     "p": "idle_up_0.blast-head",
                     "x": 23,
                     "y": -6,
-                    "r": 95
+                    "r": 96
                   }
                 ],
                 "points": {
@@ -1818,55 +1818,55 @@
                     "p": "idle_up_0.blast-headback",
                     "x": 23,
                     "y": -4,
-                    "r": 85
+                    "r": 84
                   },
                   {
                     "p": "spellcast_up_4.blast-gearback",
                     "x": 23,
                     "y": -4,
-                    "r": 85
+                    "r": 84
                   },
                   {
                     "p": "spellcast_up_4.blast-legl",
                     "x": 22,
                     "y": -3,
-                    "r": 93
+                    "r": 92
                   },
                   {
                     "p": "spellcast_up_4.blast-legr",
                     "x": 23,
                     "y": -4,
-                    "r": 88
+                    "r": 87
                   },
                   {
                     "p": "spellcast_up_4.blast-arml",
                     "x": 24,
                     "y": -3,
-                    "r": 77
+                    "r": 76
                   },
                   {
                     "p": "spellcast_up_5.blast-armr",
                     "x": 23,
                     "y": -4,
-                    "r": 85
+                    "r": 84
                   },
                   {
                     "p": "spellcast_up_4.blast-core",
                     "x": 23,
                     "y": -4,
-                    "r": 85
+                    "r": 84
                   },
                   {
                     "p": "spellcast_up_4.blast-gear",
                     "x": 23,
                     "y": -4,
-                    "r": 85
+                    "r": 84
                   },
                   {
                     "p": "idle_up_0.blast-head",
                     "x": 23,
                     "y": -4,
-                    "r": 85
+                    "r": 84
                   }
                 ],
                 "points": {
@@ -1940,49 +1940,49 @@
                   {
                     "p": "hurt_5.blast-headback",
                     "y": -7,
-                    "r": 184
+                    "r": 185
                   },
                   {
                     "p": "hurt_5.blast-gearback",
                     "y": -7,
-                    "r": 184
+                    "r": 185
                   },
                   {
                     "p": "hurt_5.blast-legl",
                     "x": -1,
                     "y": -7,
-                    "r": 177
+                    "r": 178
                   },
                   {
                     "p": "hurt_5.blast-legr",
                     "x": 1,
                     "y": -6,
-                    "r": 191
+                    "r": 192
                   },
                   {
                     "p": "hurt_5.blast-arml",
                     "y": -7,
-                    "r": 190
+                    "r": 191
                   },
                   {
                     "p": "hurt_5.blast-armr",
                     "y": -8,
-                    "r": 178
+                    "r": 179
                   },
                   {
                     "p": "hurt_5.blast-core",
                     "y": -7,
-                    "r": 184
+                    "r": 185
                   },
                   {
                     "p": "hurt_5.blast-gear",
                     "y": -7,
-                    "r": 184
+                    "r": 185
                   },
                   {
                     "p": "hurt_5.blast-head",
                     "y": -7,
-                    "r": 184
+                    "r": 185
                   }
                 ],
                 "points": {
@@ -2207,63 +2207,63 @@
                     "p": "idle_up_0.blast-headback",
                     "x": -15,
                     "y": 2,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-gearback",
                     "x": -15,
                     "y": 2,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-legl",
                     "x": -15,
-                    "y": 3,
-                    "r": -99,
+                    "y": 2,
+                    "r": -100,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-legr",
                     "x": -15,
                     "y": 1,
-                    "r": -91,
+                    "r": -92,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_5.blast-arml",
                     "x": -15,
                     "y": 2,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_5.blast-armr",
                     "x": -15,
                     "y": 2,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-core",
                     "x": -15,
                     "y": 2,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-gear",
                     "x": -15,
                     "y": 2,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   },
                   {
                     "p": "idle_up_0.blast-head",
                     "x": -15,
                     "y": 2,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   }
                 ],
@@ -2495,49 +2495,49 @@
                   {
                     "p": "hurt_5.blast-headback",
                     "y": -7,
-                    "r": 4
+                    "r": 5
                   },
                   {
                     "p": "hurt_5.blast-gearback",
                     "y": -7,
-                    "r": 4
+                    "r": 5
                   },
                   {
                     "p": "hurt_5.blast-legl",
                     "x": 1,
                     "y": -7,
-                    "r": -3
+                    "r": -2
                   },
                   {
                     "p": "hurt_5.blast-legr",
                     "x": -1,
                     "y": -8,
-                    "r": 11
+                    "r": 12
                   },
                   {
                     "p": "hurt_5.blast-arml",
                     "y": -7,
-                    "r": 10
+                    "r": 11
                   },
                   {
                     "p": "hurt_5.blast-armr",
                     "y": -6,
-                    "r": -2
+                    "r": -1
                   },
                   {
                     "p": "hurt_5.blast-core",
                     "y": -7,
-                    "r": 4
+                    "r": 5
                   },
                   {
                     "p": "hurt_5.blast-gear",
                     "y": -7,
-                    "r": 4
+                    "r": 5
                   },
                   {
                     "p": "hurt_5.blast-head",
                     "y": -7,
-                    "r": 4
+                    "r": 5
                   }
                 ],
                 "points": {
@@ -2741,55 +2741,55 @@
                     "p": "idle_up_0.blast-headback",
                     "x": 23,
                     "y": 2,
-                    "r": 95
+                    "r": 96
                   },
                   {
                     "p": "spellcast_up_4.blast-gearback",
                     "x": 23,
                     "y": 2,
-                    "r": 95
+                    "r": 96
                   },
                   {
                     "p": "spellcast_up_4.blast-legl",
                     "x": 23,
-                    "y": 3,
-                    "r": 99
+                    "y": 2,
+                    "r": 100
                   },
                   {
                     "p": "spellcast_up_4.blast-legr",
                     "x": 23,
                     "y": 1,
-                    "r": 91
+                    "r": 92
                   },
                   {
                     "p": "spellcast_up_5.blast-arml",
                     "x": 23,
                     "y": 2,
-                    "r": 95
+                    "r": 96
                   },
                   {
                     "p": "spellcast_up_5.blast-armr",
                     "x": 23,
                     "y": 2,
-                    "r": 95
+                    "r": 96
                   },
                   {
                     "p": "spellcast_up_4.blast-core",
                     "x": 23,
                     "y": 2,
-                    "r": 95
+                    "r": 96
                   },
                   {
                     "p": "spellcast_up_4.blast-gear",
                     "x": 23,
                     "y": 2,
-                    "r": 95
+                    "r": 96
                   },
                   {
                     "p": "idle_up_0.blast-head",
                     "x": 23,
                     "y": 2,
-                    "r": 95
+                    "r": 96
                   }
                 ],
                 "points": {
@@ -3878,49 +3878,49 @@
                   {
                     "p": "hurt_5.blast-headback",
                     "y": -15,
-                    "r": 184
+                    "r": 185
                   },
                   {
                     "p": "hurt_5.blast-gearback",
                     "y": -15,
-                    "r": 184
+                    "r": 185
                   },
                   {
                     "p": "hurt_5.blast-legl",
                     "x": 1,
                     "y": -15,
-                    "r": 190
+                    "r": 191
                   },
                   {
                     "p": "hurt_5.blast-legr",
                     "x": 2,
                     "y": -13,
-                    "r": 198
+                    "r": 199
                   },
                   {
                     "p": "hurt_5.blast-arml",
                     "y": -16,
-                    "r": 196
+                    "r": 197
                   },
                   {
                     "p": "hurt_5.blast-armr",
                     "y": -14,
-                    "r": 189
+                    "r": 190
                   },
                   {
                     "p": "hurt_5.blast-core",
                     "y": -15,
-                    "r": 184
+                    "r": 185
                   },
                   {
                     "p": "hurt_5.blast-gear",
                     "y": -15,
-                    "r": 184
+                    "r": 185
                   },
                   {
                     "p": "hurt_5.blast-head",
                     "y": -15,
-                    "r": 184
+                    "r": 185
                   }
                 ],
                 "points": {
@@ -3986,50 +3986,50 @@
                   {
                     "p": "hurt_5.blast-headback",
                     "y": -13,
-                    "r": 176
+                    "r": 175
                   },
                   {
                     "p": "hurt_5.blast-gearback",
                     "y": -13,
-                    "r": 176
+                    "r": 175
                   },
                   {
                     "p": "hurt_5.blast-legl",
                     "x": -2,
                     "y": -12,
-                    "r": 162
+                    "r": 161
                   },
                   {
                     "p": "hurt_5.blast-legr",
                     "x": -1,
                     "y": -14,
-                    "r": 170
+                    "r": 169
                   },
                   {
                     "p": "hurt_5.blast-arml",
                     "y": -13,
-                    "r": 171
+                    "r": 170
                   },
                   {
                     "p": "hurt_5.blast-armr",
                     "x": -1,
                     "y": -15,
-                    "r": 164
+                    "r": 163
                   },
                   {
                     "p": "hurt_5.blast-core",
                     "y": -13,
-                    "r": 176
+                    "r": 175
                   },
                   {
                     "p": "hurt_5.blast-gear",
                     "y": -13,
-                    "r": 176
+                    "r": 175
                   },
                   {
                     "p": "hurt_5.blast-head",
                     "y": -13,
-                    "r": 176
+                    "r": 175
                   }
                 ],
                 "points": {
@@ -4116,63 +4116,63 @@
                     "p": "idle_up_0.blast-headback",
                     "x": -15,
                     "y": -6,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-gearback",
                     "x": -15,
                     "y": -6,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-legl",
                     "x": -15,
                     "y": -6,
-                    "r": -92,
+                    "r": -93,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-legr",
                     "x": -14,
                     "y": -7,
-                    "r": -87,
+                    "r": -88,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_5.blast-arml",
                     "x": -15,
                     "y": -6,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-armr",
                     "x": -16,
                     "y": -7,
-                    "r": -103,
+                    "r": -104,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-core",
                     "x": -15,
                     "y": -6,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-gear",
                     "x": -15,
                     "y": -6,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   },
                   {
                     "p": "idle_up_0.blast-head",
                     "x": -15,
                     "y": -6,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   }
                 ],
@@ -4258,63 +4258,63 @@
                     "p": "idle_up_0.blast-headback",
                     "x": -15,
                     "y": -4,
-                    "r": -85,
+                    "r": -84,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-gearback",
                     "x": -15,
                     "y": -4,
-                    "r": -85,
+                    "r": -84,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-legl",
                     "x": -14,
                     "y": -3,
-                    "r": -93,
+                    "r": -92,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-legr",
                     "x": -15,
                     "y": -4,
-                    "r": -88,
+                    "r": -87,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-arml",
                     "x": -16,
                     "y": -3,
-                    "r": -77,
+                    "r": -76,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_5.blast-armr",
                     "x": -15,
                     "y": -4,
-                    "r": -85,
+                    "r": -84,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-core",
                     "x": -15,
                     "y": -4,
-                    "r": -85,
+                    "r": -84,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-gear",
                     "x": -15,
                     "y": -4,
-                    "r": -85,
+                    "r": -84,
                     "sx": -1
                   },
                   {
                     "p": "idle_up_0.blast-head",
                     "x": -15,
                     "y": -4,
-                    "r": -85,
+                    "r": -84,
                     "sx": -1
                   }
                 ],
@@ -4374,49 +4374,49 @@
                   {
                     "p": "hurt_5.blast-headback",
                     "y": -15,
-                    "r": 4
+                    "r": 5
                   },
                   {
                     "p": "hurt_5.blast-gearback",
                     "y": -15,
-                    "r": 4
+                    "r": 5
                   },
                   {
                     "p": "hurt_5.blast-legl",
                     "x": -1,
                     "y": -15,
-                    "r": 10
+                    "r": 11
                   },
                   {
                     "p": "hurt_5.blast-legr",
                     "x": -2,
                     "y": -17,
-                    "r": 18
+                    "r": 19
                   },
                   {
                     "p": "hurt_5.blast-arml",
                     "y": -14,
-                    "r": 16
+                    "r": 17
                   },
                   {
                     "p": "hurt_5.blast-armr",
                     "y": -16,
-                    "r": 9
+                    "r": 10
                   },
                   {
                     "p": "hurt_5.blast-core",
                     "y": -15,
-                    "r": 4
+                    "r": 5
                   },
                   {
                     "p": "hurt_5.blast-gear",
                     "y": -15,
-                    "r": 4
+                    "r": 5
                   },
                   {
                     "p": "hurt_5.blast-head",
                     "y": -15,
-                    "r": 4
+                    "r": 5
                   }
                 ],
                 "points": {
@@ -4473,50 +4473,50 @@
                   {
                     "p": "hurt_5.blast-headback",
                     "y": -13,
-                    "r": -4
+                    "r": -5
                   },
                   {
                     "p": "hurt_5.blast-gearback",
                     "y": -13,
-                    "r": -4
+                    "r": -5
                   },
                   {
                     "p": "hurt_5.blast-legl",
                     "x": 2,
                     "y": -14,
-                    "r": -18
+                    "r": -19
                   },
                   {
                     "p": "hurt_5.blast-legr",
                     "x": 1,
                     "y": -12,
-                    "r": -10
+                    "r": -11
                   },
                   {
                     "p": "hurt_5.blast-arml",
                     "y": -13,
-                    "r": -9
+                    "r": -10
                   },
                   {
                     "p": "hurt_5.blast-armr",
                     "x": 1,
                     "y": -11,
-                    "r": -16
+                    "r": -17
                   },
                   {
                     "p": "hurt_5.blast-core",
                     "y": -13,
-                    "r": -4
+                    "r": -5
                   },
                   {
                     "p": "hurt_5.blast-gear",
                     "y": -13,
-                    "r": -4
+                    "r": -5
                   },
                   {
                     "p": "hurt_5.blast-head",
                     "y": -13,
-                    "r": -4
+                    "r": -5
                   }
                 ],
                 "points": {
@@ -4594,55 +4594,55 @@
                     "p": "idle_up_0.blast-headback",
                     "x": 23,
                     "y": -6,
-                    "r": 95
+                    "r": 96
                   },
                   {
                     "p": "spellcast_up_4.blast-gearback",
                     "x": 23,
                     "y": -6,
-                    "r": 95
+                    "r": 96
                   },
                   {
                     "p": "spellcast_up_4.blast-legl",
                     "x": 23,
                     "y": -6,
-                    "r": 92
+                    "r": 93
                   },
                   {
                     "p": "spellcast_up_4.blast-legr",
                     "x": 22,
                     "y": -7,
-                    "r": 87
+                    "r": 88
                   },
                   {
                     "p": "spellcast_up_5.blast-arml",
                     "x": 23,
                     "y": -6,
-                    "r": 95
+                    "r": 96
                   },
                   {
                     "p": "spellcast_up_4.blast-armr",
                     "x": 24,
                     "y": -7,
-                    "r": 103
+                    "r": 104
                   },
                   {
                     "p": "spellcast_up_4.blast-core",
                     "x": 23,
                     "y": -6,
-                    "r": 95
+                    "r": 96
                   },
                   {
                     "p": "spellcast_up_4.blast-gear",
                     "x": 23,
                     "y": -6,
-                    "r": 95
+                    "r": 96
                   },
                   {
                     "p": "idle_up_0.blast-head",
                     "x": 23,
                     "y": -6,
-                    "r": 95
+                    "r": 96
                   }
                 ],
                 "points": {
@@ -4718,55 +4718,55 @@
                     "p": "idle_up_0.blast-headback",
                     "x": 23,
                     "y": -4,
-                    "r": 85
+                    "r": 84
                   },
                   {
                     "p": "spellcast_up_4.blast-gearback",
                     "x": 23,
                     "y": -4,
-                    "r": 85
+                    "r": 84
                   },
                   {
                     "p": "spellcast_up_4.blast-legl",
                     "x": 22,
                     "y": -3,
-                    "r": 93
+                    "r": 92
                   },
                   {
                     "p": "spellcast_up_4.blast-legr",
                     "x": 23,
                     "y": -4,
-                    "r": 88
+                    "r": 87
                   },
                   {
                     "p": "spellcast_up_4.blast-arml",
                     "x": 24,
                     "y": -3,
-                    "r": 77
+                    "r": 76
                   },
                   {
                     "p": "spellcast_up_5.blast-armr",
                     "x": 23,
                     "y": -4,
-                    "r": 85
+                    "r": 84
                   },
                   {
                     "p": "spellcast_up_4.blast-core",
                     "x": 23,
                     "y": -4,
-                    "r": 85
+                    "r": 84
                   },
                   {
                     "p": "spellcast_up_4.blast-gear",
                     "x": 23,
                     "y": -4,
-                    "r": 85
+                    "r": 84
                   },
                   {
                     "p": "idle_up_0.blast-head",
                     "x": 23,
                     "y": -4,
-                    "r": 85
+                    "r": 84
                   }
                 ],
                 "points": {
@@ -4840,49 +4840,49 @@
                   {
                     "p": "hurt_5.blast-headback",
                     "y": -7,
-                    "r": 184
+                    "r": 185
                   },
                   {
                     "p": "hurt_5.blast-gearback",
                     "y": -7,
-                    "r": 184
+                    "r": 185
                   },
                   {
                     "p": "hurt_5.blast-legl",
                     "x": -1,
                     "y": -7,
-                    "r": 177
+                    "r": 178
                   },
                   {
                     "p": "hurt_5.blast-legr",
                     "x": 1,
                     "y": -6,
-                    "r": 191
+                    "r": 192
                   },
                   {
                     "p": "hurt_5.blast-arml",
                     "y": -7,
-                    "r": 190
+                    "r": 191
                   },
                   {
                     "p": "hurt_5.blast-armr",
                     "y": -8,
-                    "r": 178
+                    "r": 179
                   },
                   {
                     "p": "hurt_5.blast-core",
                     "y": -7,
-                    "r": 184
+                    "r": 185
                   },
                   {
                     "p": "hurt_5.blast-gear",
                     "y": -7,
-                    "r": 184
+                    "r": 185
                   },
                   {
                     "p": "hurt_5.blast-head",
                     "y": -7,
-                    "r": 184
+                    "r": 185
                   }
                 ],
                 "points": {
@@ -5107,63 +5107,63 @@
                     "p": "idle_up_0.blast-headback",
                     "x": -15,
                     "y": 2,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-gearback",
                     "x": -15,
                     "y": 2,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-legl",
                     "x": -15,
                     "y": 3,
-                    "r": -99,
+                    "r": -100,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-legr",
                     "x": -15,
                     "y": 1,
-                    "r": -91,
+                    "r": -92,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_5.blast-arml",
                     "x": -15,
                     "y": 2,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_5.blast-armr",
                     "x": -15,
                     "y": 2,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-core",
                     "x": -15,
                     "y": 2,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   },
                   {
                     "p": "spellcast_up_4.blast-gear",
                     "x": -15,
                     "y": 2,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   },
                   {
                     "p": "idle_up_0.blast-head",
                     "x": -15,
                     "y": 2,
-                    "r": -95,
+                    "r": -96,
                     "sx": -1
                   }
                 ],
@@ -5395,49 +5395,49 @@
                   {
                     "p": "hurt_5.blast-headback",
                     "y": -7,
-                    "r": 4
+                    "r": 5
                   },
                   {
                     "p": "hurt_5.blast-gearback",
                     "y": -7,
-                    "r": 4
+                    "r": 5
                   },
                   {
                     "p": "hurt_5.blast-legl",
                     "x": 1,
                     "y": -7,
-                    "r": -3
+                    "r": -2
                   },
                   {
                     "p": "hurt_5.blast-legr",
                     "x": -1,
                     "y": -8,
-                    "r": 11
+                    "r": 12
                   },
                   {
                     "p": "hurt_5.blast-arml",
                     "y": -7,
-                    "r": 10
+                    "r": 11
                   },
                   {
                     "p": "hurt_5.blast-armr",
                     "y": -6,
-                    "r": -2
+                    "r": -1
                   },
                   {
                     "p": "hurt_5.blast-core",
                     "y": -7,
-                    "r": 4
+                    "r": 5
                   },
                   {
                     "p": "hurt_5.blast-gear",
                     "y": -7,
-                    "r": 4
+                    "r": 5
                   },
                   {
                     "p": "hurt_5.blast-head",
                     "y": -7,
-                    "r": 4
+                    "r": 5
                   }
                 ],
                 "points": {
@@ -5640,55 +5640,55 @@
                     "p": "idle_up_0.blast-headback",
                     "x": 23,
                     "y": 2,
-                    "r": 95
+                    "r": 96
                   },
                   {
                     "p": "spellcast_up_4.blast-gearback",
                     "x": 23,
                     "y": 2,
-                    "r": 95
+                    "r": 96
                   },
                   {
                     "p": "spellcast_up_4.blast-legl",
                     "x": 23,
                     "y": 3,
-                    "r": 99
+                    "r": 100
                   },
                   {
                     "p": "spellcast_up_4.blast-legr",
                     "x": 23,
                     "y": 1,
-                    "r": 91
+                    "r": 92
                   },
                   {
                     "p": "spellcast_up_5.blast-arml",
                     "x": 23,
                     "y": 2,
-                    "r": 95
+                    "r": 96
                   },
                   {
                     "p": "spellcast_up_5.blast-armr",
                     "x": 23,
                     "y": 2,
-                    "r": 95
+                    "r": 96
                   },
                   {
                     "p": "spellcast_up_4.blast-core",
                     "x": 23,
                     "y": 2,
-                    "r": 95
+                    "r": 96
                   },
                   {
                     "p": "spellcast_up_4.blast-gear",
                     "x": 23,
                     "y": 2,
-                    "r": 95
+                    "r": 96
                   },
                   {
                     "p": "idle_up_0.blast-head",
                     "x": 23,
                     "y": 2,
-                    "r": 95
+                    "r": 96
                   }
                 ],
                 "points": {

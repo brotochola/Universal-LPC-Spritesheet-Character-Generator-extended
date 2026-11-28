@@ -77,7 +77,7 @@ FLY = {"side": [(0, 0, {}, {}),
                  (-1, 1, {"arml": 1, "armr": -0.4, "legl": -0.4, "legr": 1}, {}),
                  (0, 0, {}, {}),
                  (1, -1, {"arml": -0.4, "armr": 1, "legl": 1, "legr": -0.4}, {})]}
-WOBBLE = {"side": 5, "front": 4}
+WOBBLE = {"side": 6, "front": 5}
 ARM_SWING = {"side": 14, "front": 12}
 LEG_SWING = {"side": 8, "front": 14}
 BOTH = lambda arms, legs: {"arml": arms, "armr": arms, "legl": legs, "legr": legs}
