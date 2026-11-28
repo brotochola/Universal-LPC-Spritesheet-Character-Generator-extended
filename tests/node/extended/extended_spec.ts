@@ -356,18 +356,10 @@ test("fall definition: existing frames and pieces of them, no new art", () => {
       assert.equal(frames[3].layers[0].p, frames[5].layers[0].p, dir);
       assert.equal(Math.abs(frames[5].layers[0].r ?? 0), 90, dir);
     }
-    // backward, south: rebuilt as seen from the feet, legs with the soles in front
-    const onTheBack = backward.directions.down[5].layers.map((l) => l.p);
-    assert.deepEqual(onTheBack, [
-      "jump_down_4.headback",
-      "jump_down_4.upper",
-      "jump_up_4.lower",
-      "jump_down_4.head",
-    ]);
-    assert.equal(
-      btDef.pieces["jump_up_4.lower"].cut,
-      btDef.pieces["jump_down_4.upper"].cut,
-    );
+    // backward, south: ends lying diagonally, face up (a profile frame turned 60 degrees)
+    const south = backward.directions.down;
+    assert.equal(south[3].layers[0].p, south[5].layers[0].p);
+    assert.equal(south[5].layers[0].r, -60);
   }
 });
 

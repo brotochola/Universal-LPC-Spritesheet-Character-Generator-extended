@@ -24,11 +24,10 @@ fall_backward
          tilted heads of hurt 4 / hurt 2).
   right  tips over backwards around the feet with the arms flying up (spellcast
   left   right 4, 5) and stays like that on the ground, face up.
-  down   facing the camera: jolted (hurt 1), in the air (jump down 3), then on
-         the back with the head away from the camera, rebuilt from pieces as seen
-         from the feet: the legs of jump up 4 below the waist (short, soles towards
-         the camera, drawn in front), the chest and open arms of jump down 4 above
-         it, its head, and the long back hair spread on the ground beyond the head.
+  down   facing the camera: jolted (hurt 1), loses balance leaning back (emote
+         right 2), then falls and lies diagonally, face up, head away from the
+         camera and feet towards it (jump right 4 turned 40-60 degrees): the
+         profile face ends up looking at the sky, chin raised.
 
 Writes sources/extended/definitions/fall.json. Run from the repo root:
     python3 tools/extended/build_fall.py
@@ -103,10 +102,8 @@ def ground_offset(mask, pivot, deg):
 # turning a front-facing frame 180 degrees around this point puts its head at
 # the bottom of the cell, resting on the ground line
 BACK_PIVOT = (32, 39)
-# waist row of the jump frames: torso above, legs below
-WAIST = 44
-# long back hair, lying face up: spread on the ground beyond the head
-HAIR_ON_GROUND = -10
+# the ground line: where the feet of a standing frame end
+GROUND = 62
 
 
 def head_anchor(bt, anim, d, f):
@@ -154,7 +151,10 @@ def build(bt):
             m = base(bt, anim, d, f)
             if mirrored:
                 m = mirror(m, pivot)
-            seq.append(L(name, y=ground_offset(m, pivot, deg) + bounce, r=deg, sx=-1 if mirrored else 1))
+            # a frame in the air (jump) comes down to the ground line
+            landed = max(0, GROUND - pivot[1])
+            seq.append(L(name, y=ground_offset(m, pivot, deg) + landed + bounce, r=deg,
+                         sx=-1 if mirrored else 1))
         return seq
 
     def timed(layer_lists):
@@ -217,24 +217,12 @@ def build(bt):
     for d, sign in (("right", -1), ("left", 1)):
         backward[d] = timed(tipping([(a, f, deg * sign, b) for a, f, deg, b in falling], d))
 
-    # down: falls away from the camera and lies face up, head away. Seen from the
-    # feet: the soles closest, short receding legs, the chest with the arms open
-    # on the ground, the face up; long back hair spread on the ground behind it.
-    # LPC has no such drawing, so it is rebuilt from pieces of the jump.
-    pieces["jump_down_4.headback"] = {"kind": "headback", "anim": "jump", "dir": "down", "frame": 4}
-    pieces["jump_down_4.upper"] = {"kind": "upper", "anim": "jump", "dir": "down", "frame": 4, "cut": WAIST}
-    pieces["jump_up_4.lower"] = {"kind": "lower", "anim": "jump", "dir": "up", "frame": 4, "cut": WAIST}
-    pieces["jump_down_4.head"] = {"kind": "head", "anim": "jump", "dir": "down", "frame": 4}
-    rest = ground_drop(base(bt, "jump", "up", 4))
-
-    def on_the_back(bounce=0):
-        y = rest + bounce
-        return [L("jump_down_4.headback", y=y + HAIR_ON_GROUND), L("jump_down_4.upper", y=y),
-                L("jump_up_4.lower", y=y), L("jump_down_4.head", y=y)]
-
-    backward["down"] = timed([L(frame("idle", "down", 0)), L(frame("hurt", "down", 1, (32, 32))),
-                              L(frame("jump", "down", 3), y=ground_drop(base(bt, "jump", "down", 3))),
-                              on_the_back(-1), on_the_back(), on_the_back()])
+    # down: facing the camera, falls backwards and ends lying diagonally, face up:
+    # head away from the camera and to one side, feet towards it. Profile frames
+    # turned less than 90 degrees do it: the profile face looks up, chin raised.
+    backward["down"] = timed([L(frame("idle", "down", 0)), L(frame("hurt", "down", 1, (32, 32)))]
+                             + tipping([("emote", 2, -20, 0)], "right")
+                             + tipping([("jump", 4, -40, 0), ("jump", 4, -60, -1), ("jump", 4, -60, 0)], "right"))
 
     order = lambda frames: {d: frames[d] for d in DIRS}
     return {"pieces": pieces, "actions": {

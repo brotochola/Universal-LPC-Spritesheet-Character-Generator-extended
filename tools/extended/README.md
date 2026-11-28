@@ -22,11 +22,10 @@ Two sets so far, for the `male` and `female` body types:
     (`spellcast_*_4`, `_5`) and stays on the ground like that, face up; `up`:
     drops sitting and ends on the back, rebuilt from **pieces** (body, head,
     back hair, backpack) of front-facing frames turned 180°; `down`: jolted
-    (`hurt_1`), in the air (`jump_down_3`), then on the back with the head away
-    from the camera. LPC has no drawing of that, so it is rebuilt from pieces as
-    seen from the feet: the legs of `jump_up_4` below the waist (short, soles
-    towards the camera, drawn in front), the chest and open arms of `jump_down_4`
-    above them, its head, and long back hair spread on the ground beyond the head.
+    (`hurt_1`), loses balance leaning back (`emote_right_2`), then falls and
+    lies diagonally, face up: head away from the camera, feet towards it
+    (`jump_right_4` turned 40-60°, so the profile face looks at the sky, chin
+    raised).
 
   No new art and no baked rows: they only exist in the JSON.
 
