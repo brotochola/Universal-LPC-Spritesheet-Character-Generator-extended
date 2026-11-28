@@ -1,9 +1,11 @@
 // Downloads of the extended export: the JSON alone, a ZIP with its atlas PNG,
 // the JSON and the credits, or a single .lpc file with both and the editor
-// configuration; and "View in Pixi", which opens the export in the reader.
+// configuration; "View in Pixi", which opens the export in the reader; and
+// "Benchmark", which opens it with the spritesheet in the reader benchmark.
 
 import { downloadFile } from "../canvas/download.ts";
 import { canvasToBlob } from "../canvas/canvas-utils.ts";
+import { getCanvas } from "../canvas/renderer.ts";
 import type { CatalogReader } from "../state/catalog.ts";
 import type { State } from "../state/state.ts";
 import { creditsToCsv, creditsToTxt, getAllCredits } from "../utils/credits.ts";
@@ -143,7 +145,42 @@ export async function exportExtendedZip(
 
 /** The Pixi v8 reader page, published next to index.html (see vite/vite-plugin-extended-viewer.ts). */
 export const EXTENDED_VIEWER_URL = "extended-viewer.html";
-let viewerObjectUrls: string[] = [];
+/** The reader benchmark page, published next to index.html (see vite/vite-plugin-viewer-bench.ts). */
+export const VIEWER_BENCH_URL = "viewer-bench.html";
+
+/** Blob URLs handed to each page, released when that page is opened again. */
+const tabObjectUrls = new Map<string, string[]>();
+
+/**
+ * Opens `page` in a new tab with the files `build` makes as blob URLs (they work from the
+ * same origin). The tab is opened before the files are encoded so popup blockers see it as
+ * part of the click; it is closed again when there is nothing to show.
+ */
+async function openWithFiles(
+  page: string,
+  build: () => Promise<{
+    files: Record<string, Blob>;
+    url: (urls: Record<string, string>) => string;
+  } | null>,
+): Promise<void> {
+  const tab = window.open("", "_blank");
+  const made = await build();
+  if (!made) {
+    tab?.close();
+    return;
+  }
+  for (const url of tabObjectUrls.get(page) ?? []) URL.revokeObjectURL(url);
+  const urls = Object.fromEntries(
+    Object.entries(made.files).map(([key, blob]) => [
+      key,
+      URL.createObjectURL(blob),
+    ]),
+  );
+  tabObjectUrls.set(page, Object.values(urls));
+  const url = made.url(urls);
+  if (tab) tab.location.href = url;
+  else window.open(url, "_blank");
+}
 
 /** Viewer URL that loads the given PNG and JSON (blob: URLs work from the same origin). */
 export function extendedViewerUrl(
@@ -155,24 +192,69 @@ export function extendedViewerUrl(
   return `${EXTENDED_VIEWER_URL}?${query.toString()}`;
 }
 
-/**
- * "View in Pixi": opens the reader page in a new tab with the current character already loaded.
- * The tab is opened before the PNG is encoded so popup blockers see it as part of the click.
- */
+/** "View in Pixi": opens the reader page in a new tab with the current character already loaded. */
 export async function openExtendedViewer(name: string): Promise<void> {
-  const tab = window.open("", "_blank");
-  const files = await extendedExportFiles();
-  if (!files) {
-    tab?.close();
-    return;
-  }
-  for (const url of viewerObjectUrls) URL.revokeObjectURL(url);
-  const png = URL.createObjectURL(files.png);
-  const json = URL.createObjectURL(
-    new Blob([files.json], { type: "application/json" }),
-  );
-  viewerObjectUrls = [png, json];
-  const url = extendedViewerUrl(name, png, json);
-  if (tab) tab.location.href = url;
-  else window.open(url, "_blank");
+  await openWithFiles(EXTENDED_VIEWER_URL, async () => {
+    const files = await extendedExportFiles();
+    return (
+      files && {
+        files: {
+          png: files.png,
+          json: new Blob([files.json], { type: "application/json" }),
+        },
+        url: (urls) => extendedViewerUrl(name, urls.png, urls.json),
+      }
+    );
+  });
+}
+
+/**
+ * Benchmark URL for the character: the extended PNG and JSON (layered crowds), the standard
+ * spritesheet (baked crowds), and where the extended actions are baked in that sheet
+ * (`baked`: their ids in row order, `bakedY`: the first row's y; `baked=` when none are).
+ */
+export function viewerBenchUrl(
+  name: string,
+  files: { png: string; json: string; sheet: string },
+  baked: { ids: readonly string[]; y: number },
+): string {
+  const query = new URLSearchParams({
+    name,
+    png: files.png,
+    json: files.json,
+    sheet: files.sheet,
+    baked: baked.ids.join(","),
+    bakedY: String(baked.y),
+  });
+  return `${VIEWER_BENCH_URL}?${query.toString()}`;
+}
+
+/**
+ * "Benchmark": opens the reader benchmark in a new tab with the current character, as the
+ * extended export and as the spritesheet the "Spritesheet" button saves.
+ */
+export async function openViewerBench(name: string): Promise<void> {
+  await openWithFiles(VIEWER_BENCH_URL, async () => {
+    const files = await extendedExportFiles();
+    const render = getExtendedRender();
+    const sheet = await getCanvas().asyncMap(canvasToBlob);
+    if (!files || !render || sheet.isErr()) return null;
+    const baked = {
+      ids: Object.keys(render.region.baked),
+      y: render.offsetY,
+    };
+    return {
+      files: {
+        png: files.png,
+        json: new Blob([files.json], { type: "application/json" }),
+        sheet: sheet.value,
+      },
+      url: (urls) =>
+        viewerBenchUrl(
+          name,
+          { png: urls.png, json: urls.json, sheet: urls.sheet },
+          baked,
+        ),
+    };
+  });
 }

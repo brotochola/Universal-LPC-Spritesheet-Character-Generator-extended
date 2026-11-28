@@ -80,6 +80,18 @@ const DownloadContent: m.Component<{
           : null,
         model.extendedAvailable
           ? m(
+              "button.button.is-small.is-primary.is-light",
+              {
+                id: "open-viewer-bench",
+                title:
+                  "Benchmark this character in the Pixi reader (new tab): crowds of 1 to 2000, baked vs layered, ms per stage on your GPU",
+                onclick: model.openViewerBench,
+              },
+              "Benchmark",
+            )
+          : null,
+        model.extendedAvailable
+          ? m(
               "div.select.is-small",
               {
                 title:

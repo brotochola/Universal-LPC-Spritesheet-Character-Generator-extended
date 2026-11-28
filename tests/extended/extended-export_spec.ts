@@ -1,13 +1,24 @@
+import m from "mithril";
 import { expect } from "chai";
 import { describe, it, afterEach } from "mocha-globals";
 import sinon, { type SinonSpy } from "sinon";
 import {
   EXTENDED_VIEWER_URL,
+  VIEWER_BENCH_URL,
   extendedExportFiles,
   isExtendedExportAvailable,
   extendedViewerUrl,
   openExtendedViewer,
+  openViewerBench,
+  viewerBenchUrl,
 } from "../../sources/extended/export.ts";
+import { Download } from "../../sources/components/download/Download.ts";
+import {
+  downloadModelFactory,
+  type DownloadModel,
+} from "../../sources/models/download.ts";
+import { createCatalog } from "../../sources/state/catalog.ts";
+import { createState } from "../../sources/state/state.ts";
 import {
   setExtendedRender,
   type ExtendedRenderState,
@@ -114,5 +125,135 @@ describe("extended export: View in Pixi", () => {
     await openExtendedViewer("again");
     expect(fallback.callCount).to.equal(2);
     expect(String(fallback.args[1][0])).to.match(/^extended-viewer\.html\?/);
+  });
+});
+
+describe("extended export: Benchmark", () => {
+  afterEach(() => {
+    sinon.restore();
+    setExtendedRender(null);
+    resetOffscreenCanvasStateForTests();
+  });
+
+  it("builds a benchmark URL with the export, the spritesheet and its baked rows", () => {
+    const url = viewerBenchUrl(
+      "male character",
+      { png: "blob:a/1", json: "blob:a/2", sheet: "blob:a/3" },
+      { ids: ["shotgun_walk", "shotgun_run"], y: 5760 },
+    );
+    expect(url.startsWith(`${VIEWER_BENCH_URL}?`)).to.equal(true);
+    const query = new URLSearchParams(url.split("?")[1]);
+    expect(query.get("name")).to.equal("male character");
+    expect(query.get("png")).to.equal("blob:a/1");
+    expect(query.get("json")).to.equal("blob:a/2");
+    expect(query.get("sheet")).to.equal("blob:a/3");
+    expect(query.get("baked")).to.equal("shotgun_walk,shotgun_run");
+    expect(query.get("bakedY")).to.equal("5760");
+    // no baked rows is said, not left out: the page would guess otherwise
+    const none = viewerBenchUrl(
+      "x",
+      { png: "a", json: "b", sheet: "c" },
+      { ids: [], y: 3456 },
+    );
+    expect(new URLSearchParams(none.split("?")[1]).get("baked")).to.equal("");
+  });
+
+  it("closes the tab it opened when there is no extended render", async () => {
+    const tab: FakeTab = { location: { href: "" }, close: sinon.spy() };
+    sinon.stub(window, "open").returns(tab as unknown as Window);
+    await openViewerBench("x");
+    expect(tab.close.calledOnce).to.equal(true);
+    expect(tab.location.href).to.equal("");
+  });
+
+  it("opens the benchmark with the PNG, the JSON and the spritesheet as blob URLs", async () => {
+    initCanvas();
+    const render = fakeRender();
+    setExtendedRender({
+      ...render,
+      region: {
+        ...render.region,
+        baked: {
+          fall: {
+            up: { y: 0, frames: 1 },
+            left: { y: 64, frames: 1 },
+            down: { y: 128, frames: 1 },
+            right: { y: 192, frames: 1 },
+          },
+        },
+      },
+    });
+    const tab: FakeTab = { location: { href: "" }, close: sinon.spy() };
+    const open = sinon.stub(window, "open").returns(tab as unknown as Window);
+    await openViewerBench("male character");
+    expect(open.args[0]).to.deep.equal(["", "_blank"]);
+    expect(tab.location.href.startsWith(`${VIEWER_BENCH_URL}?`)).to.equal(true);
+    const query = new URLSearchParams(tab.location.href.split("?")[1]);
+    expect(query.get("name")).to.equal("male character");
+    expect(query.get("baked")).to.equal("fall");
+    expect(query.get("bakedY")).to.equal("64");
+    const sheet = await (await fetch(query.get("sheet")!)).blob();
+    expect(sheet.type).to.equal("image/png");
+    const doc = await (await fetch(query.get("json")!)).json();
+    expect(doc.format).to.equal("lpc-extended");
+    expect(query.get("png")).to.match(/^blob:/);
+
+    // opening it again releases the previous files
+    const revoke = sinon.spy(URL, "revokeObjectURL");
+    await openViewerBench("again");
+    expect(revoke.args.map((a) => String(a[0]))).to.include(
+      query.get("sheet")!,
+    );
+  });
+
+  it("has a Benchmark button after View in Pixi, wired to the model", async () => {
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    let benchmarks = 0;
+    const model = {
+      zipDisabled: false,
+      extendedAvailable: true,
+      saveSpritesheet() {},
+      downloadCreditsTxt() {},
+      downloadCreditsCsv() {},
+      exportJsonToClipboard: async () => ({ kind: "unavailable" }),
+      importJsonFromClipboard: async () => ({ kind: "unavailable" }),
+      openViewerBench: async () => {
+        benchmarks++;
+      },
+    } as unknown as DownloadModel;
+    try {
+      m.render(host, m(Download, { createModel: () => model }));
+      const button =
+        host.querySelector<HTMLButtonElement>("#open-viewer-bench")!;
+      expect(button.textContent).to.equal("Benchmark");
+      const viewer = [...host.querySelectorAll("button")].find(
+        (b) => b.textContent === "View in Pixi",
+      )!;
+      expect(
+        viewer.compareDocumentPosition(button) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).to.not.equal(0);
+      button.click();
+      expect(benchmarks).to.equal(1);
+
+      m.render(
+        host,
+        m(Download, {
+          createModel: () => ({ ...model, extendedAvailable: false }),
+        }),
+      );
+      expect(host.querySelector("#open-viewer-bench")).to.equal(null);
+    } finally {
+      m.render(host, null);
+      host.remove();
+    }
+
+    // the factory's command opens the page for the state's body type
+    const tab: FakeTab = { location: { href: "" }, close: sinon.spy() };
+    sinon.stub(window, "open").returns(tab as unknown as Window);
+    const { reader: catalog } = createCatalog();
+    await downloadModelFactory.create(catalog, createState()).openViewerBench();
+    expect(tab.close.calledOnce).to.equal(true); // no render: nothing to show
   });
 });

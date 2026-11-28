@@ -21,6 +21,7 @@ import {
   exportExtendedZip,
   isExtendedExportAvailable,
   openExtendedViewer,
+  openViewerBench,
 } from "../extended/export.ts";
 import { debugLog } from "../utils/debug.ts";
 import { decodeLpc } from "../extended/lpc-file.ts";
@@ -55,6 +56,8 @@ export type DownloadModel = {
   exportExtendedZip(): Promise<void>;
   /** Opens the Pixi v8 reader in a new tab with the current character. */
   openExtendedViewer(): Promise<void>;
+  /** Opens the reader benchmark (baked vs layered crowds) in a new tab with the current character. */
+  openViewerBench(): Promise<void>;
   downloadCreditsTxt(): void;
   downloadCreditsCsv(): void;
   exportZipByAnimation(): Promise<void>;
@@ -101,6 +104,7 @@ export const downloadModelFactory = {
       exportExtendedZip: () => exportExtendedZip(catalog, state),
       openExtendedViewer: () =>
         openExtendedViewer(`${state.bodyType} character`),
+      openViewerBench: () => openViewerBench(`${state.bodyType} character`),
       downloadCreditsTxt() {
         const credits = creditsWithExtended(catalog, state);
         downloadFile(creditsToTxt(credits), "credits.txt", "text/plain");
