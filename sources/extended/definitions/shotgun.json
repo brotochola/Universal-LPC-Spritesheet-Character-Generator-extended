@@ -16,20 +16,24 @@
         "rect": [39, 0, 26, 12],
         "pivot": [17, 8]
       },
+      "shotgun_r30": {
+        "rect": [67, 0, 25, 16],
+        "pivot": [16, 11]
+      },
       "shotgun_rn30": {
-        "rect": [67, 0, 23, 18],
+        "rect": [94, 0, 23, 18],
         "pivot": [16, 6]
       },
       "shotgun_aim": {
-        "rect": [92, 0, 12, 13],
+        "rect": [0, 20, 12, 13],
         "pivot": [6, 6]
       },
       "shotgun_back": {
-        "rect": [106, 0, 6, 18],
+        "rect": [14, 20, 6, 18],
         "pivot": [3, 9]
       },
       "shell": {
-        "rect": [114, 0, 2, 3],
+        "rect": [22, 20, 2, 3],
         "pivot": [1, 1]
       }
     },
@@ -475,18 +479,22 @@
           "dir": "down",
           "frame": 2,
           "cut": 45,
-          "erase": [],
-          "fill": 6
+          "erase": [[32, 37, 41, 46]],
+          "fill": 10
         },
         "spellcast_down_2.arms": {
           "kind": "arms",
           "anim": "spellcast",
           "dir": "down",
           "frame": 2,
-          "rects": [
-            [22, 37, 31, 46],
-            [32, 37, 41, 46]
-          ]
+          "rects": [[22, 37, 31, 46]]
+        },
+        "spellcast_down_2.movedhand": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 2,
+          "rects": [[32, 37, 41, 46]]
         },
         "spellcast_down_2.gear": {
           "kind": "gear",
@@ -2433,19 +2441,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 36
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 33
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_1.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 38]
+                  "muzzle": [42, 47]
                 }
               },
               {
@@ -2467,19 +2480,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 36
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 33
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_2.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 38]
+                  "muzzle": [42, 47]
                 }
               },
               {
@@ -2504,20 +2522,25 @@
                     "y": 1
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 37
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "walk_down_3.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 39]
+                  "muzzle": [42, 48]
                 }
               },
               {
@@ -2539,19 +2562,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 36
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 33
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_4.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 38]
+                  "muzzle": [42, 47]
                 }
               },
               {
@@ -2573,19 +2601,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 36
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 33
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_5.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 38]
+                  "muzzle": [42, 47]
                 }
               },
               {
@@ -2607,19 +2640,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 36
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 33
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_6.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 38]
+                  "muzzle": [42, 47]
                 }
               },
               {
@@ -2644,20 +2682,25 @@
                     "y": 1
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 37
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "walk_down_7.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 39]
+                  "muzzle": [42, 48]
                 }
               },
               {
@@ -2679,19 +2722,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 36
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 33
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_8.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 38]
+                  "muzzle": [42, 47]
                 }
               }
             ],
@@ -3688,20 +3736,25 @@
                     "y": 1
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 37
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_0.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 39]
+                  "muzzle": [42, 48]
                 }
               },
               {
@@ -3726,20 +3779,25 @@
                     "y": 2
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 38
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 35
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 2
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 6
+                  },
+                  {
                     "p": "run_down_1.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 40]
+                  "muzzle": [42, 49]
                 }
               },
               {
@@ -3764,20 +3822,25 @@
                     "y": 1
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 37
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_2.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 39]
+                  "muzzle": [42, 48]
                 }
               },
               {
@@ -3802,20 +3865,25 @@
                     "y": -1
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 35
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 32
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": -1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 3
+                  },
+                  {
                     "p": "run_down_3.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 37]
+                  "muzzle": [42, 46]
                 }
               },
               {
@@ -3840,20 +3908,25 @@
                     "y": 1
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 37
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_4.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 39]
+                  "muzzle": [42, 48]
                 }
               },
               {
@@ -3878,20 +3951,25 @@
                     "y": 2
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 38
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 35
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 2
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 6
+                  },
+                  {
                     "p": "run_down_5.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 40]
+                  "muzzle": [42, 49]
                 }
               },
               {
@@ -3916,20 +3994,25 @@
                     "y": 1
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 37
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_6.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 39]
+                  "muzzle": [42, 48]
                 }
               },
               {
@@ -3954,20 +4037,25 @@
                     "y": -1
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 35
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 32
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": -1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 3
+                  },
+                  {
                     "p": "run_down_7.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 37]
+                  "muzzle": [42, 46]
                 }
               }
             ],
@@ -6335,18 +6423,22 @@
           "dir": "down",
           "frame": 2,
           "cut": 45,
-          "erase": [],
-          "fill": 6
+          "erase": [[32, 37, 41, 46]],
+          "fill": 10
         },
         "spellcast_down_2.arms": {
           "kind": "arms",
           "anim": "spellcast",
           "dir": "down",
           "frame": 2,
-          "rects": [
-            [22, 37, 31, 46],
-            [32, 37, 41, 46]
-          ]
+          "rects": [[22, 37, 31, 46]]
+        },
+        "spellcast_down_2.movedhand": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 2,
+          "rects": [[32, 37, 41, 46]]
         },
         "spellcast_down_2.gear": {
           "kind": "gear",
@@ -8306,19 +8398,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 36
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 33
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_1.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 38]
+                  "muzzle": [42, 47]
                 }
               },
               {
@@ -8340,19 +8437,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 36
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 33
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_2.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 38]
+                  "muzzle": [42, 47]
                 }
               },
               {
@@ -8377,20 +8479,25 @@
                     "y": 1
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 37
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "walk_down_3.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 39]
+                  "muzzle": [42, 48]
                 }
               },
               {
@@ -8412,19 +8519,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 36
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 33
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_4.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 38]
+                  "muzzle": [42, 47]
                 }
               },
               {
@@ -8446,19 +8558,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 36
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 33
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_5.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 38]
+                  "muzzle": [42, 47]
                 }
               },
               {
@@ -8480,19 +8597,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 36
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 33
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_6.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 38]
+                  "muzzle": [42, 47]
                 }
               },
               {
@@ -8517,20 +8639,25 @@
                     "y": 1
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 37
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "walk_down_7.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 39]
+                  "muzzle": [42, 48]
                 }
               },
               {
@@ -8552,19 +8679,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 36
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 33
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_8.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 38]
+                  "muzzle": [42, 47]
                 }
               }
             ],
@@ -9561,20 +9693,25 @@
                     "y": 1
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 37
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_0.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 39]
+                  "muzzle": [42, 48]
                 }
               },
               {
@@ -9599,20 +9736,25 @@
                     "y": 2
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 38
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 35
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 2
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 6
+                  },
+                  {
                     "p": "run_down_1.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 40]
+                  "muzzle": [42, 49]
                 }
               },
               {
@@ -9637,20 +9779,25 @@
                     "y": 1
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 37
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_2.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 39]
+                  "muzzle": [42, 48]
                 }
               },
               {
@@ -9675,20 +9822,25 @@
                     "y": -1
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 35
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 32
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": -1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 3
+                  },
+                  {
                     "p": "run_down_3.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 37]
+                  "muzzle": [42, 46]
                 }
               },
               {
@@ -9713,20 +9865,25 @@
                     "y": 1
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 37
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_4.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 39]
+                  "muzzle": [42, 48]
                 }
               },
               {
@@ -9751,20 +9908,25 @@
                     "y": 2
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 38
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 35
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 2
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 6
+                  },
+                  {
                     "p": "run_down_5.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 40]
+                  "muzzle": [42, 49]
                 }
               },
               {
@@ -9789,20 +9951,25 @@
                     "y": 1
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 37
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_6.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 39]
+                  "muzzle": [42, 48]
                 }
               },
               {
@@ -9827,20 +9994,25 @@
                     "y": -1
                   },
                   {
-                    "p": "shotgun",
-                    "x": 20,
-                    "y": 35
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 32
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": -1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 3
+                  },
+                  {
                     "p": "run_down_7.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 37]
+                  "muzzle": [42, 46]
                 }
               }
             ],

@@ -12,20 +12,24 @@
         "rect": [31, 0, 28, 13],
         "pivot": [16, 7]
       },
+      "m16_r30": {
+        "rect": [61, 0, 26, 17],
+        "pivot": [15, 10]
+      },
       "m16_rn30": {
-        "rect": [61, 0, 26, 18],
+        "rect": [89, 0, 26, 18],
         "pivot": [15, 7]
       },
       "m16_aim": {
-        "rect": [89, 0, 11, 13],
+        "rect": [117, 0, 11, 13],
         "pivot": [6, 6]
       },
       "m16_back": {
-        "rect": [102, 0, 6, 16],
+        "rect": [0, 20, 6, 16],
         "pivot": [3, 8]
       },
       "m16_shell": {
-        "rect": [110, 0, 2, 1],
+        "rect": [8, 20, 2, 1],
         "pivot": [1, 1]
       }
     },
@@ -474,18 +478,22 @@
           "dir": "down",
           "frame": 2,
           "cut": 45,
-          "erase": [],
-          "fill": 6
+          "erase": [[32, 37, 41, 46]],
+          "fill": 10
         },
         "spellcast_down_2.arms": {
           "kind": "arms",
           "anim": "spellcast",
           "dir": "down",
           "frame": 2,
-          "rects": [
-            [22, 37, 31, 46],
-            [32, 37, 41, 46]
-          ]
+          "rects": [[22, 37, 31, 46]]
+        },
+        "spellcast_down_2.movedhand": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 2,
+          "rects": [[32, 37, 41, 46]]
         },
         "spellcast_down_2.gear": {
           "kind": "gear",
@@ -2432,19 +2440,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 35
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_1.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 38]
+                  "muzzle": [44, 48]
                 }
               },
               {
@@ -2466,19 +2479,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 35
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_2.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 38]
+                  "muzzle": [44, 48]
                 }
               },
               {
@@ -2503,20 +2521,25 @@
                     "y": 1
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 36
+                    "y": 35
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "walk_down_3.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 39]
+                  "muzzle": [44, 49]
                 }
               },
               {
@@ -2538,19 +2561,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 35
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_4.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 38]
+                  "muzzle": [44, 48]
                 }
               },
               {
@@ -2572,19 +2600,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 35
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_5.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 38]
+                  "muzzle": [44, 48]
                 }
               },
               {
@@ -2606,19 +2639,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 35
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_6.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 38]
+                  "muzzle": [44, 48]
                 }
               },
               {
@@ -2643,20 +2681,25 @@
                     "y": 1
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 36
+                    "y": 35
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "walk_down_7.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 39]
+                  "muzzle": [44, 49]
                 }
               },
               {
@@ -2678,19 +2721,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 35
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_8.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 38]
+                  "muzzle": [44, 48]
                 }
               }
             ],
@@ -3687,20 +3735,25 @@
                     "y": 1
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 36
+                    "y": 35
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_0.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 39]
+                  "muzzle": [44, 49]
                 }
               },
               {
@@ -3725,20 +3778,25 @@
                     "y": 2
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 37
+                    "y": 36
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 2
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 6
+                  },
+                  {
                     "p": "run_down_1.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 40]
+                  "muzzle": [44, 50]
                 }
               },
               {
@@ -3763,20 +3821,25 @@
                     "y": 1
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 36
+                    "y": 35
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_2.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 39]
+                  "muzzle": [44, 49]
                 }
               },
               {
@@ -3801,20 +3864,25 @@
                     "y": -1
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 34
+                    "y": 33
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": -1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 3
+                  },
+                  {
                     "p": "run_down_3.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 37]
+                  "muzzle": [44, 47]
                 }
               },
               {
@@ -3839,20 +3907,25 @@
                     "y": 1
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 36
+                    "y": 35
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_4.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 39]
+                  "muzzle": [44, 49]
                 }
               },
               {
@@ -3877,20 +3950,25 @@
                     "y": 2
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 37
+                    "y": 36
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 2
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 6
+                  },
+                  {
                     "p": "run_down_5.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 40]
+                  "muzzle": [44, 50]
                 }
               },
               {
@@ -3915,20 +3993,25 @@
                     "y": 1
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 36
+                    "y": 35
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_6.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 39]
+                  "muzzle": [44, 49]
                 }
               },
               {
@@ -3953,20 +4036,25 @@
                     "y": -1
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 34
+                    "y": 33
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": -1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 3
+                  },
+                  {
                     "p": "run_down_7.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 37]
+                  "muzzle": [44, 47]
                 }
               }
             ],
@@ -6167,18 +6255,22 @@
           "dir": "down",
           "frame": 2,
           "cut": 45,
-          "erase": [],
-          "fill": 6
+          "erase": [[32, 37, 41, 46]],
+          "fill": 10
         },
         "spellcast_down_2.arms": {
           "kind": "arms",
           "anim": "spellcast",
           "dir": "down",
           "frame": 2,
-          "rects": [
-            [22, 37, 31, 46],
-            [32, 37, 41, 46]
-          ]
+          "rects": [[22, 37, 31, 46]]
+        },
+        "spellcast_down_2.movedhand": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 2,
+          "rects": [[32, 37, 41, 46]]
         },
         "spellcast_down_2.gear": {
           "kind": "gear",
@@ -8138,19 +8230,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 35
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_1.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 38]
+                  "muzzle": [44, 48]
                 }
               },
               {
@@ -8172,19 +8269,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 35
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_2.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 38]
+                  "muzzle": [44, 48]
                 }
               },
               {
@@ -8209,20 +8311,25 @@
                     "y": 1
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 36
+                    "y": 35
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "walk_down_3.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 39]
+                  "muzzle": [44, 49]
                 }
               },
               {
@@ -8244,19 +8351,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 35
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_4.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 38]
+                  "muzzle": [44, 48]
                 }
               },
               {
@@ -8278,19 +8390,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 35
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_5.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 38]
+                  "muzzle": [44, 48]
                 }
               },
               {
@@ -8312,19 +8429,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 35
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_6.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 38]
+                  "muzzle": [44, 48]
                 }
               },
               {
@@ -8349,20 +8471,25 @@
                     "y": 1
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 36
+                    "y": 35
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "walk_down_7.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 39]
+                  "muzzle": [44, 49]
                 }
               },
               {
@@ -8384,19 +8511,24 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 35
+                    "y": 34
                   },
                   {
                     "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "walk_down_8.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 38]
+                  "muzzle": [44, 48]
                 }
               }
             ],
@@ -9393,20 +9525,25 @@
                     "y": 1
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 36
+                    "y": 35
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_0.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 39]
+                  "muzzle": [44, 49]
                 }
               },
               {
@@ -9431,20 +9568,25 @@
                     "y": 2
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 37
+                    "y": 36
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 2
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 6
+                  },
+                  {
                     "p": "run_down_1.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 40]
+                  "muzzle": [44, 50]
                 }
               },
               {
@@ -9469,20 +9611,25 @@
                     "y": 1
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 36
+                    "y": 35
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_2.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 39]
+                  "muzzle": [44, 49]
                 }
               },
               {
@@ -9507,20 +9654,25 @@
                     "y": -1
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 34
+                    "y": 33
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": -1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 3
+                  },
+                  {
                     "p": "run_down_3.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 37]
+                  "muzzle": [44, 47]
                 }
               },
               {
@@ -9545,20 +9697,25 @@
                     "y": 1
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 36
+                    "y": 35
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_4.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 39]
+                  "muzzle": [44, 49]
                 }
               },
               {
@@ -9583,20 +9740,25 @@
                     "y": 2
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 37
+                    "y": 36
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 2
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 6
+                  },
+                  {
                     "p": "run_down_5.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 40]
+                  "muzzle": [44, 50]
                 }
               },
               {
@@ -9621,20 +9783,25 @@
                     "y": 1
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 36
+                    "y": 35
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_6.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 39]
+                  "muzzle": [44, 49]
                 }
               },
               {
@@ -9659,20 +9826,25 @@
                     "y": -1
                   },
                   {
-                    "p": "m16",
+                    "p": "m16_r30",
                     "x": 20,
-                    "y": 34
+                    "y": 33
                   },
                   {
                     "p": "spellcast_down_2.arms",
                     "y": -1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 3
+                  },
+                  {
                     "p": "run_down_7.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 37]
+                  "muzzle": [44, 47]
                 }
               }
             ],

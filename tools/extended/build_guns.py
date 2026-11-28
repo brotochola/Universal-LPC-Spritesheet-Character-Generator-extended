@@ -29,7 +29,8 @@ how LPC holds its crossbow and bow, and a PixelLab render of the character with 
 shooting from the side, the spear pose LPC's crossbow uses (both hands forward, gun at the
 waist); shooting towards the viewer, the bow pose with the gun leaning from the cheek to
 the support hand; walking and running towards the viewer, the spellcast pose with the
-rifle level across the chest, resting in both hands. From the back the gun is drawn
+rifle across the chest, muzzle 30 degrees down to the shooter's left (the left hand slid
+down along the gun). From the back the gun is drawn
 behind the whole body: only the muzzle (walking, over the left shoulder) or the barrel
 (shooting, above the head, like LPC's bow) shows.
 
@@ -143,7 +144,7 @@ WEAPONS = {
         shell=["yY"],
     ),
 }
-ROTATIONS = {"r20": 20, "rn30": -30}
+ROTATIONS = {"r20": 20, "r30": 30, "rn30": -30}
 AIM = -35  # shooting towards the viewer, the gun goes from the right shoulder down to the support hand
 
 
@@ -404,8 +405,12 @@ class Author:
             # from the side the arms go around the gun: the torso alone, then far arm,
             # gun, near arm. From the front the hands go over the gun; from the back the
             # gun is behind the whole body.
+            # `movehand`: one hand is cut out and moved along the gun (its old place in the
+            # torso is filled)
+            moved_rects, moved_by = cfg.get("movehand", ([], (0, 0)))
             upper = self.piece("upper", *S, cut=hyS + 30,
-                               erase=EVERYWHERE if side else cfg.get("erase", []), fill=FILL)
+                               erase=EVERYWHERE if side else cfg.get("erase", []) + moved_rects,
+                               fill=cfg.get("fill", FILL))
             if side:
                 near_r, far_r = arm_sides(self.bt, *S)
                 far = self.named(pname(*S, "fararm"), "arms", *S, rects=far_r)
@@ -414,6 +419,7 @@ class Author:
                 arms = cfg.get("arms", "all")
                 near = None if arms is None else self.piece("arms", *S, rects=arms)
                 far = None
+            moved = self.named(pname(*S, "movedhand"), "arms", *S, rects=moved_rects) if moved_rects else None
             # backpacks/capes move with the upper body. Many LPC backpacks/capes have no
             # `run` sprites: when the pose comes from `run`, take them from a walking frame.
             gdx = gdy = 0
@@ -443,6 +449,7 @@ class Author:
                 if cfg.get("behind"): layers.insert(0, gun)
                 else: layers.append(gun)
                 if near: layers.append(L(near, mdx, dy, 0, msx))
+                if moved: layers.append(L(moved, mdx + moved_by[0], dy + moved_by[1], 0, msx))
                 layers.append(L(head))
                 seq.append({"t": ms, "layers": layers, "points": {"muzzle": muzzle}})
             out[d] = seq
@@ -586,21 +593,22 @@ def mirror_combo(c):
 # `mirror: True` draws the upper body (torso and arms) mirrored, for a pose held the other
 # way round. From the back, walking and running, the gun is behind the body and only the
 # muzzle shows over the left shoulder.
-# Towards the viewer, walking and running: the rifle across the chest, level, resting in both
-# hands (right hand at the pistol grip, left hand under the handguard, muzzle to the
-# shooter's left). LPC's spellcast pose holds both hands there, palms up; the hands go
-# over the gun.
-CHEST_DOWN = dict(S=("spellcast", "down", 2), fist=(37, 39), gun="", sx=1,
-                  arms=[[22, 37, 31, 46], [32, 37, 41, 46]])
+# Towards the viewer, walking and running: the rifle across the chest at low ready, the
+# muzzle 30 degrees down to the shooter's left. LPC's spellcast pose holds both hands in
+# front of the chest, palms up: the right hand stays on the pistol grip and the left hand
+# slides 4 px down along the gun to the handguard (its place in the torso is filled). The
+# hands go over the gun.
+LOW_DOWN = dict(S=("spellcast", "down", 2), fist=(35, 44), gun="r30", sx=1,
+                arms=[[22, 37, 31, 46]], movehand=([[32, 37, 41, 46]], (-1, 4)), fill=10)
 PORT_UP = dict(S=("thrust", "up", 2), fist=(26, 36), gun="rn30", sx=-1, behind=True, arms=None)
 WALK = {
     "right": dict(S=("thrust", "right", 1), fist=(41, 45), gun="r20", sx=1),
-    "down": CHEST_DOWN,
+    "down": LOW_DOWN,
     "up": PORT_UP,
 }
 RUN = {
     "right": dict(S=("run", "right", 3), fist=(35, 39), gun="rn30", sx=1),
-    "down": CHEST_DOWN,
+    "down": LOW_DOWN,
     "up": PORT_UP,
 }
 # Shooting. From the side, the spear pose LPC's crossbow uses: both hands forward at the

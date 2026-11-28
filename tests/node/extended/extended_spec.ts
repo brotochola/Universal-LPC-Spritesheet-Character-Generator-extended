@@ -340,13 +340,16 @@ for (const weapon of ["shotgun", "m16", "ak47"]) {
         assert.ok(gun < names.findIndex((p) => p.endsWith(".reararm")));
       }
       // walking or running towards the viewer the gun goes across the chest,
-      // right-handed: level, resting in both hands (drawn over it), muzzle to
-      // the shooter's left (the viewer's right of the support hand)
+      // right-handed, at low ready: muzzle 30 degrees down to the shooter's left
+      // (the viewer's right of the support hand), both hands drawn over it
       for (const id of [`${weapon}_walk`, `${weapon}_run`]) {
         for (const frame of btDef.actions[id].directions.down) {
           const hands = frame.layers.find((l) => l.p.endsWith(".arms"))!;
           const gun = frame.layers.find((l) => isGun(l.p))!;
-          assert.equal(gun.p, weapon, `${bt} ${id} down: side view, level`);
+          assert.equal(gun.p, `${weapon}_r30`, `${bt} ${id} down: low ready`);
+          const moved = frame.layers.find((l) => l.p.endsWith(".movedhand"))!;
+          assert.ok(frame.layers.indexOf(gun) < frame.layers.indexOf(moved));
+          assert.ok(moved.y! > 0, `${bt} ${id} down: left hand slides down`);
           assert.equal(gun.sx ?? 1, 1, `${bt} ${id} down gun`);
           assert.ok(frame.layers.indexOf(gun) < frame.layers.indexOf(hands));
           const grip = gun.x! + def.props.pieces[gun.p].pivot[0];

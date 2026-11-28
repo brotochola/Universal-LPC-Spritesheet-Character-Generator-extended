@@ -12,20 +12,24 @@
         "rect": [31, 0, 28, 14],
         "pivot": [15, 7]
       },
+      "ak47_r30": {
+        "rect": [61, 0, 26, 16],
+        "pivot": [14, 9]
+      },
       "ak47_rn30": {
-        "rect": [61, 0, 25, 17],
+        "rect": [89, 0, 25, 17],
         "pivot": [14, 7]
       },
       "ak47_aim": {
-        "rect": [88, 0, 11, 13],
+        "rect": [116, 0, 11, 13],
         "pivot": [6, 6]
       },
       "ak47_back": {
-        "rect": [101, 0, 6, 16],
+        "rect": [0, 19, 6, 16],
         "pivot": [3, 8]
       },
       "ak47_shell": {
-        "rect": [109, 0, 2, 1],
+        "rect": [8, 19, 2, 1],
         "pivot": [1, 1]
       }
     },
@@ -474,18 +478,22 @@
           "dir": "down",
           "frame": 2,
           "cut": 45,
-          "erase": [],
-          "fill": 6
+          "erase": [[32, 37, 41, 46]],
+          "fill": 10
         },
         "spellcast_down_2.arms": {
           "kind": "arms",
           "anim": "spellcast",
           "dir": "down",
           "frame": 2,
-          "rects": [
-            [22, 37, 31, 46],
-            [32, 37, 41, 46]
-          ]
+          "rects": [[22, 37, 31, 46]]
+        },
+        "spellcast_down_2.movedhand": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 2,
+          "rects": [[32, 37, 41, 46]]
         },
         "spellcast_down_2.gear": {
           "kind": "gear",
@@ -2432,7 +2440,7 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 35
                   },
@@ -2440,11 +2448,16 @@
                     "p": "spellcast_down_2.arms"
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
+                  },
+                  {
                     "p": "walk_down_1.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 38]
+                  "muzzle": [45, 49]
                 }
               },
               {
@@ -2466,7 +2479,7 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 35
                   },
@@ -2474,11 +2487,16 @@
                     "p": "spellcast_down_2.arms"
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
+                  },
+                  {
                     "p": "walk_down_2.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 38]
+                  "muzzle": [45, 49]
                 }
               },
               {
@@ -2503,7 +2521,7 @@
                     "y": 1
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 36
                   },
@@ -2512,11 +2530,16 @@
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "walk_down_3.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 39]
+                  "muzzle": [45, 50]
                 }
               },
               {
@@ -2538,7 +2561,7 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 35
                   },
@@ -2546,11 +2569,16 @@
                     "p": "spellcast_down_2.arms"
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
+                  },
+                  {
                     "p": "walk_down_4.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 38]
+                  "muzzle": [45, 49]
                 }
               },
               {
@@ -2572,7 +2600,7 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 35
                   },
@@ -2580,11 +2608,16 @@
                     "p": "spellcast_down_2.arms"
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
+                  },
+                  {
                     "p": "walk_down_5.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 38]
+                  "muzzle": [45, 49]
                 }
               },
               {
@@ -2606,7 +2639,7 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 35
                   },
@@ -2614,11 +2647,16 @@
                     "p": "spellcast_down_2.arms"
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
+                  },
+                  {
                     "p": "walk_down_6.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 38]
+                  "muzzle": [45, 49]
                 }
               },
               {
@@ -2643,7 +2681,7 @@
                     "y": 1
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 36
                   },
@@ -2652,11 +2690,16 @@
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "walk_down_7.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 39]
+                  "muzzle": [45, 50]
                 }
               },
               {
@@ -2678,7 +2721,7 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 35
                   },
@@ -2686,11 +2729,16 @@
                     "p": "spellcast_down_2.arms"
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
+                  },
+                  {
                     "p": "walk_down_8.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 38]
+                  "muzzle": [45, 49]
                 }
               }
             ],
@@ -3687,7 +3735,7 @@
                     "y": 1
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 36
                   },
@@ -3696,11 +3744,16 @@
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_0.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 39]
+                  "muzzle": [45, 50]
                 }
               },
               {
@@ -3725,7 +3778,7 @@
                     "y": 2
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 37
                   },
@@ -3734,11 +3787,16 @@
                     "y": 2
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 6
+                  },
+                  {
                     "p": "run_down_1.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 40]
+                  "muzzle": [45, 51]
                 }
               },
               {
@@ -3763,7 +3821,7 @@
                     "y": 1
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 36
                   },
@@ -3772,11 +3830,16 @@
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_2.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 39]
+                  "muzzle": [45, 50]
                 }
               },
               {
@@ -3801,7 +3864,7 @@
                     "y": -1
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 34
                   },
@@ -3810,11 +3873,16 @@
                     "y": -1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 3
+                  },
+                  {
                     "p": "run_down_3.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 37]
+                  "muzzle": [45, 48]
                 }
               },
               {
@@ -3839,7 +3907,7 @@
                     "y": 1
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 36
                   },
@@ -3848,11 +3916,16 @@
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_4.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 39]
+                  "muzzle": [45, 50]
                 }
               },
               {
@@ -3877,7 +3950,7 @@
                     "y": 2
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 37
                   },
@@ -3886,11 +3959,16 @@
                     "y": 2
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 6
+                  },
+                  {
                     "p": "run_down_5.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 40]
+                  "muzzle": [45, 51]
                 }
               },
               {
@@ -3915,7 +3993,7 @@
                     "y": 1
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 36
                   },
@@ -3924,11 +4002,16 @@
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_6.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 39]
+                  "muzzle": [45, 50]
                 }
               },
               {
@@ -3953,7 +4036,7 @@
                     "y": -1
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 34
                   },
@@ -3962,11 +4045,16 @@
                     "y": -1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 3
+                  },
+                  {
                     "p": "run_down_7.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 37]
+                  "muzzle": [45, 48]
                 }
               }
             ],
@@ -6167,18 +6255,22 @@
           "dir": "down",
           "frame": 2,
           "cut": 45,
-          "erase": [],
-          "fill": 6
+          "erase": [[32, 37, 41, 46]],
+          "fill": 10
         },
         "spellcast_down_2.arms": {
           "kind": "arms",
           "anim": "spellcast",
           "dir": "down",
           "frame": 2,
-          "rects": [
-            [22, 37, 31, 46],
-            [32, 37, 41, 46]
-          ]
+          "rects": [[22, 37, 31, 46]]
+        },
+        "spellcast_down_2.movedhand": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 2,
+          "rects": [[32, 37, 41, 46]]
         },
         "spellcast_down_2.gear": {
           "kind": "gear",
@@ -8138,7 +8230,7 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 35
                   },
@@ -8146,11 +8238,16 @@
                     "p": "spellcast_down_2.arms"
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
+                  },
+                  {
                     "p": "walk_down_1.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 38]
+                  "muzzle": [45, 49]
                 }
               },
               {
@@ -8172,7 +8269,7 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 35
                   },
@@ -8180,11 +8277,16 @@
                     "p": "spellcast_down_2.arms"
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
+                  },
+                  {
                     "p": "walk_down_2.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 38]
+                  "muzzle": [45, 49]
                 }
               },
               {
@@ -8209,7 +8311,7 @@
                     "y": 1
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 36
                   },
@@ -8218,11 +8320,16 @@
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "walk_down_3.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 39]
+                  "muzzle": [45, 50]
                 }
               },
               {
@@ -8244,7 +8351,7 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 35
                   },
@@ -8252,11 +8359,16 @@
                     "p": "spellcast_down_2.arms"
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
+                  },
+                  {
                     "p": "walk_down_4.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 38]
+                  "muzzle": [45, 49]
                 }
               },
               {
@@ -8278,7 +8390,7 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 35
                   },
@@ -8286,11 +8398,16 @@
                     "p": "spellcast_down_2.arms"
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
+                  },
+                  {
                     "p": "walk_down_5.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 38]
+                  "muzzle": [45, 49]
                 }
               },
               {
@@ -8312,7 +8429,7 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 35
                   },
@@ -8320,11 +8437,16 @@
                     "p": "spellcast_down_2.arms"
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
+                  },
+                  {
                     "p": "walk_down_6.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 38]
+                  "muzzle": [45, 49]
                 }
               },
               {
@@ -8349,7 +8471,7 @@
                     "y": 1
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 36
                   },
@@ -8358,11 +8480,16 @@
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "walk_down_7.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 39]
+                  "muzzle": [45, 50]
                 }
               },
               {
@@ -8384,7 +8511,7 @@
                     "p": "spellcast_down_2.gear"
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 35
                   },
@@ -8392,11 +8519,16 @@
                     "p": "spellcast_down_2.arms"
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
+                  },
+                  {
                     "p": "walk_down_8.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 38]
+                  "muzzle": [45, 49]
                 }
               }
             ],
@@ -9393,7 +9525,7 @@
                     "y": 1
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 36
                   },
@@ -9402,11 +9534,16 @@
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_0.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 39]
+                  "muzzle": [45, 50]
                 }
               },
               {
@@ -9431,7 +9568,7 @@
                     "y": 2
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 37
                   },
@@ -9440,11 +9577,16 @@
                     "y": 2
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 6
+                  },
+                  {
                     "p": "run_down_1.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 40]
+                  "muzzle": [45, 51]
                 }
               },
               {
@@ -9469,7 +9611,7 @@
                     "y": 1
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 36
                   },
@@ -9478,11 +9620,16 @@
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_2.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 39]
+                  "muzzle": [45, 50]
                 }
               },
               {
@@ -9507,7 +9654,7 @@
                     "y": -1
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 34
                   },
@@ -9516,11 +9663,16 @@
                     "y": -1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 3
+                  },
+                  {
                     "p": "run_down_3.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 37]
+                  "muzzle": [45, 48]
                 }
               },
               {
@@ -9545,7 +9697,7 @@
                     "y": 1
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 36
                   },
@@ -9554,11 +9706,16 @@
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_4.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 39]
+                  "muzzle": [45, 50]
                 }
               },
               {
@@ -9583,7 +9740,7 @@
                     "y": 2
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 37
                   },
@@ -9592,11 +9749,16 @@
                     "y": 2
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 6
+                  },
+                  {
                     "p": "run_down_5.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 40]
+                  "muzzle": [45, 51]
                 }
               },
               {
@@ -9621,7 +9783,7 @@
                     "y": 1
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 36
                   },
@@ -9630,11 +9792,16 @@
                     "y": 1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 5
+                  },
+                  {
                     "p": "run_down_6.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 39]
+                  "muzzle": [45, 50]
                 }
               },
               {
@@ -9659,7 +9826,7 @@
                     "y": -1
                   },
                   {
-                    "p": "ak47",
+                    "p": "ak47_r30",
                     "x": 21,
                     "y": 34
                   },
@@ -9668,11 +9835,16 @@
                     "y": -1
                   },
                   {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 3
+                  },
+                  {
                     "p": "run_down_7.head"
                   }
                 ],
                 "points": {
-                  "muzzle": [48, 37]
+                  "muzzle": [45, 48]
                 }
               }
             ],
