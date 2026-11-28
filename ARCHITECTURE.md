@@ -139,9 +139,11 @@ When `setExtendedActionsEnabled(true)` has run (the bootstrap does it) and the
 body type has extended actions, `runRenderCharacter` also draws every layer of
 every standard animation into per-group canvases (`createGroupSheets` in
 [`sources/extended/build.ts`](sources/extended/build.ts)). After the custom
-animation regions, `appendExtendedRegion` cuts the pieces, bakes the extended
-action rows (for actions that are baked) and appends only those rows below the
-sheet. It also builds the extended export
+animation regions, `appendExtendedRegion` cuts the pieces (once per recipe,
+shared across definitions), closes the seams where pieces of different frames
+meet ([`sources/extended/seams.ts`](sources/extended/seams.ts)), bakes the
+extended action rows (for actions that are baked) and appends only those rows
+below the sheet. It also builds the extended export
 ([`sources/extended/atlas.ts`](sources/extended/atlas.ts)): every standard frame
 split by group, each drawing stored once in a separate atlas canvas, and every
 action (LPC's own and the extended ones) as layers over it. The result is kept in

@@ -29,6 +29,7 @@ import {
   type RectXYWH,
 } from "./format.ts";
 import { EXTENDED_GROUPS, type ExtendedGroup } from "./groups.ts";
+import { layerMap, seamPatch, type BodyPiece } from "./seams.ts";
 import { actionFrameCount, bakedRowLayout, shelfPack } from "./layout.ts";
 import {
   CELL,
@@ -58,6 +59,20 @@ export const EXTENDED_DEFINITIONS: readonly DefinitionEntry[] = [
     bodyTypes: ["male", "female"],
     load: async () =>
       (await import("./definitions/shotgun.json"))
+        .default as unknown as ExtendedDefinition,
+  },
+  {
+    id: "m16",
+    bodyTypes: ["male", "female"],
+    load: async () =>
+      (await import("./definitions/m16.json"))
+        .default as unknown as ExtendedDefinition,
+  },
+  {
+    id: "ak47",
+    bodyTypes: ["male", "female"],
+    load: async () =>
+      (await import("./definitions/ak47.json"))
         .default as unknown as ExtendedDefinition,
   },
   {
@@ -238,6 +253,8 @@ type BuiltPiece = {
   src: RectXYWH;
   at: Point;
   pivot: Point;
+  /** Frame the piece was cut from (`anim_dir_frame`), for body pieces. */
+  source?: string;
 };
 
 function rowOf(
@@ -291,6 +308,93 @@ function pruneAction(
   return { ...action, directions };
 }
 
+/** Pack the built pieces in a canvas of `width`. */
+function packPieces(
+  built: ReadonlyMap<string, BuiltPiece>,
+  width: number,
+): { packed: ReturnType<typeof shelfPack>; atlas: HTMLCanvasElement } {
+  const packed = shelfPack(
+    [...built.entries()].map(([name, p]) => ({
+      name,
+      w: p.src[2],
+      h: p.src[3],
+    })),
+    width,
+  );
+  const atlas = newCanvas(width, Math.max(1, packed.height));
+  const atlasCtx = context(atlas);
+  for (const [name, p] of built) {
+    const [dx, dy] = packed.rects[name];
+    if (p.rgba) {
+      const data = new ImageData(
+        new Uint8ClampedArray(p.rgba.data),
+        p.rgba.width,
+        p.rgba.height,
+      );
+      atlasCtx.putImageData(data, dx, dy);
+    } else if (p.image) {
+      const [sx, sy, w, h] = p.src;
+      atlasCtx.drawImage(p.image, sx, sy, w, h, dx, dy, w, h);
+    }
+  }
+  return { packed, atlas };
+}
+
+/**
+ * Compose every frame and close the gaps that open where body pieces of
+ * different frames meet (see `seams.ts`): each frame that needs it gets a small
+ * patch piece, drawn last. Returns whether any patch was added.
+ */
+function closeSeams(
+  built: Map<string, BuiltPiece>,
+  order: readonly string[],
+  actions: Record<string, ExtendedAction>,
+  sources: Record<string, PieceSource>,
+): boolean {
+  const body: Record<string, BodyPiece> = {};
+  for (const [name, p] of built) {
+    if (p.rgba) {
+      body[name] = {
+        image: p.rgba,
+        at: p.at,
+        pivot: p.pivot,
+        source: p.source,
+      };
+    }
+  }
+  const probe = newCanvas(CELL, CELL);
+  const ctx = context(probe);
+  let added = false;
+  for (const id of order) {
+    for (const dir of EXTENDED_DIRECTIONS) {
+      actions[id].directions[dir].forEach((frame, i) => {
+        // a seam needs two pieces that were not together in one frame
+        const map = layerMap(frame.layers, body);
+        const first = map.find((v) => v >= 0);
+        if (first === undefined || map.every((v) => v < 0 || v === first)) {
+          return;
+        }
+        ctx.clearRect(0, 0, CELL, CELL);
+        drawExtendedFrame(ctx, frame, sources, 0, 0);
+        const patch = seamPatch(canvasToRgba(probe), map);
+        const bounds = patch && opaqueBounds(patch);
+        if (!patch || !bounds) return;
+        const name = `${id}_${dir}_${i}.seam`;
+        built.set(name, {
+          rgba: cropRgba(patch, bounds),
+          image: null,
+          src: [0, 0, bounds[2], bounds[3]],
+          at: [bounds[0], bounds[1]],
+          pivot: [CELL / 2 - bounds[0], CELL / 2 - bounds[1]],
+        });
+        frame.layers.push({ p: name });
+        added = true;
+      });
+    }
+  }
+  return added;
+}
+
 /**
  * Cut the pieces, pack them, and bake every action row.
  * Returns null when no extended action is authored for `bodyType`.
@@ -315,6 +419,16 @@ export async function buildExtendedRegion(
   for (const g of EXTENDED_GROUPS) sheets[g] = canvasToRgba(groups.canvases[g]);
 
   const built = new Map<string, BuiltPiece>();
+  // the weapons share most body pieces (same poses): a piece already cut from
+  // the same recipe is not cut again, and a source cell is copied out once
+  const cutFrom = new Map<string, string>();
+  const cells = new Map<string, Rgba>();
+  const cellOf = (g: ExtendedGroup, x: number, y: number): Rgba => {
+    const key = `${g}:${x}:${y}`;
+    let cell = cells.get(key);
+    if (!cell) cells.set(key, (cell = extractCell(sheets[g], x, y)));
+    return cell;
+  };
   const sheetPieces: Record<string, ExportedPiece> = {};
   const bakeIds: string[] = [];
   const order: string[] = [];
@@ -346,6 +460,9 @@ export async function buildExtendedRegion(
         };
         continue;
       }
+      const recipeKey = JSON.stringify(recipe);
+      if (cutFrom.get(name) === recipeKey) continue;
+      cutFrom.set(name, recipeKey);
       const y = rowOf(groups, recipe.anim, recipe.dir);
       const x = recipe.frame * CELL;
       const m = masks.get(recipe.anim) ?? {
@@ -354,11 +471,11 @@ export async function buildExtendedRegion(
         height: 0,
       };
       const piece = buildPiece(recipe, {
-        body: extractCell(sheets.body, x, y),
-        head: extractCell(sheets.head, x, y),
-        headBack: extractCell(sheets.headBack, x, y),
-        gear: extractCell(sheets.gear, x, y),
-        gearBack: extractCell(sheets.gearBack, x, y),
+        body: cellOf("body", x, y),
+        head: cellOf("head", x, y),
+        headBack: cellOf("headBack", x, y),
+        gear: cellOf("gear", x, y),
+        gearBack: cellOf("gearBack", x, y),
         arm: extractMaskCell(
           m.mask,
           m.width,
@@ -376,6 +493,7 @@ export async function buildExtendedRegion(
         src: [0, 0, bounds[2], bounds[3]],
         at: [bounds[0], bounds[1]],
         pivot: [pivotCell[0] - bounds[0], pivotCell[1] - bounds[1]],
+        source: `${recipe.anim}_${recipe.dir}_${recipe.frame}`,
       });
     }
 
@@ -404,29 +522,24 @@ export async function buildExtendedRegion(
   }
 
   // ---- pack the atlas ------------------------------------------------------
-  const packed = shelfPack(
-    [...built.entries()].map(([name, p]) => ({
-      name,
-      w: p.src[2],
-      h: p.src[3],
-    })),
-    width,
-  );
-  const atlas = newCanvas(width, Math.max(1, packed.height));
-  const atlasCtx = context(atlas);
-  for (const [name, p] of built) {
-    const [dx, dy] = packed.rects[name];
-    if (p.rgba) {
-      const data = new ImageData(
-        new Uint8ClampedArray(p.rgba.data),
-        p.rgba.width,
-        p.rgba.height,
-      );
-      atlasCtx.putImageData(data, dx, dy);
-    } else if (p.image) {
-      const [sx, sy, w, h] = p.src;
-      atlasCtx.drawImage(p.image, sx, sy, w, h, dx, dy, w, h);
+  let { packed, atlas } = packPieces(built, width);
+  const sourcesOn = (image: HTMLCanvasElement): Record<string, PieceSource> => {
+    const out: Record<string, PieceSource> = {};
+    if (standard) {
+      for (const [name, p] of Object.entries(sheetPieces)) {
+        out[name] = { image: standard, ...p };
+      }
     }
+    for (const [name, p] of built) {
+      const rect = packed.rects[name];
+      if (rect) out[name] = { image, rect, at: p.at, pivot: p.pivot };
+    }
+    return out;
+  };
+
+  // ---- close the seams where body pieces of different frames meet ----------
+  if (closeSeams(built, order, actions, sourcesOn(atlas))) {
+    ({ packed, atlas } = packPieces(built, width));
   }
 
   // ---- bake rows -----------------------------------------------------------
@@ -436,16 +549,10 @@ export async function buildExtendedRegion(
   const ctx = context(region);
   ctx.drawImage(atlas, 0, bakedHeight);
 
-  const sources: Record<string, PieceSource> = {};
-  if (standard) {
-    for (const [name, p] of Object.entries(sheetPieces)) {
-      sources[name] = { image: standard, ...p };
-    }
-  }
+  const sources = sourcesOn(atlas);
   const pieces: Record<string, ExportedPiece> = {};
   for (const [name, p] of built) {
     const rect = packed.rects[name];
-    sources[name] = { image: atlas, rect, at: p.at, pivot: p.pivot };
     pieces[name] = {
       rect: [rect[0], rect[1] + bakedHeight, rect[2], rect[3]],
       at: p.at,

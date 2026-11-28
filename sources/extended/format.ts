@@ -108,6 +108,13 @@ export type PieceRecipe = {
   whole?: RectBounds[];
   /** Pivot in cell coordinates (default: centre of the cell). */
   pivot?: Point;
+  /**
+   * Close gaps up to this many pixels wide inside the piece (see `fillGaps`):
+   * holes LPC leaves in back hair or backpacks where an arm covered them, or
+   * that a cut-out arm leaves in the torso (`body`/`upper`/`lower` only fill
+   * where the arm was, so the gap between the legs stays).
+   */
+  fill?: number;
 };
 
 export type PropPiece = { rect: RectXYWH; pivot: Point };

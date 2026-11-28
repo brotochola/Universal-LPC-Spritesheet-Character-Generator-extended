@@ -251,44 +251,146 @@ test("extendedGroupFor splits head, back hair, gear and body", () => {
   );
 });
 
-test("shotgun definition is consistent", () => {
-  const file = fileURLToPath(
-    new URL(
-      "../../../sources/extended/definitions/shotgun.json",
-      import.meta.url,
-    ),
+test("pieces with the same name are cut the same way in every definition", () => {
+  // the build cuts a piece once and reuses it for every definition that names it
+  const dir = fileURLToPath(
+    new URL("../../../sources/extended/definitions/", import.meta.url),
   );
-  const def = JSON.parse(fs.readFileSync(file, "utf8")) as ExtendedDefinition;
-  const propsPng = fileURLToPath(
-    new URL(`../../../spritesheets/${def.props.image}`, import.meta.url),
-  );
-  assert.ok(fs.existsSync(propsPng), "props image exists");
-  assert.ok(def.props.credits.length > 0, "props have credits");
-  assert.deepEqual(Object.keys(def.bodyTypes).sort(), ["female", "male"]);
-  for (const [bt, btDef] of Object.entries(def.bodyTypes)) {
-    assert.ok(def.maskReference[bt], `mask reference for ${bt}`);
-    for (const { id } of def.actions) {
-      const action = btDef.actions[id];
-      assert.ok(action, `${bt} ${id}`);
-      for (const dir of EXTENDED_DIRECTIONS) {
-        const frames = action.directions[dir];
-        assert.ok(
-          frames.length > 0 && frames.length <= 13,
-          `${bt} ${id} ${dir} fits a row`,
-        );
-        for (const frame of frames) {
-          assert.ok(frame.t > 0);
-          for (const layer of frame.layers) {
-            assert.ok(
-              btDef.pieces[layer.p] || def.props.pieces[layer.p],
-              `${bt} ${id} ${dir}: unknown piece ${layer.p}`,
-            );
-          }
-        }
+  const seen = new Map<string, string>();
+  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".json"))) {
+    const def = JSON.parse(
+      fs.readFileSync(`${dir}${file}`, "utf8"),
+    ) as ExtendedDefinition;
+    for (const [bt, btDef] of Object.entries(def.bodyTypes)) {
+      for (const [name, recipe] of Object.entries(btDef.pieces)) {
+        const key = `${bt} ${name}`;
+        const json = JSON.stringify(recipe);
+        assert.equal(seen.get(key) ?? json, json, `${file}: ${key}`);
+        seen.set(key, json);
       }
     }
   }
+  assert.ok(seen.size > 0);
 });
+
+for (const weapon of ["shotgun", "m16", "ak47"]) {
+  test(`${weapon} definition is consistent, arms around the gun`, () => {
+    const file = fileURLToPath(
+      new URL(
+        `../../../sources/extended/definitions/${weapon}.json`,
+        import.meta.url,
+      ),
+    );
+    const def = JSON.parse(fs.readFileSync(file, "utf8")) as ExtendedDefinition;
+    const propsPng = fileURLToPath(
+      new URL(`../../../spritesheets/${def.props.image}`, import.meta.url),
+    );
+    assert.ok(fs.existsSync(propsPng), "props image exists");
+    assert.ok(def.props.credits.length > 0, "props have credits");
+    assert.deepEqual(
+      def.actions.map((a) => a.id),
+      [`${weapon}_walk`, `${weapon}_run`, `${weapon}_shoot`],
+    );
+    // only the shotgun is baked into the standard sheet
+    assert.ok(
+      def.actions.every((a) => (a.bake === false) === (weapon !== "shotgun")),
+    );
+    assert.deepEqual(Object.keys(def.bodyTypes).sort(), ["female", "male"]);
+    for (const [bt, btDef] of Object.entries(def.bodyTypes)) {
+      assert.ok(def.maskReference[bt], `mask reference for ${bt}`);
+      for (const { id } of def.actions) {
+        const action = btDef.actions[id];
+        assert.ok(action, `${bt} ${id}`);
+        for (const dir of EXTENDED_DIRECTIONS) {
+          const frames = action.directions[dir];
+          assert.ok(
+            frames.length > 0 && frames.length <= 13,
+            `${bt} ${id} ${dir} fits a row`,
+          );
+          for (const frame of frames) {
+            assert.ok(frame.t > 0);
+            for (const layer of frame.layers) {
+              assert.ok(
+                btDef.pieces[layer.p] || def.props.pieces[layer.p],
+                `${bt} ${id} ${dir}: unknown piece ${layer.p}`,
+              );
+            }
+          }
+        }
+      }
+      // from the side the gun goes between the arms
+      const isGun = (p: string) => Boolean(def.props.pieces[p]);
+      for (const id of [`${weapon}_walk`, `${weapon}_run`]) {
+        for (const dir of ["left", "right"] as const) {
+          const names = btDef.actions[id].directions[dir][0].layers.map(
+            (l) => l.p,
+          );
+          const far = names.findIndex((p) => p.endsWith(".fararm"));
+          const gun = names.findIndex(isGun);
+          const near = names.findIndex((p) => p.endsWith(".neararm"));
+          assert.ok(far >= 0 && far < gun && gun < near, `${bt} ${id} ${dir}`);
+        }
+      }
+      for (const dir of ["left", "right"] as const) {
+        const names = btDef.actions[`${weapon}_shoot`].directions[
+          dir
+        ][0].layers.map((l) => l.p);
+        const gun = names.indexOf(weapon);
+        assert.ok(gun > names.findIndex((p) => p.endsWith(".frontarm")));
+        assert.ok(gun < names.findIndex((p) => p.endsWith(".reararm")));
+      }
+      // walking or running towards the viewer the gun goes across the chest,
+      // right-handed: the spear pose is mirrored, the gun is not, and the muzzle
+      // is up at the left shoulder (to the viewer's right of the support hand)
+      for (const id of [`${weapon}_walk`, `${weapon}_run`]) {
+        for (const frame of btDef.actions[id].directions.down) {
+          const upper = frame.layers.find((l) => l.p.endsWith(".upper"))!;
+          const arms = frame.layers.find((l) => l.p.endsWith(".arms"))!;
+          const gun = frame.layers.find((l) => isGun(l.p))!;
+          assert.equal(upper.sx, -1, `${bt} ${id} down mirrors the torso`);
+          assert.equal(arms.sx, -1, `${bt} ${id} down mirrors the hands`);
+          assert.equal(gun.sx ?? 1, 1, `${bt} ${id} down gun`);
+          assert.ok(frame.layers.indexOf(gun) < frame.layers.indexOf(arms));
+          const grip = gun.x! + def.props.pieces[gun.p].pivot[0];
+          assert.ok(frame.points!.muzzle[0] > grip, `${bt} ${id} down muzzle`);
+        }
+        // from the back the same hold is behind the body
+        for (const frame of btDef.actions[id].directions.up) {
+          assert.ok(isGun(frame.layers[0].p), `${bt} ${id} up gun behind`);
+        }
+      }
+      // aiming away from the viewer the gun is behind the body; towards the
+      // viewer it leans from the shoulder, in front of the body
+      for (const frame of btDef.actions[`${weapon}_shoot`].directions.up) {
+        assert.equal(frame.layers[0].p, `${weapon}_back`);
+      }
+      for (const frame of btDef.actions[`${weapon}_shoot`].directions.down) {
+        const names = frame.layers.map((l) => l.p);
+        const gun = names.indexOf(`${weapon}_aim`);
+        assert.ok(gun > names.findIndex((p) => p.endsWith(".body")));
+      }
+      // pieces cut out of other frames close their gaps
+      for (const [name, recipe] of Object.entries(btDef.pieces)) {
+        if (/\.(headback|gear|gearback|upper)$/.test(name)) {
+          assert.ok(recipe.fill, `${bt} ${name} fills its gaps`);
+        }
+      }
+    }
+    // the props image only holds views some frame draws
+    const drawn = new Set(
+      Object.values(def.bodyTypes).flatMap((b) =>
+        Object.values(b.actions).flatMap((a) =>
+          Object.values(a.directions).flatMap((frames) =>
+            frames.flatMap((f) => f.layers.map((l) => l.p)),
+          ),
+        ),
+      ),
+    );
+    for (const name of Object.keys(def.props.pieces)) {
+      assert.ok(drawn.has(name), `${weapon}: prop ${name} is drawn`);
+    }
+  });
+}
 
 test("fall definition: existing frames and pieces of them, no new art", () => {
   const file = fileURLToPath(

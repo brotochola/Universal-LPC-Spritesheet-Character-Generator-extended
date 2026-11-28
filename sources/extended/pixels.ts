@@ -242,6 +242,57 @@ export function despeckle(img: Rgba, minSize: number = 6): Rgba {
   return img;
 }
 
+/**
+ * Close the gaps a cut leaves inside a piece: a transparent pixel with opaque
+ * pixels at most `maxGap` away on both sides (left and right, or above and
+ * below) takes the colour of the nearest one. Fixes the holes LPC bakes into
+ * back hair and backpacks where an arm used to cover them, and the holes an
+ * arm leaves in the torso when it is cut out. Reads the original piece, so
+ * fills never cascade; the outline of the piece is not grown.
+ */
+export function fillGaps(
+  img: Rgba,
+  maxGap: number,
+  /** Only fill these pixels (default: any). */
+  where: (x: number, y: number) => boolean = () => true,
+): Rgba {
+  const { width, height } = img;
+  const out = cloneRgba(img);
+  const opaque = (x: number, y: number): boolean =>
+    x >= 0 && y >= 0 && x < width && y < height && alphaAt(img, x, y) > 0;
+  const nearest = (
+    x: number,
+    y: number,
+    dx: number,
+    dy: number,
+  ): number | null => {
+    for (let k = 1; k <= maxGap; k++) {
+      if (opaque(x + dx * k, y + dy * k)) return k;
+    }
+    return null;
+  };
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (opaque(x, y) || !where(x, y)) continue;
+      const l = nearest(x, y, -1, 0);
+      const r = l === null ? null : nearest(x, y, 1, 0);
+      const u = nearest(x, y, 0, -1);
+      const d = u === null ? null : nearest(x, y, 0, 1);
+      const across = l !== null && r !== null ? Math.max(l, r) : Infinity;
+      const down = u !== null && d !== null ? Math.max(u, d) : Infinity;
+      if (across === Infinity && down === Infinity) continue;
+      if (across <= down) {
+        const k = Math.min(l!, r!);
+        copyPixel(img, k === l ? x - k : x + k, y, out, x, y);
+      } else {
+        const k = Math.min(u!, d!);
+        copyPixel(img, x, k === u ? y - k : y + k, out, x, y);
+      }
+    }
+  }
+  return out;
+}
+
 /** The 64x64 cells of one source frame, split by layer group, plus its arm mask. */
 export type SourceCell = {
   body: Rgba;
@@ -312,7 +363,20 @@ export function buildPiece(recipe: PieceRecipe, cell: SourceCell): Rgba {
       break;
     }
   }
-  return despeckle(out);
+  out = despeckle(out);
+  if (!recipe.fill) return out;
+  // pieces with legs or torso only close the holes the arms leave (the arm
+  // mask, and sleeves cut out as a whole): the gap between the legs, or
+  // between an arm and the body, stays open
+  const bodyKinds = ["body", "upper", "lower"];
+  const whole = recipe.whole ?? [];
+  return fillGaps(
+    out,
+    recipe.fill,
+    bodyKinds.includes(recipe.kind)
+      ? (x, y) => isArm(x, y) || inRects(x, y, whole)
+      : undefined,
+  );
 }
 
 /** Tight bounding box of the opaque pixels, or null when the image is empty. */

@@ -1,0 +1,686 @@
+#!/usr/bin/env python3
+"""
+Authoring tool for the extended weapon actions: walk, run and shoot with a
+shotgun, an M16 and an AK47, in the 4 directions, for male and female.
+
+For each weapon it writes, from the LPC base sprites in `spritesheets/`:
+  * spritesheets/extended/<weapon>.png          – prop atlas (side view, pre-rotated
+                                                  variants, aimed/back views, shell...),
+                                                  only the views some frame draws
+  * sources/extended/definitions/<weapon>.json  – piece recipes + frame-by-frame actions
+
+The JSON is the source of truth the app reads. Every frame is explicit (no tweens or
+keyframes): each layer says which piece to draw and its x, y, r (degrees), sx, sy.
+
+Layer semantics (same as the exported extended JSON and the Pixi reader):
+  a piece has a rest position `at` inside the 64x64 cell (character pieces keep their
+  original place; props rest at 0,0) and a `pivot` (relative to the piece). A layer draws
+  the piece with its top-left at `at + (x, y)`, rotated by `r` and scaled by (`sx`, `sy`)
+  around the pivot. Canvas: translate(at+xy+pivot) rotate(r) scale(sx,sy) drawImage(piece, -pivot).
+
+Seen from the side, the weapon goes between the arms: body, far arm, weapon, near arm,
+head. The two arms are told apart on the base arm mask (the same mask the app computes):
+the near arm is the one at the back of the torso, the far one sticks out in front. Pieces
+whose arms were cut out, or taken from another frame (back hair, backpacks), close their
+gaps (`fill`) so no transparent pixels show where pieces meet.
+
+Towards the viewer, walking and running, the gun goes across the chest (port arms: stock
+at the right hip, muzzle at the left shoulder) with the spear pose's torso and arms drawn
+mirrored; shooting, the bow pose holds it at the cheek. From the back the gun is drawn
+behind the whole body: only the muzzle (walking) or the barrel (shooting) shows.
+
+Run from the repo root:  python3 tools/extended/build_guns.py
+Requires: Python 3 + Pillow + numpy (and `npx prettier`, used to format the JSON).
+Body types listed here must match `EXTENDED_DEFINITIONS` in sources/extended/build.ts.
+"""
+import json, math, os, subprocess
+from collections import deque
+import numpy as np
+from PIL import Image
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+SHEETS = os.path.join(ROOT, "spritesheets")
+DEF_DIR = os.path.join(ROOT, "sources", "extended", "definitions")
+DIRS = ["up", "left", "down", "right"]
+BODY_TYPES = ["male", "female"]
+FILL = 6          # widest gap closed inside cut pieces (an arm is ~5 px wide)
+NEAR_ARM_LIFT = -25  # shooting from the side, the near arm turns up around the shoulder to the grip
+EVERYWHERE = [[0, 0, 64, 64]]
+
+# ----------------------------------------------------------------------------- prop art
+PAL = {
+    # wood
+    "W": (156, 106, 60), "w": (123, 77, 42), "d": (90, 53, 25), "D": (66, 38, 18),
+    # steel
+    "M": (118, 126, 136), "m": (74, 79, 86), "k": (43, 46, 50), "h": (170, 180, 190),
+    # pump / polymer
+    "F": (58, 40, 28), "f": (92, 66, 48), "r": (38, 30, 24),
+    "q": (52, 56, 62), "Q": (80, 86, 94),
+    # black rifle furniture
+    "b": (34, 36, 40), "B": (58, 62, 68), "g": (24, 25, 28),
+    # shells / casings
+    "R": (178, 40, 38), "y": (214, 170, 64), "Y": (240, 206, 110), "P": (120, 24, 24),
+    "X": (20, 16, 14),
+}
+OUTLINE = (26, 20, 16)
+
+# Every weapon: side view with the muzzle to the right (inner pixels, the outline is added),
+# where the support hand grips it, the muzzle and the ejection port (relative to that grip),
+# front view (muzzle towards the viewer) and back view (muzzle away from the viewer).
+WEAPONS = {
+    "shotgun": dict(
+        label="Shotgun",
+        notes="Pump shotgun, pre-rotated variants, pump and shell drawn for the extended actions.",
+        side=[
+            "dwwwwwwwkMMMhhhhhhhhhhhh",
+            "wWWWWWWwkmmmmmmmmmmmmmmm",
+            "wwwwwdd..kmkqqqqqqqqqQq.",
+            "dddd.....kk.............",
+            "DD......................",
+        ],
+        forend=(["ffFfFff", "FFrFrFF"], (13, 2)),   # the pump, and where it sits on the side view
+        grip=(16, 2),
+        muzzle=(8, -1),
+        port=(-4, -1),
+        front=["..ww..", ".wWWw.", ".dwwd.", "kMhMMk", "kmmmmk", ".fFFf.",
+               ".FrrF.", ".FFFF.", "MhhhhM", "hXXXXh", "mXXXXm", ".mkkm."],
+        back=[".hh.", ".mm.", ".mm.", ".mm.", "qmmq", "qmmq", "FffF", "FFrF",
+              "FFFF", "kMMk", "kmmk", ".kk.", ".ww.", ".Ww.", "wWWw", "dDDd"],
+        shell=["RR", "PR", "yY"],
+    ),
+    "m16": dict(
+        label="M16",
+        notes="M16 rifle, pre-rotated variants and casing drawn for the extended actions.",
+        side=[
+            "........bBBb.......b.......",
+            "........b..b.......bb......",
+            "bbbbbbbbBBBBBBBBmBmBmbbbbbb",
+            "BgggggbbbbbbbbbbbgbgbbbBbbh",
+            "bbbb....bbgbbbbbbbbbb......",
+            "........gg.bbb.............",
+            ".......gg..bbb.............",
+            "...........bbb.............",
+            "............bbb............",
+        ],
+        forend=None,
+        grip=(16, 3),
+        muzzle=(10, -1),
+        port=(-5, -1),
+        front=["..bb..", ".bBBb.", ".bggb.", "bBbbBb", "bbBBbb", ".bbbb.",
+               ".bBBb.", "..bb..", ".bhhb.", "bXXXXb", ".bXXb.", "..bb.."],
+        back=["..h.", ".bb.", ".bb.", ".BB.", "bBBb", "bbbb", "bggb", "bbbb",
+              "bBBb", ".bb.", ".bb.", ".bb.", "bBBb", "gbbg"],
+        shell=["yY"],
+    ),
+    "ak47": dict(
+        label="AK47",
+        notes="AK47 rifle, pre-rotated variants and casing drawn for the extended actions.",
+        side=[
+            "....................b......",
+            "..............bbbbbbb......",
+            "WWWw...bbbbbbbWWWWWWbbbbbbb",
+            "dwWWwwwbMMMMMbwwwwwwbBbbbbh",
+            "...ddwwbbbbbbbddddd........",
+            ".........dd.bb.............",
+            "........dd...bb............",
+            ".............bbb...........",
+            "..............bb...........",
+        ],
+        forend=None,
+        grip=(15, 3),
+        muzzle=(11, -1),
+        port=(-5, -1),
+        front=["..ww..", ".wWWw.", ".dwwd.", "bBMMBb", "bbbbbb", ".wWWw.",
+               ".wddw.", "..bb..", ".bhhb.", "bXXXXb", ".bXXb.", "..bb.."],
+        back=["..h.", ".bb.", ".bb.", ".bb.", "bwwb", "bWWb", "bddb", "bbbb",
+              "bMMb", ".bb.", ".ww.", ".Ww.", "wWWw", "dDDd"],
+        shell=["yY"],
+    ),
+}
+ROTATIONS = {"r20": 20, "rn30": -30}
+AIM = -35  # shooting towards the viewer, the gun goes from the right shoulder down to the support hand
+
+
+def grid(rows):
+    h = len(rows); w = max(len(r) for r in rows)
+    a = np.zeros((h, w, 4), np.uint8)
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch in PAL:
+                a[y, x] = (*PAL[ch], 255)
+    return a
+
+
+def outline(a):
+    h, w, _ = a.shape
+    b = np.zeros((h + 2, w + 2, 4), np.uint8); b[1:-1, 1:-1] = a
+    m = b[..., 3] > 0
+    o = np.zeros_like(m)
+    o[1:, :] |= m[:-1, :]; o[:-1, :] |= m[1:, :]; o[:, 1:] |= m[:, :-1]; o[:, :-1] |= m[:, 1:]
+    o &= ~m
+    b[o] = (*OUTLINE, 255)
+    return b
+
+
+def full_side_inner(spec):
+    a = grid(spec["side"]).copy()
+    if spec["forend"]:
+        rows, (fx, fy) = spec["forend"]; f = grid(rows)
+        for y in range(f.shape[0]):
+            for x in range(f.shape[1]):
+                if f[y, x, 3]:
+                    a[fy + y, fx + x] = f[y, x]
+    return a
+
+
+def rotate_ss(inner, angle, pivot, k=8, thresh=0.42):
+    """Supersampled (k*k) majority rotation of inner pixel art around the centre of pixel `pivot`.
+    Gives clean pixel art for large angles; outline is added after rotating.
+    Returns (outlined image, pivot pixel in the outlined image)."""
+    h, w = inner.shape[:2]
+    th = math.radians(angle); c, s = math.cos(th), math.sin(th)
+    pcx, pcy = pivot[0] + 0.5, pivot[1] + 0.5
+    R = int(math.ceil(math.hypot(w, h))) + 2
+    res = np.zeros((2 * R, 2 * R, 4), np.uint8)
+    sub = (np.arange(k) + 0.5) / k
+    for oy in range(2 * R):
+        for ox in range(2 * R):
+            du = np.broadcast_to((ox - R) + sub[None, :] - 0.5, (k, k))
+            dv = np.broadcast_to((oy - R) + sub[:, None] - 0.5, (k, k))
+            lx = c * du + s * dv + pcx; ly = -s * du + c * dv + pcy
+            ix = np.floor(lx).astype(int).ravel(); iy = np.floor(ly).astype(int).ravel()
+            ok = (ix >= 0) & (ix < w) & (iy >= 0) & (iy < h)
+            if not ok.any():
+                continue
+            smp = inner[iy[ok], ix[ok]]
+            op = smp[smp[:, 3] > 0]
+            if len(op) >= thresh * k * k:
+                cols, cnt = np.unique(op, axis=0, return_counts=True)
+                res[oy, ox] = cols[cnt.argmax()]
+    ys, xs = np.where(res[..., 3] > 0)
+    y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    return outline(res[y0:y1, x0:x1]), (int(R - x0 + 1), int(R - y0 + 1))
+
+
+def build_props(w):
+    """{name: (rgba, pivot)}: every view of one weapon."""
+    spec = WEAPONS[w]
+    props = {}
+    gx, gy = spec["grip"]
+    grip = (gx + 1, gy + 1)
+    props[w] = (outline(grid(spec["side"])), grip)
+    if spec["forend"]:
+        rows, (fx, fy) = spec["forend"]
+        props[f"{w}_forend"] = (outline(grid(rows)), (grip[0] - fx, grip[1] - fy))
+    inner = full_side_inner(spec)
+    for suffix, ang in ROTATIONS.items():
+        props[f"{w}_{suffix}"] = rotate_ss(inner, ang, spec["grip"])
+    # aimed at the viewer: the front view (muzzle towards the camera) leaning from the
+    # shoulder to the support hand
+    front = grid(spec["front"])
+    props[f"{w}_aim"] = rotate_ss(front, AIM, (front.shape[1] // 2, front.shape[0] // 2))
+    back = outline(grid(spec["back"])); props[f"{w}_back"] = (back, (back.shape[1] // 2, back.shape[0] // 2))
+    props[shell_name(w)] = (grid(spec["shell"]), (1, 1))
+    return props
+
+
+def pack_props(props):
+    """Simple shelf packing (2px gap): the atlas and {name: rect}."""
+    W = 128; x = y = rowh = 0; rects = {}
+    for name, (img, _) in props.items():
+        h, iw = img.shape[:2]
+        if x + iw > W:
+            x = 0; y += rowh + 2; rowh = 0
+        rects[name] = (x, y, iw, h); x += iw + 2; rowh = max(rowh, h)
+    atlas = np.zeros((y + rowh, W, 4), np.uint8)
+    for name, (img, _) in props.items():
+        rx, ry, iw, h = rects[name]; atlas[ry:ry + h, rx:rx + iw] = img
+    return rects, atlas
+
+
+def shell_name(w):
+    return "shell" if w == "shotgun" else f"{w}_shell"
+
+
+# ----------------------------------------------------------------------------- base sprite data
+def base_cell(path, d, f):
+    img = np.array(Image.open(path).convert("RGBA"))
+    r = DIRS.index(d)
+    return img[r * 64:(r + 1) * 64, f * 64:(f + 1) * 64]
+
+
+def back_edge(bt, anim, d, f):
+    """x of the torso's back edge (side views), from the base body around the belt."""
+    cell = base_cell(os.path.join(SHEETS, "body", "bodies", bt, anim + ".png"), d, f)[..., 3] > 0
+    xs = [(np.where(cell[y])[0].min() if d == "right" else np.where(cell[y])[0].max()) for y in range(42, 46)]
+    return int(round(float(np.median(xs))))
+
+
+def head_anchor(bt, anim, d, f):
+    """Top-left of the base human head in a cell; used to keep cut pieces glued together."""
+    cell = base_cell(os.path.join(SHEETS, "head", "heads", "human", bt, anim + ".png"), d, f)[..., 3] > 0
+    ys = np.where(cell.any(1))[0]; xs = np.where(cell.any(0))[0]
+    return int(xs.min()), int(ys.min())
+
+
+def mirrored_head_anchor(bt, anim, d, f):
+    """Top-left of the head of a cell drawn mirrored around the cell's centre (sx=-1)."""
+    cell = base_cell(os.path.join(SHEETS, "head", "heads", "human", bt, anim + ".png"), d, f)[..., 3] > 0
+    ys = np.where(cell.any(1))[0]; xs = np.where(cell.any(0))[0]
+    return 63 - int(xs.max()), int(ys.min())
+
+
+def mask_reference(bt):
+    return {
+        "body": f"body/bodies/{bt}/",
+        "clothes": [
+            f"torso/clothes/sleeveless/sleeveless2/{bt}/",
+            "legs/pants/%s/" % ("thin" if bt == "female" else "male"),
+            "feet/shoes/basic/%s/" % ("thin" if bt == "female" else "male"),
+        ],
+        "rows": [33, 54],
+    }
+
+
+def arm_mask(bt, anim, d, f):
+    """Bare-body pixels the reference clothes leave uncovered: what the app calls arms."""
+    ref = mask_reference(bt)
+    body = base_cell(os.path.join(SHEETS, ref["body"], anim + ".png"), d, f)[..., 3] > 0
+    cover = np.zeros_like(body)
+    for c in ref["clothes"]:
+        p = os.path.join(SHEETS, c, anim + ".png")
+        if os.path.exists(p):
+            cover |= base_cell(p, d, f)[..., 3] > 0
+    m = body & ~cover
+    m[:ref["rows"][0]] = False; m[ref["rows"][1]:] = False
+    return m
+
+
+def arm_sides(bt, anim, d, f):
+    """Rects of the near arm (at the back of a side view, over the torso) and of the far arm
+    (sticking out in front), from the connected parts of the arm mask."""
+    m = arm_mask(bt, anim, d, f)
+    lab = np.zeros(m.shape, int); comps = []
+    for y, x in zip(*np.where(m)):
+        if lab[y, x]:
+            continue
+        lab[y, x] = len(comps) + 1; q = deque([(y, x)]); pts = []
+        while q:
+            cy, cx = q.popleft(); pts.append((cy, cx))
+            for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                ny, nx = cy + dy, cx + dx
+                if 0 <= ny < 64 and 0 <= nx < 64 and m[ny, nx] and not lab[ny, nx]:
+                    lab[ny, nx] = lab[y, x]; q.append((ny, nx))
+        ys = np.array([p[0] for p in pts]); xs = np.array([p[1] for p in pts])
+        comps.append((len(pts), float(xs.mean()),
+                      [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]))
+    big = sorted(comps, key=lambda c: -c[0])[:2]
+    split = (big[0][1] + big[1][1]) / 2
+    near = [c[2] for c in comps if (c[1] < split) == (d == "right")]
+    far = [c[2] for c in comps if (c[1] < split) != (d == "right")]
+    return near, far
+
+
+# ----------------------------------------------------------------------------- authoring helpers
+def L(p, x=0, y=0, r=0, sx=1, sy=1):
+    layer = {"p": p}
+    if x: layer["x"] = int(x)
+    if y: layer["y"] = int(y)
+    if r: layer["r"] = r
+    if sx != 1: layer["sx"] = sx
+    if sy != 1: layer["sy"] = sy
+    return layer
+
+
+def pname(anim, d, f, kind):
+    return f"{anim}_{d}_{f}.{kind}"
+
+
+def mirror_rect(rc):
+    x0, y0, x1, y1 = rc
+    return [64 - x1, y0, 64 - x0, y1]
+
+
+class Author:
+    def __init__(self, bt, weapon, props):
+        self.bt = bt; self.w = weapon; self.spec = WEAPONS[weapon]
+        self.props = props; self.pieces = {}
+
+    def piece(self, kind, anim, d, f, **kw):
+        name = pname(anim, d, f, kind)
+        rec = {"kind": kind, "anim": anim, "dir": d, "frame": f}
+        rec.update(kw)
+        self.pieces[name] = rec
+        return name
+
+    def named(self, name, kind, anim, d, f, **kw):
+        rec = {"kind": kind, "anim": anim, "dir": d, "frame": f}
+        rec.update(kw)
+        self.pieces[name] = rec
+        return name
+
+    def prop(self, suffix):
+        return f"{self.w}_{suffix}" if suffix else self.w
+
+    def gun_layer(self, prop, G, sx, extra_rot=0):
+        """Place a prop so that its grip pixel lands on world pixel G."""
+        _, pv = self.props[prop]
+        x = G[0] - pv[0] + (1 if sx < 0 else 0); y = G[1] - pv[1]
+        return L(prop, x, y, extra_rot, sx)
+
+    def muzzle_point(self, prop, G, sx):
+        ang = ROTATIONS.get(prop[len(self.w) + 1:], 0) if prop != self.w else 0
+        mx0, my0 = self.spec["muzzle"]
+        th = math.radians(ang)
+        mx = mx0 * math.cos(th) - my0 * math.sin(th)
+        my = mx0 * math.sin(th) + my0 * math.cos(th)
+        return [int(round(G[0] + mx * sx)), int(round(G[1] + my))]
+
+    # ------------------------------------------------------------- walk / run (legs + upper body mix)
+    def combo(self, action, anim, frames, cfgs, ms):
+        out = {}
+        for d in DIRS:
+            cfg = cfgs[d] if d != "left" else mirror_combo(cfgs["right"])
+            S = cfg["S"]; S = (S[0], d if S[1] == "*" else S[1], S[2])
+            side = d in ("left", "right")
+            hxS, hyS = head_anchor(self.bt, *S)
+            # `mirror`: the upper body (torso and arms) is drawn mirrored, so a pose that
+            # holds the spear left-handed holds the gun right-handed
+            msx = -1 if cfg.get("mirror") else 1
+            hxM = mirrored_head_anchor(self.bt, *S)[0] if msx < 0 else hxS
+            # from the side the arms go around the gun: the torso alone, then far arm,
+            # gun, near arm. From the front the hands go over the gun; from the back the
+            # gun is behind the whole body.
+            upper = self.piece("upper", *S, cut=hyS + 30,
+                               erase=EVERYWHERE if side else cfg.get("erase", []), fill=FILL)
+            if side:
+                near_r, far_r = arm_sides(self.bt, *S)
+                far = self.named(pname(*S, "fararm"), "arms", *S, rects=far_r)
+                near = self.named(pname(*S, "neararm"), "arms", *S, rects=near_r)
+            else:
+                arms = cfg.get("arms", "all")
+                near = None if arms is None else self.piece("arms", *S, rects=arms)
+                far = None
+            # backpacks/capes move with the upper body. Many LPC backpacks/capes have no
+            # `run` sprites: when the pose comes from `run`, take them from a walking frame.
+            gdx = gdy = 0
+            if S[0] == "run":
+                W = ("walk", d, 0)
+                gdx = back_edge(self.bt, *S) - back_edge(self.bt, *W)
+                gdy = head_anchor(self.bt, *S)[1] - head_anchor(self.bt, *W)[1]
+                gear = self.piece("gear", *W, fill=FILL); gearback = self.piece("gearback", *W, fill=FILL)
+            else:
+                gear = self.piece("gear", *S, fill=FILL); gearback = self.piece("gearback", *S, fill=FILL)
+            gun_name = self.prop(cfg["gun"])
+            seq = []
+            for f in frames:
+                T = (anim, d, f)
+                hxT, hyT = head_anchor(self.bt, *T)
+                dx, dy = hxT - hxS, hyT - hyS
+                lower = self.piece("lower", *T, cut=hyT + 28)
+                head = self.piece("head", *T)
+                headback = self.piece("headback", *T, fill=FILL)
+                G = (cfg["fist"][0] + dx, cfg["fist"][1] + dy)
+                gun = self.gun_layer(gun_name, G, cfg["sx"])
+                muzzle = self.muzzle_point(gun_name, G, cfg["sx"])
+                mdx = hxT - hxM       # the (mirrored) upper body follows the head
+                layers = [L(headback), L(gearback, dx + gdx, dy + gdy), L(lower), L(upper, mdx, dy, 0, msx),
+                          L(gear, dx + gdx, dy + gdy)]
+                if far: layers.append(L(far, dx, dy))
+                if cfg.get("behind"): layers.insert(0, gun)
+                else: layers.append(gun)
+                if near: layers.append(L(near, mdx, dy, 0, msx))
+                layers.append(L(head))
+                seq.append({"t": ms, "layers": layers, "points": {"muzzle": muzzle}})
+            out[d] = seq
+        return {"label": action[1], "loop": True, "directions": out}
+
+    # ------------------------------------------------------------- shoot standing
+    def shoot(self, cfg, script):
+        out = {}
+        for d in DIRS:
+            if d in ("left", "right"):
+                out[d] = self.shoot_side(cfg["right"], script, mirror=(d == "left"))
+            else:
+                out[d] = self.shoot_vertical(cfg[d], script, d)
+        return {"label": f"{self.spec['label']} shoot", "loop": False, "directions": out}
+
+    def shoot_side(self, c, script, mirror):
+        d = "left" if mirror else "right"
+        S = (c["S"][0], d, c["S"][2]); sx = -1 if mirror else 1
+        G = (63 - c["fist"][0], c["fist"][1]) if mirror else c["fist"]
+        mr = (lambda rs: [mirror_rect(r) for r in rs]) if mirror else (lambda rs: [list(r) for r in rs])
+        fistr = mr(c["fistrect"]); rearw = mr(c["rearwhole"]); frontw = mr(c["frontwhole"])
+        rpx = 64 - c["rearpivot"][0] if mirror else c["rearpivot"][0]
+        near_r, far_r = arm_sides(self.bt, *S)
+        # the torso without the arms (sleeves wider than the arm are cut as a whole); the
+        # holes the arms leave are closed, since the near arm is moved
+        body = self.piece("body", *S, erase=EVERYWHERE, whole=rearw + frontw, fill=FILL)
+        # far arm: stretched forward to the support hand, behind the gun
+        forearm = self.named(pname(*S, "frontarm"), "arms", *S, rects=far_r, whole=frontw, erase=fistr)
+        fist = self.piece("arms", *S, rects=fistr, whole=fistr)
+        # near arm: drawn pulling a bow string backwards; cut it and mirror it around the
+        # shoulder so the hand ends on the grip, in front of the gun
+        reararm = self.named(pname(*S, "reararm"), "arms", *S, rects=near_r, whole=rearw,
+                             pivot=[rpx, c["rearpivot"][1]])
+        head = self.piece("head", *S)
+        # LPC layers have the arms that cover them cut out (backpacks, ponytails...).
+        # This pose moves the near arm, so those layers come from a walking frame:
+        # the hair glued to the head, the backpack/cape glued to the back.
+        W = ("walk", d, 0)
+        hxS, hyS = head_anchor(self.bt, *S); hxW, hyW = head_anchor(self.bt, *W)
+        hdx, hdy = hxS - hxW, hyS - hyW
+        gdx, gdy = back_edge(self.bt, *S) - back_edge(self.bt, *W), hyS - hyW
+        headback = self.piece("headback", *W, fill=FILL)
+        gear = self.piece("gear", *W, fill=FILL); gearback = self.piece("gearback", *W, fill=FILL)
+        w = self.w
+        _, gpv = self.props[w]
+        port = self.spec["port"]
+        seq = []
+        for s in script:
+            k = s["kick"] * sx; r = s["rot"] * sx
+            # rotate around the shoulder (butt) instead of the grip: compensate the translation
+            th = math.radians(r); bx = -16 * sx
+            cx = round(bx - math.cos(th) * bx); cy = round(-math.sin(th) * bx)
+            m1 = 1 if mirror else 0
+            layers = [L(headback, k + hdx, hdy), L(gearback, k + gdx, gdy), L(body, k),
+                      L(gear, k + gdx, gdy), L(forearm, k)]
+            p = s.get("pump", 0) * sx
+            layers.append(L(w, G[0] - gpv[0] + k + cx + m1, G[1] - gpv[1] + cy, r, sx))
+            layers.append(L(fist, k + p))
+            if f"{w}_forend" in self.props:
+                _, fpv = self.props[f"{w}_forend"]
+                layers.append(L(f"{w}_forend", G[0] - fpv[0] + k + cx + p + m1, G[1] - fpv[1] + cy, r, sx))
+            layers.append(L(reararm, k, 0, NEAR_ARM_LIFT * sx, -1))
+            if s["shell"]:
+                ex = G[0] + port[0] * sx; ey = G[1] + port[1]
+                sdx, sdy, srot = s["shell"]
+                layers.append(L(shell_name(w), ex + sdx * sx - 1, ey + sdy - 1, srot))
+            layers.append(L(head, k))
+            mz = self.spec["muzzle"]
+            frame = {"t": s["t"], "layers": layers,
+                     "points": {"muzzle": [G[0] + k + mz[0] * sx, G[1] + mz[1] - 1]}}
+            if s.get("events"): frame["events"] = s["events"]
+            seq.append(frame)
+        return seq
+
+    def shoot_vertical(self, c, script, d):
+        S = c["S"]
+        body = self.piece("body", *S, erase=[], fill=FILL)
+        head = self.piece("head", *S)
+        headback = self.piece("headback", *S, fill=FILL)
+        gear = self.piece("gear", *S, fill=FILL); gearback = self.piece("gearback", *S, fill=FILL)
+        arms = self.piece("arms", *S, rects=c["arms"]) if c.get("arms") else None
+        prop = self.prop(c["gun"])
+        img, pv = self.props[prop]
+        # the gun is placed by its centre; the muzzle is at its far end
+        gx, gy = c["at"][0] - pv[0], c["at"][1] - pv[1]
+        if prop.endswith("_aim"):                # front view leaning by AIM: muzzle at the bottom
+            fh = len(self.spec["front"]); oy = fh - 1 - fh // 2; th = math.radians(AIM)
+            mz = [round(c["at"][0] - oy * math.sin(th)), round(c["at"][1] + oy * math.cos(th))]
+        else:                                    # back view: muzzle at the top
+            mz = [c["at"][0], c["at"][1] - img.shape[0] // 2]
+        sgn = -1 if d == "down" else 1           # recoil pushes towards the shooter's back
+        side = 1 if d == "down" else -1          # casings fly out on the shooter's right
+        seq = []
+        for s in script:
+            ky = sgn if s["kick"] else 0
+            gun = L(prop, gx, gy + 2 * ky)
+            layers = [L(headback, 0, ky), L(gearback, 0, ky), L(body, 0, ky), L(gear, 0, ky)]
+            # aiming away from the viewer the gun is behind the body; towards the viewer,
+            # in front of it
+            if c.get("behind"): layers.insert(0, gun)
+            else: layers.append(gun)
+            if arms: layers.append(L(arms, 0, ky))
+            if s["shell"]:
+                ex, ey = c["port"]; sdx, sdy, srot = s["shell"]
+                layers.append(L(shell_name(self.w), ex + side * sdx - 1, ey + sdy - 1, srot))
+            layers.append(L(head, 0, ky))
+            muzzle = [mz[0], mz[1] + 2 * ky]
+            frame = {"t": s["t"], "layers": layers, "points": {"muzzle": muzzle}}
+            if s.get("events"): frame["events"] = s["events"]
+            seq.append(frame)
+        return seq
+
+
+# Shotgun: one shot, recoil, pump, the shell flies out.
+SHOTGUN_SCRIPT = [
+    dict(t=150, kick=0, rot=0, pump=0, shell=None),
+    dict(t=60, kick=-2, rot=-8, pump=0, shell=None, events=["fire"]),
+    dict(t=70, kick=-1, rot=-4, pump=0, shell=None),
+    dict(t=110, kick=0, rot=0, pump=0, shell=None),
+    dict(t=90, kick=0, rot=0, pump=-3, shell=(0, -2, 0), events=["pump", "eject"]),
+    dict(t=70, kick=0, rot=0, pump=-3, shell=(-3, -7, 90)),
+    dict(t=70, kick=0, rot=0, pump=0, shell=(-6, -9, 180)),
+    dict(t=70, kick=0, rot=0, pump=0, shell=(-9, -7, 270)),
+    dict(t=70, kick=0, rot=0, pump=0, shell=(-11, -2, 0)),
+    dict(t=200, kick=0, rot=0, pump=0, shell=None),
+]
+# Rifles: a three-round burst, a casing out with every shot.
+RIFLE_SCRIPT = [
+    dict(t=150, kick=0, rot=0, shell=None),
+    dict(t=55, kick=-1, rot=-3, shell=(0, -2, 0), events=["fire", "eject"]),
+    dict(t=55, kick=0, rot=-1, shell=(-4, -6, 90)),
+    dict(t=55, kick=-1, rot=-3, shell=(0, -2, 0), events=["fire", "eject"]),
+    dict(t=55, kick=0, rot=-1, shell=(-4, -6, 90)),
+    dict(t=55, kick=-1, rot=-3, shell=(0, -2, 0), events=["fire", "eject"]),
+    dict(t=55, kick=0, rot=-1, shell=(-4, -6, 90)),
+    dict(t=70, kick=0, rot=0, shell=(-8, -4, 180)),
+    dict(t=200, kick=0, rot=0, shell=None),
+]
+
+
+def mirror_combo(c):
+    m = dict(c)
+    m["S"] = (c["S"][0], "left", c["S"][2])
+    m["fist"] = (63 - c["fist"][0], c["fist"][1])
+    m["sx"] = -c["sx"]
+    if "erase" in c: m["erase"] = [mirror_rect(r) for r in c["erase"]]
+    if isinstance(c.get("arms"), list): m["arms"] = [mirror_rect(r) for r in c["arms"]]
+    return m
+
+
+# Pose tables (right-facing; left is mirrored). S = source pose for the upper body.
+# `gun` names a view of the weapon ("" = side, "r20" = turned 20 degrees, "back"...).
+# Walking and running towards the viewer the gun is held across the chest ("port arms"):
+# stock at the right hip, support hand and muzzle up at the left shoulder. The spear pose
+# used for it holds the spear the other way round, so its upper body is drawn mirrored.
+# From the back it is the same hold: the gun is behind the body and only the muzzle shows
+# over the left shoulder.
+PORT_DOWN = dict(S=("thrust", "down", 3), mirror=True, fist=(42, 36), gun="rn30", sx=1,
+                 arms=[[15, 30, 27, 41], [24, 39, 34, 47]])
+PORT_UP = dict(S=("thrust", "up", 2), fist=(26, 36), gun="rn30", sx=-1, behind=True, arms=None)
+WALK = {
+    "right": dict(S=("thrust", "right", 1), fist=(41, 45), gun="r20", sx=1),
+    "down": PORT_DOWN,
+    "up": PORT_UP,
+}
+RUN = {
+    "right": dict(S=("run", "right", 3), fist=(35, 39), gun="rn30", sx=1),
+    "down": PORT_DOWN,
+    "up": PORT_UP,
+}
+# Shooting: towards the viewer the bow pose gives the hold (right hand at the cheek, left
+# hand forward) and the gun leans from the shoulder to the support hand; away from the
+# viewer the gun is behind the body and the barrel shows over the right shoulder.
+# `at` is the centre of the gun.
+SHOOT = {
+    "right": dict(S=("shoot", "right", 4), fist=(46, 32), rearpivot=(29, 36),
+                  rearwhole=[[6, 26, 25, 46]], frontwhole=[[41, 26, 58, 46]],
+                  fistrect=[[44, 26, 58, 46]]),
+    "down": dict(S=("shoot", "down", 6), gun="aim", at=(27, 40), port=(23, 37), arms=None),
+    "up": dict(S=("shoot", "up", 6), gun="back", at=(45, 24), port=(48, 25), behind=True, arms=None),
+}
+
+
+def write_json(path, doc):
+    with open(path, "w") as fh:
+        json.dump(doc, fh, indent=1)
+        fh.write("\n")
+    try:  # keep the JSON in the repo's prettier style
+        subprocess.run(["npx", "prettier", "--write", path], cwd=ROOT, check=False,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except OSError:
+        pass
+
+
+def build_weapon(w):
+    spec = WEAPONS[w]
+    props = build_props(w)
+    label = spec["label"]
+    script = SHOTGUN_SCRIPT if w == "shotgun" else RIFLE_SCRIPT
+    body_types = {}
+    for bt in BODY_TYPES:
+        a = Author(bt, w, props)
+        actions = {
+            f"{w}_walk": a.combo((f"{w}_walk", f"{label} walk"), "walk", range(1, 9), WALK, 100),
+            f"{w}_run": a.combo((f"{w}_run", f"{label} run"), "run", range(0, 8), RUN, 80),
+            f"{w}_shoot": a.shoot(SHOOT, script),
+        }
+        body_types[bt] = {"pieces": a.pieces, "actions": actions}
+    # only the views some frame draws go in the atlas
+    used = {layer["p"] for bt in body_types.values() for act in bt["actions"].values()
+            for seq in act["directions"].values() for fr in seq for layer in fr["layers"]}
+    props = {n: v for n, v in props.items() if n in used}
+    rects, atlas = pack_props(props)
+    png = os.path.join(SHEETS, "extended", f"{w}.png")
+    os.makedirs(os.path.dirname(png), exist_ok=True)
+    Image.fromarray(atlas).save(png)
+    # the shotgun is also baked as rows of the standard sheet (grid engines); the rifles
+    # only exist in the extended export, so the spritesheet does not grow 24 rows
+    bake = w == "shotgun"
+    doc = {
+        "id": w,
+        "generatedBy": "tools/extended/build_guns.py",
+        "props": {
+            "image": f"extended/{w}.png",
+            "pieces": {n: {"rect": list(rects[n]), "pivot": list(props[n][1])} for n in props},
+            "credits": [{
+                "file": f"extended/{w}",
+                "notes": spec["notes"],
+                "authors": ["brotochola"],
+                "licenses": ["CC-BY-SA 3.0", "GPL 3.0"],
+                "urls": ["https://github.com/brotochola/Universal-LPC-Spritesheet-Character-Generator-extended"],
+            }],
+        },
+        "maskReference": {bt: mask_reference(bt) for bt in BODY_TYPES},
+        "actions": [
+            {"id": f"{w}_walk", "label": f"{label} walk", **({} if bake else {"bake": False})},
+            {"id": f"{w}_run", "label": f"{label} run", **({} if bake else {"bake": False})},
+            {"id": f"{w}_shoot", "label": f"{label} shoot", **({} if bake else {"bake": False})},
+        ],
+        "bodyTypes": body_types,
+    }
+    out = os.path.join(DEF_DIR, f"{w}.json")
+    write_json(out, doc)
+    n = sum(len(v["pieces"]) for v in doc["bodyTypes"].values())
+    print(f"wrote {png} ({atlas.shape[1]}x{atlas.shape[0]}) and {out} ({n} piece recipes)")
+
+
+def main():
+    for w in WEAPONS:
+        build_weapon(w)
+
+
+if __name__ == "__main__":
+    main()

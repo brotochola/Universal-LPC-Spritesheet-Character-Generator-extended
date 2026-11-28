@@ -35,8 +35,8 @@ This was originally based on https://github.com/makrohn/Universal-LPC-spriteshee
 This fork ([Universal-LPC-Spritesheet-Character-Generator-extended](https://github.com/brotochola/Universal-LPC-Spritesheet-Character-Generator-extended))
 keeps every item and animation of the generator and adds:
 
-- **Extended actions** (male and female): *shotgun walk*, *shotgun run* and
-  *shotgun shoot*, built by cutting the character into pieces (legs, upper body,
+- **Extended actions** (male and female): *walk*, *run* and *shoot* with a
+  shotgun, an M16 and an AK47, built by cutting the character into pieces (legs, upper body,
   arms, head...) and laying them out frame by frame with position, rotation and
   scale, plus *fall forward* and *fall backward* in the 4 directions, made only
   of frames already in the sheet, rotated, mirrored and composed (no new pixels). The shotgun ones are also baked as extra

@@ -19,7 +19,12 @@ import {
 import { loadImage } from "../../sources/canvas/load-image.ts";
 import { ANIMATION_OFFSETS } from "../../sources/state/constants.ts";
 import { buildAtlas, standardFrames } from "../../sources/extended/atlas.ts";
-import { makeRgba, type Rgba } from "../../sources/extended/pixels.ts";
+import {
+  fillGaps,
+  makeRgba,
+  type Rgba,
+} from "../../sources/extended/pixels.ts";
+import { layerMap, seamPatch } from "../../sources/extended/seams.ts";
 import type { PieceSource } from "../../sources/extended/draw.ts";
 
 /**
@@ -87,6 +92,12 @@ describe("extended actions", () => {
       "shotgun_walk",
       "shotgun_run",
       "shotgun_shoot",
+      "m16_walk",
+      "m16_run",
+      "m16_shoot",
+      "ak47_walk",
+      "ak47_run",
+      "ak47_shoot",
       "fall_forward",
       "fall_backward",
     ]);
@@ -265,6 +276,99 @@ describe("extended actions", () => {
     expect(atlas.frames.walk_down_2).to.deep.equal(["walk_down_2"]);
     expect(atlas.stats).to.deep.equal({ frames: 2, whole: 1, images: 3 });
     expect(atlas.pieces["walk_down_1.rest"].at).to.deep.equal([10, 10]);
+  });
+
+  it("closes gaps inside cut pieces and seams between pieces", () => {
+    // a 9x3 strip with a 2-px gap: closed with the nearest colour
+    const strip = makeRgba(9, 3);
+    for (const x of [0, 1, 2, 5, 6, 7, 8]) {
+      strip.data.set([200, 10, 10, 255], (1 * 9 + x) * 4);
+    }
+    strip.data.set([10, 200, 10, 255], (1 * 9 + 5) * 4);
+    const filled = fillGaps(strip, 2);
+    expect([
+      ...filled.data.subarray((1 * 9 + 3) * 4, (1 * 9 + 3) * 4 + 4),
+    ]).to.deep.equal([200, 10, 10, 255]);
+    expect([
+      ...filled.data.subarray((1 * 9 + 4) * 4, (1 * 9 + 4) * 4 + 4),
+    ]).to.deep.equal([10, 200, 10, 255]);
+    expect(filled.data[(0 * 9 + 3) * 4 + 3]).to.equal(0); // the outline is not grown
+    expect(fillGaps(strip, 1).data[(1 * 9 + 3) * 4 + 3]).to.equal(0);
+
+    // two body pieces with a 1-px seam between them, and a gun that is not body
+    const block = (w: number, h: number) => {
+      const img = makeRgba(w, h);
+      for (let i = 0; i < w * h; i++) img.data.set([90, 60, 40, 255], i * 4);
+      return img;
+    };
+    const pieces = {
+      "a.head": {
+        image: block(4, 4),
+        at: [10, 10] as [number, number],
+        pivot: [2, 2] as [number, number],
+      },
+      "b.body": {
+        image: block(4, 4),
+        at: [15, 10] as [number, number],
+        pivot: [2, 2] as [number, number],
+      },
+      "c.turned": {
+        image: block(2, 2),
+        at: [30, 30] as [number, number],
+        pivot: [1, 1] as [number, number],
+      },
+    };
+    const layers = [
+      { p: "a.head" },
+      { p: "b.body" },
+      { p: "c.turned", r: 180, sx: -1 },
+      { p: "gun" },
+      { p: "x", r: 45 },
+    ];
+    const map = layerMap(layers, pieces);
+    expect(map[11 * 64 + 12]).to.equal(0);
+    expect(map[11 * 64 + 16]).to.equal(1);
+    expect(map[30 * 64 + 30]).to.equal(2);
+    // a turned piece maps through its rotation (a 2x1 bar turned 90 degrees
+    // around its left pixel stands upright)
+    const bar = layerMap([{ p: "bar", r: 90 }], {
+      bar: { image: block(2, 1), at: [40, 40], pivot: [0.5, 0.5] },
+    });
+    expect(bar[40 * 64 + 40]).to.equal(0);
+    expect(bar[41 * 64 + 40]).to.equal(0);
+    expect(bar[40 * 64 + 41]).to.equal(-1);
+    expect(
+      layerMap([{ p: "a.head", sx: 0 }], pieces).every((v) => v === -1),
+    ).to.equal(true);
+    // pieces cut from one frame and drawn the same way keep its gaps; moved,
+    // one of them is a different piece
+    const sameFrame = {
+      "f.torso": {
+        image: block(4, 4),
+        at: [10, 40] as [number, number],
+        pivot: [22, -8] as [number, number],
+        source: "walk_down_1",
+      },
+      "f.arm": {
+        image: block(4, 4),
+        at: [15, 40] as [number, number],
+        pivot: [17, -8] as [number, number],
+        source: "walk_down_1",
+      },
+    };
+    const kept = layerMap([{ p: "f.torso" }, { p: "f.arm" }], sameFrame);
+    expect(kept[41 * 64 + 16]).to.equal(0);
+    const moved = layerMap([{ p: "f.torso" }, { p: "f.arm", y: 1 }], sameFrame);
+    expect(moved[42 * 64 + 16]).to.equal(1);
+    const composite = makeRgba(64, 64);
+    for (let i = 0; i < 64 * 64; i++) {
+      if (map[i] >= 0) composite.data.set([90, 60, 40, 255], i * 4);
+    }
+    composite.data.set([1, 1, 1, 255], (20 * 64 + 20) * 4); // a gun pixel, no layer
+    const patch = seamPatch(composite, map)!;
+    expect(patch.data[(11 * 64 + 14) * 4 + 3]).to.equal(255); // the seam
+    expect(patch.data[(11 * 64 + 9) * 4 + 3]).to.equal(0); // outside
+    expect(seamPatch(makeRgba(64, 64), map)).to.equal(null);
   });
 
   it("draws layers with position, rotation, scale and alpha", () => {
