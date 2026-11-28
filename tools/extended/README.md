@@ -99,6 +99,14 @@ So far, for the `male` and `female` body types:
   - `die_shot_spin`: hit in the shoulder, spun a full turn with the arms flung
     out (`spellcast_*_4` of each direction, clockwise seen from above), then drops
     (LPC's `hurt` facing the camera, *fall forward* otherwise).
+- **Looking to one side** (`walk_look_<t>`, `run_look_<t>`, `idle_look_<t>`,
+  no weapon): walking, running or standing in any of the 4 directions while the
+  head turns towards `t`, a **screen** direction (`up` is towards the top of the
+  screen, away from the camera; labels *Walk, looking up*...). LPC's walk
+  (frames 1-8), run (0-7) and idle with the body, gear and backpack of the
+  direction the character moves, and the head group (head, face, hair, hats) and
+  back hair of the same frame of direction `t`, so any character works. See
+  [Looks](#looks) below.
 
 ## What the generator does
 
@@ -107,8 +115,9 @@ For male/female characters:
 1. **Spritesheet (PNG)** is LPC's standard sheet as always, plus the **baked
    rows** of the shotgun actions below it: ordinary 64x64 frames, one row per
    direction (`up`, `left`, `down`, `right`), so engines that only read a grid
-   can use them as is. Actions with `"bake": false` (the rifles, the handguns
-   and the falls) get no rows, so the sheet does not grow 12 rows per weapon.
+   can use them as is. Actions with `"bake": false` (the rifles, the handguns,
+   the falls, the deaths and the looks) get no rows, so the sheet does not grow
+   12 rows per weapon.
 2. **The extended export** (**Extended JSON**, **ZIP: PNG + extended JSON**,
    **View in Pixi**) is a separate PNG where **every drawing appears once**, plus
    the JSON that rebuilds every animation from it, LPC's own and the extended
@@ -172,7 +181,9 @@ Recipe options besides `cut`, `rects`, `erase`, `whole`, `pivot` and `fill`:
 `shift: { rect, dy }` moves the pixels of a rect `dy` rows, the rows it leaves
 taking the row next to it (eyes moved up, the cheek below fills in);
 `dropUnderHead` drops the body pixels the head covers in the source frame (the
-neck under the chin), for a body drawn in front of its head.
+neck under the chin), for a body drawn in front of its head. On the group kinds
+(`head`, `headback`, `gear`, `gearback`, `hair`, `face`) `erase` drops
+everything inside its rects: the looks cut a head at the neck row.
 - `frame`: a whole frame of the standard sheet. Nothing is cut: in the export, a
   layer that draws it becomes one layer per part of that frame, with the same
   position, rotation and scale (the parts turn around the frame's pivot).
@@ -549,6 +560,49 @@ lands (`SCATTER`), how far it turns (`TURN`) and how high it flies (`LIFT`).
 Piece names start with `blown-` so they never clash with the same frame's
 pieces in other definitions.
 
+### Looks
+
+`python3 tools/extended/build_look.py` regenerates
+[`look.json`](../../sources/extended/definitions/look.json): 12 actions
+(`walk_look_*`, `run_look_*`, `idle_look_*`, one per screen direction `t` the
+head faces), each in the 4 directions `d` the character moves or faces, all
+`bake: false`. Piece names have a `look-` part (`walk_left_3.look-head-to36`).
+
+- **Frames and timing**: LPC's walk frames 1-8 and run frames 0-7 at 125 ms
+  each; the idle holds frame 0 for `IDLE_HOLD` (500 ms) and breathes on frame 1
+  (LPC's 1 px rise) for `IDLE_BREATH` (250 ms). Every frame of direction `d`
+  takes its head from the same frame index of direction `t`.
+- **Glued at the neck, frame by frame**: the head goes where the body's own
+  head was. Both frames' head anchors (`head_anchor` in `build_fall.py`: centre
+  x and chin y of the base head) are compared with their direction's standing
+  frame (`walk_*_0`; a back-view head ends at the nape, 2 rows above a chin),
+  so the turned head bobs with the body even though the side walks dip on
+  frames 1 and 5 and the front and back walks on 3 and 7, and a side head
+  taken from a running frame loses its 2 px forward lean on a front or back
+  runner (a front head on a side runner takes the body's lean). Half pixels
+  round towards zero, so a side head on a front body sits where LPC draws it.
+- **Long hair stays on the body**: the head group and the back hair of `t` are
+  cut at the neck row of the composed frame (`erase` below it, `head-to<row>`,
+  `headback-to<row>`); below that row the head group and back hair of the
+  body's own frame are drawn (`hang-from<row>`, `hangback-from<row>`). A long
+  curtain of hair keeps hanging down the back of someone walking away who turns
+  the head, instead of turning like a cape; short hair and hats have nothing
+  below the neck. Seen from the side, the strands hanging in front of the face
+  (more than `FRONT_STRANDS`, 4.5 px, ahead of the body's own head centre) are
+  dropped when the head turns (`hang-from<row>-back<column>`): with the face
+  turned away they would float in the air. The seam closer joins the 1-2 px
+  gaps at the neck.
+- **`t == d`** is the plain animation, as its layer groups (`look-headback`,
+  `look-gearback`, `look-body`, `look-gear`, `look-head`): weapons and tools are
+  left out like in every cut piece.
+- **`t` behind the character** (`OVER_SHOULDER`): a head cannot turn 180°, so it
+  looks back over the shoulder, the chin dropped 1 px onto it. Side walkers get
+  the other side's head (walking left, looking right: the face turned back).
+  Up and down walkers look over their **right** shoulder: walking towards the
+  camera (`down`) the `left` head, walking away (`up`) the `right` head, both
+  moved 1 px towards that shoulder. So `walk_look_up` facing `down` is the same
+  profile as `walk_look_left` facing `down`, a pixel lower and further out.
+
 ### Weapons
 
 The definitions (`shotgun.json`, `m16.json`, `ak47.json`, `pistol.json`,
@@ -603,6 +657,9 @@ python3 tools/extended/build_police_cap.py
 - Shooting away from the viewer, a handgun is mostly hidden by the head: only
   its back peeks out at the right side, and a wide hat or long hair can hide it
   all (as with LPC's own bow).
+- The looks cut long hair at the neck: a back-view head on a side walker
+  (`walk_look_up` facing left or right) or a front-view head on one ends in a
+  straight line at the shoulders, with the body's own long hair behind it.
 - Pixel art rotated at arbitrary angles gets jagged; large angles use
   pre-rotated sprites (`shotgun_r20`, `shotgun_rn30`...) and runtime rotation is
   kept to small kicks and the spinning shell.
