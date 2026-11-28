@@ -109,6 +109,30 @@ GROUND = 62
 # soles (the shoes of a back view, below SOLES); the head sinks NECK more on the shoulders
 HIPS, SOLES, LYING_DROP, NECK = 50, 54, 5, 2
 SPREAD = 3        # each sole moves this far out
+# the head thrown back on the floor, seen from the feet: the eyes (and brows) move up
+# EYES_UP rows, the hair (with hats) is squashed to HAIR_SY of its height keeping the top
+# of the head, and the head goes behind the body (the chin hides behind the chest)
+EYES_UP, BROWS, HAIR_SY = 3, 2, 0.75
+
+
+def eye_band(bt, anim, d, f):
+    """Rect of the eyes in a frame: the neutral expression patch, plus the brows above it."""
+    img = np.array(Image.open(os.path.join(SHEETS, "head", "faces", bt, "neutral",
+                                           sheet_name(anim) + ".png")).convert("RGBA"))
+    r = 0 if anim in SINGLE_ROW else DIRS.index(d)
+    a = img[r * 64:(r + 1) * 64, f * 64:(f + 1) * 64, 3] > 0
+    ys, xs = np.where(a)
+    # the patch's last row is plain skin under the eyes: it stays, and fills the rows they leave
+    return [int(xs.min()), int(ys.min()) - BROWS, int(xs.max()) + 1, int(ys.max())]
+
+
+def head_top(bt, anim, d, f):
+    """Centre x and top y of the base head in a standard frame."""
+    img = np.array(Image.open(os.path.join(SHEETS, "head", "heads", "human", bt, sheet_name(anim) + ".png")).convert("RGBA"))
+    r = 0 if anim in SINGLE_ROW else DIRS.index(d)
+    a = img[r * 64:(r + 1) * 64, f * 64:(f + 1) * 64, 3] > 0
+    ys, xs = np.where(a)
+    return [int(round((xs.min() + xs.max() + 1) / 2)), int(ys.min())]
 
 
 def head_anchor(bt, anim, d, f):
@@ -233,7 +257,9 @@ def build(bt):
     def on_back(drop):
         """The lying composition, `drop` pixels of the way down (LYING_DROP = landed)."""
         upper = "spellcast_down_4.upper"
-        pieces[upper] = {"kind": "upper", "anim": "spellcast", "dir": "down", "frame": 4, "cut": HIPS}
+        # in front of the head: without the neck the head hid
+        pieces[upper] = {"kind": "upper", "anim": "spellcast", "dir": "down", "frame": 4, "cut": HIPS,
+                         "dropUnderHead": True}
         # each sole on its own, spread apart like the feet of someone on the back
         soles = []
         for side, keep in (("left", [[0, 0, 64, SOLES], [32, SOLES, 64, 64]]),
@@ -242,17 +268,24 @@ def build(bt):
             pieces[name] = {"kind": "body", "anim": "idle", "dir": "up", "frame": 0, "whole": keep}
             soles.append((name, -SPREAD if side == "left" else SPREAD))
         layers = []
-        for kind in ("headback", "gear", "head"):
+        for kind in ("headback", "gear"):
             pieces[f"spellcast_down_4.{kind}"] = {"kind": kind, "anim": "spellcast", "dir": "down", "frame": 4}
+        # the head thrown back: the face with the eyes moved up, the hair squashed from
+        # the top of the head; both behind the body
+        pieces["spellcast_down_4.face"] = {"kind": "face", "anim": "spellcast", "dir": "down", "frame": 4,
+                                           "shift": {"rect": eye_band(bt, "spellcast", "down", 4), "dy": -EYES_UP}}
+        pieces["spellcast_down_4.hair"] = {"kind": "hair", "anim": "spellcast", "dir": "down", "frame": 4,
+                                           "pivot": head_top(bt, "spellcast", "down", 4)}
         landed = drop >= LYING_DROP
         # back hair stays spread behind the body
         layers.append(L("spellcast_down_4.headback", y=drop + NECK))
+        layers.append(L("spellcast_down_4.face", y=drop + NECK))
+        layers.append(L("spellcast_down_4.hair", y=drop + NECK, sy=HAIR_SY))
         sole_y = 0 if landed else drop - LYING_DROP
         if landed: layers += [L(n, x=x) for n, x in soles]
         layers.append(L(upper, y=drop))
         if not landed: layers += [L(n, x=x, y=sole_y) for n, x in soles]
         layers.append(L("spellcast_down_4.gear", y=drop))
-        layers.append(L("spellcast_down_4.head", y=drop + NECK))
         return layers
     backward["down"] = timed([L(frame("idle", "down", 0)), L(frame("hurt", "down", 1, (32, 32))),
                               L(frame("jump", "down", 4)), on_back(LYING_DROP - 3),

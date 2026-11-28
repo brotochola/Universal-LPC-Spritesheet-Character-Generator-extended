@@ -11,6 +11,20 @@ export const EXTENDED_GROUPS: readonly ExtendedGroup[] = [
   "gearBack",
 ];
 
+/**
+ * A finer split of the `head` group, drawn on two more sheets: the hair (with
+ * hats) apart from the face, so a piece can move or squash one of them (a head
+ * thrown back: the eyes higher, the hair seen from below).
+ */
+export type HeadPart = "hair" | "face";
+
+export const HEAD_PARTS: readonly HeadPart[] = ["hair", "face"];
+
+export function headPartFor(meta: { path?: readonly string[] }): HeadPart {
+  const [root] = meta.path ?? [];
+  return root === "hair" || root === "headwear" ? "hair" : "face";
+}
+
 /** zPos of the base body: layers below it are drawn behind the body. */
 const BODY_Z = 10;
 

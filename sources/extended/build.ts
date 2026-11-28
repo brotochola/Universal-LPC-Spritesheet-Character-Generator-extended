@@ -28,7 +28,12 @@ import {
   type Point,
   type RectXYWH,
 } from "./format.ts";
-import { EXTENDED_GROUPS, type ExtendedGroup } from "./groups.ts";
+import {
+  EXTENDED_GROUPS,
+  HEAD_PARTS,
+  type ExtendedGroup,
+  type HeadPart,
+} from "./groups.ts";
 import { layerMap, seamPatch, type BodyPiece } from "./seams.ts";
 import { actionFrameCount, bakedRowLayout, shelfPack } from "./layout.ts";
 import {
@@ -142,6 +147,8 @@ export type ExtendedRegion = {
  */
 export type GroupSheets = {
   canvases: Record<ExtendedGroup, HTMLCanvasElement>;
+  /** The `head` group again, split into hair and face (see `HeadPart`). */
+  parts: Record<HeadPart, HTMLCanvasElement>;
   animations: readonly string[];
 };
 
@@ -172,7 +179,9 @@ export function createGroupSheets(
   const height = Math.max(1, animations.length * BAND);
   const canvases = {} as Record<ExtendedGroup, HTMLCanvasElement>;
   for (const g of EXTENDED_GROUPS) canvases[g] = newCanvas(width, height);
-  return { canvases, animations };
+  const parts = {} as Record<HeadPart, HTMLCanvasElement>;
+  for (const p of HEAD_PARTS) parts[p] = newCanvas(width, height);
+  return { canvases, parts, animations };
 }
 
 /** Y of an animation band inside the group sheets, or null if it is not kept. */
@@ -417,6 +426,13 @@ export async function buildExtendedRegion(
 
   const sheets = {} as Record<ExtendedGroup, Rgba>;
   for (const g of EXTENDED_GROUPS) sheets[g] = canvasToRgba(groups.canvases[g]);
+  // the hair / face sheets are only read when a piece needs them
+  const partSheets = new Map<HeadPart, Rgba>();
+  const partSheet = (p: HeadPart): Rgba => {
+    let sheet = partSheets.get(p);
+    if (!sheet) partSheets.set(p, (sheet = canvasToRgba(groups.parts[p])));
+    return sheet;
+  };
 
   const built = new Map<string, BuiltPiece>();
   // the weapons share most body pieces (same poses): a piece already cut from
@@ -476,6 +492,9 @@ export async function buildExtendedRegion(
         headBack: cellOf("headBack", x, y),
         gear: cellOf("gear", x, y),
         gearBack: cellOf("gearBack", x, y),
+        ...(recipe.kind === "hair" || recipe.kind === "face"
+          ? { [recipe.kind]: extractCell(partSheet(recipe.kind), x, y) }
+          : {}),
         arm: extractMaskCell(
           m.mask,
           m.width,

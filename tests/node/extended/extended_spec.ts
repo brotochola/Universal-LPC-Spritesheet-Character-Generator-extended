@@ -11,6 +11,7 @@ import {
   extractMaskCell,
   makeRgba,
   opaqueBounds,
+  shiftRows,
   type Rgba,
   type SourceCell,
 } from "../../../sources/extended/pixels.ts";
@@ -23,7 +24,10 @@ import {
 } from "../../../sources/extended/atlas.ts";
 import { ANIMATION_OFFSETS } from "../../../sources/state/constants.ts";
 import type { ExportedPiece } from "../../../sources/extended/format.ts";
-import { extendedGroupFor } from "../../../sources/extended/groups.ts";
+import {
+  extendedGroupFor,
+  headPartFor,
+} from "../../../sources/extended/groups.ts";
 import {
   EXTENDED_DIRECTIONS,
   type ExtendedDefinition,
@@ -56,6 +60,79 @@ function emptyCell(): SourceCell {
     arm: new Uint8Array(64 * 64),
   };
 }
+
+test("a head thrown back: hair and face pieces, eyes moved up, neck dropped", () => {
+  // hair and hats on one sheet, everything else on the head on the other
+  assert.equal(headPartFor({ path: ["hair", "plain"] }), "hair");
+  assert.equal(headPartFor({ path: ["headwear", "hat"] }), "hair");
+  assert.equal(headPartFor({ path: ["head", "faces"] }), "face");
+  assert.equal(headPartFor({}), "face");
+
+  const cell = emptyCell();
+  const face = makeRgba(64, 64);
+  fillRect(face, 20, 20, 40, 36, [230, 190, 160, 255]); // skin
+  fillRect(face, 24, 26, 36, 28, [40, 80, 200, 255]); // eyes
+  const hair = makeRgba(64, 64);
+  fillRect(hair, 20, 14, 40, 22, [200, 60, 20, 255]);
+  cell.face = face;
+  cell.hair = hair;
+  const recipe = { anim: "spellcast", dir: "down", frame: 4 } as const;
+  const hairPiece = buildPiece({ ...recipe, kind: "hair" }, cell);
+  assert.equal(alpha(hairPiece, 30, 15), 255);
+  assert.equal(alpha(hairPiece, 30, 30), 0, "the hair piece has no face");
+  const moved = buildPiece(
+    { ...recipe, kind: "face", shift: { rect: [22, 24, 38, 29], dy: -3 } },
+    cell,
+  );
+  assert.deepEqual(
+    [...moved.data.subarray((23 * 64 + 30) * 4, (23 * 64 + 30) * 4 + 3)],
+    [40, 80, 200],
+  );
+  // the rows the eyes left take the skin below the band
+  assert.deepEqual(
+    [...moved.data.subarray((27 * 64 + 30) * 4, (27 * 64 + 30) * 4 + 3)],
+    [230, 190, 160],
+  );
+  // no sheet for a part: the piece is empty
+  assert.equal(
+    opaqueBounds(buildPiece({ ...recipe, kind: "face" }, emptyCell())),
+    null,
+  );
+
+  // moving down fills from above; a band at the edge of the image is clipped
+  const down = shiftRows(face, [22, 26, 38, 28], 2);
+  assert.deepEqual(
+    [...down.data.subarray((29 * 64 + 30) * 4, (29 * 64 + 30) * 4 + 3)],
+    [40, 80, 200],
+  );
+  assert.deepEqual(
+    [...down.data.subarray((26 * 64 + 30) * 4, (26 * 64 + 30) * 4 + 3)],
+    [230, 190, 160],
+  );
+  assert.equal(
+    shiftRows(face, [22, 26, 38, 28], 0).data[(26 * 64 + 30) * 4 + 2],
+    200,
+  );
+  const edge = makeRgba(64, 64);
+  fillRect(edge, 0, 0, 4, 2, [9, 9, 9, 255]);
+  assert.equal(
+    alpha(shiftRows(edge, [0, 0, 4, 2], -1), 0, 1),
+    0,
+    "nothing below: cleared",
+  );
+
+  // a body drawn in front of its head loses the neck the head covered
+  cell.body = makeRgba(64, 64);
+  fillRect(cell.body, 20, 30, 44, 50, [10, 120, 10, 255]);
+  cell.head = makeRgba(64, 64);
+  fillRect(cell.head, 24, 18, 40, 34, [230, 190, 160, 255]);
+  const torso = buildPiece(
+    { ...recipe, kind: "upper", cut: 64, dropUnderHead: true },
+    cell,
+  );
+  assert.equal(alpha(torso, 30, 32), 0, "under the chin: dropped");
+  assert.equal(alpha(torso, 21, 32), 255, "beside the head: kept");
+});
 
 test("computeArmMask keeps bare body pixels inside the arm rows only", () => {
   const body = makeRgba(64, 64);
@@ -415,6 +492,8 @@ test("fall definition: existing frames and pieces of them, no new art", () => {
           "headback",
           "gear",
           "gearback",
+          "hair",
+          "face",
         ].includes(recipe.kind),
         recipe.kind,
       );
@@ -430,9 +509,15 @@ test("fall definition: existing frames and pieces of them, no new art", () => {
         for (const frame of frames) {
           for (const layer of frame.layers) {
             assert.ok(btDef.pieces[layer.p], layer.p);
-            // nothing is stretched: only moves, rotations and flips
+            // nothing is stretched: only moves, rotations and flips; the one
+            // exception is the hair of a head thrown back, squashed vertically
             assert.ok([undefined, 1, -1].includes(layer.sx), "sx");
-            assert.ok([undefined, 1, -1].includes(layer.sy), "sy");
+            const squashed = btDef.pieces[layer.p].kind === "hair";
+            assert.ok(
+              [undefined, 1, -1].includes(layer.sy) ||
+                (squashed && layer.sy! > 0 && layer.sy! < 1),
+              `sy ${layer.p}`,
+            );
           }
         }
       }
@@ -466,7 +551,14 @@ test("fall definition: existing frames and pieces of them, no new art", () => {
       south[i].layers.find((l) => l.p === p) ?? assert.fail(`${bt} ${p}`);
     const torso = at(5, "spellcast_down_4.upper");
     assert.ok(torso.y! > 0, `${bt} torso lowered`);
-    assert.ok(at(5, "spellcast_down_4.head").y! > torso.y!, `${bt} neck`);
+    // the head thrown back: lower on the shoulders, behind the body, the hair
+    // squashed and the eyes moved up
+    const face = at(5, "spellcast_down_4.face");
+    assert.ok(face.y! > torso.y!, `${bt} neck`);
+    assert.ok(south[5].layers.indexOf(face) < south[5].layers.indexOf(torso));
+    assert.ok(at(5, "spellcast_down_4.hair").sy! < 1, `${bt} hair squashed`);
+    assert.ok(btDef.pieces["spellcast_down_4.face"].shift!.dy < 0);
+    assert.equal(btDef.pieces["spellcast_down_4.upper"].dropUnderHead, true);
     assert.ok(at(5, "idle_up_0.leftsole").x! < 0);
     assert.ok(at(5, "idle_up_0.rightsole").x! > 0);
     assert.ok(torso.y! > at(3, "spellcast_down_4.upper").y!, `${bt} falling`);

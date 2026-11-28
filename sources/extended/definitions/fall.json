@@ -265,7 +265,8 @@
           "anim": "spellcast",
           "dir": "down",
           "frame": 4,
-          "cut": 50
+          "cut": 50,
+          "dropUnderHead": true
         },
         "idle_up_0.leftsole": {
           "kind": "body",
@@ -299,11 +300,22 @@
           "dir": "down",
           "frame": 4
         },
-        "spellcast_down_4.head": {
-          "kind": "head",
+        "spellcast_down_4.face": {
+          "kind": "face",
           "anim": "spellcast",
           "dir": "down",
-          "frame": 4
+          "frame": 4,
+          "shift": {
+            "rect": [26, 24, 38, 32],
+            "dy": -3
+          }
+        },
+        "spellcast_down_4.hair": {
+          "kind": "hair",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 4,
+          "pivot": [32, 15]
         }
       },
       "actions": {
@@ -740,6 +752,15 @@
                     "y": 4
                   },
                   {
+                    "p": "spellcast_down_4.face",
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_down_4.hair",
+                    "y": 4,
+                    "sy": 0.75
+                  },
+                  {
                     "p": "spellcast_down_4.upper",
                     "y": 2
                   },
@@ -756,10 +777,6 @@
                   {
                     "p": "spellcast_down_4.gear",
                     "y": 2
-                  },
-                  {
-                    "p": "spellcast_down_4.head",
-                    "y": 4
                   }
                 ]
               },
@@ -771,6 +788,15 @@
                     "y": 6
                   },
                   {
+                    "p": "spellcast_down_4.face",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_down_4.hair",
+                    "y": 6,
+                    "sy": 0.75
+                  },
+                  {
                     "p": "spellcast_down_4.upper",
                     "y": 4
                   },
@@ -787,10 +813,6 @@
                   {
                     "p": "spellcast_down_4.gear",
                     "y": 4
-                  },
-                  {
-                    "p": "spellcast_down_4.head",
-                    "y": 6
                   }
                 ]
               },
@@ -800,6 +822,15 @@
                   {
                     "p": "spellcast_down_4.headback",
                     "y": 7
+                  },
+                  {
+                    "p": "spellcast_down_4.face",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_down_4.hair",
+                    "y": 7,
+                    "sy": 0.75
                   },
                   {
                     "p": "idle_up_0.leftsole",
@@ -816,10 +847,6 @@
                   {
                     "p": "spellcast_down_4.gear",
                     "y": 5
-                  },
-                  {
-                    "p": "spellcast_down_4.head",
-                    "y": 7
                   }
                 ],
                 "events": ["down"]
@@ -1135,7 +1162,8 @@
           "anim": "spellcast",
           "dir": "down",
           "frame": 4,
-          "cut": 50
+          "cut": 50,
+          "dropUnderHead": true
         },
         "idle_up_0.leftsole": {
           "kind": "body",
@@ -1169,11 +1197,22 @@
           "dir": "down",
           "frame": 4
         },
-        "spellcast_down_4.head": {
-          "kind": "head",
+        "spellcast_down_4.face": {
+          "kind": "face",
           "anim": "spellcast",
           "dir": "down",
-          "frame": 4
+          "frame": 4,
+          "shift": {
+            "rect": [25, 24, 38, 32],
+            "dy": -3
+          }
+        },
+        "spellcast_down_4.hair": {
+          "kind": "hair",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 4,
+          "pivot": [32, 15]
         }
       },
       "actions": {
@@ -1610,6 +1649,15 @@
                     "y": 4
                   },
                   {
+                    "p": "spellcast_down_4.face",
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_down_4.hair",
+                    "y": 4,
+                    "sy": 0.75
+                  },
+                  {
                     "p": "spellcast_down_4.upper",
                     "y": 2
                   },
@@ -1626,10 +1674,6 @@
                   {
                     "p": "spellcast_down_4.gear",
                     "y": 2
-                  },
-                  {
-                    "p": "spellcast_down_4.head",
-                    "y": 4
                   }
                 ]
               },
@@ -1641,6 +1685,15 @@
                     "y": 6
                   },
                   {
+                    "p": "spellcast_down_4.face",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_down_4.hair",
+                    "y": 6,
+                    "sy": 0.75
+                  },
+                  {
                     "p": "spellcast_down_4.upper",
                     "y": 4
                   },
@@ -1657,10 +1710,6 @@
                   {
                     "p": "spellcast_down_4.gear",
                     "y": 4
-                  },
-                  {
-                    "p": "spellcast_down_4.head",
-                    "y": 6
                   }
                 ]
               },
@@ -1670,6 +1719,15 @@
                   {
                     "p": "spellcast_down_4.headback",
                     "y": 7
+                  },
+                  {
+                    "p": "spellcast_down_4.face",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_down_4.hair",
+                    "y": 7,
+                    "sy": 0.75
                   },
                   {
                     "p": "idle_up_0.leftsole",
@@ -1686,10 +1744,6 @@
                   {
                     "p": "spellcast_down_4.gear",
                     "y": 5
-                  },
-                  {
-                    "p": "spellcast_down_4.head",
-                    "y": 7
                   }
                 ],
                 "events": ["down"]

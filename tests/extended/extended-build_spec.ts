@@ -72,6 +72,9 @@ describe("extended actions", () => {
     expect(sheets.canvases.body.height).to.equal(
       sheets.animations.length * 256,
     );
+    // the head group split again into hair and face, band for band
+    expect(sheets.parts.hair.height).to.equal(sheets.canvases.head.height);
+    expect(sheets.parts.face.width).to.equal(832);
     expect(groupBandY(sheets, "walk")).to.be.a("number");
     expect(groupBandY(sheets, "watering")).to.equal(null);
     expect(createGroupSheets("child", 832).animations).to.deep.equal([]);

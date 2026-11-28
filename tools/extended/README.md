@@ -43,9 +43,12 @@ So far, for the `male` and `female` body types:
     (`hurt_1`), loses the floor with the arms flying out (`jump_down_4`), then
     lies on the back seen from the feet, modelled on a PixelLab render: the
     arms-spread torso of `spellcast_down_4` cut at the hips and lowered onto
-    the soles (the shoes of a back view, spread apart), the head a little lower
-    on the shoulders (the neck seen end-on); the legs are hidden by the
-    foreshortening and the backpack is under the body.
+    the soles (the shoes of a back view, spread apart); the legs are hidden by
+    the foreshortening and the backpack is under the body. The head is thrown
+    back: drawn behind the body and a little lower (the chin hides behind the
+    chest), the eyes moved up (`face` piece with `shift`) and the hair and hat
+    squashed from the top of the head (`hair` piece drawn with `sy` 0.75, the
+    only scaled layer in the falls).
 
   No new art and no baked rows: they only exist in the JSON.
 
@@ -112,6 +115,16 @@ Piece kinds (`PieceRecipe.kind` in [`format.ts`](../../sources/extended/format.t
   for clothes wider than the arm, minus `erase`).
 - `body`: the whole body group minus arm pixels in `erase` and everything in `whole`.
 - `head`, `headback`, `gear`, `gearback`: the matching group as is.
+- `hair`, `face`: the `head` group split in two (two more sheets, see
+  `HeadPart` in `groups.ts`): `hair` is the hair and the hats, `face` everything
+  else on the head. They let a piece squash the hair or move the eyes apart from
+  the rest of the head.
+
+Recipe options besides `cut`, `rects`, `erase`, `whole`, `pivot` and `fill`:
+`shift: { rect, dy }` moves the pixels of a rect `dy` rows, the rows it leaves
+taking the row next to it (eyes moved up, the cheek below fills in);
+`dropUnderHead` drops the body pixels the head covers in the source frame (the
+neck under the chin), for a body drawn in front of its head.
 - `frame`: a whole frame of the standard sheet. Nothing is cut: in the export, a
   layer that draws it becomes one layer per part of that frame, with the same
   position, rotation and scale (the parts turn around the frame's pivot).

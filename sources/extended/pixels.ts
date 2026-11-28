@@ -301,7 +301,41 @@ export type SourceCell = {
   gear: Rgba;
   gearBack: Rgba;
   arm: Uint8Array;
+  /** The head group split in two (see `HeadPart`), for `hair` / `face` pieces. */
+  hair?: Rgba;
+  face?: Rgba;
 };
+
+/**
+ * Move the pixels inside `rect` by `dy` rows (clipped to the rect's columns
+ * and the image). The rows the band leaves behind take the row next to it on
+ * the side it left: moving eyes up, the cheek below them fills in.
+ */
+export function shiftRows(img: Rgba, rect: RectBounds, dy: number): Rgba {
+  const out = cloneRgba(img);
+  if (dy === 0) return out;
+  const [x0, y0, x1, y1] = rect;
+  const inside = (y: number) => y >= 0 && y < img.height;
+  // the side the band leaves: below it when it moves up, above when it moves down
+  const edge = dy < 0 ? y1 : y0 - 1;
+  for (let x = Math.max(0, x0); x < Math.min(img.width, x1); x++) {
+    for (let y = y0; y < y1; y++) {
+      if (!inside(y)) continue;
+      const keep = dy < 0 ? y >= y1 + dy : y < y0 + dy;
+      if (keep && inside(edge) && alphaAt(img, x, edge) > 0) {
+        copyPixel(img, x, edge, out, x, y);
+      } else if (keep) {
+        clearPixel(out, x, y);
+      }
+    }
+    for (let y = y0; y < y1; y++) {
+      if (inside(y) && inside(y + dy) && alphaAt(img, x, y) > 0) {
+        copyPixel(img, x, y, out, x, y + dy);
+      }
+    }
+  }
+  return out;
+}
 
 /** Cut one piece out of a source frame. */
 export function buildPiece(recipe: PieceRecipe, cell: SourceCell): Rgba {
@@ -321,6 +355,12 @@ export function buildPiece(recipe: PieceRecipe, cell: SourceCell): Rgba {
       break;
     case "gearback":
       out = cloneRgba(gearBack);
+      break;
+    case "hair":
+      out = cell.hair ? cloneRgba(cell.hair) : makeRgba(size, size);
+      break;
+    case "face":
+      out = cell.face ? cloneRgba(cell.face) : makeRgba(size, size);
       break;
     case "frame":
       throw new Error(
@@ -363,7 +403,11 @@ export function buildPiece(recipe: PieceRecipe, cell: SourceCell): Rgba {
       break;
     }
   }
+  if (recipe.dropUnderHead) {
+    out = keepWhere(out, (x, y) => alphaAt(head, x, y) === 0);
+  }
   out = despeckle(out);
+  if (recipe.shift) out = shiftRows(out, recipe.shift.rect, recipe.shift.dy);
   if (!recipe.fill) return out;
   // pieces with legs or torso only close the holes the arms leave (the arm
   // mask, and sleeves cut out as a whole): the gap between the legs, or

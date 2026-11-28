@@ -36,7 +36,12 @@ import {
   supportsExtended,
   type GroupSheets,
 } from "../extended/build.ts";
-import { extendedGroupFor, type ExtendedGroup } from "../extended/groups.ts";
+import {
+  extendedGroupFor,
+  headPartFor,
+  type ExtendedGroup,
+  type HeadPart,
+} from "../extended/groups.ts";
 import {
   isExtendedActionsEnabled,
   setExtendedRender,
@@ -522,14 +527,25 @@ async function runRenderCharacter(
       !targetCanvas && isExtendedActionsEnabled() && supportsExtended(bodyType)
         ? createGroupSheets(bodyType, SHEET_WIDTH)
         : null;
-    const extendedGroupCache = new Map<string, ExtendedGroup | null>();
-    const extendedGroupOf = (item: DrawCall): ExtendedGroup | null => {
+    // the group of a layer, and for head layers which head part (hair / face)
+    const extendedGroupCache = new Map<
+      string,
+      { group: ExtendedGroup; part: HeadPart | null } | null
+    >();
+    const extendedGroupOf = (
+      item: DrawCall,
+    ): { group: ExtendedGroup; part: HeadPart | null } | null => {
       const key = `${item.itemId}|${item.zPos}`;
       if (!extendedGroupCache.has(key)) {
         const meta = catalog.getItemMerged(item.itemId);
+        const group = meta.isOk()
+          ? extendedGroupFor(meta.value, item.zPos)
+          : null;
         extendedGroupCache.set(
           key,
-          meta.isOk() ? extendedGroupFor(meta.value, item.zPos) : null,
+          group && meta.isOk()
+            ? { group, part: group === "head" ? headPartFor(meta.value) : null }
+            : null,
         );
       }
       return extendedGroupCache.get(key) ?? null;
@@ -622,11 +638,16 @@ async function runRenderCharacter(
         destCtx.drawImage(imageToDraw, 0, item.yPos);
         if (extendedGroups && item.source.kind === "catalog") {
           const bandY = groupBandY(extendedGroups, item.animation);
-          const group = bandY === null ? null : extendedGroupOf(item);
-          if (group && bandY !== null) {
-            extendedGroups.canvases[group]
+          const split = bandY === null ? null : extendedGroupOf(item);
+          if (split && bandY !== null) {
+            extendedGroups.canvases[split.group]
               .getContext("2d")
               ?.drawImage(imageToDraw, 0, bandY);
+            if (split.part) {
+              extendedGroups.parts[split.part]
+                .getContext("2d")
+                ?.drawImage(imageToDraw, 0, bandY);
+            }
           }
         }
         span.addPhaseMs("draw", performance.now() - drawStart);

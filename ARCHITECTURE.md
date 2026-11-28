@@ -138,7 +138,10 @@ offscreen canvas. `renderCharacter` awaits the layers chunk and delegates to
 When `setExtendedActionsEnabled(true)` has run (the bootstrap does it) and the
 body type has extended actions, `runRenderCharacter` also draws every layer of
 every standard animation into per-group canvases (`createGroupSheets` in
-[`sources/extended/build.ts`](sources/extended/build.ts)). After the custom
+[`sources/extended/build.ts`](sources/extended/build.ts)), and the head layers
+once more into a hair and a face canvas (`headPartFor` in
+[`sources/extended/groups.ts`](sources/extended/groups.ts)), read only when a
+piece needs them. After the custom
 animation regions, `appendExtendedRegion` cuts the pieces (once per recipe,
 shared across definitions), closes the seams where pieces of different frames
 meet ([`sources/extended/seams.ts`](sources/extended/seams.ts)), bakes the

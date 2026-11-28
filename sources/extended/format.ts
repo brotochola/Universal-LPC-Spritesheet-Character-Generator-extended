@@ -75,6 +75,8 @@ export type PieceKind =
   | "body"
   | "gear"
   | "gearback"
+  | "hair"
+  | "face"
   | "frame";
 
 /**
@@ -115,6 +117,16 @@ export type PieceRecipe = {
    * where the arm was, so the gap between the legs stays).
    */
   fill?: number;
+  /**
+   * Move the pixels inside `rect` by `dy` rows; the rows they leave take the
+   * row next to the rect (a face's eyes moved up, the cheek below fills in).
+   */
+  shift?: { rect: RectBounds; dy: number };
+  /**
+   * Drop the pixels the head covers in the source frame (the neck under the
+   * chin): for a body drawn in front of its head (a head thrown back).
+   */
+  dropUnderHead?: boolean;
 };
 
 export type PropPiece = { rect: RectXYWH; pivot: Point };
