@@ -12,7 +12,7 @@ export type CharacterPreset = { id: string; label: string; hash: string };
 const POLICE_2026 =
   "clothes=Shortsleeve_Polo_black&legs=Pants_black&shoes=Basic_Boots_black&belt=Leather_Belt_charcoal&hat=Police_Cap_black";
 const POLICE_CLASSIC =
-  "clothes=Sleeveless_2_all.lpcr.cyan&sleeves=Longsleeves_2_Overlay_maroon&legs=Pants_black&shoes=Basic_Boots_black&belt=Leather_Belt_charcoal&hat=Police_Cap_maroon";
+  "clothes=Sleeveless_2_all.lpcr.cyan&sleeves=Longsleeves_2_Overlay_maroon&legs=Pants_black&shoes=Basic_Boots_black&belt=Leather_Belt_charcoal&hat=Police_Cap_black";
 const MAN =
   "sex=male&body=Body_Color_light&head=Human_Male_light&expression=Neutral_light&hair=Buzzcut_black";
 const WOMAN =
@@ -21,7 +21,7 @@ const WOMAN =
 /**
  * Policía de la Ciudad de Buenos Aires (see README): the all-black uniform
  * presented in January 2026, and the classic bordó and celeste one (2017-2025).
- * Existing items, plus the fork's police cap in black or maroon.
+ * Existing items, plus the fork's police cap, black with both uniforms.
  */
 export const CHARACTER_PRESETS: readonly CharacterPreset[] = [
   {
@@ -163,12 +163,7 @@ const SLOTS: readonly {
     typeName: "hat",
     chance: 0.15,
     colors: CLOTH_COLORS,
-    only: [
-      "hat_cap_bonnie",
-      "hat_cap_bonnie_tilt",
-      "hat_cap_leather",
-      "hat_formal_bowler",
-    ],
+    only: ["hat_cap_bonnie", "hat_cap_bonnie_tilt", "hat_cap_leather"],
   },
   {
     typeName: "hat",

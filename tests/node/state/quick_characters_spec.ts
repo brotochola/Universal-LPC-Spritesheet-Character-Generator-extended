@@ -120,14 +120,14 @@ test("presets: the police uniforms for a man and a woman", () => {
     params(CHARACTER_PRESETS[0].hash).clothes,
     "Shortsleeve_Polo_black",
   );
-  // the police cap: black with the 2026 uniform, bordó with the classic one
+  // the police cap is black with both uniforms
   assert.deepEqual(
     CHARACTER_PRESETS.map((preset) => params(preset.hash).hat),
     [
       "Police_Cap_black",
       "Police_Cap_black",
-      "Police_Cap_maroon",
-      "Police_Cap_maroon",
+      "Police_Cap_black",
+      "Police_Cap_black",
     ],
   );
 });

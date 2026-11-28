@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Authoring tool for the police cap (`hat_cap_police`): a modern peaked cap (rounded
-crown, visor at the front, light-blue badge) for the Policía de la Ciudad de Buenos
-Aires presets, in `black` (the all-black uniform of 2026) and `maroon` (bordó, the
-classic uniform).
+Authoring tool for the police cap (`hat_cap_police`): the black cap of the Policía de
+la Ciudad de Buenos Aires (rounded crown, visor at the front, the force's name across
+the front panel), worn with both uniforms (the classic celeste/bordó one of 2016 and
+the all-black one), so every police preset uses `black`; `maroon` is an extra colour.
 
 It writes, from the art below and the LPC base heads in `spritesheets/`:
   * spritesheets/hat/cloth/police_cap/adult/<animation>/<variant>.png
@@ -13,14 +13,15 @@ Art: four drawings of the cap generated with PixelLab (pixellab.ai) for this pro
 one per direction, each drawn over the walk frame-0 head of that direction (so their
 coordinates are the 64x64 cell's). They were reduced to the five shades of an LPC
 cloth ramp by luminance (`--import-pixellab DIR` redoes that step) and cleaned by
-hand: a stray outline pixel above the left view, and the hair PixelLab repainted
-below the rim at the back of both side views. Letters:
+hand: a stray outline pixel above the left view, the hair PixelLab repainted below
+the rim at the back of both side views, the back view closed (PixelLab drew a strap
+opening that read as a cap worn backwards) and the badge on the front replaced by
+the force's name. Letters:
   O outline, d shadow, m base, l light, h highlight  -> entries 1..5 of the variant's
                                                         ramp in palette_definitions/cloth
-  b badge (light blue, the same in every variant)
+  b the lettering on the front (light blue, the same in every variant)
 The crown's sides stop inside the head's outline, which frames them, so the cap is
-always drawn over a head. The `up` view leaves the strap opening transparent: the
-hair shows through it.
+always drawn over a head. The hair shows below the cap's bottom edge.
 
 Placement follows the head. Every frame of the base head sheets is matched against
 the four walk frame-0 heads; most frames are exact copies of one of them, moved, and
@@ -66,18 +67,19 @@ MAX_SCORE = 120                        # pixels a redrawn head may differ from i
 # view -> (x, y of the first row's first column in the walk frame-0 cell, rows)
 VIEWS = {
     "up": (22, 12, [
+        # from behind: a closed crown (a police cap has no strap opening at the back),
+        # the back seam down the middle, the darker band and the bottom edge over the hair
         "....OOOOOOOOOOOO....",
         "...OmmmlmmmmmmmdO...",
-        "..OmmllmmmmmmmmddO..",
-        ".OmmllmmmmmmmmmdddO.",
-        "OdmllmmmmmmmmmmddddO",
-        "OdmlmmmmmmmmmmmmdddO",
-        "OmmmmmmmmmmmmmmmdddO",
-        "OmmmmmmmmmmmmmmddddO",
-        ".mmmmmmmddddmmddddd.",
-        ".mmmmmmOOOOOdmddddd.",
-        ".mmmmmO.....Odddddd.",
-        ".dmmmmO......Oddddd.",
+        "..OmmllmmmdmmmmddO..",
+        ".OmmllmmmmdmmmmdddO.",
+        "OdmllmmmmmdmmmmddddO",
+        "OdmlmmmmmmdmmmmmdddO",
+        "OmmmmmmmmmdmmmmmdddO",
+        "OmmmmmmmmmdmmmmddddO",
+        ".mmmmmmmmmdmmmmdddd.",
+        ".dddddddddddddddddd.",
+        ".OOOOOOOOOOOOOOOOOO.",
     ]),
     "left": (19, 14, [
         ".........OOOOOOOO......",
@@ -98,10 +100,10 @@ VIEWS = {
         ".....OOOmmmmOOO.....",
         "...OOmmmmmmmmmdOO...",
         "..OmhhmmmmmmmmmddO..",
-        ".OmhhmmmmbbmmmmmddO.",
-        "OmmhhmmmbbbbmmmmdddO",
-        "OmmmmmmmbbbbmmmmmddO",
-        "OmmmmmmmmbbmmmmmmddO",
+        ".OmhhmmmmmmmmmmmddO.",
+        "OmmhhbbbmbmbmbbbdddO",
+        "OmmmmmmmmmmmmmmmmddO",
+        "OmmmmmmmmmmmmmmmmddO",
         ".mmlmmmmmmmmmmmmmdd.",
         ".mmmddddddddddddddd.",
         ".mddhhmmmmmmmmmmddd.",
@@ -127,7 +129,7 @@ VIEWS = {
     ]),
 }
 # Crown rows of the front view repeated to make it taller when the head pitches
-# forward, in order (row 8 is the plain band of crown under the badge, row 2 the top).
+# forward, in order (row 8 is the plain band of crown under the lettering, row 2 the top).
 STRETCH_ROWS = [8, 2, 8, 2, 8, 8, 2, 8]
 STRETCH_FILL = {8: ".mmmmmmmmmmmmmmmmdd."}   # the copies leave out the row's highlight
 
@@ -143,6 +145,7 @@ TILTED = {
     ("jump", 2, 4): 2,
 }
 VISOR_TO_EYES = 2   # rows between the visor's bottom row and the eyes (walk frame 0)
+FACE_DOWN = 7       # TILTED's value for the head lying face down (hurt 5)
 
 
 def load_palettes():
@@ -168,6 +171,9 @@ def stretched_front(extra):
     for i, row in enumerate(rows):
         out.append(row)
         out.extend([STRETCH_FILL.get(i, row)] * counts.get(i, 0))
+    if extra >= FACE_DOWN:
+        # lying face down the front of the cap faces the ground: no lettering
+        out = [row.replace("b", "m") for row in out]
     return x, y, out
 
 

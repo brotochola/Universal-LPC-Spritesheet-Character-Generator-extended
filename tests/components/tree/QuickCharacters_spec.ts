@@ -168,7 +168,7 @@ describe("Quick characters (random man / woman, police presets)", () => {
     expect(
       Object.values(state.selections).find((s) => s.itemId === "hat_cap_police")
         ?.variant,
-    ).to.equal("maroon");
+    ).to.equal("black");
     // the select goes back to its prompt
     expect(select.value).to.equal("");
   });

@@ -73,8 +73,8 @@ them too.
 | --- | --- | --- |
 | Current, black (since January 2026) | male | `#sex=male&body=Body_Color_light&head=Human_Male_light&expression=Neutral_light&hair=Buzzcut_black&clothes=Shortsleeve_Polo_black&legs=Pants_black&shoes=Basic_Boots_black&belt=Leather_Belt_charcoal&hat=Police_Cap_black` |
 | Current, black (since January 2026) | female | `#sex=female&body=Body_Color_light&head=Human_Female_light&expression=Neutral_light&hair=Ponytail_black&clothes=Shortsleeve_Polo_black&legs=Pants_black&shoes=Basic_Boots_black&belt=Leather_Belt_charcoal&hat=Police_Cap_black` |
-| Classic, bordó + celeste vest (2017–2025) | male | `#sex=male&body=Body_Color_light&head=Human_Male_light&expression=Neutral_light&hair=Buzzcut_black&clothes=Sleeveless_2_all.lpcr.cyan&sleeves=Longsleeves_2_Overlay_maroon&legs=Pants_black&shoes=Basic_Boots_black&belt=Leather_Belt_charcoal&hat=Police_Cap_maroon` |
-| Classic, bordó + celeste vest (2017–2025) | female | `#sex=female&body=Body_Color_light&head=Human_Female_light&expression=Neutral_light&hair=Ponytail_black&clothes=Sleeveless_2_all.lpcr.cyan&sleeves=Longsleeves_2_Overlay_maroon&legs=Pants_black&shoes=Basic_Boots_black&belt=Leather_Belt_charcoal&hat=Police_Cap_maroon` |
+| Classic, bordó + celeste vest (2017–2025) | male | `#sex=male&body=Body_Color_light&head=Human_Male_light&expression=Neutral_light&hair=Buzzcut_black&clothes=Sleeveless_2_all.lpcr.cyan&sleeves=Longsleeves_2_Overlay_maroon&legs=Pants_black&shoes=Basic_Boots_black&belt=Leather_Belt_charcoal&hat=Police_Cap_black` |
+| Classic, bordó + celeste vest (2017–2025) | female | `#sex=female&body=Body_Color_light&head=Human_Female_light&expression=Neutral_light&hair=Ponytail_black&clothes=Sleeveless_2_all.lpcr.cyan&sleeves=Longsleeves_2_Overlay_maroon&legs=Pants_black&shoes=Basic_Boots_black&belt=Leather_Belt_charcoal&hat=Police_Cap_black` |
 
 The presets use existing items and palette colors, plus one item drawn for this
 fork: the *Police Cap* (Headwear > Hats > Caps).
@@ -88,9 +88,10 @@ fork: the *Police Cap* (Headwear > Hats > Caps).
   celeste vest and black trousers. The preset puts a *Sleeveless 2* top in
   `all.lpcr.cyan` over *Longsleeves 2 Overlay* in `maroon`. The top stands in for
   the vest and the overlay gives the bordó sleeves.
-- **Cap**: a peaked patrol cap with a small light-blue badge on the front, in
-  `black` for the current uniform and `maroon` (bordó) for the classic one. LPC
-  has no police cap, so the art was generated with PixelLab for this project and
+- **Cap**: the force's black cap (visor at the front, "POLICÍA DE LA CIUDAD"
+  across the front panel, a light-blue line of lettering at this size), worn with
+  both uniforms; from behind it is a closed crown. The item also comes in
+  `maroon`, which no preset uses. LPC has no police cap, so the art was generated with PixelLab for this project and
   placed on every frame of every animation by
   [`tools/extended/build_police_cap.py`](tools/extended/build_police_cap.py),
   which follows the head, as LPC's own hats do.
