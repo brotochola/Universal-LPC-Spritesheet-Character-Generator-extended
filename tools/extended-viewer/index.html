@@ -264,14 +264,23 @@
           this.doc = doc;
           this.source = Texture.from(image).source;
           this.source.scaleMode = "nearest";
+          // the whole PNG: spare particles show it, so a container never binds another texture
+          this.texture = new Texture({ source: this.source });
           this.pieces = {};
+          const drawings = new Map(); // pieces that share a rect share one Texture
           for (const [name, p] of Object.entries(doc.pieces)) {
             const [x, y, w, h] = p.rect;
+            const key = `${x},${y},${w},${h}`;
+            if (!drawings.has(key))
+              drawings.set(
+                key,
+                new Texture({
+                  source: this.source,
+                  frame: new Rectangle(x, y, w, h),
+                }),
+              );
             this.pieces[name] = {
-              texture: new Texture({
-                source: this.source,
-                frame: new Rectangle(x, y, w, h),
-              }),
+              texture: drawings.get(key),
               anchorX: p.pivot[0] / w,
               anchorY: p.pivot[1] / h,
               restX: p.at[0] + p.pivot[0], // pivot position inside the cell when x = y = 0
@@ -305,13 +314,38 @@
 
         /** Index of the frame shown `ms` after the action started (loops, or holds the last frame). */
         frameIndexAt(action, dir, ms) {
-          const { loop } = this.doc.actions[action];
-          const frames = this.frames(action, dir);
-          const total = frames.reduce((sum, f) => sum + f.t, 0);
-          let t = loop ? ms % total : Math.min(ms, total - 1);
-          let i = 0;
-          while (i < frames.length - 1 && t >= frames[i].t) t -= frames[i++].t;
-          return i;
+          return this.clip(action, dir).indexAt(ms);
+        }
+
+        #clips = new Map(); // action -> direction -> ExtendedClip, built on first use
+        #located = new WeakMap(); // JSON frame -> { clip, index }, for show(frame)
+
+        /** An action in one direction, flattened once (ExtendedClip) and shared by every character. */
+        clip(action, dir) {
+          let dirs = this.#clips.get(action);
+          if (!dirs) this.#clips.set(action, (dirs = new Map()));
+          let clip = dirs.get(dir);
+          if (!clip) {
+            const a = this.doc.actions[action];
+            if (!a?.directions[dir])
+              throw new Error(`No action ${action} facing ${dir}`);
+            clip = new ExtendedClip(this, a.directions[dir], a.loop);
+            dirs.set(dir, clip);
+            clip.frames.forEach((f, index) =>
+              this.#located.set(f, { clip, index }),
+            );
+          }
+          return clip;
+        }
+
+        /** `{ clip, index }` of a JSON frame; a frame outside the actions gets a clip of its own. */
+        locate(frame) {
+          let at = this.#located.get(frame);
+          if (!at) {
+            at = { clip: new ExtendedClip(this, [frame], false), index: 0 };
+            this.#located.set(frame, at);
+          }
+          return at;
         }
       }
 
@@ -348,37 +382,183 @@
           this.sheet = sheet;
           this.x = 0; // top-left of the 64x64 cell
           this.y = 0;
+          this.clip = null; // the action play() started
+          this.time = 0; // ms since it started
+          this.index = -1; // its frame on screen
+          // Spare particles are collapsed (see #hide) and show the sheet's texture: a
+          // ParticleContainer binds the texture of its first particle.
           this.particles = Array.from(
             { length: sheet.maxLayers },
-            () => new Particle({ texture: Texture.EMPTY, alpha: 0 }),
+            () =>
+              new Particle({
+                texture: sheet.texture,
+                anchorX: 1,
+                anchorY: 1,
+                scaleX: 0,
+                scaleY: 0,
+              }),
           );
-          for (const p of this.particles) container.addParticle(p);
+          container.texture ??= sheet.texture;
+          if (container.texture.source !== sheet.source)
+            throw new Error("One ParticleContainer per PNG");
+          container.addParticle(...this.particles);
         }
 
+        /**
+         * Starts an action, then call update(ticker.deltaMS) every frame:
+         *   c.play("walk", "down"); app.ticker.add((t) => c.update(t.deltaMS));
+         * `ms` starts it part way through (to keep a crowd out of step).
+         */
+        play(action, dir, ms = 0) {
+          this.clip = this.sheet.clip(action, dir);
+          this.time = ms;
+          this.index = -1;
+          this.update(0);
+          return this;
+        }
+
+        /** Advances the action and draws it. True when a new frame started (see `frame.events`). */
+        update(deltaMs) {
+          const clip = this.clip;
+          if (!clip) return false;
+          this.time += deltaMs;
+          const index = clip.indexAt(this.time);
+          const started = index !== this.index;
+          this.index = index;
+          this.#draw(clip, index);
+          return started;
+        }
+
+        /** The JSON frame play() is showing (its `events` and `points`), or null. */
+        get frame() {
+          return this.clip ? this.clip.frames[this.index] : null;
+        }
+
+        /** Draws one JSON frame, e.g. `sheet.frames("walk", "down")[2]`. */
         show(frame) {
-          this.particles.forEach((p, i) => {
-            const layer = frame.layers[i];
-            const piece = layer && this.sheet.pieces[layer.p];
-            if (!piece) {
-              p.alpha = 0;
-              return;
+          const { clip, index } = this.sheet.locate(frame);
+          this.#draw(clip, index);
+        }
+
+        #clip = null; // what the particles show now
+        #index = -1;
+        #x = NaN;
+        #y = NaN;
+
+        /** Copies a resolved frame into the particles; nothing to do when it is already there. */
+        #draw(clip, index) {
+          const { x, y, particles } = this;
+          if (
+            clip === this.#clip &&
+            index === this.#index &&
+            x === this.#x &&
+            y === this.#y
+          )
+            return;
+          this.#clip = clip;
+          this.#index = index;
+          this.#x = x;
+          this.#y = y;
+          const { textures, values } = clip;
+          const first = clip.first[index];
+          const count = clip.first[index + 1] - first;
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            const texture = i < count ? textures[first + i] : null;
+            if (texture === null) {
+              ExtendedCharacter.#hide(p);
+              continue;
             }
-            p.texture = piece.texture;
-            p.anchorX = piece.anchorX;
-            p.anchorY = piece.anchorY;
-            p.x = this.x + piece.restX + (layer.x ?? 0);
-            p.y = this.y + piece.restY + (layer.y ?? 0);
-            p.rotation = ((layer.r ?? 0) * Math.PI) / 180;
-            p.scaleX = layer.sx ?? 1;
-            p.scaleY = layer.sy ?? 1;
-            p.alpha = layer.a ?? 1;
-          });
+            const o = (first + i) * 8;
+            p.texture = texture;
+            p.anchorX = values[o];
+            p.anchorY = values[o + 1];
+            p.x = x + values[o + 2];
+            p.y = y + values[o + 3];
+            p.rotation = values[o + 4];
+            p.scaleX = values[o + 5];
+            p.scaleY = values[o + 6];
+            if (p.alpha !== values[o + 7]) p.alpha = values[o + 7]; // the setter redoes the color
+          }
+        }
+
+        /**
+         * Scale 0: the particle's quad has no area, so the GPU draws no pixels for it. Anchor 1,
+         * not 0: every frame Pixi's particle upload stores -anchor * width in a global variable,
+         * and -0 is not a small integer: it would box a new heap number per spare particle.
+         */
+        static #hide(p) {
+          p.scaleX = 0;
+          p.scaleY = 0;
+          p.anchorX = 1;
+          p.anchorY = 1;
         }
       }
 
-      /** Particles need every property dynamic: textures, sizes and rotations change each frame. */
-      function createLayerContainer() {
+      /**
+       * An action in one direction, flattened once so that playing it only reads arrays.
+       * Layer k (all frames in a row) draws `textures[k]` (null: no such piece, hidden) with
+       * values[8k..8k+7] = anchor x, y, position in the cell x, y, rotation (radians),
+       * scale x, y and alpha. Frame i is layers first[i] to first[i + 1] - 1 and ends
+       * ends[i] ms after the start.
+       */
+      class ExtendedClip {
+        constructor(sheet, frames, loop) {
+          this.frames = frames; // the JSON frames, for their `events` and `points`
+          this.loop = Boolean(loop);
+          this.ends = new Float64Array(frames.length);
+          this.first = new Uint32Array(frames.length + 1);
+          let layers = 0;
+          let t = 0;
+          frames.forEach((f, i) => {
+            this.first[i] = layers;
+            layers += f.layers.length;
+            this.ends[i] = t += f.t;
+          });
+          this.first[frames.length] = layers;
+          this.duration = t;
+          this.textures = new Array(layers).fill(null);
+          this.values = new Float64Array(layers * 8);
+          let k = 0;
+          for (const f of frames) {
+            for (const l of f.layers) {
+              const piece = sheet.pieces[l.p];
+              if (piece) {
+                const o = k * 8;
+                this.textures[k] = piece.texture;
+                this.values[o] = piece.anchorX;
+                this.values[o + 1] = piece.anchorY;
+                this.values[o + 2] = piece.restX + (l.x ?? 0);
+                this.values[o + 3] = piece.restY + (l.y ?? 0);
+                this.values[o + 4] = ((l.r ?? 0) * Math.PI) / 180;
+                this.values[o + 5] = l.sx ?? 1;
+                this.values[o + 6] = l.sy ?? 1;
+                this.values[o + 7] = l.a ?? 1;
+              }
+              k++;
+            }
+          }
+        }
+
+        /** Index of the frame shown `ms` after the start: loops, or holds the last frame. */
+        indexAt(ms) {
+          const ends = this.ends;
+          const last = ends.length - 1;
+          const t = this.loop ? ms % this.duration : ms;
+          let i = 0;
+          while (i < last && t >= ends[i]) i++;
+          return i;
+        }
+      }
+
+      /**
+       * One ParticleContainer per PNG (pass its sheet). Every property is dynamic: a new frame
+       * changes a particle's texture (uvs), size (vertex), position, rotation and alpha (color),
+       * and in a crowd some character starts a frame on almost every tick anyway.
+       */
+      function createLayerContainer(sheet) {
         return new ParticleContainer({
+          texture: sheet?.texture,
           dynamicProperties: {
             position: true,
             rotation: true,
@@ -536,7 +716,7 @@
         layers.scale.set(zoom);
         boxes.scale.set(zoom);
         app.stage.addChild(root);
-        scene = { root, live, baked, boxes, zoom };
+        scene = { root, live, baked, boxes, boxesDrawn: true, zoom };
         view.lastIndex = -1;
         $("action-json").textContent = prettyAction(action);
         const drawings = new Set(
@@ -605,7 +785,10 @@
       function render() {
         if (!scene) return;
         const { sheet } = current();
-        scene.boxes.clear();
+        const showBoxes = $("boxes").checked;
+        // clear() marks the Graphics dirty even when empty: only when boxes were drawn
+        if (showBoxes || scene.boxesDrawn) scene.boxes.clear();
+        scene.boxesDrawn = showBoxes;
         DIRS.forEach((dir, col) => {
           const i = frameIndex(dir);
           const frame = sheet.frames(view.action, dir)[i];
@@ -616,7 +799,7 @@
               `${view.action}_${dir}_${i}`,
             );
           }
-          if ($("boxes").checked) {
+          if (showBoxes) {
             for (const layer of frame.layers) {
               const piece = sheet.pieces[layer.p];
               if (piece) drawBox(scene.boxes, piece, layer, c.x, c.y);
@@ -677,6 +860,20 @@
         return [...(pieceUsers.get(doc).get(piece) ?? [])];
       }
 
+      /** How many pieces use the drawing at `rect` (cached per document). */
+      const rectUsers = new WeakMap();
+      function piecesDrawing(doc, rect) {
+        if (!rectUsers.has(doc)) {
+          const counts = new Map();
+          for (const p of Object.values(doc.pieces)) {
+            const key = p.rect.join(",");
+            counts.set(key, (counts.get(key) ?? 0) + 1);
+          }
+          rectUsers.set(doc, counts);
+        }
+        return rectUsers.get(doc).get(rect.join(",")) ?? 0;
+      }
+
       function updatePanel() {
         const { sheet } = current();
         const doc = sheet.doc;
@@ -727,9 +924,7 @@
             w,
             h,
           );
-          const sharing = Object.values(doc.pieces).filter(
-            (o) => o.rect.join(",") === p.rect.join(","),
-          ).length;
+          const sharing = piecesDrawing(doc, p.rect);
           const users = actionsUsing(doc, name);
           const kind =
             doc.version >= 2
@@ -753,14 +948,8 @@
         if (view.playing) {
           view.ms += ticker.deltaMS * Number($("speed").value);
           // one-shot actions (hurt) replay after a short pause so they can be watched again
-          const action = current().sheet.doc.actions[view.action];
-          if (!action.loop) {
-            const total = action.directions.down.reduce(
-              (sum, f) => sum + f.t,
-              0,
-            );
-            if (view.ms > total + 900) view.ms = 0;
-          }
+          const clip = current().sheet.clip(view.action, "down");
+          if (!clip.loop && view.ms > clip.duration + 900) view.ms = 0;
         }
         render();
       });
