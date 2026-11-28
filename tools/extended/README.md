@@ -169,8 +169,8 @@ So far, for the `male` and `female` body types:
 
   The loops (`hands_up`, `kneel_hands_up`, `radio`, `point`) have `loop: true`.
   The first frame of `hands_up` and the first two of `kneel_hands_up` are the way
-  into the pose: a reader that loops the whole action plays them again every cycle,
-  so a game that wants the pose held loops from the frame with the `hold` event.
+  into the pose: they have `loopFrom` 1 and 2 (the frame with the `hold` event),
+  so a reader plays them once and then loops the held pose.
 
 - **Social** actions, no weapon, in the 4 directions
   ([`social.json`](../../sources/extended/definitions/social.json), no baked rows):
@@ -363,6 +363,13 @@ Two things keep transparent pixels from showing between pieces:
 LPC's own animations use the app preview's frame cycles at 8 FPS (`walk` plays
 frames 1-8, `idle` holds frame 0 twice as long...); `hurt` and `climb` have one
 row, so their 4 directions are the same frames.
+
+**Action semantics.** `loop: false` plays once and holds the last frame. A loop
+restarts at frame `loopFrom` (optional, default `0`, the same index in every
+direction): the frames before it (raising the hands, kneeling) play once, then the
+held pose loops. The app preview, the Pixi reader and the benchmark all follow it:
+with `ends[i]` the time frame `i` ends, a clock `ms` past the action's `duration`
+maps to `start + (ms - start) % (duration - start)`, `start = ends[loopFrom - 1]`.
 
 **Layer semantics.** A piece rests at `at` (its top-left inside the 64x64 cell;
 character pieces keep the position they had in the source frame, props rest at

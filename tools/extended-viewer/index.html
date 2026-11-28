@@ -319,7 +319,7 @@
           return this.doc.actions[action].directions[dir];
         }
 
-        /** Index of the frame shown `ms` after the action started (loops, or holds the last frame). */
+        /** Index of the frame shown `ms` after the action started (loops from `loopFrom`, or holds the last frame). */
         frameIndexAt(action, dir, ms) {
           return this.clip(action, dir).indexAt(ms);
         }
@@ -336,7 +336,12 @@
             const a = this.doc.actions[action];
             if (!a?.directions[dir])
               throw new Error(`No action ${action} facing ${dir}`);
-            clip = new ExtendedClip(this, a.directions[dir], a.loop);
+            clip = new ExtendedClip(
+              this,
+              a.directions[dir],
+              a.loop,
+              a.loopFrom,
+            );
             dirs.set(dir, clip);
             clip.frames.forEach((f, index) =>
               this.#located.set(f, { clip, index }),
@@ -535,7 +540,7 @@
        * ends[i] ms after the start.
        */
       class ExtendedClip {
-        constructor(sheet, frames, loop) {
+        constructor(sheet, frames, loop, loopFrom = 0) {
           this.frames = frames; // the JSON frames, for their `events` and `points`
           this.loop = Boolean(loop);
           this.ends = new Float64Array(frames.length);
@@ -549,6 +554,9 @@
           });
           this.first[frames.length] = layers;
           this.duration = t;
+          // a loop restarts at frame `loopFrom`: the frames before it play once
+          const from = Math.min(Math.max(loopFrom | 0, 0), frames.length - 1);
+          this.loopStart = this.loop && from > 0 ? this.ends[from - 1] : 0;
           this.textures = new Array(layers).fill(null);
           this.values = new Float64Array(layers * 8);
           let k = 0;
@@ -572,11 +580,18 @@
           }
         }
 
-        /** Index of the frame shown `ms` after the start: loops, or holds the last frame. */
+        /**
+         * Index of the frame shown `ms` after the start: loops (from `loopFrom`), or holds
+         * the last frame.
+         */
         indexAt(ms) {
           const ends = this.ends;
           const last = ends.length - 1;
-          const t = this.loop ? ms % this.duration : ms;
+          const start = this.loopStart;
+          const t =
+            this.loop && ms >= this.duration
+              ? start + ((ms - start) % (this.duration - start))
+              : ms;
           let i = 0;
           while (i < last && t >= ends[i]) i++;
           return i;

@@ -164,6 +164,19 @@ function doc(): unknown {
         source: "lpc",
         directions: { up: walk, left: walk, down: walk, right: walk },
       },
+      wave: {
+        label: "Wave",
+        loop: true,
+        loopFrom: 1,
+        source: "extended",
+        directions: {
+          down: [
+            { t: 100, layers: [{ p: "a.body" }], events: ["raise"] },
+            { t: 50, layers: [{ p: "a.head" }], events: ["hold"] },
+            { t: 30, layers: [{ p: "b.head" }] },
+          ],
+        },
+      },
       shoot: {
         label: "Shoot",
         loop: false,
@@ -217,6 +230,14 @@ test("frameIndexAt loops, or holds the last frame of a one-shot action", () => {
     () => sheet.clip("walk", "north"),
     /No action walk facing north/,
   );
+});
+
+test("a loop with loopFrom plays the frames before it once", () => {
+  const { sheet } = setup();
+  const wave = [0, 99, 100, 149, 150, 179, 180, 229, 230, 260].map((ms) =>
+    sheet.frameIndexAt("wave", "down", ms),
+  );
+  assert.deepEqual(wave, [0, 0, 1, 1, 2, 2, 1, 1, 2, 1]);
 });
 
 test("pieces that share a rect share one Texture", () => {

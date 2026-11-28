@@ -770,6 +770,7 @@
         "hands_up": {
           "label": "Hands up",
           "loop": true,
+          "loopFrom": 1,
           "directions": {
             "up": [
               {
@@ -1232,6 +1233,7 @@
         "kneel_hands_up": {
           "label": "Kneeling, hands up",
           "loop": true,
+          "loopFrom": 2,
           "directions": {
             "up": [
               {
@@ -4016,6 +4018,7 @@
         "hands_up": {
           "label": "Hands up",
           "loop": true,
+          "loopFrom": 1,
           "directions": {
             "up": [
               {
@@ -4478,6 +4481,7 @@
         "kneel_hands_up": {
           "label": "Kneeling, hands up",
           "loop": true,
+          "loopFrom": 2,
           "directions": {
             "up": [
               {

@@ -59,6 +59,12 @@ export type ExtendedFrame = {
 export type ExtendedAction = {
   label: string;
   loop: boolean;
+  /**
+   * Looping actions only: the frame the loop restarts at (default 0), the same
+   * index in every direction. The frames before it (the way into a held pose)
+   * play once.
+   */
+  loopFrom?: number;
   directions: Record<ExtendedDirection, ExtendedFrame[]>;
 };
 

@@ -486,9 +486,23 @@ def build(bt):
         "hit_front": hit(a, True),
         "hit_back": hit(a, False),
     }
-    actions = {aid: {"label": label, "loop": loop, "directions": {d: dirs[aid][d] for d in DIRS}}
-               for aid, label, loop in ACTIONS}
+    actions = {}
+    for aid, label, loop in ACTIONS:
+        action = {"label": label, "loop": loop}
+        start = loop_from(dirs[aid]) if loop else 0
+        if start:
+            action["loopFrom"] = start  # the way into the pose plays once
+        action["directions"] = {d: dirs[aid][d] for d in DIRS}
+        actions[aid] = action
     return {"pieces": a.pieces, "actions": actions}
+
+
+def loop_from(dirs):
+    """Index of the frame with the `hold` event (0 if none), the same in every direction."""
+    starts = {next((i for i, f in enumerate(frames) if "hold" in f.get("events", [])), 0)
+              for frames in dirs.values()}
+    assert len(starts) == 1, f"hold frame differs between directions: {starts}"
+    return starts.pop()
 
 
 def main():

@@ -187,6 +187,8 @@ type BakedCells = { id: string; cells: [number, number][] };
 type BakedClip = {
   duration: number;
   loop: boolean;
+  /** Where a loop restarts (ms): the end of the frame before `loopFrom`. */
+  loopStart: number;
   ends: Float64Array;
   textures: PixiTexture[];
 };
@@ -668,14 +670,21 @@ function bakedClip(
       throw new Error(`${info.name}: cell ${col}, ${row} not trimmed`);
     return cellTexture(type, col, row, bounds);
   });
-  return { duration: t, loop: doc.actions[id].loop, ends, textures };
+  const { loop, loopFrom = 0 } = doc.actions[id];
+  const from = Math.min(Math.max(loopFrom, 0), frames.length - 1);
+  const loopStart = loop && from > 0 ? ends[from - 1] : 0;
+  return { duration: t, loop, loopStart, ends, textures };
 }
 
-/** Same lookup as the reader's clips: loops, or holds the last frame. */
+/** Same lookup as the reader's clips: loops (from `loopFrom`), or holds the last frame. */
 function bakedIndexAt(clip: BakedClip, ms: number): number {
   const ends = clip.ends;
   const last = ends.length - 1;
-  const t = clip.loop ? ms % clip.duration : ms;
+  const start = clip.loopStart;
+  const t =
+    clip.loop && ms >= clip.duration
+      ? start + ((ms - start) % (clip.duration - start))
+      : ms;
   let i = 0;
   while (i < last && t >= ends[i]) i++;
   return i;

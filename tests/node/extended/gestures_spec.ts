@@ -28,7 +28,12 @@ type Definition = {
       pieces: Record<string, Recipe>;
       actions: Record<
         string,
-        { label: string; loop: boolean; directions: Record<string, Frame[]> }
+        {
+          label: string;
+          loop: boolean;
+          loopFrom?: number;
+          directions: Record<string, Frame[]>;
+        }
       >;
     }
   >;
@@ -144,8 +149,12 @@ test("gestures: the held poses loop, the hits do not and fire `hit` first", () =
         assert.ok(frames[0].events?.length === 1, `${id} ${d}`);
         const hold = frames.findIndex((f) => f.events?.includes("hold"));
         assert.ok(hold > 0, `${id} ${d}`);
+        // readers loop from the hold frame: the way into the pose plays once
+        assert.equal(actions[id].loopFrom, hold, `${id} ${d}`);
       }
     }
+    for (const id of ["radio", "point"])
+      assert.equal(actions[id].loopFrom, undefined, id);
   }
 });
 

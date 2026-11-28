@@ -60,12 +60,16 @@ export function previewSlotSize(animationName: string): number {
 /** Per-frame durations (ms) for extended actions; null = fixed 8 FPS. */
 let frameDurations: number[] | null = null;
 
+/** Cycle index the preview loops back to (an extended action's `loopFrom`). */
+let loopStart = 0;
+
 /**
  * Set which animation to preview
  */
 export function setPreviewAnimation(animationName: string): number[] {
   activeExtendedAction = null;
   frameDurations = null;
+  loopStart = 0;
 
   // Extended action: frames are composed live from the extended JSON layers
   const extended = getExtendedRender();
@@ -77,6 +81,12 @@ export function setPreviewAnimation(animationName: string): number[] {
     activeExtendedAction = animationName;
     frameDurations = actionDurations(extendedAction);
     animationFrames = frameDurations.map((_, i) => i);
+    if (extendedAction.loop) {
+      loopStart = Math.min(
+        Math.max(extendedAction.loopFrom ?? 0, 0),
+        animationFrames.length - 1,
+      );
+    }
     animRowNum = 4;
     currentFrameIndex = 0;
     return animationFrames;
@@ -274,7 +284,7 @@ export function startPreviewAnimation(state: State): void {
       lastFrameTime = now - (elapsed % fpsInterval);
 
       if (previewCtx && canvas) {
-        currentFrameIndex = (currentFrameIndex + 1) % animationFrames.length;
+        currentFrameIndex = nextPreviewCycleIndex(currentFrameIndex);
         paintPreviewFrameForCycleIndex(state, currentFrameIndex);
       }
     }
@@ -283,6 +293,12 @@ export function startPreviewAnimation(state: State): void {
   }
 
   nextFrame();
+}
+
+/** The cycle index after `index`: the next one, or back to the loop's start. */
+export function nextPreviewCycleIndex(index: number): number {
+  const next = index + 1;
+  return next < animationFrames.length ? next : loopStart;
 }
 
 /**
