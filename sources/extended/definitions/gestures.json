@@ -1,0 +1,6557 @@
+{
+  "id": "gestures",
+  "generatedBy": "tools/extended/build_gestures.py",
+  "props": {
+    "image": "",
+    "pieces": {},
+    "credits": []
+  },
+  "maskReference": {
+    "male": {
+      "body": "body/bodies/male/",
+      "clothes": [
+        "torso/clothes/sleeveless/sleeveless2/male/",
+        "legs/pants/male/",
+        "feet/shoes/basic/male/"
+      ],
+      "rows": [33, 54]
+    },
+    "female": {
+      "body": "body/bodies/female/",
+      "clothes": [
+        "torso/clothes/sleeveless/sleeveless2/female/",
+        "legs/pants/thin/",
+        "feet/shoes/basic/thin/"
+      ],
+      "rows": [33, 54]
+    }
+  },
+  "actions": [
+    {
+      "id": "hands_up",
+      "label": "Hands up",
+      "bake": false
+    },
+    {
+      "id": "kneel_hands_up",
+      "label": "Kneeling, hands up",
+      "bake": false
+    },
+    {
+      "id": "radio",
+      "label": "Radio",
+      "bake": false
+    },
+    {
+      "id": "point",
+      "label": "Point / stop",
+      "bake": false
+    },
+    {
+      "id": "hit_front",
+      "label": "Hit from the front",
+      "bake": false
+    },
+    {
+      "id": "hit_back",
+      "label": "Hit from behind",
+      "bake": false
+    }
+  ],
+  "bodyTypes": {
+    "male": {
+      "pieces": {
+        "spellcast_up_5.gesture-headback": {
+          "kind": "headback",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_up_5.gesture-gearback": {
+          "kind": "gearback",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_up_5.gesture-lower": {
+          "kind": "lower",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "cut": 44
+        },
+        "spellcast_up_5.gesture-upper": {
+          "kind": "upper",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "cut": 44
+        },
+        "spellcast_up_5.gesture-gear": {
+          "kind": "gear",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_up_5.gesture-head": {
+          "kind": "head",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5
+        },
+        "spellcast_up_4": {
+          "kind": "frame",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 4,
+          "pivot": [32, 62]
+        },
+        "spellcast_left_5.gesture-headback": {
+          "kind": "headback",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_left_5.gesture-gearback": {
+          "kind": "gearback",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_left_5.gesture-lower": {
+          "kind": "lower",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "cut": 44
+        },
+        "spellcast_left_5.gesture-upper": {
+          "kind": "upper",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "cut": 44
+        },
+        "spellcast_left_5.gesture-gear": {
+          "kind": "gear",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_left_5.gesture-head": {
+          "kind": "head",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5
+        },
+        "spellcast_left_4": {
+          "kind": "frame",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 4,
+          "pivot": [34, 62]
+        },
+        "spellcast_down_5.gesture-headback": {
+          "kind": "headback",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_down_5.gesture-gearback": {
+          "kind": "gearback",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_down_5.gesture-lower": {
+          "kind": "lower",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "cut": 44
+        },
+        "spellcast_down_5.gesture-upper": {
+          "kind": "upper",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "cut": 44
+        },
+        "spellcast_down_5.gesture-gear": {
+          "kind": "gear",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_down_5.gesture-head": {
+          "kind": "head",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5
+        },
+        "spellcast_down_4": {
+          "kind": "frame",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 4,
+          "pivot": [32, 62]
+        },
+        "spellcast_right_5.gesture-headback": {
+          "kind": "headback",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_right_5.gesture-gearback": {
+          "kind": "gearback",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_right_5.gesture-lower": {
+          "kind": "lower",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "cut": 44
+        },
+        "spellcast_right_5.gesture-upper": {
+          "kind": "upper",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "cut": 44
+        },
+        "spellcast_right_5.gesture-gear": {
+          "kind": "gear",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_right_5.gesture-head": {
+          "kind": "head",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5
+        },
+        "spellcast_right_4": {
+          "kind": "frame",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 4,
+          "pivot": [30, 62]
+        },
+        "sit_up_0.gesture-kneel": {
+          "kind": "body",
+          "anim": "sit",
+          "dir": "up",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [[0, 0, 64, 54]],
+          "fill": 6
+        },
+        "idle_up_0.gesture-soles": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [[0, 0, 64, 57]],
+          "fill": 6
+        },
+        "spellcast_up_5": {
+          "kind": "frame",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "pivot": [32, 62]
+        },
+        "idle_left_0.gesture-kneel": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 44],
+            [0, 50, 64, 64]
+          ],
+          "fill": 6
+        },
+        "idle_left_0.gesture-thigh": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 50],
+            [0, 56, 64, 64],
+            [32, 0, 64, 64]
+          ],
+          "fill": 6
+        },
+        "idle_left_0.gesture-shin": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 50],
+            [0, 55, 64, 64],
+            [0, 0, 32, 64]
+          ],
+          "fill": 6,
+          "pivot": [32, 50]
+        },
+        "walk_left_2.gesture-foot": {
+          "kind": "body",
+          "anim": "walk",
+          "dir": "left",
+          "frame": 2,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 55],
+            [31, 55, 64, 64]
+          ],
+          "fill": 6,
+          "pivot": [25, 58]
+        },
+        "spellcast_left_5": {
+          "kind": "frame",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "pivot": [34, 62]
+        },
+        "hurt_2.gesture-kneel": {
+          "kind": "body",
+          "anim": "hurt",
+          "dir": "down",
+          "frame": 2,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 49],
+            [21, 49, 26, 50],
+            [21, 50, 26, 51],
+            [21, 51, 26, 52],
+            [21, 52, 26, 53],
+            [21, 53, 26, 54],
+            [21, 54, 26, 55],
+            [21, 55, 26, 56],
+            [20, 56, 27, 57],
+            [20, 57, 27, 58],
+            [19, 58, 27, 59],
+            [19, 59, 27, 60],
+            [20, 60, 25, 61],
+            [44, 49, 49, 50],
+            [43, 50, 49, 51],
+            [43, 51, 49, 52],
+            [42, 52, 49, 53],
+            [42, 53, 49, 54],
+            [42, 54, 49, 55],
+            [42, 55, 48, 56],
+            [43, 56, 47, 57]
+          ],
+          "fill": 6
+        },
+        "spellcast_down_5": {
+          "kind": "frame",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "pivot": [32, 62]
+        },
+        "idle_right_0.gesture-kneel": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 45],
+            [0, 50, 64, 64]
+          ],
+          "fill": 6
+        },
+        "idle_right_0.gesture-thigh": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 50],
+            [0, 56, 64, 64],
+            [0, 0, 32, 64]
+          ],
+          "fill": 6
+        },
+        "idle_right_0.gesture-shin": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 50],
+            [0, 55, 64, 64],
+            [32, 0, 64, 64]
+          ],
+          "fill": 6,
+          "pivot": [32, 50]
+        },
+        "walk_right_2.gesture-foot": {
+          "kind": "body",
+          "anim": "walk",
+          "dir": "right",
+          "frame": 2,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 55],
+            [0, 55, 33, 64]
+          ],
+          "fill": 6,
+          "pivot": [38, 58]
+        },
+        "spellcast_right_5": {
+          "kind": "frame",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "pivot": [30, 62]
+        },
+        "idle_up_0.gesture-radio": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "erase": [[38, 32, 48, 56]],
+          "fill": 6
+        },
+        "shoot_up_6.gesture-radioarm": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 6,
+          "rects": [[36, 32, 47, 44]],
+          "whole": [[36, 24, 47, 33]]
+        },
+        "idle_up_0.gesture-head": {
+          "kind": "head",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0
+        },
+        "idle_up_0.gesture-headback": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_up_0.gesture-gear": {
+          "kind": "gear",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_up_0.gesture-gearback": {
+          "kind": "gearback",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_left_0.gesture-radio": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "erase": [[33, 32, 44, 56]],
+          "fill": 6
+        },
+        "shoot_left_4.gesture-radioarm": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 4,
+          "rects": [[33, 32, 49, 43]],
+          "whole": [[33, 24, 49, 33]],
+          "pivot": [34, 37]
+        },
+        "idle_left_0.gesture-head": {
+          "kind": "head",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0
+        },
+        "idle_left_0.gesture-headback": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_left_0.gesture-gear": {
+          "kind": "gear",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_left_0.gesture-gearback": {
+          "kind": "gearback",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_down_0.gesture-radio": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "erase": [[16, 32, 25, 56]],
+          "fill": 6
+        },
+        "shoot_down_4.gesture-radioarm": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 4,
+          "rects": [[18, 32, 33, 42]],
+          "whole": [[18, 24, 33, 33]]
+        },
+        "idle_down_0.gesture-head": {
+          "kind": "head",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0
+        },
+        "idle_down_0.gesture-headback": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_down_0.gesture-gear": {
+          "kind": "gear",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_down_0.gesture-gearback": {
+          "kind": "gearback",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_right_0.gesture-radio": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "erase": [[20, 32, 31, 56]],
+          "fill": 6
+        },
+        "shoot_right_4.gesture-radioarm": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 4,
+          "rects": [[15, 32, 31, 43]],
+          "whole": [[15, 24, 31, 33]],
+          "pivot": [30, 37]
+        },
+        "idle_right_0.gesture-head": {
+          "kind": "head",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0
+        },
+        "idle_right_0.gesture-headback": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_right_0.gesture-gear": {
+          "kind": "gear",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_right_0.gesture-gearback": {
+          "kind": "gearback",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_up_0.gesture-point": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "erase": [[38, 32, 48, 56]],
+          "fill": 6
+        },
+        "spellcast_up_5.gesture-pointarm": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "rects": [[38, 32, 55, 43]],
+          "whole": [[38, 18, 55, 33]]
+        },
+        "shoot_left_10.gesture-point": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "erase": [[12, 32, 28, 41]],
+          "fill": 6
+        },
+        "shoot_left_10.gesture-pointarm": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "rects": [[12, 32, 28, 41]]
+        },
+        "shoot_left_10.gesture-head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10
+        },
+        "shoot_left_10.gesture-headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "fill": 6
+        },
+        "shoot_left_10.gesture-gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "fill": 6
+        },
+        "shoot_left_10.gesture-gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "fill": 6
+        },
+        "idle_down_0.gesture-point": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "erase": [[16, 32, 25, 56]],
+          "fill": 6
+        },
+        "shoot_down_10.gesture-pointarm": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 10,
+          "rects": [[17, 33, 26, 43]]
+        },
+        "shoot_right_10.gesture-point": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "erase": [[36, 32, 52, 41]],
+          "fill": 6
+        },
+        "shoot_right_10.gesture-pointarm": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "rects": [[36, 32, 52, 41]]
+        },
+        "shoot_right_10.gesture-head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10
+        },
+        "shoot_right_10.gesture-headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "fill": 6
+        },
+        "shoot_right_10.gesture-gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "fill": 6
+        },
+        "shoot_right_10.gesture-gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "fill": 6
+        },
+        "idle_up_0": {
+          "kind": "frame",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "pivot": [32, 62]
+        },
+        "jump_up_1": {
+          "kind": "frame",
+          "anim": "jump",
+          "dir": "up",
+          "frame": 1,
+          "pivot": [32, 62]
+        },
+        "idle_left_0": {
+          "kind": "frame",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "pivot": [34, 62]
+        },
+        "idle_down_0": {
+          "kind": "frame",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "pivot": [32, 62]
+        },
+        "hurt_1": {
+          "kind": "frame",
+          "anim": "hurt",
+          "dir": "down",
+          "frame": 1,
+          "pivot": [32, 32]
+        },
+        "idle_right_0": {
+          "kind": "frame",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "pivot": [30, 62]
+        }
+      },
+      "actions": {
+        "hands_up": {
+          "label": "Hands up",
+          "loop": true,
+          "directions": {
+            "up": [
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "spellcast_up_4"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5.gesture-headback"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gearback"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-upper"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-head"
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-upper",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gear",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5.gesture-headback"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gearback"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-upper"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-upper",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gear",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-head",
+                    "y": 1
+                  }
+                ]
+              }
+            ],
+            "left": [
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "spellcast_left_4"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_left_5.gesture-headback"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gearback"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-upper"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-head"
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_left_5.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-upper",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gear",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_left_5.gesture-headback"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gearback"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-upper"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_left_5.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-upper",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gear",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-head",
+                    "y": 1
+                  }
+                ]
+              }
+            ],
+            "down": [
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "spellcast_down_4"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_down_5.gesture-headback"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gearback"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-upper"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-head"
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_down_5.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-upper",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gear",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_down_5.gesture-headback"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gearback"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-upper"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_down_5.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-upper",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gear",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-head",
+                    "y": 1
+                  }
+                ]
+              }
+            ],
+            "right": [
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "spellcast_right_4"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_right_5.gesture-headback"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gearback"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-upper"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-head"
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_right_5.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-upper",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gear",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_right_5.gesture-headback"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gearback"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-upper"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_right_5.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-upper",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gear",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-head",
+                    "y": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "kneel_hands_up": {
+          "label": "Kneeling, hands up",
+          "loop": true,
+          "directions": {
+            "up": [
+              {
+                "t": 150,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5"
+                  }
+                ],
+                "events": ["kneel"]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5.gesture-headback",
+                    "y": 8
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gearback",
+                    "y": 11
+                  },
+                  {
+                    "p": "idle_up_0.gesture-soles",
+                    "y": 1
+                  },
+                  {
+                    "p": "sit_up_0.gesture-kneel"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-upper",
+                    "y": 11
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gear",
+                    "y": 11
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-head",
+                    "y": 11
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5.gesture-headback",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gearback",
+                    "y": 10
+                  },
+                  {
+                    "p": "idle_up_0.gesture-soles",
+                    "y": 1
+                  },
+                  {
+                    "p": "sit_up_0.gesture-kneel"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-upper",
+                    "y": 10
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gear",
+                    "y": 10
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-head",
+                    "y": 10
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5.gesture-headback",
+                    "y": 8
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gearback",
+                    "y": 11
+                  },
+                  {
+                    "p": "idle_up_0.gesture-soles",
+                    "y": 1
+                  },
+                  {
+                    "p": "sit_up_0.gesture-kneel"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-upper",
+                    "y": 11
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gear",
+                    "y": 11
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-head",
+                    "y": 11
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5.gesture-headback",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gearback",
+                    "y": 10
+                  },
+                  {
+                    "p": "idle_up_0.gesture-soles",
+                    "y": 1
+                  },
+                  {
+                    "p": "sit_up_0.gesture-kneel"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-upper",
+                    "y": 10
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gear",
+                    "y": 10
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-head",
+                    "y": 10
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5.gesture-headback",
+                    "y": 8
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gearback",
+                    "y": 11
+                  },
+                  {
+                    "p": "idle_up_0.gesture-soles",
+                    "y": 1
+                  },
+                  {
+                    "p": "sit_up_0.gesture-kneel"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-upper",
+                    "y": 11
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gear",
+                    "y": 11
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-head",
+                    "y": 11
+                  }
+                ]
+              }
+            ],
+            "left": [
+              {
+                "t": 150,
+                "layers": [
+                  {
+                    "p": "spellcast_left_5"
+                  }
+                ],
+                "events": ["kneel"]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "spellcast_left_5.gesture-headback",
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gearback",
+                    "y": 7
+                  },
+                  {
+                    "p": "walk_left_2.gesture-foot",
+                    "x": 14,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_left_0.gesture-shin",
+                    "x": -2,
+                    "y": 12,
+                    "r": -90
+                  },
+                  {
+                    "p": "idle_left_0.gesture-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_left_0.gesture-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-upper",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gear",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-head",
+                    "y": 7
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_left_5.gesture-headback",
+                    "y": 3
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gearback",
+                    "y": 6
+                  },
+                  {
+                    "p": "walk_left_2.gesture-foot",
+                    "x": 14,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_left_0.gesture-shin",
+                    "x": -2,
+                    "y": 12,
+                    "r": -90
+                  },
+                  {
+                    "p": "idle_left_0.gesture-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_left_0.gesture-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-upper",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gear",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-head",
+                    "y": 6
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_left_5.gesture-headback",
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gearback",
+                    "y": 7
+                  },
+                  {
+                    "p": "walk_left_2.gesture-foot",
+                    "x": 14,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_left_0.gesture-shin",
+                    "x": -2,
+                    "y": 12,
+                    "r": -90
+                  },
+                  {
+                    "p": "idle_left_0.gesture-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_left_0.gesture-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-upper",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gear",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-head",
+                    "y": 7
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_left_5.gesture-headback",
+                    "y": 3
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gearback",
+                    "y": 6
+                  },
+                  {
+                    "p": "walk_left_2.gesture-foot",
+                    "x": 14,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_left_0.gesture-shin",
+                    "x": -2,
+                    "y": 12,
+                    "r": -90
+                  },
+                  {
+                    "p": "idle_left_0.gesture-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_left_0.gesture-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-upper",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gear",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-head",
+                    "y": 6
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_left_5.gesture-headback",
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gearback",
+                    "y": 7
+                  },
+                  {
+                    "p": "walk_left_2.gesture-foot",
+                    "x": 14,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_left_0.gesture-shin",
+                    "x": -2,
+                    "y": 12,
+                    "r": -90
+                  },
+                  {
+                    "p": "idle_left_0.gesture-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_left_0.gesture-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-upper",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gear",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-head",
+                    "y": 7
+                  }
+                ]
+              }
+            ],
+            "down": [
+              {
+                "t": 150,
+                "layers": [
+                  {
+                    "p": "spellcast_down_5"
+                  }
+                ],
+                "events": ["kneel"]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "spellcast_down_5.gesture-headback",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gearback",
+                    "y": 6
+                  },
+                  {
+                    "p": "hurt_2.gesture-kneel"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-upper",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gear",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-head",
+                    "y": 6
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_down_5.gesture-headback",
+                    "y": 5
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gearback",
+                    "y": 5
+                  },
+                  {
+                    "p": "hurt_2.gesture-kneel"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-upper",
+                    "y": 5
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gear",
+                    "y": 5
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-head",
+                    "y": 5
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_down_5.gesture-headback",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gearback",
+                    "y": 6
+                  },
+                  {
+                    "p": "hurt_2.gesture-kneel"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-upper",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gear",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-head",
+                    "y": 6
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_down_5.gesture-headback",
+                    "y": 5
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gearback",
+                    "y": 5
+                  },
+                  {
+                    "p": "hurt_2.gesture-kneel"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-upper",
+                    "y": 5
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gear",
+                    "y": 5
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-head",
+                    "y": 5
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_down_5.gesture-headback",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gearback",
+                    "y": 6
+                  },
+                  {
+                    "p": "hurt_2.gesture-kneel"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-upper",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gear",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-head",
+                    "y": 6
+                  }
+                ]
+              }
+            ],
+            "right": [
+              {
+                "t": 150,
+                "layers": [
+                  {
+                    "p": "spellcast_right_5"
+                  }
+                ],
+                "events": ["kneel"]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "spellcast_right_5.gesture-headback",
+                    "y": 5
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gearback",
+                    "y": 8
+                  },
+                  {
+                    "p": "walk_right_2.gesture-foot",
+                    "x": -12,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_right_0.gesture-shin",
+                    "x": 2,
+                    "y": 12,
+                    "r": 90
+                  },
+                  {
+                    "p": "idle_right_0.gesture-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.gesture-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-upper",
+                    "y": 8
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gear",
+                    "y": 8
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-head",
+                    "y": 8
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_right_5.gesture-headback",
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gearback",
+                    "y": 7
+                  },
+                  {
+                    "p": "walk_right_2.gesture-foot",
+                    "x": -12,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_right_0.gesture-shin",
+                    "x": 2,
+                    "y": 12,
+                    "r": 90
+                  },
+                  {
+                    "p": "idle_right_0.gesture-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.gesture-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-upper",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gear",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-head",
+                    "y": 7
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_right_5.gesture-headback",
+                    "y": 5
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gearback",
+                    "y": 8
+                  },
+                  {
+                    "p": "walk_right_2.gesture-foot",
+                    "x": -12,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_right_0.gesture-shin",
+                    "x": 2,
+                    "y": 12,
+                    "r": 90
+                  },
+                  {
+                    "p": "idle_right_0.gesture-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.gesture-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-upper",
+                    "y": 8
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gear",
+                    "y": 8
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-head",
+                    "y": 8
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_right_5.gesture-headback",
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gearback",
+                    "y": 7
+                  },
+                  {
+                    "p": "walk_right_2.gesture-foot",
+                    "x": -12,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_right_0.gesture-shin",
+                    "x": 2,
+                    "y": 12,
+                    "r": 90
+                  },
+                  {
+                    "p": "idle_right_0.gesture-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.gesture-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-upper",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gear",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-head",
+                    "y": 7
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_right_5.gesture-headback",
+                    "y": 5
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gearback",
+                    "y": 8
+                  },
+                  {
+                    "p": "walk_right_2.gesture-foot",
+                    "x": -12,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_right_0.gesture-shin",
+                    "x": 2,
+                    "y": 12,
+                    "r": 90
+                  },
+                  {
+                    "p": "idle_right_0.gesture-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.gesture-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-upper",
+                    "y": 8
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gear",
+                    "y": 8
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-head",
+                    "y": 8
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "radio": {
+          "label": "Radio",
+          "loop": true,
+          "directions": {
+            "up": [
+              {
+                "t": 700,
+                "layers": [
+                  {
+                    "p": "idle_up_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_up_6.gesture-radioarm",
+                    "x": 3
+                  },
+                  {
+                    "p": "idle_up_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 450,
+                "layers": [
+                  {
+                    "p": "idle_up_0.gesture-headback",
+                    "x": 1
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_up_6.gesture-radioarm",
+                    "x": 3
+                  },
+                  {
+                    "p": "idle_up_0.gesture-head",
+                    "x": 1
+                  }
+                ]
+              },
+              {
+                "t": 300,
+                "layers": [
+                  {
+                    "p": "idle_up_0.gesture-headback",
+                    "x": 1
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_up_6.gesture-radioarm",
+                    "x": 3,
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.gesture-head",
+                    "x": 1
+                  }
+                ]
+              },
+              {
+                "t": 450,
+                "layers": [
+                  {
+                    "p": "idle_up_0.gesture-headback",
+                    "x": 1
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_up_6.gesture-radioarm",
+                    "x": 3
+                  },
+                  {
+                    "p": "idle_up_0.gesture-head",
+                    "x": 1
+                  }
+                ]
+              }
+            ],
+            "left": [
+              {
+                "t": 700,
+                "layers": [
+                  {
+                    "p": "idle_left_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_left_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_left_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_left_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_left_4.gesture-radioarm",
+                    "sx": -1
+                  },
+                  {
+                    "p": "idle_left_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 450,
+                "layers": [
+                  {
+                    "p": "idle_left_0.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_left_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_left_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_left_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_left_4.gesture-radioarm",
+                    "sx": -1
+                  },
+                  {
+                    "p": "idle_left_0.gesture-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 300,
+                "layers": [
+                  {
+                    "p": "idle_left_0.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_left_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_left_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_left_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_left_4.gesture-radioarm",
+                    "y": -1,
+                    "sx": -1
+                  },
+                  {
+                    "p": "idle_left_0.gesture-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 450,
+                "layers": [
+                  {
+                    "p": "idle_left_0.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_left_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_left_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_left_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_left_4.gesture-radioarm",
+                    "sx": -1
+                  },
+                  {
+                    "p": "idle_left_0.gesture-head",
+                    "y": 1
+                  }
+                ]
+              }
+            ],
+            "down": [
+              {
+                "t": 700,
+                "layers": [
+                  {
+                    "p": "idle_down_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_down_4.gesture-radioarm",
+                    "x": -1
+                  },
+                  {
+                    "p": "idle_down_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 450,
+                "layers": [
+                  {
+                    "p": "idle_down_0.gesture-headback",
+                    "x": -1
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_down_4.gesture-radioarm",
+                    "x": -1
+                  },
+                  {
+                    "p": "idle_down_0.gesture-head",
+                    "x": -1
+                  }
+                ]
+              },
+              {
+                "t": 300,
+                "layers": [
+                  {
+                    "p": "idle_down_0.gesture-headback",
+                    "x": -1
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_down_4.gesture-radioarm",
+                    "x": -1,
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_down_0.gesture-head",
+                    "x": -1
+                  }
+                ]
+              },
+              {
+                "t": 450,
+                "layers": [
+                  {
+                    "p": "idle_down_0.gesture-headback",
+                    "x": -1
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_down_4.gesture-radioarm",
+                    "x": -1
+                  },
+                  {
+                    "p": "idle_down_0.gesture-head",
+                    "x": -1
+                  }
+                ]
+              }
+            ],
+            "right": [
+              {
+                "t": 700,
+                "layers": [
+                  {
+                    "p": "idle_right_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_right_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_right_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_right_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_right_4.gesture-radioarm",
+                    "sx": -1
+                  },
+                  {
+                    "p": "idle_right_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 450,
+                "layers": [
+                  {
+                    "p": "idle_right_0.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_right_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_right_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_right_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_right_4.gesture-radioarm",
+                    "sx": -1
+                  },
+                  {
+                    "p": "idle_right_0.gesture-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 300,
+                "layers": [
+                  {
+                    "p": "idle_right_0.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_right_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_right_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_right_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_right_4.gesture-radioarm",
+                    "y": -1,
+                    "sx": -1
+                  },
+                  {
+                    "p": "idle_right_0.gesture-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 450,
+                "layers": [
+                  {
+                    "p": "idle_right_0.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_right_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_right_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_right_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_right_4.gesture-radioarm",
+                    "sx": -1
+                  },
+                  {
+                    "p": "idle_right_0.gesture-head",
+                    "y": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "point": {
+          "label": "Point / stop",
+          "loop": true,
+          "directions": {
+            "up": [
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "idle_up_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-point"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-pointarm"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_up_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-point"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-pointarm",
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_up_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-point"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-pointarm"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_up_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-point"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-pointarm",
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 700,
+                "layers": [
+                  {
+                    "p": "idle_up_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-point"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-pointarm"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-head"
+                  }
+                ]
+              }
+            ],
+            "left": [
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.gesture-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-point"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-pointarm"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.gesture-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-point"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-pointarm",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.gesture-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-point"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-pointarm"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.gesture-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-point"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-pointarm",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 700,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.gesture-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-point"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-pointarm"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-head"
+                  }
+                ]
+              }
+            ],
+            "down": [
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "idle_down_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-point"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_down_10.gesture-pointarm"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_down_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-point"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_down_10.gesture-pointarm",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_down_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-point"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_down_10.gesture-pointarm"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_down_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-point"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_down_10.gesture-pointarm",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 700,
+                "layers": [
+                  {
+                    "p": "idle_down_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-point"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_down_10.gesture-pointarm"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-head"
+                  }
+                ]
+              }
+            ],
+            "right": [
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.gesture-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-point"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-pointarm"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.gesture-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-point"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-pointarm",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.gesture-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-point"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-pointarm"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.gesture-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-point"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-pointarm",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 700,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.gesture-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-point"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-pointarm"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-head"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "hit_front": {
+          "label": "Hit from the front",
+          "loop": false,
+          "directions": {
+            "up": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "jump_up_1",
+                    "y": 1
+                  }
+                ],
+                "events": ["hit"]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "jump_up_1",
+                    "y": 2
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_up_0",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 160,
+                "layers": [
+                  {
+                    "p": "idle_up_0"
+                  }
+                ]
+              }
+            ],
+            "left": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "x": 1,
+                    "r": 7
+                  }
+                ],
+                "events": ["hit"]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "x": 2,
+                    "r": 9
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "x": 1,
+                    "r": 5
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "r": 2
+                  }
+                ]
+              },
+              {
+                "t": 160,
+                "layers": [
+                  {
+                    "p": "idle_left_0"
+                  }
+                ]
+              }
+            ],
+            "down": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "hurt_1",
+                    "y": -1
+                  }
+                ],
+                "events": ["hit"]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "hurt_1",
+                    "y": -2
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_down_0",
+                    "y": -1
+                  }
+                ]
+              },
+              {
+                "t": 160,
+                "layers": [
+                  {
+                    "p": "idle_down_0"
+                  }
+                ]
+              }
+            ],
+            "right": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "x": -1,
+                    "r": -7
+                  }
+                ],
+                "events": ["hit"]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "x": -2,
+                    "r": -9
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "x": -1,
+                    "r": -5
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "r": -2
+                  }
+                ]
+              },
+              {
+                "t": 160,
+                "layers": [
+                  {
+                    "p": "idle_right_0"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "hit_back": {
+          "label": "Hit from behind",
+          "loop": false,
+          "directions": {
+            "up": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "jump_up_1",
+                    "y": -1
+                  }
+                ],
+                "events": ["hit"]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "jump_up_1",
+                    "y": -2
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_up_0",
+                    "y": -1
+                  }
+                ]
+              },
+              {
+                "t": 160,
+                "layers": [
+                  {
+                    "p": "idle_up_0"
+                  }
+                ]
+              }
+            ],
+            "left": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "x": -1,
+                    "r": -7
+                  }
+                ],
+                "events": ["hit"]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "x": -2,
+                    "r": -9
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "x": -1,
+                    "r": -5
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "r": -2
+                  }
+                ]
+              },
+              {
+                "t": 160,
+                "layers": [
+                  {
+                    "p": "idle_left_0"
+                  }
+                ]
+              }
+            ],
+            "down": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "hurt_1",
+                    "y": 1
+                  }
+                ],
+                "events": ["hit"]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "hurt_1",
+                    "y": 2
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_down_0",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 160,
+                "layers": [
+                  {
+                    "p": "idle_down_0"
+                  }
+                ]
+              }
+            ],
+            "right": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "x": 1,
+                    "r": 7
+                  }
+                ],
+                "events": ["hit"]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "x": 2,
+                    "r": 9
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "x": 1,
+                    "r": 5
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "r": 2
+                  }
+                ]
+              },
+              {
+                "t": 160,
+                "layers": [
+                  {
+                    "p": "idle_right_0"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "female": {
+      "pieces": {
+        "spellcast_up_5.gesture-headback": {
+          "kind": "headback",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_up_5.gesture-gearback": {
+          "kind": "gearback",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_up_5.gesture-lower": {
+          "kind": "lower",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "cut": 45
+        },
+        "spellcast_up_5.gesture-upper": {
+          "kind": "upper",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "cut": 45
+        },
+        "spellcast_up_5.gesture-gear": {
+          "kind": "gear",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_up_5.gesture-head": {
+          "kind": "head",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5
+        },
+        "spellcast_up_4": {
+          "kind": "frame",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 4,
+          "pivot": [32, 62]
+        },
+        "spellcast_left_5.gesture-headback": {
+          "kind": "headback",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_left_5.gesture-gearback": {
+          "kind": "gearback",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_left_5.gesture-lower": {
+          "kind": "lower",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "cut": 46
+        },
+        "spellcast_left_5.gesture-upper": {
+          "kind": "upper",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "cut": 46
+        },
+        "spellcast_left_5.gesture-gear": {
+          "kind": "gear",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_left_5.gesture-head": {
+          "kind": "head",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5
+        },
+        "spellcast_left_4": {
+          "kind": "frame",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 4,
+          "pivot": [35, 62]
+        },
+        "spellcast_down_5.gesture-headback": {
+          "kind": "headback",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_down_5.gesture-gearback": {
+          "kind": "gearback",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_down_5.gesture-lower": {
+          "kind": "lower",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "cut": 46
+        },
+        "spellcast_down_5.gesture-upper": {
+          "kind": "upper",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "cut": 46
+        },
+        "spellcast_down_5.gesture-gear": {
+          "kind": "gear",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_down_5.gesture-head": {
+          "kind": "head",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5
+        },
+        "spellcast_down_4": {
+          "kind": "frame",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 4,
+          "pivot": [32, 62]
+        },
+        "spellcast_right_5.gesture-headback": {
+          "kind": "headback",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_right_5.gesture-gearback": {
+          "kind": "gearback",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_right_5.gesture-lower": {
+          "kind": "lower",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "cut": 46
+        },
+        "spellcast_right_5.gesture-upper": {
+          "kind": "upper",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "cut": 46
+        },
+        "spellcast_right_5.gesture-gear": {
+          "kind": "gear",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_right_5.gesture-head": {
+          "kind": "head",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5
+        },
+        "spellcast_right_4": {
+          "kind": "frame",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 4,
+          "pivot": [29, 62]
+        },
+        "sit_up_0.gesture-kneel": {
+          "kind": "body",
+          "anim": "sit",
+          "dir": "up",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [[0, 0, 64, 54]],
+          "fill": 6
+        },
+        "idle_up_0.gesture-soles": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [[0, 0, 64, 57]],
+          "fill": 6
+        },
+        "spellcast_up_5": {
+          "kind": "frame",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "pivot": [32, 62]
+        },
+        "idle_left_0.gesture-kneel": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 46],
+            [0, 50, 64, 64]
+          ],
+          "fill": 6
+        },
+        "idle_left_0.gesture-thigh": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 50],
+            [0, 56, 64, 64],
+            [32, 0, 64, 64]
+          ],
+          "fill": 6
+        },
+        "idle_left_0.gesture-shin": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 50],
+            [0, 55, 64, 64],
+            [0, 0, 32, 64]
+          ],
+          "fill": 6,
+          "pivot": [32, 50]
+        },
+        "walk_left_2.gesture-foot": {
+          "kind": "body",
+          "anim": "walk",
+          "dir": "left",
+          "frame": 2,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 55],
+            [33, 55, 64, 64]
+          ],
+          "fill": 6,
+          "pivot": [28, 58]
+        },
+        "spellcast_left_5": {
+          "kind": "frame",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "pivot": [35, 62]
+        },
+        "hurt_2.gesture-kneel": {
+          "kind": "body",
+          "anim": "hurt",
+          "dir": "down",
+          "frame": 2,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 50],
+            [23, 50, 27, 51],
+            [22, 51, 28, 52],
+            [22, 52, 28, 53],
+            [22, 53, 27, 54],
+            [22, 54, 27, 55],
+            [21, 55, 27, 56],
+            [21, 56, 28, 57],
+            [21, 57, 28, 58],
+            [20, 58, 28, 59],
+            [20, 59, 27, 60],
+            [21, 60, 26, 61],
+            [40, 50, 46, 51],
+            [40, 51, 47, 52],
+            [40, 52, 47, 53],
+            [40, 53, 47, 54],
+            [40, 54, 47, 55],
+            [40, 55, 46, 56],
+            [40, 56, 45, 57]
+          ],
+          "fill": 6
+        },
+        "spellcast_down_5": {
+          "kind": "frame",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "pivot": [32, 62]
+        },
+        "idle_right_0.gesture-kneel": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 46],
+            [0, 50, 64, 64]
+          ],
+          "fill": 6
+        },
+        "idle_right_0.gesture-thigh": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 50],
+            [0, 56, 64, 64],
+            [0, 0, 32, 64]
+          ],
+          "fill": 6
+        },
+        "idle_right_0.gesture-shin": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 50],
+            [0, 55, 64, 64],
+            [32, 0, 64, 64]
+          ],
+          "fill": 6,
+          "pivot": [32, 50]
+        },
+        "walk_right_2.gesture-foot": {
+          "kind": "body",
+          "anim": "walk",
+          "dir": "right",
+          "frame": 2,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 55],
+            [0, 55, 32, 64]
+          ],
+          "fill": 6,
+          "pivot": [36, 58]
+        },
+        "spellcast_right_5": {
+          "kind": "frame",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "pivot": [29, 62]
+        },
+        "idle_up_0.gesture-radio": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "erase": [[38, 33, 47, 56]],
+          "fill": 6
+        },
+        "shoot_up_6.gesture-radioarm": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 6,
+          "rects": [[36, 32, 47, 44]],
+          "whole": [[36, 24, 47, 33]]
+        },
+        "idle_up_0.gesture-head": {
+          "kind": "head",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0
+        },
+        "idle_up_0.gesture-headback": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_up_0.gesture-gear": {
+          "kind": "gear",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_up_0.gesture-gearback": {
+          "kind": "gearback",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_left_0.gesture-radio": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "erase": [[35, 33, 44, 56]],
+          "fill": 6
+        },
+        "shoot_left_4.gesture-radioarm": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 4,
+          "rects": [[33, 32, 49, 44]],
+          "whole": [[33, 24, 49, 33]],
+          "pivot": [34, 37]
+        },
+        "idle_left_0.gesture-head": {
+          "kind": "head",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0
+        },
+        "idle_left_0.gesture-headback": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_left_0.gesture-gear": {
+          "kind": "gear",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_left_0.gesture-gearback": {
+          "kind": "gearback",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_down_0.gesture-radio": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "erase": [[17, 33, 26, 56]],
+          "fill": 6
+        },
+        "shoot_down_4.gesture-radioarm": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 4,
+          "rects": [[18, 32, 33, 42]],
+          "whole": [[18, 24, 33, 33]]
+        },
+        "idle_down_0.gesture-head": {
+          "kind": "head",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0
+        },
+        "idle_down_0.gesture-headback": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_down_0.gesture-gear": {
+          "kind": "gear",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_down_0.gesture-gearback": {
+          "kind": "gearback",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_right_0.gesture-radio": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "erase": [[20, 33, 29, 56]],
+          "fill": 6
+        },
+        "shoot_right_4.gesture-radioarm": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 4,
+          "rects": [[15, 32, 31, 44]],
+          "whole": [[15, 24, 31, 33]],
+          "pivot": [30, 37]
+        },
+        "idle_right_0.gesture-head": {
+          "kind": "head",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0
+        },
+        "idle_right_0.gesture-headback": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_right_0.gesture-gear": {
+          "kind": "gear",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_right_0.gesture-gearback": {
+          "kind": "gearback",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_up_0.gesture-point": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "erase": [[38, 33, 47, 56]],
+          "fill": 6
+        },
+        "spellcast_up_5.gesture-pointarm": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "rects": [[38, 32, 54, 44]],
+          "whole": [[38, 18, 54, 33]]
+        },
+        "shoot_left_10.gesture-point": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "erase": [[12, 32, 28, 41]],
+          "fill": 6
+        },
+        "shoot_left_10.gesture-pointarm": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "rects": [[12, 32, 28, 41]]
+        },
+        "shoot_left_10.gesture-head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10
+        },
+        "shoot_left_10.gesture-headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "fill": 6
+        },
+        "shoot_left_10.gesture-gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "fill": 6
+        },
+        "shoot_left_10.gesture-gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "fill": 6
+        },
+        "idle_down_0.gesture-point": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "erase": [[17, 33, 26, 56]],
+          "fill": 6
+        },
+        "shoot_down_10.gesture-pointarm": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 10,
+          "rects": [[17, 32, 26, 43]]
+        },
+        "shoot_right_10.gesture-point": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "erase": [[36, 32, 52, 41]],
+          "fill": 6
+        },
+        "shoot_right_10.gesture-pointarm": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "rects": [[36, 32, 52, 41]]
+        },
+        "shoot_right_10.gesture-head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10
+        },
+        "shoot_right_10.gesture-headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "fill": 6
+        },
+        "shoot_right_10.gesture-gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "fill": 6
+        },
+        "shoot_right_10.gesture-gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "fill": 6
+        },
+        "idle_up_0": {
+          "kind": "frame",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "pivot": [32, 62]
+        },
+        "jump_up_1": {
+          "kind": "frame",
+          "anim": "jump",
+          "dir": "up",
+          "frame": 1,
+          "pivot": [32, 62]
+        },
+        "idle_left_0": {
+          "kind": "frame",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "pivot": [35, 62]
+        },
+        "idle_down_0": {
+          "kind": "frame",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "pivot": [32, 62]
+        },
+        "hurt_1": {
+          "kind": "frame",
+          "anim": "hurt",
+          "dir": "down",
+          "frame": 1,
+          "pivot": [32, 32]
+        },
+        "idle_right_0": {
+          "kind": "frame",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "pivot": [29, 62]
+        }
+      },
+      "actions": {
+        "hands_up": {
+          "label": "Hands up",
+          "loop": true,
+          "directions": {
+            "up": [
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "spellcast_up_4"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5.gesture-headback"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gearback"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-upper"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-head"
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-upper",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gear",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5.gesture-headback"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gearback"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-upper"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-upper",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gear",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-head",
+                    "y": 1
+                  }
+                ]
+              }
+            ],
+            "left": [
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "spellcast_left_4"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_left_5.gesture-headback"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gearback"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-upper"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-head"
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_left_5.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-upper",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gear",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_left_5.gesture-headback"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gearback"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-upper"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_left_5.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-upper",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gear",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-head",
+                    "y": 1
+                  }
+                ]
+              }
+            ],
+            "down": [
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "spellcast_down_4"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_down_5.gesture-headback"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gearback"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-upper"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-head"
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_down_5.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-upper",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gear",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_down_5.gesture-headback"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gearback"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-upper"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_down_5.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-upper",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gear",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-head",
+                    "y": 1
+                  }
+                ]
+              }
+            ],
+            "right": [
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "spellcast_right_4"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_right_5.gesture-headback"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gearback"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-upper"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-head"
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_right_5.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-upper",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gear",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_right_5.gesture-headback"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gearback"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-upper"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_right_5.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-lower"
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-upper",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gear",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-head",
+                    "y": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "kneel_hands_up": {
+          "label": "Kneeling, hands up",
+          "loop": true,
+          "directions": {
+            "up": [
+              {
+                "t": 150,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5"
+                  }
+                ],
+                "events": ["kneel"]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5.gesture-headback",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gearback",
+                    "y": 10
+                  },
+                  {
+                    "p": "idle_up_0.gesture-soles",
+                    "y": 1
+                  },
+                  {
+                    "p": "sit_up_0.gesture-kneel"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-upper",
+                    "y": 10
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gear",
+                    "y": 10
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-head",
+                    "y": 10
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5.gesture-headback",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gearback",
+                    "y": 9
+                  },
+                  {
+                    "p": "idle_up_0.gesture-soles",
+                    "y": 1
+                  },
+                  {
+                    "p": "sit_up_0.gesture-kneel"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-upper",
+                    "y": 9
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gear",
+                    "y": 9
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-head",
+                    "y": 9
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5.gesture-headback",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gearback",
+                    "y": 10
+                  },
+                  {
+                    "p": "idle_up_0.gesture-soles",
+                    "y": 1
+                  },
+                  {
+                    "p": "sit_up_0.gesture-kneel"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-upper",
+                    "y": 10
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gear",
+                    "y": 10
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-head",
+                    "y": 10
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5.gesture-headback",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gearback",
+                    "y": 9
+                  },
+                  {
+                    "p": "idle_up_0.gesture-soles",
+                    "y": 1
+                  },
+                  {
+                    "p": "sit_up_0.gesture-kneel"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-upper",
+                    "y": 9
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gear",
+                    "y": 9
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-head",
+                    "y": 9
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5.gesture-headback",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gearback",
+                    "y": 10
+                  },
+                  {
+                    "p": "idle_up_0.gesture-soles",
+                    "y": 1
+                  },
+                  {
+                    "p": "sit_up_0.gesture-kneel"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-upper",
+                    "y": 10
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-gear",
+                    "y": 10
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-head",
+                    "y": 10
+                  }
+                ]
+              }
+            ],
+            "left": [
+              {
+                "t": 150,
+                "layers": [
+                  {
+                    "p": "spellcast_left_5"
+                  }
+                ],
+                "events": ["kneel"]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "spellcast_left_5.gesture-headback",
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gearback",
+                    "y": 7
+                  },
+                  {
+                    "p": "walk_left_2.gesture-foot",
+                    "x": 11,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_left_0.gesture-shin",
+                    "x": -2,
+                    "y": 12,
+                    "r": -90
+                  },
+                  {
+                    "p": "idle_left_0.gesture-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_left_0.gesture-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-upper",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gear",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-head",
+                    "y": 7
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_left_5.gesture-headback",
+                    "y": 3
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gearback",
+                    "y": 6
+                  },
+                  {
+                    "p": "walk_left_2.gesture-foot",
+                    "x": 11,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_left_0.gesture-shin",
+                    "x": -2,
+                    "y": 12,
+                    "r": -90
+                  },
+                  {
+                    "p": "idle_left_0.gesture-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_left_0.gesture-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-upper",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gear",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-head",
+                    "y": 6
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_left_5.gesture-headback",
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gearback",
+                    "y": 7
+                  },
+                  {
+                    "p": "walk_left_2.gesture-foot",
+                    "x": 11,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_left_0.gesture-shin",
+                    "x": -2,
+                    "y": 12,
+                    "r": -90
+                  },
+                  {
+                    "p": "idle_left_0.gesture-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_left_0.gesture-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-upper",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gear",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-head",
+                    "y": 7
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_left_5.gesture-headback",
+                    "y": 3
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gearback",
+                    "y": 6
+                  },
+                  {
+                    "p": "walk_left_2.gesture-foot",
+                    "x": 11,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_left_0.gesture-shin",
+                    "x": -2,
+                    "y": 12,
+                    "r": -90
+                  },
+                  {
+                    "p": "idle_left_0.gesture-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_left_0.gesture-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-upper",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gear",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-head",
+                    "y": 6
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_left_5.gesture-headback",
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gearback",
+                    "y": 7
+                  },
+                  {
+                    "p": "walk_left_2.gesture-foot",
+                    "x": 11,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_left_0.gesture-shin",
+                    "x": -2,
+                    "y": 12,
+                    "r": -90
+                  },
+                  {
+                    "p": "idle_left_0.gesture-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_left_0.gesture-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-upper",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-gear",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_left_5.gesture-head",
+                    "y": 7
+                  }
+                ]
+              }
+            ],
+            "down": [
+              {
+                "t": 150,
+                "layers": [
+                  {
+                    "p": "spellcast_down_5"
+                  }
+                ],
+                "events": ["kneel"]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "spellcast_down_5.gesture-headback",
+                    "y": 5
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gearback",
+                    "y": 5
+                  },
+                  {
+                    "p": "hurt_2.gesture-kneel"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-upper",
+                    "y": 5
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gear",
+                    "y": 5
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-head",
+                    "y": 5
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_down_5.gesture-headback",
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gearback",
+                    "y": 4
+                  },
+                  {
+                    "p": "hurt_2.gesture-kneel"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-upper",
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gear",
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-head",
+                    "y": 4
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_down_5.gesture-headback",
+                    "y": 5
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gearback",
+                    "y": 5
+                  },
+                  {
+                    "p": "hurt_2.gesture-kneel"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-upper",
+                    "y": 5
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gear",
+                    "y": 5
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-head",
+                    "y": 5
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_down_5.gesture-headback",
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gearback",
+                    "y": 4
+                  },
+                  {
+                    "p": "hurt_2.gesture-kneel"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-upper",
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gear",
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-head",
+                    "y": 4
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_down_5.gesture-headback",
+                    "y": 5
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gearback",
+                    "y": 5
+                  },
+                  {
+                    "p": "hurt_2.gesture-kneel"
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-upper",
+                    "y": 5
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-gear",
+                    "y": 5
+                  },
+                  {
+                    "p": "spellcast_down_5.gesture-head",
+                    "y": 5
+                  }
+                ]
+              }
+            ],
+            "right": [
+              {
+                "t": 150,
+                "layers": [
+                  {
+                    "p": "spellcast_right_5"
+                  }
+                ],
+                "events": ["kneel"]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "spellcast_right_5.gesture-headback",
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gearback",
+                    "y": 7
+                  },
+                  {
+                    "p": "walk_right_2.gesture-foot",
+                    "x": -10,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_right_0.gesture-shin",
+                    "x": 2,
+                    "y": 12,
+                    "r": 90
+                  },
+                  {
+                    "p": "idle_right_0.gesture-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.gesture-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-upper",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gear",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-head",
+                    "y": 7
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_right_5.gesture-headback",
+                    "y": 3
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gearback",
+                    "y": 6
+                  },
+                  {
+                    "p": "walk_right_2.gesture-foot",
+                    "x": -10,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_right_0.gesture-shin",
+                    "x": 2,
+                    "y": 12,
+                    "r": 90
+                  },
+                  {
+                    "p": "idle_right_0.gesture-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.gesture-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-upper",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gear",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-head",
+                    "y": 6
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_right_5.gesture-headback",
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gearback",
+                    "y": 7
+                  },
+                  {
+                    "p": "walk_right_2.gesture-foot",
+                    "x": -10,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_right_0.gesture-shin",
+                    "x": 2,
+                    "y": 12,
+                    "r": 90
+                  },
+                  {
+                    "p": "idle_right_0.gesture-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.gesture-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-upper",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gear",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-head",
+                    "y": 7
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_right_5.gesture-headback",
+                    "y": 3
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gearback",
+                    "y": 6
+                  },
+                  {
+                    "p": "walk_right_2.gesture-foot",
+                    "x": -10,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_right_0.gesture-shin",
+                    "x": 2,
+                    "y": 12,
+                    "r": 90
+                  },
+                  {
+                    "p": "idle_right_0.gesture-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.gesture-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-upper",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gear",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-head",
+                    "y": 6
+                  }
+                ]
+              },
+              {
+                "t": 650,
+                "layers": [
+                  {
+                    "p": "spellcast_right_5.gesture-headback",
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gearback",
+                    "y": 7
+                  },
+                  {
+                    "p": "walk_right_2.gesture-foot",
+                    "x": -10,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_right_0.gesture-shin",
+                    "x": 2,
+                    "y": 12,
+                    "r": 90
+                  },
+                  {
+                    "p": "idle_right_0.gesture-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.gesture-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-upper",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-gear",
+                    "y": 7
+                  },
+                  {
+                    "p": "spellcast_right_5.gesture-head",
+                    "y": 7
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "radio": {
+          "label": "Radio",
+          "loop": true,
+          "directions": {
+            "up": [
+              {
+                "t": 700,
+                "layers": [
+                  {
+                    "p": "idle_up_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_up_6.gesture-radioarm",
+                    "x": 3
+                  },
+                  {
+                    "p": "idle_up_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 450,
+                "layers": [
+                  {
+                    "p": "idle_up_0.gesture-headback",
+                    "x": 1
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_up_6.gesture-radioarm",
+                    "x": 3
+                  },
+                  {
+                    "p": "idle_up_0.gesture-head",
+                    "x": 1
+                  }
+                ]
+              },
+              {
+                "t": 300,
+                "layers": [
+                  {
+                    "p": "idle_up_0.gesture-headback",
+                    "x": 1
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_up_6.gesture-radioarm",
+                    "x": 3,
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.gesture-head",
+                    "x": 1
+                  }
+                ]
+              },
+              {
+                "t": 450,
+                "layers": [
+                  {
+                    "p": "idle_up_0.gesture-headback",
+                    "x": 1
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_up_6.gesture-radioarm",
+                    "x": 3
+                  },
+                  {
+                    "p": "idle_up_0.gesture-head",
+                    "x": 1
+                  }
+                ]
+              }
+            ],
+            "left": [
+              {
+                "t": 700,
+                "layers": [
+                  {
+                    "p": "idle_left_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_left_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_left_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_left_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_left_4.gesture-radioarm",
+                    "sx": -1
+                  },
+                  {
+                    "p": "idle_left_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 450,
+                "layers": [
+                  {
+                    "p": "idle_left_0.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_left_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_left_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_left_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_left_4.gesture-radioarm",
+                    "sx": -1
+                  },
+                  {
+                    "p": "idle_left_0.gesture-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 300,
+                "layers": [
+                  {
+                    "p": "idle_left_0.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_left_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_left_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_left_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_left_4.gesture-radioarm",
+                    "y": -1,
+                    "sx": -1
+                  },
+                  {
+                    "p": "idle_left_0.gesture-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 450,
+                "layers": [
+                  {
+                    "p": "idle_left_0.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_left_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_left_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_left_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_left_4.gesture-radioarm",
+                    "sx": -1
+                  },
+                  {
+                    "p": "idle_left_0.gesture-head",
+                    "y": 1
+                  }
+                ]
+              }
+            ],
+            "down": [
+              {
+                "t": 700,
+                "layers": [
+                  {
+                    "p": "idle_down_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_down_4.gesture-radioarm",
+                    "x": -1
+                  },
+                  {
+                    "p": "idle_down_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 450,
+                "layers": [
+                  {
+                    "p": "idle_down_0.gesture-headback",
+                    "x": -1
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_down_4.gesture-radioarm",
+                    "x": -1
+                  },
+                  {
+                    "p": "idle_down_0.gesture-head",
+                    "x": -1
+                  }
+                ]
+              },
+              {
+                "t": 300,
+                "layers": [
+                  {
+                    "p": "idle_down_0.gesture-headback",
+                    "x": -1
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_down_4.gesture-radioarm",
+                    "x": -1,
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_down_0.gesture-head",
+                    "x": -1
+                  }
+                ]
+              },
+              {
+                "t": 450,
+                "layers": [
+                  {
+                    "p": "idle_down_0.gesture-headback",
+                    "x": -1
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_down_4.gesture-radioarm",
+                    "x": -1
+                  },
+                  {
+                    "p": "idle_down_0.gesture-head",
+                    "x": -1
+                  }
+                ]
+              }
+            ],
+            "right": [
+              {
+                "t": 700,
+                "layers": [
+                  {
+                    "p": "idle_right_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_right_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_right_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_right_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_right_4.gesture-radioarm",
+                    "sx": -1
+                  },
+                  {
+                    "p": "idle_right_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 450,
+                "layers": [
+                  {
+                    "p": "idle_right_0.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_right_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_right_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_right_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_right_4.gesture-radioarm",
+                    "sx": -1
+                  },
+                  {
+                    "p": "idle_right_0.gesture-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 300,
+                "layers": [
+                  {
+                    "p": "idle_right_0.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_right_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_right_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_right_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_right_4.gesture-radioarm",
+                    "y": -1,
+                    "sx": -1
+                  },
+                  {
+                    "p": "idle_right_0.gesture-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 450,
+                "layers": [
+                  {
+                    "p": "idle_right_0.gesture-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_right_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_right_0.gesture-radio"
+                  },
+                  {
+                    "p": "idle_right_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_right_4.gesture-radioarm",
+                    "sx": -1
+                  },
+                  {
+                    "p": "idle_right_0.gesture-head",
+                    "y": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "point": {
+          "label": "Point / stop",
+          "loop": true,
+          "directions": {
+            "up": [
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "idle_up_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-point"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-pointarm"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_up_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-point"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-pointarm",
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_up_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-point"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-pointarm"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_up_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-point"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-pointarm",
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 700,
+                "layers": [
+                  {
+                    "p": "idle_up_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-point"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.gesture-pointarm"
+                  },
+                  {
+                    "p": "idle_up_0.gesture-head"
+                  }
+                ]
+              }
+            ],
+            "left": [
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.gesture-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-point"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-pointarm"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.gesture-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-point"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-pointarm",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.gesture-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-point"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-pointarm"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.gesture-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-point"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-pointarm",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 700,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.gesture-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-point"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-pointarm"
+                  },
+                  {
+                    "p": "shoot_left_10.gesture-head"
+                  }
+                ]
+              }
+            ],
+            "down": [
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "idle_down_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-point"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_down_10.gesture-pointarm"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_down_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-point"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_down_10.gesture-pointarm",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_down_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-point"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_down_10.gesture-pointarm"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_down_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-point"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_down_10.gesture-pointarm",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 700,
+                "layers": [
+                  {
+                    "p": "idle_down_0.gesture-headback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-point"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_down_10.gesture-pointarm"
+                  },
+                  {
+                    "p": "idle_down_0.gesture-head"
+                  }
+                ]
+              }
+            ],
+            "right": [
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.gesture-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-point"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-pointarm"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.gesture-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-point"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-pointarm",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.gesture-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-point"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-pointarm"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.gesture-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-point"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-pointarm",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-head"
+                  }
+                ]
+              },
+              {
+                "t": 700,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.gesture-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-point"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-pointarm"
+                  },
+                  {
+                    "p": "shoot_right_10.gesture-head"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "hit_front": {
+          "label": "Hit from the front",
+          "loop": false,
+          "directions": {
+            "up": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "jump_up_1",
+                    "y": 1
+                  }
+                ],
+                "events": ["hit"]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "jump_up_1",
+                    "y": 2
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_up_0",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 160,
+                "layers": [
+                  {
+                    "p": "idle_up_0"
+                  }
+                ]
+              }
+            ],
+            "left": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "x": 1,
+                    "r": 7
+                  }
+                ],
+                "events": ["hit"]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "x": 2,
+                    "r": 9
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "x": 1,
+                    "r": 5
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "r": 2
+                  }
+                ]
+              },
+              {
+                "t": 160,
+                "layers": [
+                  {
+                    "p": "idle_left_0"
+                  }
+                ]
+              }
+            ],
+            "down": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "hurt_1",
+                    "y": -1
+                  }
+                ],
+                "events": ["hit"]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "hurt_1",
+                    "y": -2
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_down_0",
+                    "y": -1
+                  }
+                ]
+              },
+              {
+                "t": 160,
+                "layers": [
+                  {
+                    "p": "idle_down_0"
+                  }
+                ]
+              }
+            ],
+            "right": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "x": -1,
+                    "r": -7
+                  }
+                ],
+                "events": ["hit"]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "x": -2,
+                    "r": -9
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "x": -1,
+                    "r": -5
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "r": -2
+                  }
+                ]
+              },
+              {
+                "t": 160,
+                "layers": [
+                  {
+                    "p": "idle_right_0"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "hit_back": {
+          "label": "Hit from behind",
+          "loop": false,
+          "directions": {
+            "up": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "jump_up_1",
+                    "y": -1
+                  }
+                ],
+                "events": ["hit"]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "jump_up_1",
+                    "y": -2
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_up_0",
+                    "y": -1
+                  }
+                ]
+              },
+              {
+                "t": 160,
+                "layers": [
+                  {
+                    "p": "idle_up_0"
+                  }
+                ]
+              }
+            ],
+            "left": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "x": -1,
+                    "r": -7
+                  }
+                ],
+                "events": ["hit"]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "x": -2,
+                    "r": -9
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "x": -1,
+                    "r": -5
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_left_0",
+                    "r": -2
+                  }
+                ]
+              },
+              {
+                "t": 160,
+                "layers": [
+                  {
+                    "p": "idle_left_0"
+                  }
+                ]
+              }
+            ],
+            "down": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "hurt_1",
+                    "y": 1
+                  }
+                ],
+                "events": ["hit"]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "hurt_1",
+                    "y": 2
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_down_0",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 160,
+                "layers": [
+                  {
+                    "p": "idle_down_0"
+                  }
+                ]
+              }
+            ],
+            "right": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "x": 1,
+                    "r": 7
+                  }
+                ],
+                "events": ["hit"]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "x": 2,
+                    "r": 9
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "x": 1,
+                    "r": 5
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_right_0",
+                    "r": 2
+                  }
+                ]
+              },
+              {
+                "t": 160,
+                "layers": [
+                  {
+                    "p": "idle_right_0"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
