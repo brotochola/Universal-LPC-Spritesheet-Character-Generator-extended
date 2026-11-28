@@ -2610,6 +2610,22 @@
           ],
           "fill": 6
         },
+        "idle_down_0.panic-hairtop": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "erase": [[0, 36, 64, 64]],
+          "fill": 6
+        },
+        "idle_down_0.panic-hairtail": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "erase": [[0, 0, 64, 36]],
+          "fill": 6
+        },
         "idle_right_0.panic-torso": {
           "kind": "body",
           "anim": "idle",
@@ -6967,7 +6983,11 @@
                 "t": 80,
                 "layers": [
                   {
-                    "p": "idle_down_0.panic-headback",
+                    "p": "idle_down_0.panic-hairtail",
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_down_0.panic-hairtop",
                     "y": 8
                   },
                   {
@@ -7005,7 +7025,11 @@
                 "t": 90,
                 "layers": [
                   {
-                    "p": "idle_down_0.panic-headback",
+                    "p": "idle_down_0.panic-hairtail",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.panic-hairtop",
                     "y": 10
                   },
                   {
@@ -7044,7 +7068,12 @@
                 "t": 90,
                 "layers": [
                   {
-                    "p": "idle_down_0.panic-headback",
+                    "p": "idle_down_0.panic-hairtail",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.panic-hairtop",
                     "x": 1,
                     "y": 10
                   },
@@ -7089,7 +7118,11 @@
                 "t": 90,
                 "layers": [
                   {
-                    "p": "idle_down_0.panic-headback",
+                    "p": "idle_down_0.panic-hairtail",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.panic-hairtop",
                     "y": 10
                   },
                   {
@@ -7127,7 +7160,12 @@
                 "t": 90,
                 "layers": [
                   {
-                    "p": "idle_down_0.panic-headback",
+                    "p": "idle_down_0.panic-hairtail",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.panic-hairtop",
                     "x": 1,
                     "y": 10
                   },
@@ -7172,7 +7210,11 @@
                 "t": 90,
                 "layers": [
                   {
-                    "p": "idle_down_0.panic-headback",
+                    "p": "idle_down_0.panic-hairtail",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.panic-hairtop",
                     "y": 10
                   },
                   {
@@ -7210,7 +7252,12 @@
                 "t": 90,
                 "layers": [
                   {
-                    "p": "idle_down_0.panic-headback",
+                    "p": "idle_down_0.panic-hairtail",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.panic-hairtop",
                     "x": 1,
                     "y": 10
                   },
@@ -11415,6 +11462,22 @@
             [40, 55, 46, 56],
             [40, 56, 45, 57]
           ],
+          "fill": 6
+        },
+        "idle_down_0.panic-hairtop": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "erase": [[0, 36, 64, 64]],
+          "fill": 6
+        },
+        "idle_down_0.panic-hairtail": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "erase": [[0, 0, 64, 36]],
           "fill": 6
         },
         "idle_right_0.panic-torso": {
@@ -15790,7 +15853,11 @@
                 "t": 80,
                 "layers": [
                   {
-                    "p": "idle_down_0.panic-headback",
+                    "p": "idle_down_0.panic-hairtail",
+                    "y": -2
+                  },
+                  {
+                    "p": "idle_down_0.panic-hairtop",
                     "y": 7
                   },
                   {
@@ -15828,7 +15895,10 @@
                 "t": 90,
                 "layers": [
                   {
-                    "p": "idle_down_0.panic-headback",
+                    "p": "idle_down_0.panic-hairtail"
+                  },
+                  {
+                    "p": "idle_down_0.panic-hairtop",
                     "y": 9
                   },
                   {
@@ -15867,7 +15937,11 @@
                 "t": 90,
                 "layers": [
                   {
-                    "p": "idle_down_0.panic-headback",
+                    "p": "idle_down_0.panic-hairtail",
+                    "x": 1
+                  },
+                  {
+                    "p": "idle_down_0.panic-hairtop",
                     "x": 1,
                     "y": 9
                   },
@@ -15912,7 +15986,10 @@
                 "t": 90,
                 "layers": [
                   {
-                    "p": "idle_down_0.panic-headback",
+                    "p": "idle_down_0.panic-hairtail"
+                  },
+                  {
+                    "p": "idle_down_0.panic-hairtop",
                     "y": 9
                   },
                   {
@@ -15950,7 +16027,11 @@
                 "t": 90,
                 "layers": [
                   {
-                    "p": "idle_down_0.panic-headback",
+                    "p": "idle_down_0.panic-hairtail",
+                    "x": 1
+                  },
+                  {
+                    "p": "idle_down_0.panic-hairtop",
                     "x": 1,
                     "y": 9
                   },
@@ -15995,7 +16076,10 @@
                 "t": 90,
                 "layers": [
                   {
-                    "p": "idle_down_0.panic-headback",
+                    "p": "idle_down_0.panic-hairtail"
+                  },
+                  {
+                    "p": "idle_down_0.panic-hairtop",
                     "y": 9
                   },
                   {
@@ -16033,7 +16117,11 @@
                 "t": 90,
                 "layers": [
                   {
-                    "p": "idle_down_0.panic-headback",
+                    "p": "idle_down_0.panic-hairtail",
+                    "x": 1
+                  },
+                  {
+                    "p": "idle_down_0.panic-hairtop",
                     "x": 1,
                     "y": 9
                   },

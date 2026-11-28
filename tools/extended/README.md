@@ -356,8 +356,9 @@ So far, for the `male` and `female` body types:
     so the arms keep their outlines; their root is trimmed at the shoulder (turned,
     the sleeve's cut end would show beside the neck) and the arm's underside below
     the armpit is dropped. The head is the standing frame's (no spell wind in long
-    hair); from behind, long hair below the neck (in the head layer there) is drawn
-    9 px higher kneeling, under the crown, so it ends above the soles. From the side,
+    hair); kneeling, long hair below the neck is drawn 9 px higher, under the rest of
+    it (from behind in the head layer, facing the camera the back hair), so it ends
+    above the soles instead of running off the bottom of the cell. From the side,
     the standing torso without its arm bent 12° forward with the head around the
     back of its waist (6° in the crouch), over the gestures' side kneel, and
     `spellcast_*_5`'s arm raised behind turned a quarter turn over the head; the far

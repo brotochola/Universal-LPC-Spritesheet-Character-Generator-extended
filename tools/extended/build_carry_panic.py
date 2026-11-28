@@ -575,9 +575,16 @@ def cower_front(a, d):
         crown = a.cut("panic-crown", "head", *H, erase=[[0, neck, 64, 64]])
         heads = lambda x, y: [L(hang, x, y - HANG_LIFT), L(crown, x, y)]  # noqa: E731
 
+    # facing the camera long back hair would run off the bottom of the cell kneeling: below
+    # the chin it is drawn higher, under the rest of it
+    tail = hair_tail(a, "panic", H, HANG_LIFT) if d == "down" else None
+
     def pose(x, u, duck, arms, kneeling=True):
         hu = u + duck
-        back = [L(headback, x, hu - (lift if kneeling else 0)), L(gearback, x, u)]
+        if kneeling and tail:
+            back = tail(x, hu) + [L(gearback, x, u)]
+        else:
+            back = [L(headback, x, hu - (lift if kneeling else 0)), L(gearback, x, u)]
         front = [L(torso, x, u), L(gear, x, u)]
         hs = heads(x, hu) if kneeling else [L(head, x, hu)]
         if arms == "over":
