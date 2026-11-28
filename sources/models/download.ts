@@ -17,11 +17,13 @@ import { creditsToCsv, creditsToTxt } from "../utils/credits.ts";
 import {
   creditsWithExtended,
   downloadExtendedJson,
+  downloadLpc,
   exportExtendedZip,
   isExtendedExportAvailable,
   openExtendedViewer,
 } from "../extended/export.ts";
 import { debugLog } from "../utils/debug.ts";
+import { decodeLpc } from "../extended/lpc-file.ts";
 
 export type ClipboardCommandResult =
   | { readonly kind: "success" }
@@ -50,6 +52,10 @@ export type DownloadModel = {
   exportZipByAnimationAndFrame(): Promise<void>;
   exportJsonToClipboard(): Promise<ClipboardCommandResult>;
   importJsonFromClipboard(): Promise<ClipboardCommandResult>;
+  /** One .lpc file: the extended export and the configuration to edit it again. */
+  downloadLpc(): Promise<void>;
+  /** Opens a .lpc file in the editor: its character, editable. */
+  openLpc(file: Blob): Promise<ClipboardCommandResult>;
 };
 
 const zipExportTitle = "Wait for layer data to finish loading";
@@ -111,6 +117,20 @@ export const downloadModelFactory = {
           const json = await navigator.clipboard.readText();
           debugLog(json);
           Object.assign(state, importStateFromJSON(catalog, state, json));
+          return { kind: "success" };
+        } catch (error) {
+          return { kind: "failure", error };
+        }
+      },
+      downloadLpc: () => downloadLpc(catalog, state),
+      async openLpc(file) {
+        try {
+          const { character } = await decodeLpc(await file.arrayBuffer());
+          if (!character) throw new Error("This .lpc file has no character");
+          Object.assign(
+            state,
+            importStateFromJSON(catalog, state, JSON.stringify(character)),
+          );
           return { kind: "success" };
         } catch (error) {
           return { kind: "failure", error };

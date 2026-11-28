@@ -240,6 +240,34 @@ scale mirrors. `a` is alpha. Omitted values are `0` / `1`.
 Every piece is a rectangle of the same PNG, so a whole crowd can be drawn with a
 single Pixi `ParticleContainer` (one `Particle` per layer).
 
+## The `.lpc` file
+
+**Download → Character file (.lpc)** puts one character in one file: the
+extended export (atlas PNG + the JSON above) and the editor configuration that
+recreates it. A game loads it, and **Download → Open .lpc** opens it again in the
+generator, editable.
+
+Layout ([`sources/extended/lpc-file.ts`](../../sources/extended/lpc-file.ts)):
+
+```text
+"LPC"  version (1)  gzip( Pack2 { format: "lpc", version: 1, doc, png, character } )
+3 B    1 B          rest of the file
+```
+
+- `doc`: the extended JSON (`format: "lpc-extended"`, version 2), as an object.
+- `png`: the atlas, as PNG bytes. When the atlas has 256 colours or fewer (a
+  character has 50-60) it is written as a palette PNG with exactly the same
+  pixels, about 70% smaller ([`sources/extended/png.ts`](../../sources/extended/png.ts));
+  otherwise it is the canvas PNG.
+- `character`: what **Export to Clipboard (JSON)** gives (version 2, `bodyType`,
+  `selections`, the URL…), without the layer list.
+
+[Pack2](https://github.com/brotochola/json_binary_pack) is a binary JSON
+serializer that keeps `Uint8Array`s as raw bytes;
+[`sources/extended/pack2.ts`](../../sources/extended/pack2.ts) is a byte-identical
+TypeScript port. The gzip is the browser's `CompressionStream`. Any other first
+bytes are refused ("Not a .lpc file"), as is a newer version.
+
 ## Reference reader (Pixi v8)
 
 [`tools/extended-viewer/index.html`](../extended-viewer/index.html) (published next
@@ -247,7 +275,10 @@ to the app as `extended-viewer.html` by
 [`vite/vite-plugin-extended-viewer.ts`](../../vite/vite-plugin-extended-viewer.ts)) is a single
 HTML page with the reader (`ExtendedSheet` + `ExtendedCharacter`, ~100 lines,
 shown in the page itself) and a viewer around it. It loads the PNG and the JSON
-(file pickers or `?png=…&json=…`), plays every action in the 4 directions with
+(file pickers or `?png=…&json=…`) or a `.lpc` file (file picker or `?lpc=…`;
+in code, `await ExtendedCharacter.fromLpc("guard.lpc", container)` or
+`ExtendedSheet.fromLpc(source)`, where the source is a URL, a `Blob` or an
+`ArrayBuffer`), plays every action in the 4 directions with
 one `ParticleContainer`, next to the baked frames when there are any, and shows
 the JSON of the current frame and the pieces it uses. Pause and step with ◀ ▶;
 "Piece boxes" outlines every layer, rotated as Pixi draws it.

@@ -198,7 +198,8 @@
       /></label>
       <label><input id="boxes" type="checkbox" /> Piece boxes</label>
       <label><input id="baked" type="checkbox" checked /> Baked frames</label>
-      <label>PNG <input id="png" type="file" accept="image/png" /></label>
+      <label>.lpc <input id="lpc" type="file" accept=".lpc" /></label>
+      <label>or PNG <input id="png" type="file" accept="image/png" /></label>
       <label
         >JSON <input id="json" type="file" accept="application/json,.json"
       /></label>
@@ -238,6 +239,8 @@
         Text,
         Texture,
       } from "https://cdn.jsdelivr.net/npm/pixi.js@8.6.6/dist/pixi.min.mjs";
+      // Pack2 (https://github.com/brotochola/json_binary_pack) decodes .lpc files
+      import Pack2 from "https://cdn.jsdelivr.net/gh/brotochola/json_binary_pack@13f3e7de2863f1f9f0c5d7cb98c0e379c6264f2f/pack2.js";
 
       // ===== READER START =====
       // Reader for "lpc-extended" spritesheets (Universal-LPC-Spritesheet-Character-Generator-extended).
@@ -248,6 +251,11 @@
       //   anchor = pivot / size, position = cell + at + pivot + (x, y), rotation = r * PI / 180.
       // Every piece shares the PNG's texture source, so any number of characters fit in one
       // ParticleContainer: one Particle per layer.
+      //
+      // A .lpc file holds the PNG, the JSON and the editor configuration in one file:
+      //   const guard = await ExtendedCharacter.fromLpc("guard.lpc", container);
+      // It needs Pack2 to decode: import Pack2 from
+      //   "https://cdn.jsdelivr.net/gh/brotochola/json_binary_pack@13f3e7de2863f1f9f0c5d7cb98c0e379c6264f2f/pack2.js"
 
       class ExtendedSheet {
         constructor(doc, image) {
@@ -277,6 +285,20 @@
                 this.maxLayers = Math.max(this.maxLayers, f.layers.length);
         }
 
+        /**
+         * A sheet straight from a .lpc file (URL, Blob or ArrayBuffer). `sheet.character`
+         * is the editor configuration that recreates the character (or null).
+         */
+        static async fromLpc(source) {
+          const { doc, png, character } = await readLpc(source);
+          const image = await createImageBitmap(
+            new Blob([png], { type: "image/png" }),
+          );
+          const sheet = new ExtendedSheet(doc, image);
+          sheet.character = character ?? null;
+          return sheet;
+        }
+
         frames(action, dir) {
           return this.doc.actions[action].directions[dir];
         }
@@ -293,8 +315,35 @@
         }
       }
 
+      /**
+       * A .lpc file: "LPC", a version byte (1), then the gzip of a Pack2 document
+       * { format: "lpc", version, doc (the JSON), png (Uint8Array), character }.
+       */
+      async function readLpc(source) {
+        const buffer =
+          source instanceof ArrayBuffer
+            ? source
+            : source instanceof Blob
+              ? await source.arrayBuffer()
+              : await (await fetch(source)).arrayBuffer();
+        const bytes = new Uint8Array(buffer);
+        if (bytes[0] !== 0x4c || bytes[1] !== 0x50 || bytes[2] !== 0x43)
+          throw new Error("Not a .lpc file");
+        if (bytes[3] !== 1)
+          throw new Error(`Unsupported .lpc version ${bytes[3]}`);
+        return Pack2.decodeCompressed(bytes.slice(4));
+      }
+
       /** One character on screen: a fixed pool of Particles, one per layer. */
       class ExtendedCharacter {
+        /** Loads a .lpc file and puts its character in the container: one line in a game. */
+        static async fromLpc(source, container) {
+          return new ExtendedCharacter(
+            await ExtendedSheet.fromLpc(source),
+            container,
+          );
+        }
+
         constructor(sheet, container) {
           this.sheet = sheet;
           this.x = 0; // top-left of the 64x64 cell
@@ -375,6 +424,13 @@
           img.onerror = () => reject(new Error("Cannot load " + url));
           img.src = url;
         });
+      }
+
+      /** A character from a .lpc file (URL or File), through the reader's own loader. */
+      async function addLpcCharacter(name, source) {
+        const { doc, png } = await readLpc(source);
+        const url = URL.createObjectURL(new Blob([png], { type: "image/png" }));
+        await addCharacter(name, url, doc);
       }
 
       async function addCharacter(name, pngUrl, doc) {
@@ -740,6 +796,16 @@
       $("prev").addEventListener("click", () => stepBy(-1));
       $("next").addEventListener("click", () => stepBy(1));
 
+      $("lpc").addEventListener("change", async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        await addLpcCharacter(file.name, file);
+        view.char = characters.length - 1;
+        $("character").value = String(view.char);
+        fillActions();
+        rebuild();
+      });
+
       const picked = {};
       for (const id of ["png", "json"]) {
         $(id).addEventListener("change", async (e) => {
@@ -772,6 +838,12 @@
       for (const c of embedded?.characters ?? [])
         await addCharacter(c.name, c.png, c.doc);
       const params = new URLSearchParams(location.search);
+      if (params.get("lpc")) {
+        await addLpcCharacter(
+          params.get("name") ?? params.get("lpc"),
+          params.get("lpc"),
+        );
+      }
       if (params.get("png") && params.get("json")) {
         const doc = await (await fetch(params.get("json"))).json();
         await addCharacter(

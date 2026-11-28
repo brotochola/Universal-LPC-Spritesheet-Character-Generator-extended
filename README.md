@@ -46,8 +46,12 @@ keeps every item and animation of the generator and adds:
   extended JSON** export a separate PNG where every drawing appears once and a
   JSON that rebuilds every animation (LPC's own too) from it; **View in Pixi**
   opens them in a Pixi v8 `ParticleContainer` reader
-  ([tools/extended-viewer/index.html](tools/extended-viewer/index.html)). See
-  [tools/extended/README.md](tools/extended/README.md) for the format.
+  ([tools/extended-viewer/index.html](tools/extended-viewer/index.html)).
+  **Character file (.lpc)** puts that PNG, that JSON and the character's own
+  configuration in one compact file: the reader plays it
+  (`ExtendedCharacter.fromLpc`), and **Open .lpc** brings the character back
+  into the editor. See [tools/extended/README.md](tools/extended/README.md) for
+  the formats.
 - **Urban characters only**: a checkbox above the item tree (on by default) hides
   fantasy and monster items (non-human heads, wings, tails, armour, medieval
   weapons...). Nothing is deleted; turn it off to see everything.

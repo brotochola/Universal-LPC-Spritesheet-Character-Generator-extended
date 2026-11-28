@@ -59,6 +59,18 @@ const DownloadContent: m.Component<{
           ? m(
               "button.button.is-small.is-primary.is-light",
               {
+                id: "download-lpc",
+                title:
+                  "One .lpc file with the extended PNG and JSON (for games) and the configuration to open the character again here, editable",
+                onclick: model.downloadLpc,
+              },
+              "Character file (.lpc)",
+            )
+          : null,
+        model.extendedAvailable
+          ? m(
+              "button.button.is-small.is-primary.is-light",
+              {
                 title:
                   "Open the extended JSON in a Pixi v8 reader (new tab): every action, its frame JSON and the pieces it uses",
                 onclick: model.openExtendedViewer,
@@ -141,6 +153,32 @@ const DownloadContent: m.Component<{
               ),
           },
           "Import from Clipboard (JSON)",
+        ),
+        m(
+          "label.button.is-small.is-link",
+          { title: "Open a .lpc character file to edit it" },
+          [
+            "Open .lpc",
+            m("input[type=file]", {
+              id: "open-lpc",
+              accept: ".lpc",
+              style: "display: none",
+              onchange: async (event: Event) => {
+                const input = event.target as HTMLInputElement;
+                const file = input.files?.[0];
+                input.value = "";
+                if (!file) return;
+                const result = await model.openLpc(file);
+                m.redraw(); // the character changed after the click returned
+                reportClipboardResult(
+                  result,
+                  "Character loaded!",
+                  "Failed to open the .lpc file:",
+                  "Failed to open the .lpc file. Is it a character file from this generator?",
+                );
+              },
+            }),
+          ],
         ),
       ],
     );

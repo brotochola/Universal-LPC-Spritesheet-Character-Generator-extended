@@ -152,6 +152,9 @@ split by group, each drawing stored once in a separate atlas canvas, and every
 action (LPC's own and the extended ones) as layers over it. The result is kept in
 [`sources/extended/state.ts`](sources/extended/state.ts); the preview draws
 extended actions from that atlas, and the exporters and "View in Pixi" ship it.
+The `.lpc` download ([`sources/extended/lpc-file.ts`](sources/extended/lpc-file.ts))
+packs that export with the state JSON, and opening one goes back through
+`importStateFromJSON`, like the clipboard import.
 A failure there only logs: the standard sheet never depends on it.
 Format and authoring: [tools/extended/README.md](tools/extended/README.md).
 
