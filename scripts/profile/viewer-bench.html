@@ -1,23 +1,343 @@
 <!doctype html>
-<!-- Benchmark page for the extended viewer's Pixi reader. Driven by
-     scripts/profile/viewer-bench.ts (npm run bench:viewer) through window.viewerBench;
-     served by Vite from the repo root so the .ts imports resolve. -->
+<!-- Pixi reader benchmark, published next to the app as viewer-bench.html by
+     vite/vite-plugin-viewer-bench.ts. Download → Benchmark opens it with the current
+     character; npm run bench:viewer drives the same page headless. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Extended viewer benchmark (scripts/profile/viewer-bench.ts)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LPC Pixi reader benchmark</title>
     <style>
+      :root {
+        --bg: #1b1f26;
+        --panel: #242a33;
+        --line: #353d4a;
+        --text: #e6e8ec;
+        --muted: #98a2b3;
+        --accent: #7fb2ff;
+        --warn: #ffd166;
+        --bad: #ff8a8a;
+      }
+      * {
+        box-sizing: border-box;
+      }
       html,
       body {
         margin: 0;
-        background: #1b1f26;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          14px/1.45 system-ui,
+          sans-serif;
       }
-      canvas {
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        align-items: baseline;
+        padding: 10px 16px;
+        background: var(--panel);
+        border-bottom: 1px solid var(--line);
+      }
+      header span,
+      .muted {
+        color: var(--muted);
+      }
+      a {
+        color: var(--accent);
+      }
+      main {
+        display: grid;
+        gap: 14px;
+        padding: 14px 16px 40px;
+        max-width: 1320px;
+      }
+      section {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 10px 12px;
+        min-width: 0;
+      }
+      h2 {
+        font-size: 15px;
+        margin: 0 0 8px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        align-items: center;
+        margin: 6px 0;
+      }
+      .row > b {
+        min-width: 7.5em;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      label {
+        display: inline-flex;
+        gap: 5px;
+        align-items: center;
+      }
+      select,
+      input,
+      button {
+        font: inherit;
+        color: var(--text);
+        background: #161a20;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 2px 8px;
+      }
+      input[type="checkbox"] {
+        padding: 0;
+      }
+      input[type="file"] {
+        max-width: 15em;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.5;
+      }
+      button.primary {
+        background: #2c4a7a;
+        border-color: #3d6199;
+      }
+      #status {
+        color: var(--muted);
+        min-height: 1.45em;
+      }
+      #status.error {
+        color: var(--bad);
+      }
+      .warn {
+        color: var(--warn);
+      }
+      ul {
+        margin: 4px 0;
+        padding-left: 20px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        font:
+          12px/1.4 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        white-space: nowrap;
+      }
+      th,
+      td {
+        border-bottom: 1px solid var(--line);
+        padding: 3px 8px;
+        text-align: right;
+      }
+      th {
+        color: var(--muted);
+        font-weight: 600;
+        position: sticky;
+        top: 0;
+        background: var(--panel);
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      tbody tr:nth-child(even) {
+        background: #20252d;
+      }
+      #stage canvas {
         display: block;
+        width: 100%;
+        max-width: 1280px;
+        height: auto;
+        border-radius: 4px;
+      }
+      details summary {
+        cursor: pointer;
+        color: var(--muted);
+      }
+      details li {
+        margin: 3px 0;
+      }
+      code {
+        color: var(--accent);
       }
     </style>
   </head>
   <body>
-    <script type="module" src="/scripts/profile/viewer-bench-page.ts"></script>
+    <header>
+      <strong>LPC Pixi reader benchmark</strong>
+      <span
+        >Baked vs layered crowds of your character, in this browser, on this
+        GPU.</span
+      >
+      <a href="./">Generator</a>
+      <a href="./extended-viewer.html">Viewer</a>
+    </header>
+    <main>
+      <section>
+        <h2>Characters</h2>
+        <ul id="characters">
+          <li class="muted">None yet.</li>
+        </ul>
+        <p class="muted">
+          From the generator: Download → <b>Benchmark</b> opens this page with
+          your character. Or pick the files of an export: PNG + JSON (Download →
+          ZIP: PNG + extended JSON) or a .lpc file, plus the spritesheet
+          (Download → Spritesheet) for the baked crowds.
+        </p>
+        <div class="row">
+          <label>.lpc <input id="pick-lpc" type="file" accept=".lpc" /></label>
+          <span class="muted">or</span>
+          <label
+            >PNG <input id="pick-png" type="file" accept="image/png"
+          /></label>
+          <label
+            >JSON
+            <input id="pick-json" type="file" accept="application/json,.json"
+          /></label>
+          <span class="muted">plus</span>
+          <label
+            >Spritesheet <input id="pick-sheet" type="file" accept="image/png"
+          /></label>
+          <button id="add">Add character</button>
+          <button id="clear">Remove all</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Scenarios</h2>
+        <div class="row" id="counts"><b>Characters</b></div>
+        <div class="row" id="modes"><b>Modes</b></div>
+        <div class="row" id="actions"><b>Actions</b></div>
+        <div class="row">
+          <b>Options</b>
+          <label
+            >Length
+            <select id="length">
+              <option value="quick">quick: 30 + 120 frames</option>
+              <option value="standard">standard: 60 + 300 frames</option>
+              <option value="long">long: 60 + 1200 frames</option>
+            </select></label
+          >
+          <label
+            >Filter
+            <select id="filter">
+              <option value="nearest">nearest</option>
+              <option value="linear">bilinear</option>
+            </select></label
+          >
+          <label
+            >GPU timing
+            <select id="gpu">
+              <option value="auto">auto</option>
+              <option value="timer">timer query</option>
+              <option value="readpixels">readPixels wait</option>
+              <option value="finish">gl.finish() wait</option>
+              <option value="none">off</option>
+            </select></label
+          >
+          <label
+            >Seed
+            <input id="seed" type="number" min="1" value="1" style="width: 5em"
+          /></label>
+        </div>
+        <div class="row">
+          <button id="start" class="primary" disabled>Start</button>
+          <button id="stop" disabled>Stop</button>
+          <span id="status">Loading the reader…</span>
+        </div>
+        <p class="muted" id="estimate"></p>
+      </section>
+
+      <section>
+        <h2>Results</h2>
+        <p id="env" class="muted"></p>
+        <div class="table-wrap">
+          <table id="results">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <ul id="setup-costs" class="muted"></ul>
+        <div class="row">
+          <button id="copy-json" disabled>Copy results (JSON)</button>
+          <button id="copy-md" disabled>Copy table (Markdown)</button>
+          <span id="copied" class="muted"></span>
+        </div>
+        <details>
+          <summary>How to read the numbers</summary>
+          <ul>
+            <li>
+              Every scenario animates the same crowd (actions, directions and
+              phases from the seed) on a 1280x720 canvas at resolution 1:
+              <b>baked</b> shows one 64x64 cell of the spritesheet per
+              character, <b>layered</b> draws the extended JSON, one particle
+              per layer (<code>ExtendedCharacter.play()</code> /
+              <code>update()</code>).
+            </li>
+            <li>
+              Times are ms per frame, <b>median / p95 / max</b>.
+              <b>update</b> is our JS (the animation and the particle writes);
+              <b>render</b> is <code>renderer.render()</code>, Pixi building and
+              submitting the frame on the CPU.
+            </li>
+            <li>
+              <b>GPU time</b> comes from timer queries
+              (<code>EXT_disjoint_timer_query_webgl2</code>) when the browser
+              has them. Otherwise <b>GPU wait</b> is how long the CPU waits for
+              the GPU after render: a 1-pixel <code>readPixels</code> (an upper
+              bound: it includes the read back) or <code>gl.finish()</code>
+              (Chrome often returns at once, so it reads low).
+            </li>
+            <li>
+              <b>frame</b> = update + render + GPU wait. <b>FPS</b> comes from
+              the requestAnimationFrame interval, so it stops at the display's
+              rate (60, 120…); <b>est.</b> = 1000 / the slower of frame and GPU
+              time, the headroom above it.
+            </li>
+            <li>
+              <b>heap</b>: <code>performance.memory</code> (Chromium only) after
+              creating the crowd, and its change over the timed frames. A GC can
+              make it go down. Shown only where the browser keeps it up to date
+              (desktop Chrome does).
+            </li>
+            <li>
+              <b>create</b>: making the N characters (and the baked cell
+              textures); <b>1st frame</b>: the first render (buffer uploads,
+              shader compiles). Load costs per character are listed under the
+              table.
+            </li>
+            <li>
+              Keep this tab visible while it runs: background tabs get no
+              animation frames. Leave the generator's tab in the background: a
+              visible generator tab animates its previews on the same thread as
+              this page.
+            </li>
+            <li>
+              The same page runs headless with <code>npm run bench:viewer</code>
+              (tools/extended/README.md, "Benchmark").
+            </li>
+          </ul>
+        </details>
+      </section>
+
+      <section id="stage">
+        <h2>Stage</h2>
+        <p class="muted">
+          The crowd of the scenario under way: 1280x720 at resolution 1, scaled
+          to fit this page.
+        </p>
+      </section>
+    </main>
+    <script type="module" src="/scripts/profile/viewer-bench-ui.ts"></script>
   </body>
 </html>

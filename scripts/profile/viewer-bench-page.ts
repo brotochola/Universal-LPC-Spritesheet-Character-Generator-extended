@@ -1,52 +1,59 @@
 /**
- * Browser half of `scripts/profile/viewer-bench.ts`. Animates a crowd of exported
- * characters at 1280x720 with the Pixi v8 reader of
- * `tools/extended-viewer/index.html`, either layered (the lpc-extended JSON, one
- * Particle per layer slot) or baked (one 64x64 cell of the classic spritesheet per
- * character), and times every frame: our update, `renderer.render()`, and the
- * wait for the GPU (a 1-pixel `readPixels`: Chrome's `gl.finish()` returns at once).
+ * The benchmark engine of `viewer-bench.html` (UI: `viewer-bench-ui.ts`; headless runner:
+ * `viewer-bench.ts`). Animates a crowd of exported characters at 1280x720 with the Pixi v8
+ * reader of `tools/extended-viewer/index.html`, either layered (the lpc-extended JSON, one
+ * Particle per layer slot) or baked (one 64x64 cell of the standard spritesheet per
+ * character), and times every frame: our update, `renderer.render()`, and the GPU (timer
+ * queries when the browser has them, else the wait for it).
  *
- * The reader is not copied: the page fetches the viewer page (`readerUrl`), takes
- * its module script up to `// ===== READER END =====` and imports it from a Blob,
- * so the bench measures the code the viewer shows and publishes. Pixi comes from
- * the URL that script imports.
+ * The reader is not copied: the page fetches the viewer page (`readerUrl`), takes its module
+ * script up to `// ===== READER END =====` and imports it from a Blob, so the benchmark
+ * measures the code the viewer shows and publishes. Pixi comes from the URL that script
+ * imports.
  *
- * Driven by the runner through `window.viewerBench`.
- *
- * @see scripts/profile/viewer-bench.ts
+ * @see tools/extended/README.md#benchmark
  */
 
-import { STANDARD_SHEET_HEIGHT } from "../../sources/extended/atlas.ts";
-import {
-  EXTENDED_DIRECTIONS,
-  type ExtendedDirection,
-  type ExtendedDocument,
-  type ExtendedFrame,
+// types only: a value imported from sources/ would be a chunk shared with the generator
+import type {
+  ExtendedDirection,
+  ExtendedDocument,
+  ExtendedFrame,
 } from "../../sources/extended/format.ts";
-import { CLASSIC_ROWS, bakedRowLayout } from "../../sources/extended/layout.ts";
 import {
   BAKED_EXTENDED_ACTIONS,
+  DIRECTIONS,
+  STANDARD_ROWS,
+  STANDARD_ROW_COUNT,
+  bakedRows,
   CANVAS_HEIGHT,
   CANVAS_WIDTH,
   FRAME_DT_MS,
+  fpsEstimate,
+  resolveGpuMethod,
   summarize,
+  type CharacterInfo,
+  type Filter,
   type FrameOptions,
   type FrameStats,
   type GlCounters,
-  type LoadOptions,
+  type HeapResult,
   type LoadResult,
   type RendererInfo,
+  type ResolvedGpuMethod,
   type ScenarioOptions,
+  type ScenarioResult,
   type SetupResult,
 } from "./viewer-bench-shared.ts";
 
 type Dir = ExtendedDirection;
 const CELL = 64;
+const STANDARD_HEIGHT = STANDARD_ROW_COUNT * CELL;
 
 // ---- the parts of Pixi and of the reader this page uses ---------------------
 
 type PixiTexture = object;
-type PixiTextureSource = { scaleMode: string };
+type PixiTextureSource = { scaleMode: string; style: { update(): void } };
 type PixiParticle = {
   texture: PixiTexture;
   x: number;
@@ -62,6 +69,7 @@ type PixiDisplay = {
 };
 type PixiContainer = PixiDisplay & {
   addChild(...children: unknown[]): unknown;
+  removeChild(...children: unknown[]): unknown;
 };
 type PixiParticleContainer = PixiDisplay & {
   particleChildren: PixiParticle[];
@@ -71,6 +79,7 @@ type PixiSprite = PixiDisplay & { texture: PixiTexture };
 type PixiRenderer = {
   render(container: unknown): void;
   gl?: WebGL2RenderingContext;
+  texture: { initSource(source: PixiTextureSource): void };
 };
 type PixiApplication = {
   init(options: Record<string, unknown>): Promise<void>;
@@ -94,13 +103,13 @@ type PixiModule = {
   };
 };
 
-type ReaderClip = { readonly duration: number; readonly loop: boolean };
 type ReaderSheet = {
   readonly doc: ExtendedDocument;
   readonly maxLayers: number;
+  readonly source: PixiTextureSource;
   frames(action: string, dir: Dir): ExtendedFrame[];
   frameIndexAt(action: string, dir: Dir, ms: number): number;
-  clip?: (action: string, dir: Dir) => ReaderClip;
+  clip?: (action: string, dir: Dir) => unknown;
   layersFor?: (...actions: string[]) => number;
 };
 type ReaderCharacter = {
@@ -125,14 +134,35 @@ type ReaderModule = {
     layers?: number,
   ) => ReaderCharacter;
   createLayerContainer(sheet?: ReaderSheet): PixiParticleContainer;
+  /** The .lpc loader (readers from before it have none). */
+  readLpc?: (
+    source: Blob | ArrayBuffer | string,
+  ) => Promise<{ doc: ExtendedDocument; png: Uint8Array }>;
+};
+
+/** A file: a Blob (file picker, or a blob: URL already fetched) or a URL. */
+export type FileSource = Blob | string;
+
+export type CharacterInput = {
+  name: string;
+  /** The extended export: PNG + JSON, or one .lpc file. */
+  png?: FileSource;
+  json?: FileSource;
+  lpc?: FileSource;
+  /** The standard spritesheet (Download → Spritesheet), for the baked crowds. */
+  sheet?: FileSource | null;
+  /** Extended actions baked at the bottom of the sheet, in order (null: guess). */
+  baked?: string[] | null;
+  /** Y of the first baked row (null: the bottom rows of the sheet). */
+  bakedY?: number | null;
 };
 
 type CharacterType = {
-  name: string;
+  info: CharacterInfo;
   doc: ExtendedDocument;
   sheet: ReaderSheet;
-  baked: PixiTexture & { source: PixiTextureSource };
-  bakedSize: [number, number];
+  /** The standard spritesheet, or null. */
+  baked: (PixiTexture & { source: PixiTextureSource }) | null;
   /** Baked cell textures by `row * 1000 + col`. */
   cells: Map<number, PixiTexture>;
 };
@@ -149,7 +179,7 @@ type Scene = {
   driver: string;
   update(dt: number): void;
   particles(): PixiParticle[];
-  containers: number;
+  holders: PixiDisplay[];
 };
 
 type Bench = {
@@ -157,15 +187,23 @@ type Bench = {
   reader: ReaderModule;
   app: PixiApplication;
   gl: WebGL2RenderingContext;
+  started: Omit<LoadResult, "characters">;
   types: CharacterType[];
   scene: Scene | null;
 };
 
 let bench: Bench | null = null;
+let stopping = false;
 
 function ready(): Bench {
-  if (!bench) throw new Error("viewerBench.load() first");
+  if (!bench) throw new Error("viewerBench.start() first");
   return bench;
+}
+
+function playing(): { bench: Bench; scene: Scene } {
+  const b = ready();
+  if (!b.scene) throw new Error("viewerBench.setup() first");
+  return { bench: b, scene: b.scene };
 }
 
 // ---- loading -----------------------------------------------------------------
@@ -173,7 +211,9 @@ function ready(): Bench {
 async function importReader(
   url: string,
 ): Promise<{ reader: ReaderModule; pixi: PixiModule; pixiUrl: string }> {
-  const html = await (await fetch(url)).text();
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+  const html = await response.text();
   const open = html.indexOf('<script type="module" id="app">');
   const end = html.indexOf("// ===== READER END =====");
   if (open < 0 || end < open)
@@ -181,22 +221,43 @@ async function importReader(
   const code = html.slice(html.indexOf(">", open) + 1, end);
   const pixiUrl = /from\s+"([^"]*pixi[^"]*)"/.exec(code)?.[1];
   if (!pixiUrl) throw new Error(`${url}: the reader imports no Pixi`);
+  const names = ["ExtendedSheet", "ExtendedCharacter", "createLayerContainer"];
+  if (/function readLpc\b/.test(code)) names.push("readLpc");
+  // A module script, not import(): Vite would wrap import() in its preload helper, a chunk
+  // shared with the generator. The script hands its classes over through a global.
+  const key = "__viewerBenchReader";
   const blobUrl = URL.createObjectURL(
     new Blob(
       [
         code,
-        "\nexport { ExtendedSheet, ExtendedCharacter, createLayerContainer };\n",
+        `\nimport * as __pixi from ${JSON.stringify(pixiUrl)};\n`,
+        `globalThis.${key} = { reader: { ${names.join(", ")} }, pixi: __pixi };\n`,
       ],
       { type: "text/javascript" },
     ),
   );
   try {
-    const reader = (await import(/* @vite-ignore */ blobUrl)) as ReaderModule;
-    const pixi = (await import(/* @vite-ignore */ pixiUrl)) as PixiModule;
-    return { reader, pixi, pixiUrl };
+    await new Promise<void>((resolve, reject) => {
+      const script = Object.assign(document.createElement("script"), {
+        type: "module",
+        src: blobUrl,
+      });
+      script.onload = () => resolve();
+      script.onerror = () =>
+        reject(new Error(`${url}: the reader did not load`));
+      document.head.appendChild(script);
+    });
   } finally {
     URL.revokeObjectURL(blobUrl);
   }
+  const scope = globalThis as unknown as Record<
+    string,
+    { reader: ReaderModule; pixi: PixiModule } | undefined
+  >;
+  const loaded = scope[key];
+  delete scope[key];
+  if (!loaded) throw new Error(`${url}: the reader failed (see the console)`);
+  return { ...loaded, pixiUrl };
 }
 
 function rendererInfo(gl: WebGL2RenderingContext): RendererInfo {
@@ -215,8 +276,128 @@ function rendererInfo(gl: WebGL2RenderingContext): RendererInfo {
   };
 }
 
-async function load(opts: LoadOptions): Promise<LoadResult> {
-  const { reader, pixi, pixiUrl } = await importReader(opts.readerUrl);
+async function blobOf(source: FileSource): Promise<Blob> {
+  if (source instanceof Blob) return source;
+  const response = await fetch(source);
+  if (!response.ok) throw new Error(`${source}: HTTP ${response.status}`);
+  return response.blob();
+}
+
+/** Where the baked rows of an extended action are, or none when the sheet cannot hold them. */
+function bakedLayout(
+  input: CharacterInput,
+  doc: ExtendedDocument,
+  sheetHeight: number,
+): { baked: string[]; bakedY: number | null } {
+  const ids =
+    input.baked ?? BAKED_EXTENDED_ACTIONS.filter((id) => id in doc.actions);
+  const height = bakedRows(ids).length * CELL;
+  const bakedY = input.bakedY ?? sheetHeight - height;
+  if (
+    ids.length === 0 ||
+    bakedY < STANDARD_HEIGHT ||
+    bakedY + height > sheetHeight
+  )
+    return { baked: [], bakedY: null };
+  return { baked: ids, bakedY };
+}
+
+async function loadCharacter(
+  b: Pick<Bench, "pixi" | "reader" | "app" | "gl">,
+  input: CharacterInput,
+): Promise<CharacterType> {
+  const { pixi, reader } = b;
+  let t = performance.now();
+  const lpc = input.lpc ? await blobOf(input.lpc) : null;
+  const jsonBlob = !lpc && input.json ? await blobOf(input.json) : null;
+  const pngBlob = !lpc && input.png ? await blobOf(input.png) : null;
+  const sheetBlob = input.sheet ? await blobOf(input.sheet) : null;
+  const jsonText = jsonBlob ? await jsonBlob.text() : "";
+  const readMs = performance.now() - t;
+
+  t = performance.now();
+  let doc: ExtendedDocument;
+  let atlasBlob: Blob;
+  if (lpc) {
+    if (!reader.readLpc) throw new Error("This reader has no .lpc loader");
+    const file = await reader.readLpc(lpc);
+    doc = file.doc;
+    atlasBlob = new Blob([file.png as BlobPart], { type: "image/png" });
+  } else {
+    if (!pngBlob || !jsonBlob)
+      throw new Error(`${input.name}: a PNG and a JSON, or a .lpc file`);
+    doc = JSON.parse(jsonText) as ExtendedDocument;
+    atlasBlob = pngBlob;
+  }
+  const parseMs = performance.now() - t;
+
+  t = performance.now();
+  const atlas = await createImageBitmap(atlasBlob);
+  const decodeAtlasMs = performance.now() - t;
+  t = performance.now();
+  const sheetImage = sheetBlob ? await createImageBitmap(sheetBlob) : null;
+  const decodeSheetMs = sheetImage ? performance.now() - t : 0;
+
+  t = performance.now();
+  const sheet = new reader.ExtendedSheet(doc, atlas);
+  const sheetMs = performance.now() - t;
+  let prepareAllMs: number | null = null;
+  if (sheet.clip) {
+    t = performance.now();
+    for (const [id, action] of Object.entries(doc.actions))
+      for (const dir of DIRECTIONS)
+        if (action.directions[dir]) sheet.clip(id, dir);
+    prepareAllMs = performance.now() - t;
+  }
+  let baked: CharacterType["baked"] = null;
+  if (sheetImage) {
+    baked = pixi.Texture.from(sheetImage);
+    baked.source.scaleMode = "nearest";
+  }
+  t = performance.now();
+  b.app.renderer.texture.initSource(sheet.source);
+  if (baked) b.app.renderer.texture.initSource(baked.source);
+  syncGpu(b.gl, "readpixels");
+  const uploadMs = performance.now() - t;
+  const layout = sheetImage
+    ? bakedLayout(input, doc, sheetImage.height)
+    : { baked: [], bakedY: null };
+  return {
+    doc,
+    sheet,
+    baked,
+    cells: new Map(),
+    info: {
+      name: input.name,
+      pieces: Object.keys(doc.pieces).length,
+      actions: Object.keys(doc.actions),
+      maxLayers: sheet.maxLayers,
+      atlas: [atlas.width, atlas.height],
+      sheet: sheetImage ? [sheetImage.width, sheetImage.height] : null,
+      ...layout,
+      timings: {
+        readMs,
+        parseMs,
+        decodeAtlasMs,
+        decodeSheetMs,
+        sheetMs,
+        uploadMs,
+        prepareAllMs,
+      },
+    },
+  };
+}
+
+/**
+ * Imports the reader and starts Pixi on a 1280x720 canvas (resolution 1, no ticker) inside
+ * `parent`. Once per page.
+ */
+async function start(
+  readerUrl: string,
+  parent: HTMLElement = document.body,
+): Promise<LoadResult> {
+  if (bench) throw new Error("viewerBench.start() was already called");
+  const { reader, pixi, pixiUrl } = await importReader(readerUrl);
   const app = new pixi.Application();
   await app.init({
     width: CANVAS_WIDTH,
@@ -230,79 +411,67 @@ async function load(opts: LoadOptions): Promise<LoadResult> {
     preference: "webgl",
   });
   app.ticker.stop();
-  document.body.appendChild(app.canvas);
+  parent.appendChild(app.canvas);
   const gl = app.renderer.gl;
   if (!gl) throw new Error("The Pixi renderer is not WebGL");
-
-  const timings: LoadResult["timings"] = {
-    parseJsonMs: 0,
-    decodeAtlasMs: 0,
-    decodeSheetMs: 0,
-    sheetMs: 0,
-    prepareAllMs: null,
-  };
-  const types: CharacterType[] = [];
-  const info: LoadResult["types"] = [];
-  for (const name of opts.characters) {
-    const base = `${opts.dataUrl}/${name}`;
-    const [jsonText, atlasBlob, sheetBlob] = await Promise.all([
-      fetch(`${base}.json`).then((r) => r.text()),
-      fetch(`${base}.png`).then((r) => r.blob()),
-      fetch(`${base}.sheet.png`).then((r) => r.blob()),
-    ]);
-    let t = performance.now();
-    const doc = JSON.parse(jsonText) as ExtendedDocument;
-    timings.parseJsonMs += performance.now() - t;
-    t = performance.now();
-    const atlas = await createImageBitmap(atlasBlob);
-    timings.decodeAtlasMs += performance.now() - t;
-    t = performance.now();
-    const sheetImage = await createImageBitmap(sheetBlob);
-    timings.decodeSheetMs += performance.now() - t;
-    t = performance.now();
-    const sheet = new reader.ExtendedSheet(doc, atlas);
-    timings.sheetMs += performance.now() - t;
-    if (sheet.clip) {
-      t = performance.now();
-      for (const id of Object.keys(doc.actions))
-        for (const dir of EXTENDED_DIRECTIONS) sheet.clip(id, dir);
-      timings.prepareAllMs =
-        (timings.prepareAllMs ?? 0) + performance.now() - t;
-    }
-    const baked = pixi.Texture.from(sheetImage);
-    baked.source.scaleMode = "nearest";
-    types.push({
-      name,
-      doc,
-      sheet,
-      baked,
-      bakedSize: [sheetImage.width, sheetImage.height],
-      cells: new Map(),
-    });
-    info.push({
-      name,
-      pieces: Object.keys(doc.pieces).length,
-      actions: Object.keys(doc.actions).length,
-      maxLayers: sheet.maxLayers,
-      atlas: [atlas.width, atlas.height],
-      sheet: [sheetImage.width, sheetImage.height],
-    });
-  }
-  bench = { pixi, reader, app, gl, types, scene: null };
-  return {
+  const started = {
+    readerUrl,
     pixiUrl,
     readerHasPlay:
-      typeof reader.ExtendedCharacter.prototype.play === "function",
+      typeof (reader.ExtendedCharacter.prototype as ReaderCharacter).play ===
+      "function",
     renderer: rendererInfo(gl),
     crossOriginIsolated: globalThis.crossOriginIsolated === true,
-    timings,
-    types: info,
+    heap: await probeHeap(),
   };
+  bench = { pixi, reader, app, gl, started, types: [], scene: null };
+  app.renderer.render(app.stage);
+  return info();
+}
+
+/** The reader, the renderer and the characters loaded so far. */
+function info(): LoadResult {
+  const b = ready();
+  return { ...b.started, characters: b.types.map((t) => t.info) };
+}
+
+/** Loads one more character; every scenario spreads the crowd over all of them. */
+async function addCharacter(input: CharacterInput): Promise<CharacterInfo> {
+  const b = ready();
+  const type = await loadCharacter(b, input);
+  b.types.push(type);
+  return type.info;
+}
+
+/** Forgets every character (and removes the crowd). */
+function clearCharacters(): void {
+  teardown();
+  ready().types = [];
+}
+
+/** start() then addCharacter() for each input: what the runner calls. */
+async function load(
+  inputs: CharacterInput[],
+  readerUrl: string,
+  parent: HTMLElement = document.body,
+): Promise<LoadResult> {
+  await start(readerUrl, parent);
+  for (const input of inputs) await addCharacter(input);
+  return info();
+}
+
+/** Filtering of the atlases and the spritesheets: nearest (pixel art) or linear (bilinear). */
+function setFilter(filter: Filter): void {
+  for (const type of ready().types) {
+    for (const source of [type.sheet.source, type.baked?.source]) {
+      if (!source || source.scaleMode === filter) continue;
+      source.scaleMode = filter;
+      source.style.update(); // re-applies the sampler of a texture already uploaded
+    }
+  }
 }
 
 // ---- baked cells ---------------------------------------------------------------
-
-const STANDARD_ROWS = STANDARD_SHEET_HEIGHT / CELL;
 
 /** Closest LPC animation for an extended action that has no baked rows. */
 function classicSubstitute(action: string): string {
@@ -313,17 +482,25 @@ function classicSubstitute(action: string): string {
   return "idle";
 }
 
-/** Cell `[col, row]` of the classic sheet a frame of LPC's own animations was cut from. */
+/**
+ * Cell `[col, row]` of the standard sheet a frame of LPC's own animations was cut from: its
+ * pieces are named after it (`walk_down_3.body`, `hurt_2.head`).
+ */
 function classicCell(frame: ExtendedFrame, dir: Dir): [number, number] {
-  const p = frame.layers[0]?.p ?? "";
-  const m =
-    /^(.+)_(up|left|down|right)_(\d+)\./.exec(p) ?? /^(.+)_()(\d+)\./.exec(p);
-  const row = m && CLASSIC_ROWS.find((r) => r.name === m[1]);
-  if (!m || !row) throw new Error(`No classic cell for piece ${p}`);
-  const dirRow = row.directional
-    ? EXTENDED_DIRECTIONS.indexOf((m[2] || dir) as Dir)
-    : 0;
-  return [Number(m[3]), row.row + dirRow];
+  for (const { p } of frame.layers) {
+    const m =
+      /^(.+)_(up|left|down|right)_(\d+)\./.exec(p) ?? /^(.+)_()(\d+)\./.exec(p);
+    const row = m && STANDARD_ROWS[m[1]];
+    if (!m || !row) continue;
+    const [first, directional] = row;
+    return [
+      Number(m[3]),
+      first + (directional ? DIRECTIONS.indexOf((m[2] || dir) as Dir) : 0),
+    ];
+  }
+  throw new Error(
+    `No standard cell for a frame of ${frame.layers.map((l) => l.p).join(", ") || "no pieces"}`,
+  );
 }
 
 function bakedClip(
@@ -333,22 +510,17 @@ function bakedClip(
   substitutes: Record<string, string>,
 ): BakedClip {
   const { pixi } = ready();
-  const { doc } = type;
+  const { doc, info } = type;
+  if (!type.baked) throw new Error(`${info.name}: no spritesheet to bake from`);
+  const source = type.baked.source;
   let id = action;
   let cells: [number, number][];
-  const bakedRow = bakedRowLayout(BAKED_EXTENDED_ACTIONS).find(
+  const bakedRow = bakedRows(info.baked).find(
     (r) => r.id === action && r.dir === dir,
   );
-  if (bakedRow) {
-    const rows = STANDARD_ROWS + bakedRowLayout(BAKED_EXTENDED_ACTIONS).length;
-    if (type.bakedSize[1] !== rows * CELL)
-      throw new Error(
-        `${type.name}.sheet.png is ${type.bakedSize[1]}px high, expected ${rows * CELL} (standard rows + baked ${BAKED_EXTENDED_ACTIONS.join(", ")})`,
-      );
-    cells = doc.actions[id].directions[dir].map((_, i) => [
-      i,
-      STANDARD_ROWS + bakedRow.row,
-    ]);
+  if (bakedRow && info.bakedY !== null) {
+    const y = info.bakedY / CELL + bakedRow.row;
+    cells = doc.actions[id].directions[dir].map((_, i) => [i, y]);
   } else {
     if (doc.actions[id]?.source !== "lpc") {
       id = classicSubstitute(action);
@@ -365,7 +537,7 @@ function bakedClip(
     let texture = type.cells.get(key);
     if (!texture) {
       texture = new pixi.Texture({
-        source: type.baked.source,
+        source,
         frame: new pixi.Rectangle(col * CELL, row * CELL, CELL, CELL),
       });
       type.cells.set(key, texture);
@@ -425,7 +597,7 @@ function placements(opts: ScenarioOptions, types: number): Placement[] {
     out.push({
       type: i % types,
       action: opts.actions[Math.floor(rnd() * opts.actions.length)],
-      dir: EXTENDED_DIRECTIONS[Math.floor(rnd() * 4)],
+      dir: DIRECTIONS[Math.floor(rnd() * 4)],
       phase: rnd(),
       x: Math.round(cols === 1 ? (CANVAS_WIDTH - CELL) / 2 : col * stepX),
       y: Math.round(rows === 1 ? (CANVAS_HEIGHT - CELL) / 2 : row * stepY),
@@ -485,15 +657,16 @@ function layeredScene(
     fitPools && types[0]?.sheet.layersFor ? ", pool = layersFor(action)" : "";
   const canPlay = !forceShow && typeof chars[0]?.play === "function";
   if (canPlay) {
-    const playing = chars as PlayingCharacter[];
-    for (let i = 0; i < n; i++) playing[i].play(actions[i], dirs[i], times[i]);
+    const crowdPlaying = chars as PlayingCharacter[];
+    for (let i = 0; i < n; i++)
+      crowdPlaying[i].play(actions[i], dirs[i], times[i]);
     return {
       driver: `play/update${pool}`,
-      containers: containers.length,
+      holders: containers,
       particles,
       update(dt) {
         for (let i = 0; i < n; i++) {
-          const c = playing[i];
+          const c = crowdPlaying[i];
           c.update(dt);
           if (c.time >= limits[i])
             c.play(actions[i], dirs[i], c.time - limits[i]);
@@ -517,7 +690,7 @@ function layeredScene(
   show(0);
   return {
     driver: `show${pool}`,
-    containers: containers.length,
+    holders: containers,
     particles,
     update: show,
   };
@@ -592,7 +765,7 @@ function bakedScene(
     createMs,
     scene: {
       driver: sprites ? "baked Sprite" : "baked Particle",
-      containers: holders.length,
+      holders,
       particles: () => particleList,
       update(dt) {
         for (let i = 0; i < n; i++) {
@@ -618,11 +791,28 @@ function visible(particles: PixiParticle[]): number {
   return v;
 }
 
+/** The actions of `wanted` every character has (the crowd plays the same ones in every mode). */
+function commonActions(wanted: string[]): string[] {
+  const { types } = ready();
+  const actions = wanted.filter((id) =>
+    types.every((t) => id in t.doc.actions),
+  );
+  if (actions.length === 0)
+    throw new Error(
+      `No character has all of ${wanted.join(", ")}: pick actions they share`,
+    );
+  return actions;
+}
+
+/** Builds the crowd of one scenario and draws its first frame. */
 function setup(opts: ScenarioOptions): SetupResult {
   const b = ready();
-  if (b.scene)
-    throw new Error("One scenario per page: reload for the next one");
-  const crowd = placements(opts, b.types.length);
+  if (b.scene) teardown();
+  setFilter(opts.filter);
+  const crowd = placements(
+    { ...opts, actions: commonActions(opts.actions) },
+    b.types.length,
+  );
   const substitutes: Record<string, string> = {};
   let scene: Scene;
   let bakedTexturesMs = 0;
@@ -645,17 +835,30 @@ function setup(opts: ScenarioOptions): SetupResult {
   const t = performance.now();
   scene.update(0);
   b.app.renderer.render(b.app.stage);
-  syncGpu(b.gl);
+  syncGpu(b.gl, "readpixels");
   const firstFrameMs = performance.now() - t;
   const particles = scene.particles();
   return {
     driver: scene.driver,
     particles: opts.mode === "baked-sprite" ? 0 : particles.length,
     visibleParticles: visible(particles),
-    containers: scene.containers,
+    containers: scene.holders.length,
     bakedSubstitutes: substitutes,
     timings: { bakedTexturesMs, createMs, firstFrameMs },
   };
+}
+
+/** Removes the crowd (the sheets, their clips and textures stay). */
+function teardown(): void {
+  const b = ready();
+  const scene = b.scene;
+  if (!scene) return;
+  for (const holder of scene.holders) {
+    b.app.stage.removeChild(holder);
+    holder.destroy({ children: true });
+  }
+  b.scene = null;
+  b.app.renderer.render(b.app.stage);
 }
 
 // ---- frames --------------------------------------------------------------------
@@ -663,58 +866,142 @@ function setup(opts: ScenarioOptions): SetupResult {
 const PIXEL = new Uint8Array(4);
 
 /**
- * Waits until the GPU has drawn everything submitted. Chrome's `gl.finish()` does not
- * wait (it measures 0 ms even when SwiftShader takes 100 ms to draw the frame), so
- * read one pixel back.
+ * Waits until the GPU has drawn everything submitted. Reading one pixel back waits for the
+ * frame; Chrome's `gl.finish()` often returns at once (0 ms even when SwiftShader takes
+ * 100 ms to draw), so it is offered but not the default.
  */
-function syncGpu(gl: WebGL2RenderingContext): void {
-  gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, PIXEL);
+function syncGpu(gl: WebGL2RenderingContext, method: ResolvedGpuMethod): void {
+  if (method === "readpixels")
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, PIXEL);
+  else if (method === "finish") gl.finish();
+}
+
+type TimerExt = { TIME_ELAPSED_EXT: number; GPU_DISJOINT_EXT: number };
+
+/** GPU time of each frame's render from `EXT_disjoint_timer_query_webgl2`; results come in late. */
+class GpuTimer {
+  readonly samples: Float64Array;
+  private readonly gl: WebGL2RenderingContext;
+  private readonly ext: TimerExt;
+  private pending: { query: WebGLQuery; index: number }[] = [];
+  private free: WebGLQuery[] = [];
+
+  constructor(gl: WebGL2RenderingContext, ext: TimerExt, frames: number) {
+    this.gl = gl;
+    this.ext = ext;
+    this.samples = new Float64Array(frames).fill(NaN);
+  }
+
+  begin(): void {
+    const query = this.free.pop() ?? this.gl.createQuery();
+    this.gl.beginQuery(this.ext.TIME_ELAPSED_EXT, query);
+    this.pending.push({ query, index: -1 });
+  }
+
+  end(index: number): void {
+    this.gl.endQuery(this.ext.TIME_ELAPSED_EXT);
+    this.pending[this.pending.length - 1].index = index;
+  }
+
+  /** Reads the queries that are done; a disjoint event (GPU reset, power change) voids them. */
+  poll(): void {
+    const { gl } = this;
+    const disjoint = Boolean(gl.getParameter(this.ext.GPU_DISJOINT_EXT));
+    while (this.pending.length) {
+      const { query, index } = this.pending[0];
+      if (!disjoint && !gl.getQueryParameter(query, gl.QUERY_RESULT_AVAILABLE))
+        break;
+      this.pending.shift();
+      if (!disjoint && index >= 0 && index < this.samples.length)
+        this.samples[index] =
+          Number(gl.getQueryParameter(query, gl.QUERY_RESULT)) / 1e6;
+      this.free.push(query);
+    }
+  }
+
+  /** Waits a few frames for the last results. */
+  async drain(): Promise<void> {
+    for (let i = 0; i < 30 && this.pending.length; i++) {
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      this.poll();
+    }
+    for (const { query } of this.pending) this.gl.deleteQuery(query);
+    for (const query of this.free) this.gl.deleteQuery(query);
+    this.pending = [];
+    this.free = [];
+  }
 }
 
 function frames(count: number, opts: FrameOptions): Promise<FrameStats> {
-  const b = ready();
-  const scene = b.scene;
-  if (!scene) throw new Error("viewerBench.setup() first");
+  const { bench: b, scene } = playing();
   const { app, gl } = b;
   const keep = opts.collect ? count : 0;
   const update = new Float64Array(keep);
   const render = new Float64Array(keep);
-  const gpu = new Float64Array(keep);
+  const gpuWait = new Float64Array(keep);
   const frame = new Float64Array(keep);
   const raf = new Float64Array(keep);
+  const ext =
+    opts.gpu === "timer" && opts.render
+      ? (gl.getExtension("EXT_disjoint_timer_query_webgl2") as TimerExt | null)
+      : null;
+  const timer = ext && keep ? new GpuTimer(gl, ext, keep) : null;
+  const sync = opts.render && opts.gpu !== "timer" ? opts.gpu : "none";
   const started = performance.now();
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     let i = 0;
     let last = -1;
-    const step = (now: number): void => {
-      const t0 = performance.now();
-      scene.update(FRAME_DT_MS);
-      const t1 = performance.now();
-      if (opts.render) app.renderer.render(app.stage);
-      const t2 = performance.now();
-      if (opts.sync) syncGpu(gl);
-      const t3 = performance.now();
-      if (i < keep) {
-        update[i] = t1 - t0;
-        render[i] = t2 - t1;
-        gpu[i] = t3 - t2;
-        frame[i] = t3 - t0;
-        raf[i] = last < 0 ? NaN : now - last;
-      }
-      last = now;
-      if (++i < count) {
-        requestAnimationFrame(step);
-        return;
-      }
+    const finish = async (): Promise<void> => {
+      await timer?.drain();
       resolve({
-        frames: count,
-        update: summarize(update),
-        render: summarize(render),
-        gpu: summarize(gpu),
-        frame: summarize(frame),
-        raf: summarize(raf),
+        frames: Math.min(i, count),
+        update: summarize(update.subarray(0, i)),
+        render: summarize(render.subarray(0, i)),
+        gpuWait: summarize(gpuWait.subarray(0, i)),
+        gpuTime: timer ? summarize(timer.samples.subarray(0, i)) : null,
+        gpuSamples: timer
+          ? timer.samples.subarray(0, i).filter((v) => Number.isFinite(v))
+              .length
+          : 0,
+        frame: summarize(frame.subarray(0, i)),
+        raf: summarize(raf.subarray(0, i)),
         elapsedMs: performance.now() - started,
+        aborted: i < count,
       });
+    };
+    const step = (now: number): void => {
+      try {
+        const t0 = performance.now();
+        scene.update(FRAME_DT_MS);
+        const t1 = performance.now();
+        if (opts.render) {
+          if (timer) timer.begin();
+          try {
+            app.renderer.render(app.stage);
+          } finally {
+            if (timer) timer.end(i);
+          }
+        }
+        const t2 = performance.now();
+        syncGpu(gl, sync);
+        const t3 = performance.now();
+        if (i < keep) {
+          update[i] = t1 - t0;
+          render[i] = t2 - t1;
+          gpuWait[i] = t3 - t2;
+          frame[i] = t3 - t0;
+          raf[i] = last < 0 ? NaN : now - last;
+        }
+        timer?.poll();
+        last = now;
+        if (++i < count && !stopping) {
+          requestAnimationFrame(step);
+          return;
+        }
+        void finish();
+      } catch (error) {
+        reject(error instanceof Error ? error : new Error(String(error)));
+      }
     };
     requestAnimationFrame(step);
   });
@@ -722,8 +1009,7 @@ function frames(count: number, opts: FrameOptions): Promise<FrameStats> {
 
 /** `count` updates in a row, no rendering: what our own per-frame JS costs and allocates. */
 function updateOnly(count: number): number {
-  const scene = ready().scene;
-  if (!scene) throw new Error("viewerBench.setup() first");
+  const { scene } = playing();
   const t = performance.now();
   for (let i = 0; i < count; i++) scene.update(FRAME_DT_MS);
   return performance.now() - t;
@@ -739,8 +1025,8 @@ function byteLength(data: unknown, elements?: unknown): number {
 
 /** One frame with WebGL draw calls and uploads counted. */
 function countGl(): GlCounters {
-  const { app, gl, scene } = ready();
-  if (!scene) throw new Error("viewerBench.setup() first");
+  const { bench: b, scene } = playing();
+  const { app, gl } = b;
   const counters: GlCounters = {
     drawCalls: 0,
     bufferUploads: 0,
@@ -781,20 +1067,108 @@ function countGl(): GlCounters {
   try {
     scene.update(FRAME_DT_MS);
     app.renderer.render(app.stage);
-    syncGpu(gl);
+    syncGpu(gl, "readpixels");
   } finally {
     for (const undo of restore) undo();
   }
   return counters;
 }
 
-const api = { load, setup, frames, updateOnly, countGl };
-export type ViewerBenchApi = typeof api;
-
-declare global {
-  interface Window {
-    viewerBench?: ViewerBenchApi;
-  }
+/** `performance.memory.usedJSHeapSize` (Chromium; precise on desktop, where tabs are site-isolated). */
+function heapUsed(): number | null {
+  const memory = (
+    performance as Performance & { memory?: { usedJSHeapSize: number } }
+  ).memory;
+  return memory ? memory.usedJSHeapSize : null;
 }
 
-window.viewerBench = api;
+/**
+ * Whether `performance.memory` follows allocations. Chrome refreshes it every 50 ms when the
+ * tab is site-isolated (desktop) or launched with --enable-precise-memory-info; otherwise it
+ * rounds it and keeps the same value for 20 minutes.
+ */
+async function probeHeap(): Promise<LoadResult["heap"]> {
+  const before = heapUsed();
+  if (before === null) return "none";
+  const junk = Array.from({ length: 200_000 }, (_, i) => ({ i }));
+  await new Promise((resolve) => setTimeout(resolve, 120));
+  const changed = heapUsed() !== before;
+  junk.length = 0;
+  return changed ? "precise" : "cached";
+}
+
+/**
+ * One scenario, start to end: the crowd, `warmup` untimed frames, `frames` timed ones, one
+ * frame with WebGL calls counted. `keep` leaves the crowd up for more passes (the runner's
+ * allocation passes); the next setup() removes it.
+ */
+async function runScenario(
+  opts: ScenarioOptions,
+  keep = false,
+): Promise<ScenarioResult> {
+  const b = ready();
+  const gpu = resolveGpuMethod(opts.gpu, b.started.renderer.timerQuery);
+  const heap = (): number | null =>
+    b.started.heap === "precise" ? heapUsed() : null;
+  const setupResult = setup(opts);
+  const afterSetup = heap();
+  await frames(opts.warmup, { render: true, gpu, collect: false });
+  const before = heap();
+  const timed = await frames(opts.frames, { render: true, gpu, collect: true });
+  const after = heap();
+  const gl = countGl();
+  if (!keep) teardown();
+  const heapResult: HeapResult | null =
+    afterSetup !== null && before !== null && after !== null
+      ? {
+          afterSetupBytes: afterSetup,
+          beforeFramesBytes: before,
+          afterFramesBytes: after,
+          growthBytes: after - before,
+        }
+      : null;
+  return {
+    mode: opts.mode,
+    count: opts.count,
+    filter: opts.filter,
+    gpuMethod: gpu,
+    setup: setupResult,
+    timed,
+    gl,
+    heap: heapResult,
+    fpsRaf: 1000 / timed.raf.median,
+    fpsEstimate: fpsEstimate(timed),
+  };
+}
+
+/** Ends the frames under way at the next frame (they return what they have) until resume(). */
+function stop(): void {
+  stopping = true;
+}
+
+function resume(): void {
+  stopping = false;
+}
+
+function stopped(): boolean {
+  return stopping;
+}
+
+export const viewerBench = {
+  start,
+  info,
+  addCharacter,
+  clearCharacters,
+  load,
+  setFilter,
+  setup,
+  frames,
+  updateOnly,
+  countGl,
+  teardown,
+  runScenario,
+  stop,
+  resume,
+  stopped,
+};
+export type ViewerBenchEngine = typeof viewerBench;

@@ -1,15 +1,15 @@
 /**
- * Benchmark the extended viewer's Pixi v8 reader (`tools/extended-viewer/index.html`)
- * headlessly: a crowd of exported characters animated baked (one 64x64 cell of the
- * classic spritesheet each) or layered (the lpc-extended JSON, one Particle per
- * layer slot), at several character counts, on a 1280x720 canvas at DPR 1.
+ * The Pixi reader benchmark (`viewer-bench.html`, the page Download → Benchmark opens),
+ * headless: crowds of exported characters animated baked (one 64x64 cell of the standard
+ * spritesheet each) or layered (the lpc-extended JSON, one Particle per layer slot), at
+ * several character counts, on a 1280x720 canvas at resolution 1.
  *
- * Starts a bare Vite server (no app plugins) for `scripts/profile/viewer-bench.html`
- * unless `--url`, hands the page the reader and the characters, and for every mode
- * and count opens a fresh page: load, create the crowd, warm up, time `--frames`
- * frames (our update, `renderer.render()`, the GPU wait), count WebGL calls, then
- * measure allocations and GCs over `--mem-frames` frames through CDP (heap usage +
- * a GC trace). Writes JSON and a Markdown table, and prints the table.
+ * Starts a bare Vite server (only the viewer and benchmark plugins) unless `--url`, and for
+ * every mode and count opens the published page in a fresh tab with the characters in its
+ * URL, as the generator does: the page loads them, runs the scenario (warm-up, timed frames,
+ * WebGL calls counted), then this script measures allocations and GCs over `--mem-frames`
+ * frames through CDP (heap usage + a GC trace). Writes JSON and a Markdown table, and prints
+ * the table.
  *
  * Usage:
  *   node scripts/profile/viewer-bench.ts --data <dir>
@@ -17,8 +17,10 @@
  *   node scripts/profile/viewer-bench.ts --data <dir> --reader old-viewer.html --out tmp/before.json
  *   node scripts/profile/viewer-bench.ts --data <dir> --headed --channel chrome
  *
- * `--data` is a folder with, per character, `<name>.json` and `<name>.png` (Download →
- * ZIP: PNG + extended JSON) and `<name>.sheet.png` (the classic spritesheet).
+ * `--data` is a folder with, per character, `<name>.json` and `<name>.png` (Download → ZIP:
+ * PNG + extended JSON) or `<name>.lpc`, and the spritesheet (Download → Spritesheet) as
+ * `<name>.sheet.png`; the names the generator downloads (`character-extended.json`,
+ * `character-extended.png`, `character-spritesheet.png`) work as they are.
  *
  * Environment:
  *   VIEWER_BENCH_PORT — port of the Vite server this script starts (default 5179).
@@ -37,24 +39,38 @@ import {
   type LaunchOptions,
   type Page,
 } from "playwright";
-import { createServer, type ViteDevServer } from "vite";
+import { createServer, type Plugin, type ViteDevServer } from "vite";
 
+import { vitePluginExtendedViewer } from "../../vite/vite-plugin-extended-viewer.ts";
+import {
+  VIEWER_BENCH_URL,
+  vitePluginViewerBench,
+} from "../../vite/vite-plugin-viewer-bench.ts";
 import {
   BENCH_MODES,
   DEFAULT_ACTIONS,
   DEFAULT_COUNTS,
+  DEFAULT_MODES,
+  FILTERS,
+  GPU_METHODS,
+  RUN_LENGTHS,
+  list,
+  markdownTables,
+  mb,
+  ms,
+  sortedScenarios,
   type BenchMode,
-  type FrameStats,
-  type GlCounters,
+  type BenchResults,
+  type Filter,
+  type GpuMethod,
   type LoadResult,
-  type SetupResult,
-  type Stats,
+  type RunLength,
+  type ScenarioResult,
 } from "./viewer-bench-shared.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.join(__dirname, "..", "..");
 const DEFAULT_PORT = 5179;
-const PAGE = "scripts/profile/viewer-bench.html";
 const ROUTE = "__viewer-bench";
 /** Cross-origin isolation: 5 µs `performance.now()` instead of 100 µs. */
 const ISOLATION_HEADERS = {
@@ -68,11 +84,13 @@ type Opts = {
   counts: number[];
   modes: BenchMode[];
   actions: string[];
-  frames: number;
   warmup: number;
+  frames: number;
   memFrames: number;
+  filter: Filter;
+  gpu: GpuMethod;
   seed: number;
-  readerPath: string;
+  readerPath: string | null;
   url: string | null;
   outPath: string;
   headed: boolean;
@@ -95,40 +113,34 @@ export type MemoryResult = {
   gcMs: number;
 };
 
-export type ScenarioResult = {
-  mode: BenchMode;
-  count: number;
-  setup: SetupResult;
-  heapAfterLoadBytes: number;
-  heapAfterSetupBytes: number;
-  timed: FrameStats;
-  /** `1000 / median frame` (update + render + GPU wait, one after the other), not capped by the display. */
-  fps: number;
-  gl: GlCounters;
-  /** Frames with rendering: our update plus Pixi. */
-  memory: MemoryResult;
+export type RunnerScenario = ScenarioResult & {
+  /** CDP heap usage after a forced GC, once the crowd is up. */
+  heapAfterSetupGcBytes: number;
+  /** Frames with rendering: our update plus Pixi (null with --mem-frames 0). */
+  memory: MemoryResult | null;
   /** Updates only: our own per-frame JS. */
-  memoryUpdate: MemoryResult;
+  memoryUpdate: MemoryResult | null;
 };
 
-export type ViewerBenchFile = {
-  generatedAt: string;
-  reader: string;
-  dataDir: string;
-  userAgent: string;
-  headed: boolean;
-  channel: string | null;
-  options: {
-    counts: number[];
-    modes: BenchMode[];
-    actions: string[];
-    frames: number;
-    warmup: number;
+export type ViewerBenchFile = BenchResults & {
+  scenarios: RunnerScenario[];
+  runner: {
+    reader: string;
+    dataDir: string;
+    characters: string[];
+    headed: boolean;
+    channel: string | null;
     memFrames: number;
-    seed: number;
   };
-  load: LoadResult;
-  scenarios: ScenarioResult[];
+};
+
+/** A character of the data folder: the files of one export. */
+export type DataCharacter = {
+  name: string;
+  json?: string;
+  png?: string;
+  lpc?: string;
+  sheet: string | null;
 };
 
 function parsePort(): number {
@@ -142,24 +154,26 @@ function parsePort(): number {
   return n;
 }
 
-function list(value: string): string[] {
-  return value
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
-}
-
-function positiveInt(flag: string, value: string): number {
+function positiveInt(flag: string, value: string, min = 1): number {
   const n = Number.parseInt(value, 10);
-  if (!Number.isInteger(n) || n < 1)
-    throw new Error(`${flag} needs a positive integer, got ${value}`);
+  if (!Number.isInteger(n) || n < min)
+    throw new Error(`${flag} needs an integer >= ${min}, got ${value}`);
   return n;
 }
 
-const USAGE =
-  "Usage: node scripts/profile/viewer-bench.ts --data <dir> [--characters a,b] [--counts 1,10,100] [--modes baked,baked-sprite,layered,layered-show] [--actions walk,shotgun_walk] [--frames 300] [--warmup 60] [--mem-frames 300] [--seed 1] [--reader <viewer.html>] [--url <origin>] [--out <path>] [--headed] [--channel chrome] [--executable-path <chromium>]\n";
+function oneOf<T extends string>(
+  flag: string,
+  value: string,
+  values: readonly T[],
+): T {
+  if (!(values as readonly string[]).includes(value))
+    throw new Error(`${flag}: ${value} is not one of ${values.join(", ")}`);
+  return value as T;
+}
 
-function parseArgs(argv: string[]): Opts {
+const USAGE = `Usage: node scripts/profile/viewer-bench.ts --data <dir> [--characters a,b] [--counts ${DEFAULT_COUNTS.join(",")}] [--modes ${BENCH_MODES.join(",")}] [--actions ${DEFAULT_ACTIONS.join(",")}] [--length quick|standard|long] [--warmup 60] [--frames 300] [--mem-frames 300] [--filter nearest|linear] [--gpu ${GPU_METHODS.join("|")}] [--seed 1] [--reader <viewer.html>] [--url <origin>] [--out <path>] [--headed] [--channel chrome] [--executable-path <chromium>]\n`;
+
+export function parseArgs(argv: string[]): Opts {
   const args = argv.slice(2);
   if (args.includes("--help") || args.includes("-h")) {
     process.stdout.write(USAGE);
@@ -169,13 +183,14 @@ function parseArgs(argv: string[]): Opts {
     dataDir: "",
     characters: null,
     counts: [...DEFAULT_COUNTS],
-    modes: [...BENCH_MODES],
+    modes: [...DEFAULT_MODES],
     actions: [...DEFAULT_ACTIONS],
-    frames: 300,
-    warmup: 60,
+    ...RUN_LENGTHS.standard,
     memFrames: 300,
+    filter: "nearest",
+    gpu: "auto",
     seed: 1,
-    readerPath: path.join(REPO_ROOT, "tools", "extended-viewer", "index.html"),
+    readerPath: null,
     url: null,
     outPath: path.join(REPO_ROOT, "tmp", "viewer-bench.json"),
     headed: false,
@@ -195,18 +210,21 @@ function parseArgs(argv: string[]): Opts {
     else if (a === "--characters") opts.characters = list(value());
     else if (a === "--counts")
       opts.counts = list(value()).map((v) => positiveInt(a, v));
-    else if (a === "--modes") {
-      opts.modes = list(value()).map((m) => {
-        if (!(BENCH_MODES as readonly string[]).includes(m))
-          throw new Error(
-            `--modes: ${m} is not one of ${BENCH_MODES.join(", ")}`,
-          );
-        return m as BenchMode;
-      });
-    } else if (a === "--actions") opts.actions = list(value());
+    else if (a === "--modes")
+      opts.modes = list(value()).map((m) => oneOf(a, m, BENCH_MODES));
+    else if (a === "--actions") opts.actions = list(value());
+    else if (a === "--length") {
+      const length: RunLength = oneOf(a, value(), [
+        "quick",
+        "standard",
+        "long",
+      ]);
+      Object.assign(opts, RUN_LENGTHS[length]);
+    } else if (a === "--warmup") opts.warmup = positiveInt(a, value(), 0);
     else if (a === "--frames") opts.frames = positiveInt(a, value());
-    else if (a === "--warmup") opts.warmup = positiveInt(a, value());
-    else if (a === "--mem-frames") opts.memFrames = positiveInt(a, value());
+    else if (a === "--mem-frames") opts.memFrames = positiveInt(a, value(), 0);
+    else if (a === "--filter") opts.filter = oneOf(a, value(), FILTERS);
+    else if (a === "--gpu") opts.gpu = oneOf(a, value(), GPU_METHODS);
     else if (a === "--seed") opts.seed = positiveInt(a, value());
     else if (a === "--reader") opts.readerPath = path.resolve(value());
     else if (a === "--url") opts.url = value().replace(/\/?$/, "/");
@@ -221,17 +239,75 @@ function parseArgs(argv: string[]): Opts {
   return opts;
 }
 
-/** Characters of the data folder: every `<name>.json` with its `.png` and `.sheet.png`. */
-function findCharacters(dir: string): string[] {
-  return readdirSync(dir)
-    .filter((f) => f.endsWith(".json"))
-    .map((f) => f.slice(0, -".json".length))
-    .filter(
-      (name) =>
-        existsSync(path.join(dir, `${name}.png`)) &&
-        existsSync(path.join(dir, `${name}.sheet.png`)),
-    )
-    .sort();
+/** The spritesheet that goes with an export: `<name>.sheet.png`, or `X-spritesheet.png` for `X-extended`. */
+function sheetFor(files: Set<string>, name: string): string | null {
+  const candidates = [
+    `${name}.sheet.png`,
+    `${name.replace(/-extended$/, "")}-spritesheet.png`,
+  ];
+  return candidates.find((f) => files.has(f)) ?? null;
+}
+
+/** Characters of the data folder: `<name>.json` + `<name>.png`, or `<name>.lpc`, and their sheet. */
+export function findCharacters(files: string[]): DataCharacter[] {
+  const have = new Set(files);
+  const out: DataCharacter[] = [];
+  for (const f of [...files].sort()) {
+    const json = /^(.+)\.json$/.exec(f);
+    if (json && have.has(`${json[1]}.png`)) {
+      const name = json[1];
+      out.push({
+        name,
+        json: f,
+        png: `${name}.png`,
+        sheet: sheetFor(have, name),
+      });
+    }
+    const lpc = /^(.+)\.lpc$/.exec(f);
+    if (lpc) out.push({ name: lpc[1], lpc: f, sheet: sheetFor(have, lpc[1]) });
+  }
+  return out;
+}
+
+/** The page URL for these characters, as the generator would open it (files under `ROUTE/data/`). */
+export function benchPageUrl(
+  base: string,
+  characters: DataCharacter[],
+  reader: boolean,
+): string {
+  const query = new URLSearchParams();
+  const data = (file: string): string =>
+    `${base}${ROUTE}/data/${encodeURIComponent(file)}`;
+  const lpc = characters.some((c) => c.lpc);
+  if (lpc && characters.some((c) => !c.lpc))
+    throw new Error(
+      "Both .lpc and PNG + JSON characters: pick one kind with --characters",
+    );
+  for (const c of characters) {
+    query.append("name", c.name);
+    if (c.lpc) query.append("lpc", data(c.lpc));
+    else {
+      query.append("png", data(c.png!));
+      query.append("json", data(c.json!));
+    }
+    query.append("sheet", c.sheet ? data(c.sheet) : "");
+  }
+  if (reader) query.set("reader", `${base}${ROUTE}/reader.html`);
+  return `${base}${VIEWER_BENCH_URL}?${query.toString()}`;
+}
+
+/** Isolation headers on every response, the pages the plugins serve included. */
+function crossOriginIsolation(): Plugin {
+  return {
+    name: "viewer-bench-isolation",
+    configureServer(server) {
+      server.middlewares.use((_req, res, next) => {
+        for (const [name, value] of Object.entries(ISOLATION_HEADERS))
+          res.setHeader(name, value);
+        next();
+      });
+    },
+  };
 }
 
 async function startVite(port: number): Promise<ViteDevServer> {
@@ -241,13 +317,17 @@ async function startVite(port: number): Promise<ViteDevServer> {
     logLevel: "warn",
     clearScreen: false,
     appType: "mpa",
+    plugins: [
+      crossOriginIsolation(),
+      vitePluginExtendedViewer(),
+      vitePluginViewerBench(),
+    ],
     server: {
       host: "127.0.0.1",
       port,
       strictPort: true,
       hmr: false,
       watch: null,
-      headers: ISOLATION_HEADERS,
     },
     optimizeDeps: { noDiscovery: true, include: [] },
   });
@@ -255,7 +335,7 @@ async function startVite(port: number): Promise<ViteDevServer> {
   return server;
 }
 
-/** The reader page and the characters, served to the bench page without touching the repo. */
+/** The characters (and `--reader`), served to the page without touching the repo. */
 async function serveInputs(
   context: BrowserContext,
   base: string,
@@ -264,11 +344,11 @@ async function serveInputs(
   await context.route(`${base}${ROUTE}/**`, async (route) => {
     const rel = decodeURIComponent(
       new URL(route.request().url()).pathname.replace(
-        /^.*?__viewer-bench\//,
+        new RegExp(`^.*?${ROUTE}/`),
         "",
       ),
     );
-    if (rel === "reader.html") {
+    if (rel === "reader.html" && opts.readerPath) {
       await route.fulfill({
         path: opts.readerPath,
         contentType: "text/html; charset=utf-8",
@@ -355,6 +435,7 @@ async function memoryPass(
   page: Page,
   cdp: CDPSession,
   frames: number,
+  gpu: ScenarioResult["gpuMethod"],
   render: boolean,
 ): Promise<MemoryResult> {
   const heapBeforeBytes = await collectedHeap(cdp);
@@ -363,13 +444,13 @@ async function memoryPass(
   });
   if (render) {
     await page.evaluate(
-      (n) =>
+      ([n, method]) =>
         window.viewerBench!.frames(n, {
           render: true,
-          sync: true,
+          gpu: method,
           collect: false,
         }),
-      frames,
+      [frames, gpu] as const,
     );
   } else {
     await page.evaluate((n) => window.viewerBench!.updateOnly(n), frames);
@@ -400,66 +481,61 @@ async function memoryPass(
 async function runScenario(
   browser: Browser,
   context: BrowserContext,
-  base: string,
+  pageUrl: string,
   opts: Opts,
-  characters: string[],
   mode: BenchMode,
   count: number,
-): Promise<{ load: LoadResult; result: ScenarioResult }> {
+): Promise<{ load: LoadResult; result: RunnerScenario }> {
   const page = await context.newPage();
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
   try {
-    await page.goto(`${base}${PAGE}`, { waitUntil: "load", timeout: 120000 });
+    await page.goto(pageUrl, { waitUntil: "load", timeout: 120000 });
     await page.waitForFunction(() => window.viewerBench !== undefined);
     const cdp = await context.newCDPSession(page);
     await cdp.send("HeapProfiler.enable");
-    const load = await page.evaluate((o) => window.viewerBench!.load(o), {
-      readerUrl: `${base}${ROUTE}/reader.html`,
-      dataUrl: `${base}${ROUTE}/data`,
-      characters,
-    });
-    const heapAfterLoadBytes = await collectedHeap(cdp);
-    const setup = await page.evaluate((o) => window.viewerBench!.setup(o), {
-      mode,
-      count,
-      actions: opts.actions,
-      seed: opts.seed,
-    });
-    const heapAfterSetupBytes = await collectedHeap(cdp);
-    const frameOpts = { render: true, sync: true, collect: true };
-    await page.evaluate(([n, o]) => window.viewerBench!.frames(n, o), [
-      opts.warmup,
-      frameOpts,
-    ] as const);
-    const timed = await page.evaluate(
-      ([n, o]) => window.viewerBench!.frames(n, o),
-      [opts.frames, frameOpts] as const,
+    const load = await page.evaluate(() => window.viewerBench!.ready);
+    const result = await page.evaluate(
+      (o) => window.viewerBench!.runScenario(o, true),
+      {
+        mode,
+        count,
+        actions: opts.actions,
+        seed: opts.seed,
+        filter: opts.filter,
+        gpu: opts.gpu,
+        warmup: opts.warmup,
+        frames: opts.frames,
+      },
     );
-    const gl = await page.evaluate(() => window.viewerBench!.countGl());
-    const memory = await memoryPass(browser, page, cdp, opts.memFrames, true);
-    const memoryUpdate = await memoryPass(
-      browser,
-      page,
-      cdp,
-      opts.memFrames,
-      false,
-    );
+    const heapAfterSetupGcBytes = await collectedHeap(cdp);
+    const memory = opts.memFrames
+      ? await memoryPass(
+          browser,
+          page,
+          cdp,
+          opts.memFrames,
+          result.gpuMethod,
+          true,
+        )
+      : null;
+    const memoryUpdate = opts.memFrames
+      ? await memoryPass(
+          browser,
+          page,
+          cdp,
+          opts.memFrames,
+          result.gpuMethod,
+          false,
+        )
+      : null;
     if (errors.length) throw new Error(`Page errors: ${errors.join("; ")}`);
     return {
       load,
-      result: {
-        mode,
-        count,
-        setup,
-        heapAfterLoadBytes,
-        heapAfterSetupBytes,
-        timed,
-        fps: 1000 / timed.frame.median,
-        gl,
-        memory,
-        memoryUpdate,
-      },
+      result: { ...result, heapAfterSetupGcBytes, memory, memoryUpdate },
     };
   } finally {
     await page.close();
@@ -468,76 +544,25 @@ async function runScenario(
 
 // ---- report ----------------------------------------------------------------------
 
-const ms = (v: number): string =>
-  !Number.isFinite(v)
-    ? "–"
-    : v >= 100
-      ? v.toFixed(0)
-      : v >= 10
-        ? v.toFixed(1)
-        : v.toFixed(2);
-const mp = (s: Stats): string => `${ms(s.median)} / ${ms(s.p95)}`;
-const kb = (bytes: number): string => (bytes / 1024).toFixed(0);
-const mb = (bytes: number): string => (bytes / 1048576).toFixed(1);
-
-export function markdownTables(file: ViewerBenchFile): string {
-  const rows = [...file.scenarios].sort(
-    (a, b) =>
-      a.count - b.count ||
-      BENCH_MODES.indexOf(a.mode) - BENCH_MODES.indexOf(b.mode),
-  );
-  const r = file.load.renderer;
-  const lines = [
-    `Renderer: ${r.unmaskedRenderer ?? r.renderer ?? "(unknown)"}`,
-    `Reader: ${path.relative(REPO_ROOT, file.reader) || file.reader}` +
-      ` (${file.load.readerHasPlay ? "play/update" : "show only"}) · ` +
-      `${file.options.frames} frames after ${file.options.warmup} warm-up · ` +
-      `actions ${file.options.actions.join(", ")} · ` +
-      `timer ${file.load.crossOriginIsolated ? "5 µs" : "100 µs"}`,
-    "",
-    "Times in ms, median / p95 per frame. update = our JS; render = `renderer.render()` CPU time;",
-    "gpu = waiting for the GPU after it (1-pixel readPixels); frame = the three in a row (max in",
-    "brackets); FPS = 1000 / median frame; rAF FPS = from the requestAnimationFrame interval (60 Hz cap).",
-    "",
-    "| mode | chars | particles (visible) | draws | upload KB | update | render | gpu | frame | FPS | rAF FPS |",
-    "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
-  ];
-  for (const s of rows) {
-    const particles =
-      s.mode === "baked-sprite"
-        ? `${s.count} sprites`
-        : `${s.setup.particles} (${s.setup.visibleParticles})`;
-    lines.push(
-      `| ${s.mode} | ${s.count} | ${particles} | ${s.gl.drawCalls} | ${kb(s.gl.bufferBytes)} | ${mp(s.timed.update)} | ${mp(s.timed.render)} | ${mp(s.timed.gpu)} | ${mp(s.timed.frame)} (${ms(s.timed.frame.max)}) | ${s.fps.toFixed(0)} | ${(1000 / s.timed.raf.median).toFixed(0)} |`,
-    );
-  }
-  lines.push(
-    "",
-    `Memory: heap after creating the crowd (GC'd); JS allocated per 1000 frames, measured over ${file.options.memFrames} frames (heap growth + bytes freed by GC); GCs in that pass. Setup in ms.`,
-    "",
-    "| mode | chars | heap MB | alloc KB/1000 frames (update only) | GCs minor/major (ms) | create | first frame |",
-    "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
-  );
-  for (const s of rows) {
-    lines.push(
-      `| ${s.mode} | ${s.count} | ${mb(s.heapAfterSetupBytes)} | ${s.memory.kbPer1000Frames.toFixed(0)} (${s.memoryUpdate.kbPer1000Frames.toFixed(0)}) | ${s.memory.minorGc}/${s.memory.majorGc} (${ms(s.memory.gcMs)}) | ${ms(s.setup.timings.createMs + s.setup.timings.bakedTexturesMs)} | ${ms(s.setup.timings.firstFrameMs)} |`,
-    );
-  }
-  const t = file.load.timings;
-  lines.push(
-    "",
-    `Load (${file.load.types.length} characters: ${file.load.types.map((c) => `${c.name} ${c.pieces} pieces, ${c.maxLayers} layers max`).join("; ")}): ` +
-      `parse JSON ${ms(t.parseJsonMs)} ms, decode atlases ${ms(t.decodeAtlasMs)} ms, decode classic sheets ${ms(t.decodeSheetMs)} ms, ` +
-      `\`new ExtendedSheet\` ${ms(t.sheetMs)} ms, resolve every action ${t.prepareAllMs === null ? "n/a" : `${ms(t.prepareAllMs)} ms`}.`,
-  );
-  const substitutes = Object.entries(
-    Object.assign({}, ...file.scenarios.map((s) => s.setup.bakedSubstitutes)),
-  );
-  if (substitutes.length)
+/** The page's tables, then allocations and GCs from CDP. */
+export function runnerMarkdown(file: ViewerBenchFile): string {
+  const rows = sortedScenarios(file.scenarios) as RunnerScenario[];
+  const lines = [markdownTables(file).trimEnd()];
+  if (rows.some((s) => s.memory)) {
     lines.push(
       "",
-      `Baked substitutes (no baked rows): ${substitutes.map(([a, b]) => `${a} → ${b}`).join(", ")}.`,
+      `Memory (CDP): heap after creating the crowd and a forced GC; JS allocated per 1000 frames over ${file.runner.memFrames} frames (heap growth + bytes freed by GC), with rendering and, in brackets, updates only; GCs in the rendering pass.`,
+      "",
+      "| mode | chars | heap MB | alloc KB/1000 frames (update only) | GCs minor/major (ms) |",
+      "| --- | ---: | ---: | ---: | ---: |",
     );
+    for (const s of rows) {
+      if (!s.memory || !s.memoryUpdate) continue;
+      lines.push(
+        `| ${s.mode} | ${s.count} | ${mb(s.heapAfterSetupGcBytes)} | ${s.memory.kbPer1000Frames.toFixed(0)} (${s.memoryUpdate.kbPer1000Frames.toFixed(0)}) | ${s.memory.minorGc}/${s.memory.majorGc} (${ms(s.memory.gcMs)}) |`,
+      );
+    }
+  }
   return `${lines.join("\n")}\n`;
 }
 
@@ -550,10 +575,14 @@ function hardwareGpuArgs(): string[] {
 
 async function main(): Promise<void> {
   const opts = parseArgs(process.argv);
-  const characters = opts.characters ?? findCharacters(opts.dataDir);
+  let characters = findCharacters(readdirSync(opts.dataDir));
+  if (opts.characters) {
+    const wanted = opts.characters;
+    characters = characters.filter((c) => wanted.includes(c.name));
+  }
   if (characters.length === 0)
     throw new Error(
-      `${opts.dataDir}: no <name>.json + <name>.png + <name>.sheet.png characters`,
+      `${opts.dataDir}: no <name>.json + <name>.png (or <name>.lpc) characters`,
     );
   let vite: ViteDevServer | undefined;
   let browser: Browser | undefined;
@@ -564,10 +593,15 @@ async function main(): Promise<void> {
       vite = await startVite(port);
       base = `http://127.0.0.1:${port}/`;
     }
-    const launch: LaunchOptions = { headless: !opts.headed };
+    const pageUrl = benchPageUrl(base, characters, opts.readerPath !== null);
+    const launch: LaunchOptions = {
+      headless: !opts.headed,
+      // performance.memory: exact numbers, updated every 50 ms
+      args: ["--enable-precise-memory-info"],
+    };
     if (opts.channel) launch.channel = opts.channel;
     if (opts.executablePath) launch.executablePath = opts.executablePath;
-    if (opts.headed || opts.channel) launch.args = hardwareGpuArgs();
+    if (opts.headed || opts.channel) launch.args!.push(...hardwareGpuArgs());
     browser = await chromium.launch(launch);
     const context = await browser.newContext({
       viewport: { width: 1280, height: 720 },
@@ -576,23 +610,23 @@ async function main(): Promise<void> {
     await serveInputs(context, base, opts);
 
     let load: LoadResult | null = null;
-    const scenarios: ScenarioResult[] = [];
-    for (const mode of opts.modes) {
-      for (const count of opts.counts) {
+    const scenarios: RunnerScenario[] = [];
+    for (const count of opts.counts) {
+      for (const mode of opts.modes) {
         process.stderr.write(`${mode} × ${count}… `);
         const ran = await runScenario(
           browser,
           context,
-          base,
+          pageUrl,
           opts,
-          characters,
           mode,
           count,
         );
         load ??= ran.load;
         scenarios.push(ran.result);
+        const t = ran.result.timed;
         process.stderr.write(
-          `frame ${ms(ran.result.timed.frame.median)} ms (update ${ms(ran.result.timed.update.median)}, render ${ms(ran.result.timed.render.median)}, gpu ${ms(ran.result.timed.gpu.median)})\n`,
+          `frame ${ms(t.frame.median)} ms (update ${ms(t.update.median)}, render ${ms(t.render.median)}, gpu ${ms((t.gpuTime ?? t.gpuWait).median)})\n`,
         );
       }
     }
@@ -603,24 +637,31 @@ async function main(): Promise<void> {
 
     const file: ViewerBenchFile = {
       generatedAt: new Date().toISOString(),
-      reader: opts.readerPath,
-      dataDir: opts.dataDir,
       userAgent,
-      headed: opts.headed,
-      channel: opts.channel,
+      devicePixelRatio: 1,
+      canvas: [1280, 720],
       options: {
         counts: opts.counts,
         modes: opts.modes,
         actions: opts.actions,
-        frames: opts.frames,
         warmup: opts.warmup,
-        memFrames: opts.memFrames,
+        frames: opts.frames,
         seed: opts.seed,
+        filter: opts.filter,
+        gpu: opts.gpu,
       },
       load,
       scenarios,
+      runner: {
+        reader: opts.readerPath ?? "tools/extended-viewer/index.html",
+        dataDir: opts.dataDir,
+        characters: characters.map((c) => c.name),
+        headed: opts.headed,
+        channel: opts.channel,
+        memFrames: opts.memFrames,
+      },
     };
-    const markdown = markdownTables(file);
+    const markdown = runnerMarkdown(file);
     mkdirSync(path.dirname(opts.outPath), { recursive: true });
     writeFileSync(opts.outPath, JSON.stringify(file, null, 2), "utf8");
     const mdPath = opts.outPath.replace(/\.json$/, "") + ".md";
