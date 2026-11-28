@@ -50,6 +50,43 @@ keeps every item and animation of the generator and adds:
   fantasy and monster items (non-human heads, wings, tails, armour, medieval
   weapons...). Nothing is deleted; turn it off to see everything.
 
+#### Preset: Policía de la Ciudad de Buenos Aires
+
+To dress a character as an officer of the Buenos Aires City Police, paste one of
+these fragments after the generator's address (for example
+`http://localhost:5173/` + fragment). The extended shotgun, M16 and AK47 actions
+are added to any male or female character, so these officers get them too.
+
+| Uniform | Body | Fragment |
+| --- | --- | --- |
+| Current, black (since January 2026) | male | `#sex=male&body=Body_Color_light&head=Human_Male_light&expression=Neutral_light&hair=Buzzcut_black&clothes=Shortsleeve_Polo_black&legs=Pants_black&shoes=Basic_Boots_black&belt=Leather_Belt_charcoal` |
+| Current, black (since January 2026) | female | `#sex=female&body=Body_Color_light&head=Human_Female_light&expression=Neutral_light&hair=Ponytail_black&clothes=Shortsleeve_Polo_black&legs=Pants_black&shoes=Basic_Boots_black&belt=Leather_Belt_charcoal` |
+| Classic, bordó + celeste vest (2017–2025) | male | `#sex=male&body=Body_Color_light&head=Human_Male_light&expression=Neutral_light&hair=Buzzcut_black&clothes=Sleeveless_2_all.lpcr.cyan&sleeves=Longsleeves_2_Overlay_maroon&legs=Pants_black&shoes=Basic_Boots_black&belt=Leather_Belt_charcoal` |
+| Classic, bordó + celeste vest (2017–2025) | female | `#sex=female&body=Body_Color_light&head=Human_Female_light&expression=Neutral_light&hair=Ponytail_black&clothes=Sleeveless_2_all.lpcr.cyan&sleeves=Longsleeves_2_Overlay_maroon&legs=Pants_black&shoes=Basic_Boots_black&belt=Leather_Belt_charcoal` |
+
+The presets use only existing items and palette colors, with no new art.
+
+- **Current uniform**: an all-black uniform was presented on 29 January 2026. It
+  has a black polo shirt, black trousers, a black duty belt and black boots. The
+  preset uses *Shortsleeve Polo* in black, *Pants* in black, *Basic Boots* in black
+  and *Leather Belt* in charcoal, because the belts have no black. For winter, use
+  *Longsleeve Polo* in black.
+- **Classic uniform**: the earlier uniform had a bordó shirt and jacket, a bright
+  celeste vest and black trousers. The preset puts a *Sleeveless 2* top in
+  `all.lpcr.cyan` over *Longsleeves 2 Overlay* in `maroon`. The top stands in for
+  the vest and the overlay gives the bordó sleeves.
+- **What is missing**: LPC has no police cap, holster, sleeve patch or chest
+  lettering ("POLICÍA DE LA CIUDAD"), and at this size the lettering would only
+  be a couple of white pixels. The generator's belts have frames only for walk,
+  thrust, slash, shoot, spellcast and hurt. As a result, the duty belt disappears in
+  idle, run, jump, sit, emote and combat, including the extended *run* actions.
+  To keep the waist the same in every animation, remove the belt.
+
+Sources: [buenosaires.gob.ar, 29/01/2026](https://buenosaires.gob.ar/gcaba_historico/noticias/la-policia-de-la-ciudad-renueva-su-uniforme-y-presencia-territorial),
+[Sección Ciudad, 31/01/2026 (photos)](https://seccionciudad.com.ar/2026/01/31/la-policia-de-la-ciudad-renueva-su-uniforme-para-generar-mas-seriedad-y-autoridad/),
+[El Marplatense, 22/03/2023 (classic uniform)](https://www.elmarplatense.com/diferencias-entre-policia-federal-y-policia-de-la-ciudad),
+[Canal26, 15/12/2024](https://www.canal26.com/general/la-policia-de-la-ciudad-podria-cambiar-su-uniforme-y-escudo-para-2025-como-serian-los-nuevos-disenos--403929).
+
 ### Licensing and Attribution (Credits)
 
 Each piece of artwork distributed from this project (all images in the `spritesheets` subdirectory) is licensed under one or more of the following supported open license(s):
