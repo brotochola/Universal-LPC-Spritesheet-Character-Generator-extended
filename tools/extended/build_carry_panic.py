@@ -5,8 +5,9 @@ made of drawings the standard sheet already has, plus one new prop (a shopping b
 
 bag_walk    LPC's walk legs (frames 1-8) carrying a paper shopping bag in the right hand.
 bag_idle    standing (LPC's idle) with the bag.
-panic_run   LPC's run legs (frames 0-7) under a panicked upper body, arms up flailing.
-cower       crouching with the hands over the head: a short drop, then a looping tremble.
+panic_run   LPC's run legs (frames 0-7) under a panicked upper body, the arms flailing.
+cower       crouching with the hands over the head: the way down plays once, then a 1 px
+            tremble loops (`loopFrom`).
 hurt_walk   a wounded walk: slow, limping, one hand clutching the belly, bent forward.
 
 Writes spritesheets/extended/carry_panic.png (the bag) and
@@ -22,7 +23,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(__file__))
 import build_guns as guns  # noqa: E402  (base cells, arm masks, head anchors, packing, JSON)
 import build_fall as fall  # noqa: E402  (frame names, feet)
-import build_gestures as gest  # noqa: E402  (the kneeling legs)
+import build_gestures as gest  # noqa: E402  (the kneeling legs, loop_from)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SHEETS = os.path.join(ROOT, "spritesheets")
@@ -48,28 +49,27 @@ OUTLINE = (40, 27, 18)
 STRAP = (146, 102, 58)      # twisted paper handle: one pixel wide, not outlined
 
 # seen from the side (its broad face), the front of the walker to the right: the handles
-# meet in the fist (top centre, `h`), a leek at the back and a baguette at the front stick
-# out of the top
-SIDE = ["....h....",
-        ".g.h.h...",
-        "gG.h.h.b.",
-        "wGh...hBb",
-        "KKKKKKKKK",
-        "kkkkkkkkd",
-        "kkkkkkkkd",
-        "kkkkkkkkd",
-        "ddddddddd"]
+# meet in the fist (`h` on the second row, the pivot); a leek leans out of the back and a
+# baguette out of the front, both well above the rim
+SIDE = ["g.........b",
+        ".g...h...b.",
+        ".gG.h.h.b..",
+        "..wh...hB..",
+        ".KKKKKKKKK.",
+        ".kkkkkkkkd.",
+        ".kkkkkkkkd.",
+        ".ddddddddd."]
 # seen from the front or the back (its narrow side, with the gusset's crease): both handles
 # edge-on in one line
-FRONT = ["..h..",
-         "g.h..",
-         "gGh.b",
-         "wGhBb",
-         "KKKKK",
-         "kkdkk",
-         "kkdkk",
-         "kkdkk",
-         "ddddd"]
+FRONT = ["g.....b",
+         ".g.h.b.",
+         "..gh.b.",
+         "..whB..",
+         ".KKKKK.",
+         ".kkdkk.",
+         ".kkdkk.",
+         ".ddddd."]
+RIM = 4                     # the rows from the rim down swing; the handles stay in the fist
 
 
 def grid(rows):
@@ -93,21 +93,33 @@ def outline(a):
     return b
 
 
-def bag_view(rows):
+def bag_view(rows, swing=0):
     """The bag outlined, then the handles drawn as one-pixel straps (not outlined, so they
-    stay thin). Pivot: the top of the handles, which goes inside the fist."""
-    img = outline(grid(rows))
+    stay thin). `swing` moves the rows from the rim down that many pixels sideways (the bag
+    swinging under the still handles). Pivot: the top of the handles, inside the fist."""
+    pad = [r.replace("h", ".") for r in rows]
+    pad = ["." + r + "." if y < RIM else ("." * (1 + swing) + r + "." * (1 - swing)) for y, r in enumerate(pad)]
+    img = outline(grid(pad))
+    apex = None
     for y, row in enumerate(rows):
         for x, ch in enumerate(row):
             if ch == "h":
-                img[y + 1, x + 1] = (*STRAP, 255)
-    top = rows[0].index("h")
-    return img, (top + 1, 1)
+                img[y + 1, x + 2] = (*STRAP, 255)
+                if apex is None:
+                    apex = (x + 2, y + 1)
+    return img, apex
+
+
+SWINGS = {"": 0, "_l": -1, "_r": 1}
 
 
 def build_props():
-    """{name: (rgba, pivot)}."""
-    return {"shopping_bag_side": bag_view(SIDE), "shopping_bag_front": bag_view(FRONT)}
+    """{name: (rgba, pivot)}: each view still, and swung a pixel left (`_l`) and right (`_r`)."""
+    props = {}
+    for view, rows in (("side", SIDE), ("front", FRONT)):
+        for suffix, swing in SWINGS.items():
+            props[f"shopping_bag_{view}{suffix}"] = bag_view(rows, swing)
+    return props
 
 
 # ----------------------------------------------------------------------------- frames
@@ -159,6 +171,11 @@ def grip_of(bt, anim, d, f):
     return (int(bx + 0.5), int(by)), guns.fist_rect(h["fist"])
 
 
+def chin(bt, anim, d, f):
+    """Bottom row of the base head."""
+    return int(np.where(cell_mask(f"head/heads/human/{bt}", anim, d, f))[0].max())
+
+
 class Author:
     def __init__(self, bt, props):
         self.bt = bt
@@ -196,10 +213,10 @@ class Author:
         self.pieces[name] = rec
         return name
 
-    def prop(self, name, at, dx=0, dy=0):
-        """A prop layer with its pivot on cell pixel `at`."""
+    def prop(self, name, at, dx=0, dy=0, sx=1):
+        """A prop layer with its pivot on cell pixel `at` (mirrored around it when sx < 0)."""
         _, pv = self.props[name]
-        return L(name, at[0] - pv[0] + dx, at[1] - pv[1] + dy)
+        return L(name, at[0] - pv[0] + dx + (1 if sx < 0 else 0), at[1] - pv[1] + dy, 0, sx)
 
 
 def L(p, x=0, y=0, r=0, sx=1, sy=1):
@@ -219,16 +236,34 @@ def timed(steps):
 # ----------------------------------------------------------------------------- the bag
 WALK = range(1, 9)
 WALK_MS = 125            # LPC's own walk
-# side views: the bag swings 1 px forward and back with the stride (screen x, + = forward)
+# the bag swings under the still handles with the stride: from the side forward (+1) and back
+# (-1), from the front and the back a pixel outwards
 SWAY = [0, 1, 1, 0, 0, -1, -1, 0]
+SWAY_FRONT = [0, 1, 1, 0, 0, 1, 1, 0]
 # the arm that carries the bag: the right one. Facing right it is the near arm (the bag over
 # the legs), facing left the far one (the bag behind the body); from the front the viewer's
 # left, from the back the viewer's right
 CARRY = {"down": "left", "up": "right"}
+OUT = {"down": -1, "up": 1}     # ...a pixel outwards there, clear of the foot
+FAR_FORWARD = 3          # facing left the far hand hangs a little forward of the near one, so
+                         # the near hand swinging back passes over the bag's back, not its handles
+HIP_ROWS = (27, 36)      # facing right: rows (from the head's top) of the standing hips drawn
+                         # under the walk's legs, where the walk's swinging arm left holes
 
 
-def bag_view_of(d):
-    return "shopping_bag_side" if d in ("left", "right") else "shopping_bag_front"
+def bag_view_of(d, swing=0):
+    """The bag's prop for direction d, swung `swing` px (screen x for the front view, forward
+    for the side view: the side view is mirrored facing left)."""
+    if d in ("left", "right"):
+        return "shopping_bag_side" + {0: "", 1: "_r", -1: "_l"}[swing]
+    return "shopping_bag_front" + {0: "", 1: "_r", -1: "_l"}[swing]
+
+
+def bag_layer(a, d, grip, i_sway, dy=0, dx=0):
+    s = 1 if d == "right" else -1
+    if d in ("left", "right"):
+        return a.prop(bag_view_of(d, i_sway), grip, dx, dy, s)
+    return a.prop(bag_view_of(d, i_sway * OUT[d]), grip, OUT[d] + dx, dy)
 
 
 def bag_walk(a):
@@ -239,32 +274,34 @@ def bag_walk(a):
         hyS = guns.head_anchor(bt, *S)[1]
         grip, fistr = grip_of(bt, *S)
         s = 1 if d == "right" else -1
-        view = bag_view_of(d)
         fist = None if d == "left" else a.cut("bag-fist", "arms", *S, rects=[fistr])
         seq = []
         dys = [guns.head_anchor(bt, "walk", d, f)[1] - hyS for f in WALK]
         for i, f in enumerate(WALK):
             T = ("walk", d, f)
             dy = dys[i]
-            if d in ("left", "right"):
-                bag = a.prop(view, grip, SWAY[i] * s, dy)
-            else:
-                # the bag lags the walk's dip by a frame
-                bag = a.prop(view, grip, 0, max(dy, dys[i - 1]))
+            # the handles stay in the fist (they bob with it); the bag under them swings
+            sway = SWAY[i] if d in ("left", "right") else SWAY_FRONT[i]
+            bag = bag_layer(a, d, grip, sway, dy, FAR_FORWARD * s if d == "left" else 0)
             head = lambda: a.cut("bag-head", "head", *T)  # noqa: E731
             headback = lambda: a.cut("bag-headback", "headback", *T, fill=FILL)  # noqa: E731
             if d == "right":
                 # the standing torso with its hanging near arm on the walk's legs; the far
-                # arm swings as LPC draws it (it shows in front of the body mid-stride)
+                # arm swings as LPC draws it (it shows in front of the body mid-stride). The
+                # walk's own near arm swings over the hip: taken out of its legs, it leaves
+                # holes, closed by the standing frame's hips drawn under them
                 upper = a.cut("bag-upper", "upper", *S, cut=hyS + 30)
                 gear = a.cut("bag-gear", "gear", *S, fill=FILL)
                 gearback = a.cut("bag-gearback", "gearback", *S, fill=FILL)
+                hips = a.cut("bag-hips", "body", *S, erase=EVERYWHERE,
+                             whole=[[0, 0, 64, hyS + HIP_ROWS[0]], [0, hyS + HIP_ROWS[1], 64, 64]], fill=FILL)
                 lower = a.cut("bag-lower", "lower", *T, cut=guns.head_anchor(bt, *T)[1] + 28)
                 far = arm_of(bt, *T, "far")
                 layers = [L(headback()), L(gearback, 0, dy)]
                 if far is not None:
                     layers.append(L(a.cut("bag-fararm", "arms", *T, rects=[rect_of(far)])))
-                layers += [L(lower), L(upper, 0, dy), L(gear, 0, dy), bag, L(fist, 0, dy), L(head())]
+                layers += [L(hips, 0, dy), L(lower), L(upper, 0, dy), L(gear, 0, dy), bag, L(fist, 0, dy),
+                           L(head())]
             elif d == "left":
                 # LPC's walk, the near (left) arm swinging; the far arm carries the bag
                 # behind the body: when LPC swings it out in front, it is taken out
@@ -289,7 +326,9 @@ def bag_walk(a):
     return out
 
 
-IDLE = [(0, 500), (1, 250)]   # LPC's idle: frame 0 held, then its 1 px breath
+# standing: LPC's idle (frame 0; frame 1 is its 1 px breath), (frame, ms, sway): the bag
+# rises and sinks with the fist, and swings a pixel as the breath settles
+IDLE = [(0, 450, 0), (1, 300, 0), (1, 300, 1), (0, 300, 0)]
 
 
 def bag_idle(a):
@@ -297,10 +336,13 @@ def bag_idle(a):
     out = {}
     for d in DIRS:
         seq = []
-        for f, t in IDLE:
+        g0, _ = grip_of(bt, "idle", d, 0)
+        s = 1 if d == "right" else -1
+        for f, t, sway in IDLE:
             T = ("idle", d, f)
             grip, fistr = grip_of(bt, *T)
-            bag = a.prop(bag_view_of(d), grip)
+            # straight up and down with the fist: its column from frame 0
+            bag = bag_layer(a, d, (g0[0], grip[1]), sway, 0, FAR_FORWARD * s if d == "left" else 0)
             frame = L(a.frame(*T))
             if d == "left":
                 layers = [bag, frame]
@@ -313,6 +355,10 @@ def bag_idle(a):
 
 # ----------------------------------------------------------------------------- arms apart
 EVERYWHERE = [[0, 0, 64, 64]]
+# the arms are cut off the torso above this row; the raised upper arm's underside below it
+# goes with neither (turned with the arm it would stick out at the shoulder like a spike,
+# left on the torso like a wing)
+ARMPIT = 37
 
 
 def torso_cols(bt, anim, d, f, row=37):
@@ -321,12 +367,6 @@ def torso_cols(bt, anim, d, f, row=37):
     arm = guns.arm_mask(bt, anim, d, f)
     xs = np.where(body[row] & ~arm[row])[0]
     return int(xs.min()), int(xs.max()) + 1
-
-
-# the arms are cut off the torso above this row; the raised upper arm's underside below it
-# goes with neither (turned with the arm it would stick out at the shoulder like a spike,
-# left on the torso like a wing)
-ARMPIT = 37
 
 
 def underarm(bt, anim, d, f, xl, xr):
@@ -339,57 +379,106 @@ def underarm(bt, anim, d, f, xl, xr):
     return y
 
 
-def raised(a, tag, anim, d, f, top=14):
-    """A pose with both arms raised (spellcast 5) in pieces: the torso (no arms, no legs) and
-    each arm (everything beside the torso above the armpit, sleeves too), pivoting at its
-    shoulder. The underside of the arm below the armpit goes with neither. Returns
-    (torso, left arm, right arm): `left`/`right` are the screen sides."""
+def raised_torso(a, tag, anim, d, f, bottom=None, name="torso"):
+    """The torso of a pose with both arms raised (spellcast 5): no arms, no legs (rows from
+    `bottom`, the waist by default), without the arms' underside below the armpits."""
     bt = a.bt
     xl, xr = torso_cols(bt, anim, d, f, ARMPIT)
-    w = waist(bt, anim, d, f)
     under = underarm(bt, anim, d, f, xl, xr)
-    torso = a.cut(f"{tag}-torso", "body", anim, d, f, erase=[[0, 0, 64, under]],
-                  whole=[[0, 0, xl, under], [xr, 0, 64, under], [0, w, 64, 64]], fill=FILL)
-    left = a.cut(f"{tag}-leftarm", "arms", anim, d, f, rects=[[0, 33, xl, ARMPIT]], whole=[[0, top, xl, ARMPIT]],
-                 pivot=[xl, 33])
-    right = a.cut(f"{tag}-rightarm", "arms", anim, d, f, rects=[[xr, 33, 64, ARMPIT]],
-                  whole=[[xr, top, 64, ARMPIT]], pivot=[xr - 1, 33])
-    return torso, left, right
+    bottom = waist(bt, anim, d, f) if bottom is None else bottom
+    return a.cut(f"{tag}-{name}", "body", anim, d, f, erase=[[0, 0, 64, under]],
+                 whole=[[0, 0, xl, under], [xr, 0, 64, under], [0, bottom, 64, 64]], fill=FILL)
+
+
+TURNED_ROOT = 34     # a turned arm keeps no more of its root than this row: below the pivot
+                     # the sleeve's cut end would turn outwards, a raw edge beside the neck
+
+
+def arm_piece(a, tag, anim, d, f, side, whole_arm=False, top=10):
+    """One arm beside the torso (`left` / `right` on screen), sleeves too, pivoting at its
+    shoulder: down to its root (to be turned), or with its underside (`whole_arm`, drawn as
+    LPC drew it)."""
+    xl, xr = torso_cols(a.bt, anim, d, f, ARMPIT)
+    bottom, wbottom = (64, ARMPIT) if whole_arm else (TURNED_ROOT, TURNED_ROOT)
+    if side == "left":
+        rects, whole, pivot = [[0, 33, xl, bottom]], [[0, top, xl, wbottom]], [xl, 33]
+    else:
+        rects, whole, pivot = [[xr, 33, 64, bottom]], [[xr, top, 64, wbottom]], [xr - 1, 33]
+    return a.cut(f"{tag}-{side}arm{'' if whole_arm else 'top'}", "arms", anim, d, f, rects=rects, whole=whole,
+                 pivot=pivot)
 
 
 # ----------------------------------------------------------------------------- panic run
 RUN = range(0, 8)
 RUN_MS = 100
-# the arms flail: up by the head (spellcast 5), flung out (spellcast 4), up again...
+# from the side the arms flail: up by the head (spellcast 5), flung out (spellcast 4)...
 FLAIL = [5, 5, 4, 4, 5, 5, 4, 4]
-# an extra bounce at the top of each stride (run frames 3 and 7 are the highest)
-BOUNCE = [0, 0, 0, -1, 0, 0, 0, -1]
+# ...from the front and the back they go against each other: one hand slaps onto the head
+# (spellcast 5's arm turned a quarter turn over it) while the other flails up and out, then
+# the other way round; (left arm, right arm) degrees turned in, 45 the frame between
+FLAIL_FRONT = [90, 45, 0, 0, 0, 45, 90, 90]
+# the run's own rise peaks on frames 3 and 7: eased in a pixel on the frames before
+BOUNCE = [0, 0, -1, 0, 0, 0, -1, 0]
 HIPS = 3             # rows of the upright hips drawn over the run's legs
+TAIL_LIFT = {"down": 10, "up": 10, "left": 14, "right": 14}   # long back hair below the chin
+                     # is drawn this much higher, so it does not stream down to the feet
+
+
+def flail_arm(a, S, side, deg, dy):
+    """A layer of spellcast 5's arm turned `deg` in (0: as drawn, with its underside)."""
+    if deg == 0:
+        return L(arm_piece(a, "panic", *S, side, whole_arm=True), 0, dy)
+    return L(arm_piece(a, "panic", *S, side), 0, dy, deg if side == "left" else -deg)
+
+
+def hair_tail(a, tag, T, lift):
+    """Long back hair in two: down to the chin, and the tail below it drawn `lift` px higher
+    (under the rest of the hair and the body), so it ends higher with its own tip."""
+    c = chin(a.bt, *T) + 1
+    top = a.cut(f"{tag}-hairtop", "headback", *T, erase=[[0, c, 64, 64]], fill=FILL)
+    tail = a.cut(f"{tag}-hairtail", "headback", *T, erase=[[0, 0, 64, c]], fill=FILL)
+    return lambda x, y: [L(tail, x, y - lift), L(top, x, y)]
 
 
 def panic_run(a):
-    """LPC's run legs under an upright upper body with the arms up (spellcast 5 / 4), the
-    run's own head and hair drawn upright on it."""
+    """LPC's run legs under an upright upper body, the arms flailing; the run's own head and
+    hair drawn upright on it."""
     bt = a.bt
     out = {}
     for d in DIRS:
         seq = []
         for i, f in enumerate(RUN):
             T = ("run", d, f)
-            A = ("spellcast", d, FLAIL[i])
+            side = d in ("left", "right")
+            A = ("spellcast", d, FLAIL[i] if side else 5)
             hxT, hyT = guns.head_anchor(bt, *T)
             hxA, hyA = guns.head_anchor(bt, *A)
             dy = hyT - hyA + BOUNCE[i]
             hx = hxA - hxT
-            # the upright hips cover the top of the run's (narrower when the legs turn)
-            upper = a.cut("panic-upper", "upper", *A, cut=hyA + 30 + HIPS)
             gear = a.cut("panic-gear", "gear", *A, fill=FILL)
             gearback = a.cut("panic-gearback", "gearback", *A, fill=FILL)
             lower = a.cut("panic-lower", "lower", *T, cut=hyT + 28)
             head = a.cut("panic-head", "head", *T)
-            headback = a.cut("panic-headback", "headback", *T, fill=FILL)
-            layers = [L(headback, hx, BOUNCE[i]), L(gearback, 0, dy), L(lower), L(upper, 0, dy), L(gear, 0, dy),
-                      L(head, hx, BOUNCE[i])]
+            hair = hair_tail(a, "panic", T, TAIL_LIFT[d])
+            if side:
+                # the upright hips cover the top of the run's (narrower when the legs turn); the
+                # far arm is left out: LPC draws its hand as a dark blob in front of the face
+                s = 1 if d == "right" else -1
+                xl, xr = torso_cols(bt, *A, ARMPIT)
+                front = [xr, 10, 64, ARMPIT] if s > 0 else [0, 10, xl, ARMPIT]
+                far = arm_of(bt, *A, "far")
+                erase = [rect_of(far)] if far is not None else []
+                upper = a.cut("panic-upper", "body", *A, erase=erase, whole=[front, [0, hyA + 30 + HIPS, 64, 64]],
+                              fill=FILL)
+                arms = []
+            else:
+                # the upright hips cover the top of the run's legs, as from the side
+                upper = raised_torso(a, "panic", *A, bottom=hyA + 30 + HIPS, name="runtorso")
+                arms = [flail_arm(a, A, "left", FLAIL_FRONT[i], dy),
+                        flail_arm(a, A, "right", FLAIL_FRONT[(i + 4) % 8], dy)]
+            # the arms over the head: a hand slapped onto it shows
+            layers = (hair(hx, BOUNCE[i]) + [L(gearback, 0, dy), L(lower), L(upper, 0, dy), L(gear, 0, dy),
+                                             L(head, hx, BOUNCE[i])] + arms)
             seq.append({"t": RUN_MS, "layers": layers})
         out[d] = seq
     return out
@@ -406,17 +495,29 @@ class Prefixed:
         return self.a.cut(f"{self.prefix}-{tag}", kind, anim, d, f, **kw)
 
 
-COWER_ARM = 65       # degrees the raised arms turn in around the shoulders: the hands on the head
+COWER_ARM = 90       # the raised arms turn a quarter turn in around the shoulders (exact, so
+                     # their outlines stay whole): the forearms cross over the top of the head
 COWER_DUCK = 3       # the head sinks between the shoulders
-# from the side: the standing torso bends forward around the hips, the head with it, and the
-# near arm (spellcast 5's, raised behind) turns over until its hand is on the back of the head;
-# the far arm is hidden behind the head
+FRONT_SINK = 2       # facing the camera the kneeling legs are foreshortened: the torso sinks
+                     # this much more into their hips, hunched
+LANDING_DUCK = 1     # landing on the knees the head has only begun to sink
+# from the side: the standing torso bends forward around the back of its waist, the head with
+# it, and the near arm (spellcast 5's, raised behind) turns a quarter turn over the head; the
+# far arm is hidden behind the head
 SIDE_TILT = 12
-SIDE_ARM = 85
+CROUCH_TILT = 6
+SIDE_ARM = 90
 SIDE_HEAD = 1        # ...the head a pixel further forward over the chest
 HAIR_LIFT = 3        # long back hair rests on the legs instead of crossing the ground
+HANG_LIFT = 9        # from behind, long hair below the neck (in the head layer) is drawn this
+                     # much higher kneeling, so it ends above the soles with its own tip
+STRANDS = 6          # from the side, kneeling, hair hanging more than this below the chin goes
 BEND_HIPS = 3        # rows of hips a bent upper body keeps (they overlap the legs: no gap opens)
 TREMBLE = [(0, 90), (1, 90)] * 3   # (x of the upper body, ms), looped
+# the way down: standing with the arms flung out (spellcast 4), crouching with the hands up
+# by the head (spellcast 5, the jump's crouch), landing on the knees with the arms over the
+# head; then the head sinks (the loop starts there)
+INTRO_T = [100, 90, 80]
 
 
 def turned(p, pivot, deg):
@@ -437,53 +538,73 @@ def nape_of(bt, anim, d, f):
 NAPE = 4
 
 
-def cower_pose(a, d):
-    """(layers behind the legs, kneeling legs, standing legs, upper body(x, u, tilt, duck),
-    how far the upper body drops kneeling)."""
+def cower_front(a, d):
+    """Facing the camera or away from it: [(layers, ms)] of the way down, and the held pose
+    as a function of the upper body's x."""
     bt = a.bt
-    S = ("spellcast", d, 5)
-    H = ("idle", d, 0)       # the head and hair of the standing frame: no spell wind in them
+    S, F, H, J = ("spellcast", d, 5), ("spellcast", d, 4), ("idle", d, 0), ("jump", d, 1)
     sw = waist(bt, *S)
-    if d in ("left", "right"):
-        return side_cower(a, d)
-    torso, left, right = raised(a, "panic", *S)
+    torso = raised_torso(a, "panic", *S)
+    up = {s: arm_piece(a, "panic", *S, s, whole_arm=True) for s in ("left", "right")}
+    over = {s: arm_piece(a, "panic", *S, s) for s in ("left", "right")}
+    out4 = {s: arm_piece(a, "panic", *F, s, whole_arm=True) for s in ("left", "right")}
     head = a.cut("panic-head", "head", *H)
     headback = a.cut("panic-headback", "headback", *H, fill=FILL)
     gear = a.cut("panic-gear", "gear", *S, fill=FILL)
     gearback = a.cut("panic-gearback", "gearback", *S, fill=FILL)
+    stand = [L(a.cut("panic-stand", "lower", *H, cut=guns.head_anchor(bt, *H)[1] + 28))]
+    crouch = [L(a.cut("panic-crouch", "lower", *J, cut=guns.head_anchor(bt, *J)[1] + 28))]
+    cdy = guns.head_anchor(bt, *J)[1] - guns.head_anchor(bt, *H)[1]
     if d == "down":
         kw = waist(bt, "hurt", "down", 2)
         legs = [L(a.cut("panic-kneel", "body", "hurt", "down", 2, erase=EVERYWHERE,
                         whole=[[0, 0, 64, kw]] + gest.hands_on_floor(bt, "hurt", "down", 2, kw), fill=FILL))]
-        behind, drop, lift = [], kw - sw, 0
-    elif d == "up":
+        # hunched over the knees: the torso sinks a little into the kneeling hips
+        behind, drop, lift = [], kw - sw + FRONT_SINK, 0
+        heads = lambda x, y: [L(head, x, y)]  # noqa: E731
+    else:
         kw = waist(bt, "sit", "up", 0)
         seat = a.cut("panic-kneel", "body", "sit", "up", 0, erase=EVERYWHERE, whole=[[0, 0, 64, kw]], fill=FILL)
         soles = a.cut("panic-soles", "body", "idle", "up", 0, erase=EVERYWHERE, whole=[[0, 0, 64, gest.SOLE_ROW]],
                       fill=FILL)
         legs, behind, drop, lift = [L(seat)], [L(soles, 0, gest.SOLE_DROP)], kw - sw, HAIR_LIFT
-    # standing (the first frame): the standing frame's legs under the same upper body
-    stand = [L(a.cut("panic-stand", "lower", *H, cut=guns.head_anchor(bt, *H)[1] + 28))]
+        # from behind long hair is in the head layer, over the back: below the neck it is
+        # drawn higher, under the rest of the head
+        neck = chin(bt, *H) + 1
+        hang = a.cut("panic-hang", "head", *H, erase=[[0, 0, 64, neck]])
+        crown = a.cut("panic-crown", "head", *H, erase=[[0, neck, 64, 64]])
+        heads = lambda x, y: [L(hang, x, y - HANG_LIFT), L(crown, x, y)]  # noqa: E731
 
-    def upper(x, u, kneeling=True, duck=COWER_DUCK):
-        """The upper body `u` px lower than standing, `x` px aside, the head `duck` px lower
-        still: (layers behind the legs, layers in front of them)."""
-        hu = u + (duck if kneeling else 0)
-        hl = lift if kneeling else 0
-        return ([L(headback, x, hu - hl), L(gearback, x, u)],
-                [L(torso, x, u), L(gear, x, u), L(head, x, hu), L(left, x, u, COWER_ARM),
-                 L(right, x, u, -COWER_ARM)])
+    def pose(x, u, duck, arms, kneeling=True):
+        hu = u + duck
+        back = [L(headback, x, hu - (lift if kneeling else 0)), L(gearback, x, u)]
+        front = [L(torso, x, u), L(gear, x, u)]
+        hs = heads(x, hu) if kneeling else [L(head, x, hu)]
+        if arms == "over":
+            return back, front + hs + [L(over["left"], x, u, COWER_ARM), L(over["right"], x, u, -COWER_ARM)]
+        return back, front + [L(arms[s], x, u) for s in ("left", "right")] + hs
 
-    return behind, legs, stand, upper, drop
+    intro = []
+    b, f = pose(0, 0, 0, out4, kneeling=False)
+    intro.append(b + stand + f)
+    b, f = pose(0, cdy, 0, up, kneeling=False)
+    intro.append(b + crouch + f)
+    b, f = pose(0, drop, LANDING_DUCK, "over")
+    intro.append(b + behind + legs + f)
+
+    def held(x):
+        b, f = pose(x, drop, COWER_DUCK, "over")
+        return b + behind + legs + f
+
+    return intro, held
 
 
 def side_cower(a, d):
     """From the side: the standing frame's torso (its arm taken out), bent forward around the
-    hips with the head, and spellcast 5's near arm turned over the back of the head."""
+    back of its waist with the head, and spellcast 5's near arm turned over the head."""
     bt = a.bt
     s = 1 if d == "right" else -1
-    S = ("spellcast", d, 5)
-    H = ("idle", d, 0)
+    S, F, H, J = ("spellcast", d, 5), ("spellcast", d, 4), ("idle", d, 0), ("jump", d, 1)
     iw = waist(bt, *H)
     near = arm_of(bt, *H, "near")
     # the torso bends around the back of its waist: the back stays on the hips (no gap opens
@@ -495,70 +616,81 @@ def side_cower(a, d):
     # smear the edge)
     torso = a.cut("panic-torso", "body", *H, erase=[rect_of(near)], whole=[[0, iw, 64, 64]], pivot=hip)
     head = a.cut("panic-head", "head", *H, pivot=hip)
+    # kneeling, hunched, long front strands would hang to the floor: they end below the chin
+    headk = a.cut("panic-headk", "head", *H, erase=[[0, chin(bt, *H) + STRANDS, 64, 64]], pivot=hip)
     gear = a.cut("panic-gear", "gear", *H, fill=FILL, pivot=hip)
     gearback = a.cut("panic-gearback", "gearback", *H, fill=FILL, pivot=hip)
     headback = a.cut("panic-headback", "headback", *H, fill=FILL)
     nape = nape_of(bt, *H)
-    # spellcast 5's arm raised behind the back, pivoting at its shoulder
+    # the near arms: spellcast 5's raised behind the back (turned over the head kneeling) and
+    # spellcast 4's flung back, both pivoting at the shoulder
     xl, xr = torso_cols(bt, *S, ARMPIT)
-    if s > 0:
-        shoulder = [xl, 33]
-        arm = a.cut("panic-neararm", "arms", *S, rects=[[0, 33, xl, ARMPIT]], whole=[[0, 14, xl, ARMPIT]], pivot=shoulder)
-    else:
-        shoulder = [xr - 1, 33]
-        arm = a.cut("panic-neararm", "arms", *S, rects=[[xr, 33, 64, ARMPIT]], whole=[[xr, 14, 64, ARMPIT]],
-                    pivot=shoulder)
+    shoulder = [xl, 33] if s > 0 else [xr - 1, 33]
+    arm = arm_piece(a, "panic", *S, "left" if s > 0 else "right")
+    arm_up = arm_piece(a, "panic", *S, "left" if s > 0 else "right", whole_arm=True)
+    arm_out = arm_piece(a, "panic", *F, "left" if s > 0 else "right", whole_arm=True)
     legs, behind, kdrop = gest.side_kneel(Prefixed(a, "panic"), d)
     drop = kdrop + waist(bt, *S) - iw      # side_kneel's drop is for spellcast 5's waist
     stand = [L(a.cut("panic-stand", "lower", *H, cut=guns.head_anchor(bt, *H)[1] + 28))]
+    crouch = [L(a.cut("panic-crouch", "lower", *J, cut=guns.head_anchor(bt, *J)[1] + 28))]
+    # the crouch: the jump leans forward, the torso goes onto its hips, as low as its head
+    jbody = cell_mask(f"body/bodies/{bt}", *J) & ~guns.arm_mask(bt, *J)
+    jxs = np.where(jbody[waist(bt, *J) - 1])[0]
+    cdx = (int(jxs.min()) if s > 0 else int(jxs.max()) + 1) - hip[0]
+    cdy = guns.head_anchor(bt, *J)[1] - guns.head_anchor(bt, *H)[1]
 
-    def upper(x, u, kneeling=True, duck=COWER_DUCK):
-        tilt = SIDE_TILT * s if kneeling else 0
-        duck = duck if kneeling else 0
-        hx = x + (SIDE_HEAD * s if kneeling else 0)
-        # the arm's shoulder goes where the bent torso takes it
-        sx, sy = turned(shoulder, hip, tilt)
-        ax, ay = round(sx - shoulder[0]), round(sy - shoulder[1])
-        # long back hair goes with the bent head's nape but hangs straight down, a little higher
+    def pose(x, u, tilt, duck, arm_layer, hd, lift):
+        hx = x + (SIDE_HEAD * s if tilt == SIDE_TILT * s else 0)
+        sx_, sy_ = turned(shoulder, hip, tilt)
+        ax, ay = round(sx_ - shoulder[0]), round(sy_ - shoulder[1])
+        # long back hair goes with the bent head's nape but hangs straight down
         nx, ny = turned(nape, hip, tilt)
-        hbx, hby = round(nx - nape[0]), round(ny - nape[1]) - (HAIR_LIFT if kneeling else 0)
+        hbx, hby = round(nx - nape[0]), round(ny - nape[1]) - lift
+        a_name, a_r = arm_layer
         return ([L(headback, hx + hbx, u + duck + hby), L(gearback, x, u, tilt)],
-                [L(torso, x, u, tilt), L(gear, x, u, tilt), L(head, hx, u + duck, tilt),
-                 L(arm, x + ax, u + ay, (SIDE_ARM * s) if kneeling else (SIDE_ARM - SIDE_TILT) * s)])
+                [L(torso, x, u, tilt), L(gear, x, u, tilt), L(hd, hx, u + duck, tilt),
+                 L(a_name, x + ax, u + ay, a_r)])
 
-    return behind, legs, stand, upper, drop
+    intro = []
+    b, f = pose(0, 0, 0, 0, (arm_out, 0), head, 0)
+    intro.append(b + stand + f)
+    b, f = pose(cdx, cdy, CROUCH_TILT * s, 0, (arm_up, 0), head, 0)
+    intro.append(b + crouch + f)
+    b, f = pose(0, drop, SIDE_TILT * s, LANDING_DUCK, (arm, SIDE_ARM * s), headk, HAIR_LIFT)
+    intro.append(b + behind + legs + f)
 
+    def held(x):
+        b, f = pose(x, drop, SIDE_TILT * s, COWER_DUCK, (arm, SIDE_ARM * s), headk, HAIR_LIFT)
+        return b + behind + legs + f
 
-LANDING_DUCK = 1     # landing on the knees the head has only begun to sink
+    return intro, held
 
 
 def cower(a):
-    """Down on the knees with the hands over the head: the hands go to the head standing, the
-    body drops onto the knees, the head sinks between the shoulders, then the upper body
-    trembles a pixel (looped)."""
+    """Down on the knees with the hands over the head: the arms fly out standing, the body
+    crouches with the hands going up, lands on the knees with the arms over the head, the head
+    sinks between the shoulders, then the upper body trembles a pixel (looped from there)."""
     out = {}
     for d in DIRS:
-        behind, legs, stand, upper, drop = cower_pose(a, d)
-        b, f = upper(0, 0, kneeling=False)
-        steps = [(b + stand + f, 110)]
-        b, f = upper(0, drop, duck=LANDING_DUCK)
-        steps.append((b + behind + legs + f, 80))
-        for x, t in TREMBLE:
-            b, f = upper(x, drop)
-            steps.append((b + behind + legs + f, t))
+        intro, held = side_cower(a, d) if d in ("left", "right") else cower_front(a, d)
+        steps = list(zip(intro, INTRO_T)) + [(held(x), t) for x, t in TREMBLE]
         out[d] = timed(steps)
         out[d][0]["events"] = ["cower"]
-        out[d][2]["events"] = ["hold"]
+        out[d][len(intro)]["events"] = ["hold"]
     return out
 
 
 # ----------------------------------------------------------------------------- wounded walk
-# slow and limping: the step onto the good leg is held, the one onto the hurt leg is quick and
-# the body sinks a pixel more on it
-WOUND_T = [170, 170, 170, 240, 110, 110, 110, 130]
-WOUND_DIP = [0, 0, 0, 0, 0, 1, 1, 0]
+# slow and limping: the step onto the good leg is held, the one onto the hurt leg is quick, the
+# hurt leg stays stiff (its pose held a frame) and the body sinks 2 px on it, lurching towards
+# the hurt side with the clutching shoulder a pixel lower
+WOUND_T = [170, 170, 170, 240, 110, 130, 130, 120]
+WOUND_LEGS = [1, 2, 3, 4, 5, 5, 7, 8]
+WOUND_DIP = [0, 0, 0, 0, 1, 2, 2, 1]
+WOUND_LURCH = [0, 0, 0, 0, 0, 1, 1, 0]
 WOUND_TILT = 8       # degrees the upper body bends forward, from the side
 WOUND_HAND = {"down": "left", "up": "right"}   # the right hand clutches the belly
+HURT_SIDE = {"down": -1, "up": 1}              # ...the right side: screen x
 
 
 def eyes(bt, anim, d, f):
@@ -576,9 +708,10 @@ def hurt_walk(a):
         hxC, hyC = guns.head_anchor(bt, *C)
         seq = []
         for i, f in enumerate(WALK):
-            T = ("walk", d, f)
+            T = ("walk", d, WOUND_LEGS[i])
             hxT, hyT = guns.head_anchor(bt, *T)
-            dy = hyT - hyC + WOUND_DIP[i]
+            dip = WOUND_DIP[i]
+            dy = hyT - hyC + dip
             if d in ("left", "right"):
                 s = 1 if d == "right" else -1
                 w = waist(bt, *C)
@@ -586,6 +719,9 @@ def hurt_walk(a):
                 hip = [int(xs.min() + xs.max() + 1) // 2, w]
                 upper = a.cut("wound-upper", "upper", *C, cut=hyC + 30 + BEND_HIPS, pivot=hip)
                 head = a.cut("wound-head", "head", *C, pivot=hip)
+                # the hands on the belly again over the head layer, so long front hair does
+                # not hide them
+                hands = a.cut("wound-hands", "arms", *C, rects=[rect_of(arm_of(bt, *C, "near"))], pivot=hip)
                 headback = a.cut("wound-headback", "headback", *C, fill=FILL)
                 gear = a.cut("wound-gear", "gear", *C, fill=FILL, pivot=hip)
                 gearback = a.cut("wound-gearback", "gearback", *C, fill=FILL, pivot=hip)
@@ -596,12 +732,12 @@ def hurt_walk(a):
                 nx, ny = turned(nape, hip, r)
                 hang = (round(nx - nape[0]), round(ny - nape[1]))
                 layers = [L(headback, hang[0], dy + hang[1]), L(gearback, 0, dy, r), L(lower), L(upper, 0, dy, r),
-                          L(gear, 0, dy, r), L(head, 0, dy, r)]
+                          L(gear, 0, dy, r), L(head, 0, dy, r), L(hands, 0, dy, r)]
             else:
                 # the walk's legs, and its upper body with the clutching arm taken out: the
-                # upper body sinks on the hurt leg, the legs stay on the ground
+                # upper body sinks and lurches on the hurt leg, the legs stay on the ground
                 side = WOUND_HAND[d]
-                dip = WOUND_DIP[i]
+                lx = WOUND_LURCH[i] * HURT_SIDE[d]
                 lower = a.cut("wound-lower", "lower", *T, cut=hyT + 28)
                 upper = a.cut("wound-upper", "upper", *T, cut=hyT + 30,
                               erase=[rect_of(arm_of(bt, *T, side), bottom=56)], fill=FILL)
@@ -616,8 +752,9 @@ def hurt_walk(a):
                              a.cut("wound-hair", "hair", *T)]
                 else:
                     heads = [a.cut("wound-head", "head", *T)]
-                layers = ([L(headback, 0, 1 + dip), L(gearback, 0, dip), L(lower), L(upper, 0, dip), L(gear, 0, dip),
-                           L(arm, 0, dy)] + [L(h, 0, 1 + dip) for h in heads])
+                shoulder = 1 if dip else 0
+                layers = ([L(headback, lx, 1 + dip), L(gearback, lx, dip), L(lower), L(upper, lx, dip),
+                           L(gear, lx, dip), L(arm, lx, dy + shoulder)] + [L(h, lx, 1 + dip) for h in heads])
             seq.append({"t": WOUND_T[i], "layers": layers})
         out[d] = seq
     return out
@@ -636,8 +773,14 @@ def build(bt, props):
     a = Author(bt, props)
     dirs = {"bag_walk": bag_walk(a), "bag_idle": bag_idle(a), "panic_run": panic_run(a), "cower": cower(a),
             "hurt_walk": hurt_walk(a)}
-    actions = {aid: {"label": label, "loop": loop, "directions": {d: dirs[aid][d] for d in DIRS}}
-               for aid, label, loop in ACTIONS}
+    actions = {}
+    for aid, label, loop in ACTIONS:
+        action = {"label": label, "loop": loop}
+        start = gest.loop_from(dirs[aid]) if loop else 0
+        if start:
+            action["loopFrom"] = start  # the way into the pose plays once
+        action["directions"] = {d: dirs[aid][d] for d in DIRS}
+        actions[aid] = action
     return {"pieces": a.pieces, "actions": actions}
 
 
@@ -658,8 +801,8 @@ def main():
             "pieces": {n: {"rect": list(rects[n]), "pivot": list(props[n][1])} for n in props},
             "credits": [{
                 "file": "extended/carry_panic",
-                "notes": "Paper shopping bag with a leek and a baguette (side and front views) drawn for the "
-                         "extended actions.",
+                "notes": "Paper shopping bag with a leek and a baguette (side and front views, still and "
+                         "swinging) drawn for the extended actions.",
                 "authors": ["brotochola"],
                 "licenses": ["CC-BY-SA 3.0", "GPL 3.0"],
                 "urls": ["https://github.com/brotochola/Universal-LPC-Spritesheet-Character-Generator-extended"],
