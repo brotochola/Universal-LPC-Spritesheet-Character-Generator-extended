@@ -435,9 +435,13 @@ for (const weapon of ["shotgun", "m16", "ak47"]) {
         const names = btDef.actions[`${weapon}_shoot`].directions[
           dir
         ][0].layers.map((l) => l.p);
+        // shooting from the side: LPC's archer, the rifle at the shoulder over
+        // the body, the support fist drawn again over the handguard
         const gun = names.indexOf(weapon);
-        assert.ok(gun > names.findIndex((p) => p.endsWith(".frontarm")));
-        assert.ok(gun < names.findIndex((p) => p.endsWith(".reararm")));
+        assert.ok(gun > names.findIndex((p) => p.endsWith(".body")));
+        assert.ok(gun < names.findIndex((p) => p.endsWith(".gunfist")));
+        const recipe = btDef.pieces[names.find((p) => p.endsWith(".body"))!];
+        assert.deepEqual([recipe.anim, recipe.frame], ["shoot", 6]);
       }
       // walking or running towards the viewer the gun goes across the chest,
       // right-handed, at low ready: muzzle 30 degrees down to the shooter's left
@@ -704,7 +708,7 @@ for (const weapon of ["pistol", "revolver"]) {
             assert.ok(grip(gun)[0] > 32);
             assert.deepEqual(
               others.map((l) => l.p),
-              ["shoot_up_6.gunarm", "walk_up_0.hairfill"],
+              ["walk_up_0.hairfill-shoot10m", "shoot_up_6.gunarm"],
             );
           }
         }
@@ -746,8 +750,7 @@ function walkLegs(layers: ExtendedLayer[]): string {
 const WALK_LEGS = /^walk_\w+_\d\.(lower|aim-hips)$/;
 
 /** Pieces that stay put while aiming breathes: legs, arms and hands. */
-const STEADY =
-  /\.(aim-legs|aim-arms|frontarm|reararm|arms|gunarm|elbow|gunhand)$/;
+const STEADY = /\.(aim-legs|aim-arms|gunfist|gunarm|elbow|gunhand)$/;
 
 for (const weapon of ["shotgun", "m16", "ak47", "pistol", "revolver"]) {
   test(`${weapon}: aiming, standing and walking, the upper body one rigid block`, () => {
@@ -829,8 +832,8 @@ for (const weapon of ["shotgun", "m16", "ak47", "pistol", "revolver"]) {
         if (weapon === "pistol" || weapon === "revolver") {
           assert.match(names[gun + 1], /\.gunhand$/);
         } else {
-          assert.ok(names.findIndex((p) => p.endsWith(".frontarm")) < gun);
-          assert.ok(gun < names.findIndex((p) => p.endsWith(".reararm")));
+          assert.ok(names.findIndex((p) => p.endsWith(".aim-arms")) < gun);
+          assert.ok(gun < names.findIndex((p) => p.endsWith(".gunfist")));
         }
       }
       // away from the viewer a long gun shows beside the head and the left elbow
@@ -843,7 +846,7 @@ for (const weapon of ["shotgun", "m16", "ak47", "pistol", "revolver"]) {
             : "spellcast_up_2.elbow",
         ),
       );
-      assert.ok(up.includes("walk_up_0.hairfill"));
+      assert.ok(up.some((p) => p.startsWith("walk_up_0.hairfill-")));
     }
   });
 }
