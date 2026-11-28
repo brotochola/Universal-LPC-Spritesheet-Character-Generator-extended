@@ -303,9 +303,16 @@ test("fall definition: existing frames and pieces of them, no new art", () => {
   for (const btDef of Object.values(def.bodyTypes)) {
     for (const recipe of Object.values(btDef.pieces)) {
       assert.ok(
-        ["frame", "body", "head", "headback", "gear", "gearback"].includes(
-          recipe.kind,
-        ),
+        [
+          "frame",
+          "body",
+          "upper",
+          "lower",
+          "head",
+          "headback",
+          "gear",
+          "gearback",
+        ].includes(recipe.kind),
         recipe.kind,
       );
     }
@@ -343,12 +350,24 @@ test("fall definition: existing frames and pieces of them, no new art", () => {
       { p: last("left").p, r: last("left").r, sx: last("left").sx },
       { p: "thrust_up_5", r: -90, sx: -1 },
     );
-    // backward, sides and south: the drawing it falls with stays on the ground
-    for (const dir of ["left", "right", "down"] as const) {
+    // backward, sides: the drawing it falls with stays on the ground
+    for (const dir of ["left", "right"] as const) {
       const frames = backward.directions[dir];
       assert.equal(frames[3].layers[0].p, frames[5].layers[0].p, dir);
       assert.equal(Math.abs(frames[5].layers[0].r ?? 0), 90, dir);
     }
+    // backward, south: rebuilt as seen from the feet, legs with the soles in front
+    const onTheBack = backward.directions.down[5].layers.map((l) => l.p);
+    assert.deepEqual(onTheBack, [
+      "jump_down_4.headback",
+      "jump_down_4.upper",
+      "jump_up_4.lower",
+      "jump_down_4.head",
+    ]);
+    assert.equal(
+      btDef.pieces["jump_up_4.lower"].cut,
+      btDef.pieces["jump_down_4.upper"].cut,
+    );
   }
 });
 
