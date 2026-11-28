@@ -1,0 +1,6577 @@
+{
+  "id": "social",
+  "generatedBy": "tools/extended/build_social.py",
+  "props": {
+    "image": "extended/social.png",
+    "pieces": {
+      "social_outline_1": {
+        "rect": [0, 0, 3, 3],
+        "pivot": [0, 0]
+      },
+      "social_outline_2": {
+        "rect": [5, 0, 7, 4],
+        "pivot": [0, 0]
+      }
+    },
+    "credits": [
+      {
+        "file": "extended/social",
+        "notes": "Outlines of the raised thumb, middle finger and folded knuckles, drawn for the extended social actions.",
+        "authors": ["brotochola"],
+        "licenses": ["CC-BY-SA 3.0", "GPL 3.0"],
+        "urls": [
+          "https://github.com/brotochola/Universal-LPC-Spritesheet-Character-Generator-extended"
+        ]
+      }
+    ]
+  },
+  "maskReference": {
+    "male": {
+      "body": "body/bodies/male/",
+      "clothes": [
+        "torso/clothes/sleeveless/sleeveless2/male/",
+        "legs/pants/male/",
+        "feet/shoes/basic/male/"
+      ],
+      "rows": [33, 54]
+    },
+    "female": {
+      "body": "body/bodies/female/",
+      "clothes": [
+        "torso/clothes/sleeveless/sleeveless2/female/",
+        "legs/pants/thin/",
+        "feet/shoes/basic/thin/"
+      ],
+      "rows": [33, 54]
+    }
+  },
+  "actions": [
+    {
+      "id": "thumbs_up",
+      "label": "Thumbs up",
+      "bake": false
+    },
+    {
+      "id": "flip_off",
+      "label": "Middle finger",
+      "bake": false
+    },
+    {
+      "id": "talk",
+      "label": "Talking",
+      "bake": false
+    }
+  ],
+  "bodyTypes": {
+    "male": {
+      "pieces": {
+        "idle_up_0.social-legs": {
+          "kind": "lower",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "cut": 44
+        },
+        "idle_up_0.social-torsor": {
+          "kind": "upper",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "cut": 44,
+          "fill": 6,
+          "erase": [[38, 32, 48, 58]]
+        },
+        "idle_up_0.social-head": {
+          "kind": "head",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0
+        },
+        "idle_up_0.social-headback": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_up_0.social-gear": {
+          "kind": "gear",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_up_0.social-gearback": {
+          "kind": "gearback",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "fill": 6
+        },
+        "1h_slash_up_1.social-thumbarm": {
+          "kind": "arms",
+          "anim": "backslash",
+          "dir": "up",
+          "frame": 1,
+          "rects": [[27, 32, 50, 46]],
+          "pivot": [34, 34]
+        },
+        "1h_slash_up_1.social-digit44x37h6": {
+          "kind": "arms",
+          "anim": "backslash",
+          "dir": "up",
+          "frame": 1,
+          "rects": [],
+          "whole": [[44, 37, 45, 43]]
+        },
+        "shoot_left_10.social-thumb": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "erase": [[12, 32, 28, 41]],
+          "fill": 6
+        },
+        "shoot_left_10.social-thumbarm": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "rects": [[12, 32, 28, 41]],
+          "pivot": [27, 34]
+        },
+        "shoot_left_10.social-head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10
+        },
+        "shoot_left_10.social-headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "fill": 6
+        },
+        "shoot_left_10.social-gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "fill": 6
+        },
+        "shoot_left_10.social-gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "fill": 6
+        },
+        "shoot_left_10.social-digit16x32h6": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "rects": [],
+          "whole": [[16, 32, 17, 38]]
+        },
+        "idle_down_0.social-legs": {
+          "kind": "lower",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "cut": 44
+        },
+        "idle_down_0.social-torsol38": {
+          "kind": "upper",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "cut": 44,
+          "fill": 6,
+          "erase": [[16, 38, 25, 58]]
+        },
+        "idle_down_0.social-head": {
+          "kind": "head",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0
+        },
+        "idle_down_0.social-headback": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_down_0.social-gear": {
+          "kind": "gear",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_down_0.social-gearback": {
+          "kind": "gearback",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "fill": 6
+        },
+        "1h_slash_down_0.social-thumbarm": {
+          "kind": "arms",
+          "anim": "backslash",
+          "dir": "down",
+          "frame": 0,
+          "rects": [[13, 33, 23, 38]],
+          "whole": [[12, 26, 23, 33]]
+        },
+        "shoot_down_10.social-thumbraise": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 10,
+          "rects": [[17, 33, 26, 43]]
+        },
+        "1h_slash_down_0.social-digit19x29h6": {
+          "kind": "arms",
+          "anim": "backslash",
+          "dir": "down",
+          "frame": 0,
+          "rects": [],
+          "whole": [[19, 29, 20, 35]]
+        },
+        "shoot_right_10.social-thumb": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "erase": [[36, 32, 52, 41]],
+          "fill": 6
+        },
+        "shoot_right_10.social-thumbarm": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "rects": [[36, 32, 52, 41]],
+          "pivot": [37, 35]
+        },
+        "shoot_right_10.social-head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10
+        },
+        "shoot_right_10.social-headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "fill": 6
+        },
+        "shoot_right_10.social-gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "fill": 6
+        },
+        "shoot_right_10.social-gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "fill": 6
+        },
+        "shoot_right_10.social-digit47x32h6": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "rects": [],
+          "whole": [[47, 32, 48, 38]]
+        },
+        "spellcast_up_5.social-fliparm": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "rects": [[38, 32, 55, 43]],
+          "whole": [[45, 16, 56, 33]],
+          "erase": [[49, 16, 57, 28]]
+        },
+        "spellcast_up_5.social-digit53x24h6": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "rects": [],
+          "whole": [[53, 24, 54, 30]]
+        },
+        "spellcast_up_4.social-flipraise": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 4,
+          "rects": [[38, 32, 58, 43]],
+          "whole": [[51, 16, 57, 33]]
+        },
+        "shoot_left_10.social-flipfore": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "rects": [[12, 32, 28, 41]],
+          "erase": [[0, 0, 16, 64]],
+          "pivot": [27, 34]
+        },
+        "spellcast_down_5.social-fliptwistr": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "rects": [],
+          "whole": [[49, 16, 56, 30]],
+          "erase": [[49, 16, 57, 27]]
+        },
+        "spellcast_down_5.social-digit51x22h6": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "rects": [],
+          "whole": [[51, 22, 52, 28]]
+        },
+        "idle_down_0.social-torsol": {
+          "kind": "upper",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "cut": 44,
+          "fill": 6,
+          "erase": [[16, 32, 25, 58]]
+        },
+        "spellcast_down_5.social-fliparm": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "rects": [[11, 32, 25, 42]],
+          "whole": [[8, 16, 25, 33]],
+          "erase": [[7, 16, 15, 27]]
+        },
+        "spellcast_down_5.social-digit12x22h6": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "rects": [],
+          "whole": [[12, 22, 13, 28]]
+        },
+        "spellcast_down_4.social-flipraise": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 4,
+          "rects": [[6, 32, 25, 42]],
+          "whole": [[7, 16, 25, 33]]
+        },
+        "shoot_right_10.social-flipfore": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "rects": [[36, 32, 52, 41]],
+          "erase": [[48, 0, 64, 64]],
+          "pivot": [37, 35]
+        },
+        "spellcast_down_5.social-fliptwistl": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "rects": [],
+          "whole": [[8, 16, 15, 30]],
+          "erase": [[7, 16, 15, 27]]
+        },
+        "idle_up_0.social-torsolr": {
+          "kind": "upper",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "cut": 44,
+          "fill": 6,
+          "erase": [
+            [16, 32, 25, 58],
+            [38, 32, 48, 58]
+          ]
+        },
+        "idle_up_0.social-idleleft": {
+          "kind": "arms",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "rects": [[16, 32, 25, 52]]
+        },
+        "idle_up_0.social-idleright": {
+          "kind": "arms",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "rects": [[38, 32, 48, 52]]
+        },
+        "emote_up_0.social-hipleft": {
+          "kind": "arms",
+          "anim": "emote",
+          "dir": "up",
+          "frame": 0,
+          "rects": [[17, 32, 26, 50]]
+        },
+        "spellcast_up_3.social-outright": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 3,
+          "rects": [[38, 32, 51, 48]]
+        },
+        "spellcast_up_1.social-onleft": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 1,
+          "rects": [[17, 32, 25, 50]]
+        },
+        "spellcast_up_1.social-onright": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 1,
+          "rects": [[38, 32, 47, 50]]
+        },
+        "spellcast_up_3.social-outleft": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 3,
+          "rects": [[13, 32, 25, 48]]
+        },
+        "idle_left_0.social-legs": {
+          "kind": "lower",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "cut": 44
+        },
+        "idle_left_0.social-torsofn": {
+          "kind": "upper",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "cut": 44,
+          "fill": 6,
+          "erase": [[33, 32, 44, 58]]
+        },
+        "idle_left_0.social-head": {
+          "kind": "head",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0
+        },
+        "idle_left_0.social-headback": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_left_0.social-gear": {
+          "kind": "gear",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_left_0.social-gearback": {
+          "kind": "gearback",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_left_0.social-idlenear": {
+          "kind": "arms",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "rects": [[33, 32, 44, 52]]
+        },
+        "spellcast_left_1.social-onnear": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 1,
+          "rects": [[31, 32, 45, 51]]
+        },
+        "spellcast_left_1.social-onfar": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 1,
+          "rects": [[20, 41, 26, 50]]
+        },
+        "spellcast_left_2.social-tonear": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 2,
+          "rects": [[21, 32, 44, 50]]
+        },
+        "emote_left_0.social-hipnear": {
+          "kind": "arms",
+          "anim": "emote",
+          "dir": "left",
+          "frame": 0,
+          "rects": [[32, 32, 44, 51]]
+        },
+        "idle_down_0.social-torsolr": {
+          "kind": "upper",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "cut": 44,
+          "fill": 6,
+          "erase": [
+            [16, 32, 25, 58],
+            [39, 32, 48, 58]
+          ]
+        },
+        "idle_down_0.social-idleleft": {
+          "kind": "arms",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "rects": [[16, 32, 25, 52]]
+        },
+        "idle_down_0.social-idleright": {
+          "kind": "arms",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "rects": [[39, 32, 48, 52]]
+        },
+        "spellcast_down_3.social-outleft": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 3,
+          "rects": [[13, 32, 25, 48]]
+        },
+        "emote_down_0.social-hipright": {
+          "kind": "arms",
+          "anim": "emote",
+          "dir": "down",
+          "frame": 0,
+          "rects": [[38, 32, 49, 50]]
+        },
+        "spellcast_down_1.social-onleft": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 1,
+          "rects": [[16, 32, 26, 50]]
+        },
+        "spellcast_down_1.social-onright": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 1,
+          "rects": [[38, 32, 48, 50]]
+        },
+        "shoot_down_10.social-ptleft": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 10,
+          "rects": [[17, 33, 26, 43]]
+        },
+        "spellcast_down_3.social-outright": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 3,
+          "rects": [[39, 32, 51, 48]]
+        },
+        "idle_right_0.social-legs": {
+          "kind": "lower",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "cut": 45
+        },
+        "idle_right_0.social-torsofn": {
+          "kind": "upper",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "cut": 45,
+          "fill": 6,
+          "erase": [[20, 32, 31, 58]]
+        },
+        "idle_right_0.social-head": {
+          "kind": "head",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0
+        },
+        "idle_right_0.social-headback": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_right_0.social-gear": {
+          "kind": "gear",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_right_0.social-gearback": {
+          "kind": "gearback",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_right_0.social-idlenear": {
+          "kind": "arms",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "rects": [[20, 32, 31, 52]]
+        },
+        "spellcast_right_1.social-onnear": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 1,
+          "rects": [[19, 32, 33, 51]]
+        },
+        "spellcast_right_1.social-onfar": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 1,
+          "rects": [[38, 41, 44, 50]]
+        },
+        "spellcast_right_2.social-tonear": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 2,
+          "rects": [[20, 32, 43, 50]]
+        },
+        "emote_right_0.social-hipnear": {
+          "kind": "arms",
+          "anim": "emote",
+          "dir": "right",
+          "frame": 0,
+          "rects": [[20, 32, 32, 51]]
+        }
+      },
+      "actions": {
+        "thumbs_up": {
+          "label": "Thumbs up",
+          "loop": true,
+          "directions": {
+            "up": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "1h_slash_up_1.social-thumbarm",
+                    "r": 30
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "1h_slash_up_1.social-thumbarm"
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 44,
+                    "y": 34
+                  },
+                  {
+                    "p": "1h_slash_up_1.social-digit44x37h6",
+                    "x": 1,
+                    "y": -4
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "1h_slash_up_1.social-thumbarm",
+                    "y": -1
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 44,
+                    "y": 33
+                  },
+                  {
+                    "p": "1h_slash_up_1.social-digit44x37h6",
+                    "x": 1,
+                    "y": -5
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 380,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "1h_slash_up_1.social-thumbarm"
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 44,
+                    "y": 34
+                  },
+                  {
+                    "p": "1h_slash_up_1.social-digit44x37h6",
+                    "x": 1,
+                    "y": -4
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "1h_slash_up_1.social-thumbarm",
+                    "y": -1
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 44,
+                    "y": 33
+                  },
+                  {
+                    "p": "1h_slash_up_1.social-digit44x37h6",
+                    "x": 1,
+                    "y": -5
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 600,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "1h_slash_up_1.social-thumbarm"
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 44,
+                    "y": 34
+                  },
+                  {
+                    "p": "1h_slash_up_1.social-digit44x37h6",
+                    "x": 1,
+                    "y": -4
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              }
+            ],
+            "left": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumbarm",
+                    "r": -50
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumbarm"
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 15,
+                    "y": 30
+                  },
+                  {
+                    "p": "shoot_left_10.social-digit16x32h6",
+                    "y": -3
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumbarm",
+                    "x": -1
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 14,
+                    "y": 30
+                  },
+                  {
+                    "p": "shoot_left_10.social-digit16x32h6",
+                    "x": -1,
+                    "y": -3
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 380,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumbarm"
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 15,
+                    "y": 30
+                  },
+                  {
+                    "p": "shoot_left_10.social-digit16x32h6",
+                    "y": -3
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumbarm",
+                    "x": -1
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 14,
+                    "y": 30
+                  },
+                  {
+                    "p": "shoot_left_10.social-digit16x32h6",
+                    "x": -1,
+                    "y": -3
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 600,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumbarm"
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 15,
+                    "y": 30
+                  },
+                  {
+                    "p": "shoot_left_10.social-digit16x32h6",
+                    "y": -3
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  }
+                ]
+              }
+            ],
+            "down": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol38"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "shoot_down_10.social-thumbraise"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol38"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  },
+                  {
+                    "p": "1h_slash_down_0.social-thumbarm",
+                    "x": -2
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 15,
+                    "y": 26
+                  },
+                  {
+                    "p": "1h_slash_down_0.social-digit19x29h6",
+                    "x": -3,
+                    "y": -4
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol38"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  },
+                  {
+                    "p": "1h_slash_down_0.social-thumbarm",
+                    "x": -2,
+                    "y": -1
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 15,
+                    "y": 25
+                  },
+                  {
+                    "p": "1h_slash_down_0.social-digit19x29h6",
+                    "x": -3,
+                    "y": -5
+                  }
+                ]
+              },
+              {
+                "t": 380,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol38"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  },
+                  {
+                    "p": "1h_slash_down_0.social-thumbarm",
+                    "x": -2
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 15,
+                    "y": 26
+                  },
+                  {
+                    "p": "1h_slash_down_0.social-digit19x29h6",
+                    "x": -3,
+                    "y": -4
+                  }
+                ]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol38"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  },
+                  {
+                    "p": "1h_slash_down_0.social-thumbarm",
+                    "x": -2,
+                    "y": -1
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 15,
+                    "y": 25
+                  },
+                  {
+                    "p": "1h_slash_down_0.social-digit19x29h6",
+                    "x": -3,
+                    "y": -5
+                  }
+                ]
+              },
+              {
+                "t": 600,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol38"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  },
+                  {
+                    "p": "1h_slash_down_0.social-thumbarm",
+                    "x": -2
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 15,
+                    "y": 26
+                  },
+                  {
+                    "p": "1h_slash_down_0.social-digit19x29h6",
+                    "x": -3,
+                    "y": -4
+                  }
+                ]
+              }
+            ],
+            "right": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumbarm",
+                    "r": 50
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumbarm"
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 45,
+                    "y": 30
+                  },
+                  {
+                    "p": "shoot_right_10.social-digit47x32h6",
+                    "x": -1,
+                    "y": -3
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumbarm",
+                    "x": 1
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 46,
+                    "y": 30
+                  },
+                  {
+                    "p": "shoot_right_10.social-digit47x32h6",
+                    "y": -3
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 380,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumbarm"
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 45,
+                    "y": 30
+                  },
+                  {
+                    "p": "shoot_right_10.social-digit47x32h6",
+                    "x": -1,
+                    "y": -3
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumbarm",
+                    "x": 1
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 46,
+                    "y": 30
+                  },
+                  {
+                    "p": "shoot_right_10.social-digit47x32h6",
+                    "y": -3
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 600,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumbarm"
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 45,
+                    "y": 30
+                  },
+                  {
+                    "p": "shoot_right_10.social-digit47x32h6",
+                    "x": -1,
+                    "y": -3
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "flip_off": {
+          "label": "Middle finger",
+          "loop": true,
+          "directions": {
+            "up": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_up_4.social-flipraise"
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.social-fliparm"
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 49,
+                    "y": 24
+                  },
+                  {
+                    "p": "spellcast_up_5.social-digit53x24h6",
+                    "x": -1,
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.social-fliparm",
+                    "y": -1
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 49,
+                    "y": 23
+                  },
+                  {
+                    "p": "spellcast_up_5.social-digit53x24h6",
+                    "x": -1,
+                    "y": -2
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 380,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.social-fliparm"
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 49,
+                    "y": 24
+                  },
+                  {
+                    "p": "spellcast_up_5.social-digit53x24h6",
+                    "x": -1,
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.social-fliparm",
+                    "y": -1
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 49,
+                    "y": 23
+                  },
+                  {
+                    "p": "spellcast_up_5.social-digit53x24h6",
+                    "x": -1,
+                    "y": -2
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 600,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.social-fliparm"
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 49,
+                    "y": 24
+                  },
+                  {
+                    "p": "spellcast_up_5.social-digit53x24h6",
+                    "x": -1,
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              }
+            ],
+            "left": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumbarm",
+                    "r": -50
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-flipfore",
+                    "r": 15
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliptwistr",
+                    "x": -35,
+                    "y": 5
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 14,
+                    "y": 28
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit51x22h6",
+                    "x": -34,
+                    "y": 5
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-flipfore",
+                    "y": -1,
+                    "r": 15
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliptwistr",
+                    "x": -35,
+                    "y": 4
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 14,
+                    "y": 27
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit51x22h6",
+                    "x": -34,
+                    "y": 4
+                  }
+                ]
+              },
+              {
+                "t": 380,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-flipfore",
+                    "r": 15
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliptwistr",
+                    "x": -35,
+                    "y": 5
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 14,
+                    "y": 28
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit51x22h6",
+                    "x": -34,
+                    "y": 5
+                  }
+                ]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-flipfore",
+                    "y": -1,
+                    "r": 15
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliptwistr",
+                    "x": -35,
+                    "y": 4
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 14,
+                    "y": 27
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit51x22h6",
+                    "x": -34,
+                    "y": 4
+                  }
+                ]
+              },
+              {
+                "t": 600,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-flipfore",
+                    "r": 15
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliptwistr",
+                    "x": -35,
+                    "y": 5
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 14,
+                    "y": 28
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit51x22h6",
+                    "x": -34,
+                    "y": 5
+                  }
+                ]
+              }
+            ],
+            "down": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_4.social-flipraise"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliparm"
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 8,
+                    "y": 23
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit12x22h6",
+                    "x": -1
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliparm",
+                    "y": -1
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 8,
+                    "y": 22
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit12x22h6",
+                    "x": -1,
+                    "y": -1
+                  }
+                ]
+              },
+              {
+                "t": 380,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliparm"
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 8,
+                    "y": 23
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit12x22h6",
+                    "x": -1
+                  }
+                ]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliparm",
+                    "y": -1
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 8,
+                    "y": 22
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit12x22h6",
+                    "x": -1,
+                    "y": -1
+                  }
+                ]
+              },
+              {
+                "t": 600,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliparm"
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 8,
+                    "y": 23
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit12x22h6",
+                    "x": -1
+                  }
+                ]
+              }
+            ],
+            "right": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumbarm",
+                    "r": 50
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-flipfore",
+                    "r": -15
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliptwistl",
+                    "x": 35,
+                    "y": 5
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 43,
+                    "y": 28
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit12x22h6",
+                    "x": 34,
+                    "y": 5
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-flipfore",
+                    "y": -1,
+                    "r": -15
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliptwistl",
+                    "x": 35,
+                    "y": 4
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 43,
+                    "y": 27
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit12x22h6",
+                    "x": 34,
+                    "y": 4
+                  }
+                ]
+              },
+              {
+                "t": 380,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-flipfore",
+                    "r": -15
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliptwistl",
+                    "x": 35,
+                    "y": 5
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 43,
+                    "y": 28
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit12x22h6",
+                    "x": 34,
+                    "y": 5
+                  }
+                ]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-flipfore",
+                    "y": -1,
+                    "r": -15
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliptwistl",
+                    "x": 35,
+                    "y": 4
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 43,
+                    "y": 27
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit12x22h6",
+                    "x": 34,
+                    "y": 4
+                  }
+                ]
+              },
+              {
+                "t": 600,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-flipfore",
+                    "r": -15
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliptwistl",
+                    "x": 35,
+                    "y": 5
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 43,
+                    "y": 28
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit12x22h6",
+                    "x": 34,
+                    "y": 5
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "talk": {
+          "label": "Talking",
+          "loop": true,
+          "directions": {
+            "up": [
+              {
+                "t": 260,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "idle_up_0.social-idleleft"
+                  },
+                  {
+                    "p": "idle_up_0.social-idleright"
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 240,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "emote_up_0.social-hipleft"
+                  },
+                  {
+                    "p": "spellcast_up_3.social-outright"
+                  },
+                  {
+                    "p": "idle_up_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "emote_up_0.social-hipleft"
+                  },
+                  {
+                    "p": "spellcast_up_3.social-outright"
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 260,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_up_1.social-onleft"
+                  },
+                  {
+                    "p": "spellcast_up_1.social-onright"
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_up_1.social-onleft"
+                  },
+                  {
+                    "p": "spellcast_up_1.social-onright"
+                  },
+                  {
+                    "p": "idle_up_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 280,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_up_3.social-outleft"
+                  },
+                  {
+                    "p": "spellcast_up_3.social-outright"
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 240,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_up_3.social-outleft"
+                  },
+                  {
+                    "p": "idle_up_0.social-idleright"
+                  },
+                  {
+                    "p": "idle_up_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 200,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "idle_up_0.social-idleleft"
+                  },
+                  {
+                    "p": "idle_up_0.social-idleright"
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              }
+            ],
+            "left": [
+              {
+                "t": 260,
+                "layers": [
+                  {
+                    "p": "idle_left_0.social-headback"
+                  },
+                  {
+                    "p": "idle_left_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_left_0.social-legs"
+                  },
+                  {
+                    "p": "idle_left_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_left_0.social-gear"
+                  },
+                  {
+                    "p": "idle_left_0.social-idlenear"
+                  },
+                  {
+                    "p": "idle_left_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 240,
+                "layers": [
+                  {
+                    "p": "idle_left_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_left_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_left_0.social-legs"
+                  },
+                  {
+                    "p": "idle_left_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_left_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_left_1.social-onnear"
+                  },
+                  {
+                    "p": "idle_left_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "idle_left_0.social-headback"
+                  },
+                  {
+                    "p": "idle_left_0.social-gearback"
+                  },
+                  {
+                    "p": "spellcast_left_1.social-onfar"
+                  },
+                  {
+                    "p": "idle_left_0.social-legs"
+                  },
+                  {
+                    "p": "idle_left_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_left_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_left_1.social-onnear"
+                  },
+                  {
+                    "p": "idle_left_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 260,
+                "layers": [
+                  {
+                    "p": "idle_left_0.social-headback"
+                  },
+                  {
+                    "p": "idle_left_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_left_0.social-legs"
+                  },
+                  {
+                    "p": "idle_left_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_left_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_left_2.social-tonear"
+                  },
+                  {
+                    "p": "idle_left_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "idle_left_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_left_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_left_0.social-legs"
+                  },
+                  {
+                    "p": "idle_left_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_left_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_left_2.social-tonear"
+                  },
+                  {
+                    "p": "idle_left_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 280,
+                "layers": [
+                  {
+                    "p": "idle_left_0.social-headback"
+                  },
+                  {
+                    "p": "idle_left_0.social-gearback"
+                  },
+                  {
+                    "p": "spellcast_left_1.social-onfar"
+                  },
+                  {
+                    "p": "idle_left_0.social-legs"
+                  },
+                  {
+                    "p": "idle_left_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_left_0.social-gear"
+                  },
+                  {
+                    "p": "emote_left_0.social-hipnear"
+                  },
+                  {
+                    "p": "idle_left_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 240,
+                "layers": [
+                  {
+                    "p": "idle_left_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_left_0.social-gearback"
+                  },
+                  {
+                    "p": "spellcast_left_1.social-onfar"
+                  },
+                  {
+                    "p": "idle_left_0.social-legs"
+                  },
+                  {
+                    "p": "idle_left_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_left_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_left_1.social-onnear"
+                  },
+                  {
+                    "p": "idle_left_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 200,
+                "layers": [
+                  {
+                    "p": "idle_left_0.social-headback"
+                  },
+                  {
+                    "p": "idle_left_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_left_0.social-legs"
+                  },
+                  {
+                    "p": "idle_left_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_left_0.social-gear"
+                  },
+                  {
+                    "p": "idle_left_0.social-idlenear"
+                  },
+                  {
+                    "p": "idle_left_0.social-head"
+                  }
+                ]
+              }
+            ],
+            "down": [
+              {
+                "t": 260,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-idleleft"
+                  },
+                  {
+                    "p": "idle_down_0.social-idleright"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 240,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_down_3.social-outleft"
+                  },
+                  {
+                    "p": "emote_down_0.social-hipright"
+                  },
+                  {
+                    "p": "idle_down_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_down_3.social-outleft"
+                  },
+                  {
+                    "p": "emote_down_0.social-hipright"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 260,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_down_1.social-onleft"
+                  },
+                  {
+                    "p": "spellcast_down_1.social-onright"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_down_1.social-onleft"
+                  },
+                  {
+                    "p": "spellcast_down_1.social-onright"
+                  },
+                  {
+                    "p": "idle_down_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 280,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "shoot_down_10.social-ptleft"
+                  },
+                  {
+                    "p": "emote_down_0.social-hipright"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 240,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-idleleft"
+                  },
+                  {
+                    "p": "spellcast_down_3.social-outright"
+                  },
+                  {
+                    "p": "idle_down_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 200,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-idleleft"
+                  },
+                  {
+                    "p": "idle_down_0.social-idleright"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  }
+                ]
+              }
+            ],
+            "right": [
+              {
+                "t": 260,
+                "layers": [
+                  {
+                    "p": "idle_right_0.social-headback"
+                  },
+                  {
+                    "p": "idle_right_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_right_0.social-legs"
+                  },
+                  {
+                    "p": "idle_right_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_right_0.social-gear"
+                  },
+                  {
+                    "p": "idle_right_0.social-idlenear"
+                  },
+                  {
+                    "p": "idle_right_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 240,
+                "layers": [
+                  {
+                    "p": "idle_right_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_right_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_right_0.social-legs"
+                  },
+                  {
+                    "p": "idle_right_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_right_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_right_1.social-onnear"
+                  },
+                  {
+                    "p": "idle_right_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "idle_right_0.social-headback"
+                  },
+                  {
+                    "p": "idle_right_0.social-gearback"
+                  },
+                  {
+                    "p": "spellcast_right_1.social-onfar"
+                  },
+                  {
+                    "p": "idle_right_0.social-legs"
+                  },
+                  {
+                    "p": "idle_right_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_right_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_right_1.social-onnear"
+                  },
+                  {
+                    "p": "idle_right_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 260,
+                "layers": [
+                  {
+                    "p": "idle_right_0.social-headback"
+                  },
+                  {
+                    "p": "idle_right_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_right_0.social-legs"
+                  },
+                  {
+                    "p": "idle_right_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_right_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_right_2.social-tonear"
+                  },
+                  {
+                    "p": "idle_right_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "idle_right_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_right_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_right_0.social-legs"
+                  },
+                  {
+                    "p": "idle_right_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_right_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_right_2.social-tonear"
+                  },
+                  {
+                    "p": "idle_right_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 280,
+                "layers": [
+                  {
+                    "p": "idle_right_0.social-headback"
+                  },
+                  {
+                    "p": "idle_right_0.social-gearback"
+                  },
+                  {
+                    "p": "spellcast_right_1.social-onfar"
+                  },
+                  {
+                    "p": "idle_right_0.social-legs"
+                  },
+                  {
+                    "p": "idle_right_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_right_0.social-gear"
+                  },
+                  {
+                    "p": "emote_right_0.social-hipnear"
+                  },
+                  {
+                    "p": "idle_right_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 240,
+                "layers": [
+                  {
+                    "p": "idle_right_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_right_0.social-gearback"
+                  },
+                  {
+                    "p": "spellcast_right_1.social-onfar"
+                  },
+                  {
+                    "p": "idle_right_0.social-legs"
+                  },
+                  {
+                    "p": "idle_right_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_right_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_right_1.social-onnear"
+                  },
+                  {
+                    "p": "idle_right_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 200,
+                "layers": [
+                  {
+                    "p": "idle_right_0.social-headback"
+                  },
+                  {
+                    "p": "idle_right_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_right_0.social-legs"
+                  },
+                  {
+                    "p": "idle_right_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_right_0.social-gear"
+                  },
+                  {
+                    "p": "idle_right_0.social-idlenear"
+                  },
+                  {
+                    "p": "idle_right_0.social-head"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "female": {
+      "pieces": {
+        "idle_up_0.social-legs": {
+          "kind": "lower",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "cut": 45
+        },
+        "idle_up_0.social-torsor": {
+          "kind": "upper",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "cut": 45,
+          "fill": 6,
+          "erase": [[38, 33, 47, 58]]
+        },
+        "idle_up_0.social-head": {
+          "kind": "head",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0
+        },
+        "idle_up_0.social-headback": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_up_0.social-gear": {
+          "kind": "gear",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_up_0.social-gearback": {
+          "kind": "gearback",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "fill": 6
+        },
+        "1h_slash_up_1.social-thumbarm": {
+          "kind": "arms",
+          "anim": "backslash",
+          "dir": "up",
+          "frame": 1,
+          "rects": [[27, 32, 50, 46]],
+          "pivot": [34, 34]
+        },
+        "1h_slash_up_1.social-digit44x37h6": {
+          "kind": "arms",
+          "anim": "backslash",
+          "dir": "up",
+          "frame": 1,
+          "rects": [],
+          "whole": [[44, 37, 45, 43]]
+        },
+        "shoot_left_10.social-thumb": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "erase": [[12, 32, 28, 41]],
+          "fill": 6
+        },
+        "shoot_left_10.social-thumbarm": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "rects": [[12, 32, 28, 41]],
+          "pivot": [27, 34]
+        },
+        "shoot_left_10.social-head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10
+        },
+        "shoot_left_10.social-headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "fill": 6
+        },
+        "shoot_left_10.social-gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "fill": 6
+        },
+        "shoot_left_10.social-gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "fill": 6
+        },
+        "shoot_left_10.social-digit16x32h6": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "rects": [],
+          "whole": [[16, 32, 17, 38]]
+        },
+        "idle_down_0.social-legs": {
+          "kind": "lower",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "cut": 46
+        },
+        "idle_down_0.social-torsol38": {
+          "kind": "upper",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "cut": 46,
+          "fill": 6,
+          "erase": [[17, 38, 26, 58]]
+        },
+        "idle_down_0.social-head": {
+          "kind": "head",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0
+        },
+        "idle_down_0.social-headback": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_down_0.social-gear": {
+          "kind": "gear",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_down_0.social-gearback": {
+          "kind": "gearback",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "fill": 6
+        },
+        "1h_slash_down_0.social-thumbarm": {
+          "kind": "arms",
+          "anim": "backslash",
+          "dir": "down",
+          "frame": 0,
+          "rects": [[13, 33, 23, 38]],
+          "whole": [[12, 26, 23, 33]]
+        },
+        "shoot_down_10.social-thumbraise": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 10,
+          "rects": [[17, 32, 26, 43]]
+        },
+        "1h_slash_down_0.social-digit19x29h6": {
+          "kind": "arms",
+          "anim": "backslash",
+          "dir": "down",
+          "frame": 0,
+          "rects": [],
+          "whole": [[19, 29, 20, 35]]
+        },
+        "shoot_right_10.social-thumb": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "erase": [[36, 32, 52, 41]],
+          "fill": 6
+        },
+        "shoot_right_10.social-thumbarm": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "rects": [[36, 32, 52, 41]],
+          "pivot": [37, 35]
+        },
+        "shoot_right_10.social-head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10
+        },
+        "shoot_right_10.social-headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "fill": 6
+        },
+        "shoot_right_10.social-gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "fill": 6
+        },
+        "shoot_right_10.social-gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "fill": 6
+        },
+        "shoot_right_10.social-digit47x32h6": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "rects": [],
+          "whole": [[47, 32, 48, 38]]
+        },
+        "spellcast_up_5.social-fliparm": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "rects": [[38, 32, 54, 44]],
+          "whole": [[45, 16, 54, 33]],
+          "erase": [[47, 16, 55, 29]]
+        },
+        "spellcast_up_5.social-digit51x25h6": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "rects": [],
+          "whole": [[51, 25, 52, 31]]
+        },
+        "spellcast_up_4.social-flipraise": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 4,
+          "rects": [[38, 32, 55, 44]],
+          "whole": [[49, 16, 54, 33]]
+        },
+        "shoot_left_10.social-flipfore": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 10,
+          "rects": [[12, 32, 28, 41]],
+          "erase": [[0, 0, 16, 64]],
+          "pivot": [27, 34]
+        },
+        "spellcast_down_5.social-fliptwistr": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "rects": [],
+          "whole": [[47, 16, 54, 32]],
+          "erase": [[47, 16, 55, 29]]
+        },
+        "spellcast_down_5.social-digit49x24h6": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "rects": [],
+          "whole": [[49, 24, 50, 30]]
+        },
+        "idle_down_0.social-torsol": {
+          "kind": "upper",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "cut": 46,
+          "fill": 6,
+          "erase": [[17, 33, 26, 58]]
+        },
+        "spellcast_down_5.social-fliparm": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "rects": [[10, 32, 26, 45]],
+          "whole": [[10, 16, 19, 33]],
+          "erase": [[9, 16, 17, 29]]
+        },
+        "spellcast_down_5.social-digit14x24h6": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "rects": [],
+          "whole": [[14, 24, 15, 30]]
+        },
+        "spellcast_down_4.social-flipraise": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 4,
+          "rects": [[9, 32, 26, 45]],
+          "whole": [[10, 16, 15, 33]]
+        },
+        "shoot_right_10.social-flipfore": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 10,
+          "rects": [[36, 32, 52, 41]],
+          "erase": [[48, 0, 64, 64]],
+          "pivot": [37, 35]
+        },
+        "spellcast_down_5.social-fliptwistl": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "rects": [],
+          "whole": [[10, 16, 17, 32]],
+          "erase": [[9, 16, 17, 29]]
+        },
+        "idle_up_0.social-torsolr": {
+          "kind": "upper",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "cut": 45,
+          "fill": 6,
+          "erase": [
+            [17, 33, 26, 58],
+            [38, 33, 47, 58]
+          ]
+        },
+        "idle_up_0.social-idleleft": {
+          "kind": "arms",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "rects": [[17, 33, 26, 52]]
+        },
+        "idle_up_0.social-idleright": {
+          "kind": "arms",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "rects": [[38, 33, 47, 52]]
+        },
+        "emote_up_0.social-hipleft": {
+          "kind": "arms",
+          "anim": "emote",
+          "dir": "up",
+          "frame": 0,
+          "rects": [[18, 33, 28, 50]]
+        },
+        "spellcast_up_3.social-outright": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 3,
+          "rects": [[38, 33, 50, 47]]
+        },
+        "spellcast_up_1.social-onleft": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 1,
+          "rects": [[20, 33, 26, 48]]
+        },
+        "spellcast_up_1.social-onright": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 1,
+          "rects": [[38, 33, 44, 48]]
+        },
+        "spellcast_up_3.social-outleft": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 3,
+          "rects": [[14, 33, 26, 47]]
+        },
+        "idle_left_0.social-legs": {
+          "kind": "lower",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "cut": 46
+        },
+        "idle_left_0.social-torsofn": {
+          "kind": "upper",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "cut": 46,
+          "fill": 6,
+          "erase": [[35, 33, 44, 58]]
+        },
+        "idle_left_0.social-head": {
+          "kind": "head",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0
+        },
+        "idle_left_0.social-headback": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_left_0.social-gear": {
+          "kind": "gear",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_left_0.social-gearback": {
+          "kind": "gearback",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_left_0.social-idlenear": {
+          "kind": "arms",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "rects": [[35, 33, 44, 52]]
+        },
+        "spellcast_left_1.social-onnear": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 1,
+          "rects": [[31, 32, 43, 52]]
+        },
+        "spellcast_left_1.social-onfar": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 1,
+          "rects": [[21, 43, 26, 52]]
+        },
+        "spellcast_left_2.social-tonear": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 2,
+          "rects": [[21, 32, 43, 51]]
+        },
+        "emote_left_0.social-hipnear": {
+          "kind": "arms",
+          "anim": "emote",
+          "dir": "left",
+          "frame": 0,
+          "rects": [[32, 33, 44, 52]]
+        },
+        "idle_down_0.social-torsolr": {
+          "kind": "upper",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "cut": 46,
+          "fill": 6,
+          "erase": [
+            [17, 33, 26, 58],
+            [38, 33, 47, 58]
+          ]
+        },
+        "idle_down_0.social-idleleft": {
+          "kind": "arms",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "rects": [[17, 33, 26, 52]]
+        },
+        "idle_down_0.social-idleright": {
+          "kind": "arms",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "rects": [[38, 33, 47, 52]]
+        },
+        "spellcast_down_3.social-outleft": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 3,
+          "rects": [[15, 33, 26, 49]]
+        },
+        "emote_down_0.social-hipright": {
+          "kind": "arms",
+          "anim": "emote",
+          "dir": "down",
+          "frame": 0,
+          "rects": [[35, 33, 46, 51]]
+        },
+        "spellcast_down_1.social-onleft": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 1,
+          "rects": [[17, 33, 27, 50]]
+        },
+        "spellcast_down_1.social-onright": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 1,
+          "rects": [[37, 33, 47, 50]]
+        },
+        "shoot_down_10.social-ptleft": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 10,
+          "rects": [[17, 32, 26, 43]]
+        },
+        "spellcast_down_3.social-outright": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 3,
+          "rects": [[38, 33, 49, 49]]
+        },
+        "idle_right_0.social-legs": {
+          "kind": "lower",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "cut": 46
+        },
+        "idle_right_0.social-torsofn": {
+          "kind": "upper",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "cut": 46,
+          "fill": 6,
+          "erase": [[20, 33, 29, 58]]
+        },
+        "idle_right_0.social-head": {
+          "kind": "head",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0
+        },
+        "idle_right_0.social-headback": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_right_0.social-gear": {
+          "kind": "gear",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_right_0.social-gearback": {
+          "kind": "gearback",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_right_0.social-idlenear": {
+          "kind": "arms",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "rects": [[20, 33, 29, 52]]
+        },
+        "spellcast_right_1.social-onnear": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 1,
+          "rects": [[21, 32, 33, 52]]
+        },
+        "spellcast_right_1.social-onfar": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 1,
+          "rects": [[38, 43, 43, 52]]
+        },
+        "spellcast_right_2.social-tonear": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 2,
+          "rects": [[21, 32, 43, 51]]
+        },
+        "emote_right_0.social-hipnear": {
+          "kind": "arms",
+          "anim": "emote",
+          "dir": "right",
+          "frame": 0,
+          "rects": [[20, 33, 32, 52]]
+        }
+      },
+      "actions": {
+        "thumbs_up": {
+          "label": "Thumbs up",
+          "loop": true,
+          "directions": {
+            "up": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "1h_slash_up_1.social-thumbarm",
+                    "r": 30
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "1h_slash_up_1.social-thumbarm"
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 44,
+                    "y": 34
+                  },
+                  {
+                    "p": "1h_slash_up_1.social-digit44x37h6",
+                    "x": 1,
+                    "y": -4
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "1h_slash_up_1.social-thumbarm",
+                    "y": -1
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 44,
+                    "y": 33
+                  },
+                  {
+                    "p": "1h_slash_up_1.social-digit44x37h6",
+                    "x": 1,
+                    "y": -5
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 380,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "1h_slash_up_1.social-thumbarm"
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 44,
+                    "y": 34
+                  },
+                  {
+                    "p": "1h_slash_up_1.social-digit44x37h6",
+                    "x": 1,
+                    "y": -4
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "1h_slash_up_1.social-thumbarm",
+                    "y": -1
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 44,
+                    "y": 33
+                  },
+                  {
+                    "p": "1h_slash_up_1.social-digit44x37h6",
+                    "x": 1,
+                    "y": -5
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 600,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "1h_slash_up_1.social-thumbarm"
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 44,
+                    "y": 34
+                  },
+                  {
+                    "p": "1h_slash_up_1.social-digit44x37h6",
+                    "x": 1,
+                    "y": -4
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              }
+            ],
+            "left": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumbarm",
+                    "r": -50
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumbarm"
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 15,
+                    "y": 30
+                  },
+                  {
+                    "p": "shoot_left_10.social-digit16x32h6",
+                    "y": -3
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumbarm",
+                    "x": -1
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 14,
+                    "y": 30
+                  },
+                  {
+                    "p": "shoot_left_10.social-digit16x32h6",
+                    "x": -1,
+                    "y": -3
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 380,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumbarm"
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 15,
+                    "y": 30
+                  },
+                  {
+                    "p": "shoot_left_10.social-digit16x32h6",
+                    "y": -3
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumbarm",
+                    "x": -1
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 14,
+                    "y": 30
+                  },
+                  {
+                    "p": "shoot_left_10.social-digit16x32h6",
+                    "x": -1,
+                    "y": -3
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 600,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumbarm"
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 15,
+                    "y": 30
+                  },
+                  {
+                    "p": "shoot_left_10.social-digit16x32h6",
+                    "y": -3
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  }
+                ]
+              }
+            ],
+            "down": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol38"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "shoot_down_10.social-thumbraise"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol38"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  },
+                  {
+                    "p": "1h_slash_down_0.social-thumbarm",
+                    "x": -2
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 15,
+                    "y": 26
+                  },
+                  {
+                    "p": "1h_slash_down_0.social-digit19x29h6",
+                    "x": -3,
+                    "y": -4
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol38"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  },
+                  {
+                    "p": "1h_slash_down_0.social-thumbarm",
+                    "x": -2,
+                    "y": -1
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 15,
+                    "y": 25
+                  },
+                  {
+                    "p": "1h_slash_down_0.social-digit19x29h6",
+                    "x": -3,
+                    "y": -5
+                  }
+                ]
+              },
+              {
+                "t": 380,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol38"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  },
+                  {
+                    "p": "1h_slash_down_0.social-thumbarm",
+                    "x": -2
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 15,
+                    "y": 26
+                  },
+                  {
+                    "p": "1h_slash_down_0.social-digit19x29h6",
+                    "x": -3,
+                    "y": -4
+                  }
+                ]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol38"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  },
+                  {
+                    "p": "1h_slash_down_0.social-thumbarm",
+                    "x": -2,
+                    "y": -1
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 15,
+                    "y": 25
+                  },
+                  {
+                    "p": "1h_slash_down_0.social-digit19x29h6",
+                    "x": -3,
+                    "y": -5
+                  }
+                ]
+              },
+              {
+                "t": 600,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol38"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  },
+                  {
+                    "p": "1h_slash_down_0.social-thumbarm",
+                    "x": -2
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 15,
+                    "y": 26
+                  },
+                  {
+                    "p": "1h_slash_down_0.social-digit19x29h6",
+                    "x": -3,
+                    "y": -4
+                  }
+                ]
+              }
+            ],
+            "right": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumbarm",
+                    "r": 50
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumbarm"
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 45,
+                    "y": 30
+                  },
+                  {
+                    "p": "shoot_right_10.social-digit47x32h6",
+                    "x": -1,
+                    "y": -3
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumbarm",
+                    "x": 1
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 46,
+                    "y": 30
+                  },
+                  {
+                    "p": "shoot_right_10.social-digit47x32h6",
+                    "y": -3
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 380,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumbarm"
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 45,
+                    "y": 30
+                  },
+                  {
+                    "p": "shoot_right_10.social-digit47x32h6",
+                    "x": -1,
+                    "y": -3
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumbarm",
+                    "x": 1
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 46,
+                    "y": 30
+                  },
+                  {
+                    "p": "shoot_right_10.social-digit47x32h6",
+                    "y": -3
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 600,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumbarm"
+                  },
+                  {
+                    "p": "social_outline_1",
+                    "x": 45,
+                    "y": 30
+                  },
+                  {
+                    "p": "shoot_right_10.social-digit47x32h6",
+                    "x": -1,
+                    "y": -3
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "flip_off": {
+          "label": "Middle finger",
+          "loop": true,
+          "directions": {
+            "up": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_up_4.social-flipraise"
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.social-fliparm"
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 47,
+                    "y": 25
+                  },
+                  {
+                    "p": "spellcast_up_5.social-digit51x25h6",
+                    "x": -1,
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.social-fliparm",
+                    "y": -1
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 47,
+                    "y": 24
+                  },
+                  {
+                    "p": "spellcast_up_5.social-digit51x25h6",
+                    "x": -1,
+                    "y": -2
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 380,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.social-fliparm"
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 47,
+                    "y": 25
+                  },
+                  {
+                    "p": "spellcast_up_5.social-digit51x25h6",
+                    "x": -1,
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.social-fliparm",
+                    "y": -1
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 47,
+                    "y": 24
+                  },
+                  {
+                    "p": "spellcast_up_5.social-digit51x25h6",
+                    "x": -1,
+                    "y": -2
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 600,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsor"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_up_5.social-fliparm"
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 47,
+                    "y": 25
+                  },
+                  {
+                    "p": "spellcast_up_5.social-digit51x25h6",
+                    "x": -1,
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              }
+            ],
+            "left": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumbarm",
+                    "r": -50
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-flipfore",
+                    "r": 15
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliptwistr",
+                    "x": -33,
+                    "y": 3
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 14,
+                    "y": 28
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit49x24h6",
+                    "x": -32,
+                    "y": 3
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-flipfore",
+                    "y": -1,
+                    "r": 15
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliptwistr",
+                    "x": -33,
+                    "y": 2
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 14,
+                    "y": 27
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit49x24h6",
+                    "x": -32,
+                    "y": 2
+                  }
+                ]
+              },
+              {
+                "t": 380,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-flipfore",
+                    "r": 15
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliptwistr",
+                    "x": -33,
+                    "y": 3
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 14,
+                    "y": 28
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit49x24h6",
+                    "x": -32,
+                    "y": 3
+                  }
+                ]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-flipfore",
+                    "y": -1,
+                    "r": 15
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliptwistr",
+                    "x": -33,
+                    "y": 2
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 14,
+                    "y": 27
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit49x24h6",
+                    "x": -32,
+                    "y": 2
+                  }
+                ]
+              },
+              {
+                "t": 600,
+                "layers": [
+                  {
+                    "p": "shoot_left_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_left_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_left_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_left_10.social-flipfore",
+                    "r": 15
+                  },
+                  {
+                    "p": "shoot_left_10.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliptwistr",
+                    "x": -33,
+                    "y": 3
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 14,
+                    "y": 28
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit49x24h6",
+                    "x": -32,
+                    "y": 3
+                  }
+                ]
+              }
+            ],
+            "down": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_4.social-flipraise"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliparm"
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 10,
+                    "y": 25
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit14x24h6",
+                    "x": -1
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliparm",
+                    "y": -1
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 10,
+                    "y": 24
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit14x24h6",
+                    "x": -1,
+                    "y": -1
+                  }
+                ]
+              },
+              {
+                "t": 380,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliparm"
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 10,
+                    "y": 25
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit14x24h6",
+                    "x": -1
+                  }
+                ]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliparm",
+                    "y": -1
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 10,
+                    "y": 24
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit14x24h6",
+                    "x": -1,
+                    "y": -1
+                  }
+                ]
+              },
+              {
+                "t": 600,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsol"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliparm"
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 10,
+                    "y": 25
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit14x24h6",
+                    "x": -1
+                  }
+                ]
+              }
+            ],
+            "right": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumbarm",
+                    "r": 50
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  }
+                ],
+                "events": ["raise"]
+              },
+              {
+                "t": 500,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-flipfore",
+                    "r": -15
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliptwistl",
+                    "x": 33,
+                    "y": 3
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 43,
+                    "y": 28
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit14x24h6",
+                    "x": 32,
+                    "y": 3
+                  }
+                ],
+                "events": ["hold"]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-flipfore",
+                    "y": -1,
+                    "r": -15
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliptwistl",
+                    "x": 33,
+                    "y": 2
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 43,
+                    "y": 27
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit14x24h6",
+                    "x": 32,
+                    "y": 2
+                  }
+                ]
+              },
+              {
+                "t": 380,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-flipfore",
+                    "r": -15
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliptwistl",
+                    "x": 33,
+                    "y": 3
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 43,
+                    "y": 28
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit14x24h6",
+                    "x": 32,
+                    "y": 3
+                  }
+                ]
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-flipfore",
+                    "y": -1,
+                    "r": -15
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliptwistl",
+                    "x": 33,
+                    "y": 2
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 43,
+                    "y": 27
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit14x24h6",
+                    "x": 32,
+                    "y": 2
+                  }
+                ]
+              },
+              {
+                "t": 600,
+                "layers": [
+                  {
+                    "p": "shoot_right_10.social-headback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gearback"
+                  },
+                  {
+                    "p": "shoot_right_10.social-thumb"
+                  },
+                  {
+                    "p": "shoot_right_10.social-gear"
+                  },
+                  {
+                    "p": "shoot_right_10.social-flipfore",
+                    "r": -15
+                  },
+                  {
+                    "p": "shoot_right_10.social-head"
+                  },
+                  {
+                    "p": "spellcast_down_5.social-fliptwistl",
+                    "x": 33,
+                    "y": 3
+                  },
+                  {
+                    "p": "social_outline_2",
+                    "x": 43,
+                    "y": 28
+                  },
+                  {
+                    "p": "spellcast_down_5.social-digit14x24h6",
+                    "x": 32,
+                    "y": 3
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "talk": {
+          "label": "Talking",
+          "loop": true,
+          "directions": {
+            "up": [
+              {
+                "t": 260,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "idle_up_0.social-idleleft"
+                  },
+                  {
+                    "p": "idle_up_0.social-idleright"
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 240,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "emote_up_0.social-hipleft"
+                  },
+                  {
+                    "p": "spellcast_up_3.social-outright"
+                  },
+                  {
+                    "p": "idle_up_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "emote_up_0.social-hipleft"
+                  },
+                  {
+                    "p": "spellcast_up_3.social-outright"
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 260,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_up_1.social-onleft"
+                  },
+                  {
+                    "p": "spellcast_up_1.social-onright"
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_up_1.social-onleft"
+                  },
+                  {
+                    "p": "spellcast_up_1.social-onright"
+                  },
+                  {
+                    "p": "idle_up_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 280,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_up_3.social-outleft"
+                  },
+                  {
+                    "p": "spellcast_up_3.social-outright"
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 240,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_up_3.social-outleft"
+                  },
+                  {
+                    "p": "idle_up_0.social-idleright"
+                  },
+                  {
+                    "p": "idle_up_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 200,
+                "layers": [
+                  {
+                    "p": "idle_up_0.social-headback"
+                  },
+                  {
+                    "p": "idle_up_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.social-legs"
+                  },
+                  {
+                    "p": "idle_up_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_up_0.social-gear"
+                  },
+                  {
+                    "p": "idle_up_0.social-idleleft"
+                  },
+                  {
+                    "p": "idle_up_0.social-idleright"
+                  },
+                  {
+                    "p": "idle_up_0.social-head"
+                  }
+                ]
+              }
+            ],
+            "left": [
+              {
+                "t": 260,
+                "layers": [
+                  {
+                    "p": "idle_left_0.social-headback"
+                  },
+                  {
+                    "p": "idle_left_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_left_0.social-legs"
+                  },
+                  {
+                    "p": "idle_left_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_left_0.social-gear"
+                  },
+                  {
+                    "p": "idle_left_0.social-idlenear"
+                  },
+                  {
+                    "p": "idle_left_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 240,
+                "layers": [
+                  {
+                    "p": "idle_left_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_left_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_left_0.social-legs"
+                  },
+                  {
+                    "p": "idle_left_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_left_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_left_1.social-onnear"
+                  },
+                  {
+                    "p": "idle_left_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "idle_left_0.social-headback"
+                  },
+                  {
+                    "p": "idle_left_0.social-gearback"
+                  },
+                  {
+                    "p": "spellcast_left_1.social-onfar"
+                  },
+                  {
+                    "p": "idle_left_0.social-legs"
+                  },
+                  {
+                    "p": "idle_left_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_left_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_left_1.social-onnear"
+                  },
+                  {
+                    "p": "idle_left_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 260,
+                "layers": [
+                  {
+                    "p": "idle_left_0.social-headback"
+                  },
+                  {
+                    "p": "idle_left_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_left_0.social-legs"
+                  },
+                  {
+                    "p": "idle_left_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_left_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_left_2.social-tonear"
+                  },
+                  {
+                    "p": "idle_left_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "idle_left_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_left_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_left_0.social-legs"
+                  },
+                  {
+                    "p": "idle_left_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_left_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_left_2.social-tonear"
+                  },
+                  {
+                    "p": "idle_left_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 280,
+                "layers": [
+                  {
+                    "p": "idle_left_0.social-headback"
+                  },
+                  {
+                    "p": "idle_left_0.social-gearback"
+                  },
+                  {
+                    "p": "spellcast_left_1.social-onfar"
+                  },
+                  {
+                    "p": "idle_left_0.social-legs"
+                  },
+                  {
+                    "p": "idle_left_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_left_0.social-gear"
+                  },
+                  {
+                    "p": "emote_left_0.social-hipnear"
+                  },
+                  {
+                    "p": "idle_left_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 240,
+                "layers": [
+                  {
+                    "p": "idle_left_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_left_0.social-gearback"
+                  },
+                  {
+                    "p": "spellcast_left_1.social-onfar"
+                  },
+                  {
+                    "p": "idle_left_0.social-legs"
+                  },
+                  {
+                    "p": "idle_left_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_left_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_left_1.social-onnear"
+                  },
+                  {
+                    "p": "idle_left_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 200,
+                "layers": [
+                  {
+                    "p": "idle_left_0.social-headback"
+                  },
+                  {
+                    "p": "idle_left_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_left_0.social-legs"
+                  },
+                  {
+                    "p": "idle_left_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_left_0.social-gear"
+                  },
+                  {
+                    "p": "idle_left_0.social-idlenear"
+                  },
+                  {
+                    "p": "idle_left_0.social-head"
+                  }
+                ]
+              }
+            ],
+            "down": [
+              {
+                "t": 260,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-idleleft"
+                  },
+                  {
+                    "p": "idle_down_0.social-idleright"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 240,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_down_3.social-outleft"
+                  },
+                  {
+                    "p": "emote_down_0.social-hipright"
+                  },
+                  {
+                    "p": "idle_down_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_down_3.social-outleft"
+                  },
+                  {
+                    "p": "emote_down_0.social-hipright"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 260,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_down_1.social-onleft"
+                  },
+                  {
+                    "p": "spellcast_down_1.social-onright"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_down_1.social-onleft"
+                  },
+                  {
+                    "p": "spellcast_down_1.social-onright"
+                  },
+                  {
+                    "p": "idle_down_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 280,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "shoot_down_10.social-ptleft"
+                  },
+                  {
+                    "p": "emote_down_0.social-hipright"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 240,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-idleleft"
+                  },
+                  {
+                    "p": "spellcast_down_3.social-outright"
+                  },
+                  {
+                    "p": "idle_down_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 200,
+                "layers": [
+                  {
+                    "p": "idle_down_0.social-headback"
+                  },
+                  {
+                    "p": "idle_down_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.social-legs"
+                  },
+                  {
+                    "p": "idle_down_0.social-torsolr"
+                  },
+                  {
+                    "p": "idle_down_0.social-gear"
+                  },
+                  {
+                    "p": "idle_down_0.social-idleleft"
+                  },
+                  {
+                    "p": "idle_down_0.social-idleright"
+                  },
+                  {
+                    "p": "idle_down_0.social-head"
+                  }
+                ]
+              }
+            ],
+            "right": [
+              {
+                "t": 260,
+                "layers": [
+                  {
+                    "p": "idle_right_0.social-headback"
+                  },
+                  {
+                    "p": "idle_right_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_right_0.social-legs"
+                  },
+                  {
+                    "p": "idle_right_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_right_0.social-gear"
+                  },
+                  {
+                    "p": "idle_right_0.social-idlenear"
+                  },
+                  {
+                    "p": "idle_right_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 240,
+                "layers": [
+                  {
+                    "p": "idle_right_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_right_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_right_0.social-legs"
+                  },
+                  {
+                    "p": "idle_right_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_right_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_right_1.social-onnear"
+                  },
+                  {
+                    "p": "idle_right_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "idle_right_0.social-headback"
+                  },
+                  {
+                    "p": "idle_right_0.social-gearback"
+                  },
+                  {
+                    "p": "spellcast_right_1.social-onfar"
+                  },
+                  {
+                    "p": "idle_right_0.social-legs"
+                  },
+                  {
+                    "p": "idle_right_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_right_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_right_1.social-onnear"
+                  },
+                  {
+                    "p": "idle_right_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 260,
+                "layers": [
+                  {
+                    "p": "idle_right_0.social-headback"
+                  },
+                  {
+                    "p": "idle_right_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_right_0.social-legs"
+                  },
+                  {
+                    "p": "idle_right_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_right_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_right_2.social-tonear"
+                  },
+                  {
+                    "p": "idle_right_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "idle_right_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_right_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_right_0.social-legs"
+                  },
+                  {
+                    "p": "idle_right_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_right_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_right_2.social-tonear"
+                  },
+                  {
+                    "p": "idle_right_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 280,
+                "layers": [
+                  {
+                    "p": "idle_right_0.social-headback"
+                  },
+                  {
+                    "p": "idle_right_0.social-gearback"
+                  },
+                  {
+                    "p": "spellcast_right_1.social-onfar"
+                  },
+                  {
+                    "p": "idle_right_0.social-legs"
+                  },
+                  {
+                    "p": "idle_right_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_right_0.social-gear"
+                  },
+                  {
+                    "p": "emote_right_0.social-hipnear"
+                  },
+                  {
+                    "p": "idle_right_0.social-head"
+                  }
+                ]
+              },
+              {
+                "t": 240,
+                "layers": [
+                  {
+                    "p": "idle_right_0.social-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_right_0.social-gearback"
+                  },
+                  {
+                    "p": "spellcast_right_1.social-onfar"
+                  },
+                  {
+                    "p": "idle_right_0.social-legs"
+                  },
+                  {
+                    "p": "idle_right_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_right_0.social-gear"
+                  },
+                  {
+                    "p": "spellcast_right_1.social-onnear"
+                  },
+                  {
+                    "p": "idle_right_0.social-head",
+                    "y": 1
+                  }
+                ]
+              },
+              {
+                "t": 200,
+                "layers": [
+                  {
+                    "p": "idle_right_0.social-headback"
+                  },
+                  {
+                    "p": "idle_right_0.social-gearback"
+                  },
+                  {
+                    "p": "idle_right_0.social-legs"
+                  },
+                  {
+                    "p": "idle_right_0.social-torsofn"
+                  },
+                  {
+                    "p": "idle_right_0.social-gear"
+                  },
+                  {
+                    "p": "idle_right_0.social-idlenear"
+                  },
+                  {
+                    "p": "idle_right_0.social-head"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
