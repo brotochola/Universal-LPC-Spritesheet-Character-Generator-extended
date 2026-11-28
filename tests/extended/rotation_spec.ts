@@ -103,3 +103,22 @@ describe("rotation method", () => {
     }
   });
 });
+
+describe("rotation methods in the browser", () => {
+  it("every baker turns a piece and keeps its pivot on the grid", async () => {
+    const { ROTATORS } = await import("../../sources/extended/rotators.ts");
+    const { makeRgba } = await import("../../sources/extended/pixels.ts");
+    const img = makeRgba(6, 10);
+    for (let i = 0; i < img.data.length; i += 4)
+      img.data.set([200, 40, 40, 255], i);
+    for (const rotate of Object.values(ROTATORS)) {
+      const turned = rotate!(img, 30, [3, 10]);
+      expect(turned.image.width).to.be.greaterThan(6);
+      expect(turned.pivot[0] % 1).to.equal(0);
+      let opaque = 0;
+      for (let i = 3; i < turned.image.data.length; i += 4)
+        if (turned.image.data[i] > 0) opaque++;
+      expect(opaque).to.be.greaterThan(40);
+    }
+  });
+});

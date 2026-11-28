@@ -107,7 +107,7 @@ function drawFlat(
 
 test("rotators: the app offers nearest plus every baker, RotSprite by default", () => {
   const methods = availableRotationMethods();
-  assert.deepEqual(methods.slice(0, 3), ["nearest", "bilinear", "rotsprite"]);
+  assert.deepEqual(methods, ["nearest", "bilinear", "rotsprite", "cleanedge"]);
   assert.equal(APP_DEFAULT_ROTATION, "rotsprite");
   assert.equal(usableRotation("bilinear"), "bilinear");
   assert.equal(usableRotation("photoshop"), "rotsprite");

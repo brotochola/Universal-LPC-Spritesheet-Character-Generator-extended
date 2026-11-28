@@ -2,6 +2,7 @@
 // "nearest" is not here: with it the layers keep their angle and the canvas or
 // the game turns them while drawing.
 
+import { cleanEdge } from "./clean-edge.ts";
 import type { RotateFn } from "./prerotate.ts";
 import {
   ROTATION_METHODS,
@@ -13,6 +14,8 @@ import {
 export const ROTATORS: Partial<Record<RotationMethod, RotateFn>> = {
   bilinear: rotateBilinear,
   rotsprite: rotSprite,
+  // the dark highest colour: LPC art is outlined in near-black
+  cleanedge: (src, angle, pivot) => cleanEdge(src, angle, pivot),
 };
 
 /** What a new character uses: pixel-art rotation baked into the atlas. */
