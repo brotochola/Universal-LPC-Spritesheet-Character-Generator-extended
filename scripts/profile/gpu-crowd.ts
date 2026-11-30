@@ -222,7 +222,6 @@ type Program = {
     l: number;
     pass: number;
     camera: number;
-    key: string;
     atlas: string;
   };
 };
@@ -349,7 +348,7 @@ export class GpuStage {
     p = {
       program,
       u,
-      last: { time: NaN, l: -1, pass: -1, camera: -1, key: "", atlas: "" },
+      last: { time: NaN, l: -1, pass: -1, camera: -1, atlas: "" },
     };
     this.programs.set(key, p);
     return p;
@@ -394,18 +393,16 @@ export class GpuStage {
     const { gl } = this;
     const { u, last } = p;
     if (last.time !== time) gl.uniform1ui(u.uTime, (last.time = time));
-    if (last.l !== l) gl.uniform1i(u.uL, (last.l = l));
+    if (last.l !== l) {
+      gl.uniform1i(u.uL, (last.l = l));
+      const { layerBits, charBits } = depthBits(l);
+      gl.uniform2ui(u.uKey, layerBits, (1 << charBits) - 1);
+    }
     if (last.pass !== pass) gl.uniform1ui(u.uPass, (last.pass = pass));
     if (last.camera !== this.cameraVersion) {
       last.camera = this.cameraVersion;
       gl.uniform4fv(u.uCamera, this.camera);
       gl.uniform4fv(u.uDepth, this.depth);
-    }
-    const { layerBits, charBits } = depthBits(l);
-    const key = `${layerBits}/${charBits}`;
-    if (last.key !== key) {
-      last.key = key;
-      gl.uniform2ui(u.uKey, layerBits, (1 << charBits) - 1);
     }
     if (last.atlas !== character.id) {
       last.atlas = character.id;
@@ -817,11 +814,13 @@ export class GpuCrowd {
 
   /** The frame word character `i` shows at `timeMs` (what the shader computes). */
   frameAt(i: number, timeMs: number): number {
-    const { start, clip, rate } = readAnim(this.anim, i);
+    const a = this.anim[i * 2 + 1];
+    // rate 1 (half 0x3c00) without reading it back: no allocation per call
+    const rate = a >>> 16 === 0x3c00 ? 1 : readAnim(this.anim, i).rate;
     return lutFrame(
       this.character.packed,
-      clip,
-      elapsedMs(Math.floor(timeMs) >>> 0, start),
+      a & 0xffff,
+      elapsedMs(Math.floor(timeMs) >>> 0, this.anim[i * 2]),
       rate,
     );
   }
