@@ -193,7 +193,7 @@ test("carry_panic: the bag walk is LPC's walk, the arm with the bag still", () =
   }
 });
 
-test("carry_panic: the panic run is on the run's legs under flailing arms", () => {
+test("carry_panic: the panic run is on the run's legs under raised arms", () => {
   for (const bt of Object.keys(def.bodyTypes)) {
     const { pieces } = def.bodyTypes[bt];
     for (const d of DIRS) {
@@ -212,22 +212,20 @@ test("carry_panic: the panic run is on the run's legs under flailing arms", () =
           poses.add(pieces[upper.p].frame);
           return;
         }
-        // from the front and the back the arms go against each other: one turned over
-        // the head while the other is up and out
-        const arm = (side: string): ExtendedLayer =>
-          f.layers.find((l) => l.p.includes(`.panic-${side}arm`))!;
-        const turn = (side: string): number => Math.abs(arm(side).r ?? 0);
-        if (i === 0 || i === 4) {
-          assert.deepEqual(
-            [turn("left"), turn("right")],
-            i === 0 ? [90, 0] : [0, 90],
-          );
-        }
-        poses.add(turn("left"));
+        // from the front and the back both hands are simply raised and still: the hands-up
+        // upper body (spellcast 5) as drawn, nothing turned
+        const upper = f.layers.find((l) => l.p.endsWith(".panic-upper"))!;
+        assert.deepEqual(
+          [pieces[upper.p].anim, pieces[upper.p].frame],
+          ["spellcast", 5],
+        );
+        assert.ok(
+          f.layers.every((l) => !l.r),
+          `${bt} ${d} ${i}`,
+        );
       });
       if (d === "left" || d === "right")
         assert.deepEqual([...poses].sort(), [4, 5]);
-      else assert.deepEqual([...poses].sort(), [0, 45, 90]);
       // no frame rises more than 2 px above the one before
       const top = seq.map(
         (f) => f.layers.find((l) => l.p.endsWith(".panic-head"))!.y ?? 0,

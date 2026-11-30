@@ -411,24 +411,14 @@ def arm_piece(a, tag, anim, d, f, side, whole_arm=False, top=10):
 # ----------------------------------------------------------------------------- panic run
 RUN = range(0, 8)
 RUN_MS = 100
-# from the side the arms flail: up by the head (spellcast 5), flung out (spellcast 4)...
+# from the side the arms flail: up by the head (spellcast 5), flung out (spellcast 4); from
+# the front and the back both hands are simply raised (spellcast 5), still
 FLAIL = [5, 5, 4, 4, 5, 5, 4, 4]
-# ...from the front and the back they go against each other: one hand slaps onto the head
-# (spellcast 5's arm turned a quarter turn over it) while the other flails up and out, then
-# the other way round; (left arm, right arm) degrees turned in, 45 the frame between
-FLAIL_FRONT = [90, 45, 0, 0, 0, 45, 90, 90]
 # the run's own rise peaks on frames 3 and 7: eased in a pixel on the frames before
 BOUNCE = [0, 0, -1, 0, 0, 0, -1, 0]
 HIPS = 3             # rows of the upright hips drawn over the run's legs
 TAIL_LIFT = {"down": 10, "up": 10, "left": 14, "right": 14}   # long back hair below the chin
                      # is drawn this much higher, so it does not stream down to the feet
-
-
-def flail_arm(a, S, side, deg, dy):
-    """A layer of spellcast 5's arm turned `deg` in (0: as drawn, with its underside)."""
-    if deg == 0:
-        return L(arm_piece(a, "panic", *S, side, whole_arm=True), 0, dy)
-    return L(arm_piece(a, "panic", *S, side), 0, dy, deg if side == "left" else -deg)
 
 
 def hair_tail(a, tag, T, lift):
@@ -441,8 +431,8 @@ def hair_tail(a, tag, T, lift):
 
 
 def panic_run(a):
-    """LPC's run legs under an upright upper body, the arms flailing; the run's own head and
-    hair drawn upright on it."""
+    """LPC's run legs under an upright upper body, the hands up; the run's own head and hair
+    drawn upright on it."""
     bt = a.bt
     out = {}
     for d in DIRS:
@@ -472,10 +462,10 @@ def panic_run(a):
                               fill=FILL)
                 arms = []
             else:
-                # the upright hips cover the top of the run's legs, as from the side
-                upper = raised_torso(a, "panic", *A, bottom=hyA + 30 + HIPS, name="runtorso")
-                arms = [flail_arm(a, A, "left", FLAIL_FRONT[i], dy),
-                        flail_arm(a, A, "right", FLAIL_FRONT[(i + 4) % 8], dy)]
+                # both hands simply raised and still, shoulders and all: the hands-up upper body
+                # (spellcast 5, as drawn); its upright hips cover the top of the run's legs
+                upper = a.cut("panic-upper", "upper", *A, cut=hyA + 30 + HIPS)
+                arms = []
             # the arms over the head: a hand slapped onto it shows
             layers = (hair(hx, BOUNCE[i]) + [L(gearback, 0, dy), L(lower), L(upper, 0, dy), L(gear, 0, dy),
                                              L(head, hx, BOUNCE[i])] + arms)
