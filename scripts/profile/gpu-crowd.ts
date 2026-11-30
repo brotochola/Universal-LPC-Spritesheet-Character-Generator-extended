@@ -663,15 +663,28 @@ export class GpuCrowd {
   >();
   private divisor = -1;
   private uploads: UploadCount = { calls: 0, bytes: 0 };
+  /**
+   * How `flush()` trades bytes for calls: changed records at most `mergeGap` records apart
+   * go up in one `bufferSubData`, and more than `maxRuns` runs become one span from the
+   * first to the last. A call costs the CPU about what a few KB of upload does, so
+   * scattered changes (a one-shot ending here and there in a big crowd) upload a span.
+   * `maxRuns: Infinity` sends exactly the changed records.
+   */
+  readonly upload: { mergeGap: number; maxRuns: number };
 
   constructor(
     character: GpuCharacter,
     capacity: number,
     variant: GpuVariant = GPU_VARIANTS.gpu,
+    upload: { mergeGap?: number; maxRuns?: number } = {},
   ) {
     this.character = character;
     this.variant = variant;
     this.capacity = capacity;
+    this.upload = {
+      mergeGap: upload.mergeGap ?? 32,
+      maxRuns: upload.maxRuns ?? 16,
+    };
     const gl = character.stage.gl;
     const rows = Math.ceil(capacity / TABLE_WIDTH);
     // texture instances read whole rows: keep the arrays a whole number of rows long
@@ -863,7 +876,12 @@ export class GpuCrowd {
       else {
         const list = d.list.subarray(0, d.count);
         list.sort();
-        runs = dirtyRuns(list, d.count);
+        runs = dirtyRuns(
+          list,
+          d.count,
+          this.upload.mergeGap,
+          this.upload.maxRuns,
+        );
       }
       const texture = this.instanceTextures.get(stream);
       if (texture) {
