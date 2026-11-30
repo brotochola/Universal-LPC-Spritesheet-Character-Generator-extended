@@ -855,6 +855,44 @@ direction at 13 times, 4.4 million character pixels per mode, and a synthetic
 character with 30° and 12.5° turns, ×2 and ×0.5 scales, alpha and soft pieces,
 are identical in all five variants.
 
+**Measured** headless (`npm run bench:viewer -- --data <dir> --move both
+--length quick --mem-frames 0`, the default actions, the male character; 20000
+and 50000 with 30 timed frames), Chromium on a 4-core cloud VM. **SwiftShader**
+emulates the GPU on the CPU: its GPU column only ranks the modes on this machine,
+and it runs each instance of an instanced draw as a draw of its own, which is
+why `gpu` is slower there than `gpu-pull` (6 vertices per quad, no instancing).
+CPU ms = update + render (median); upload = bytes per frame to the GPU.
+
+| mode | chars | CPU ms | GPU wait ms | upload/frame | CPU ms moving | GPU wait ms moving | upload/frame moving |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| layered | 2000 | 2.30 | 40.2 | 2.93 MB | 2.34 | 36.3 | 2.93 MB |
+| gpu | 2000 | 0.12 | 73.7 | 341 B | 0.14 | 65.6 | 16.0 KB |
+| gpu-cpuframe | 2000 | 0.17 | 63.5 | 8.1 KB | 0.19 | 62.5 | 23.8 KB |
+| gpu-motion | 2000 | 0.12 | 70.5 | 341 B | 0.14 | 70.6 | 1.2 KB |
+| gpu-pull | 2000 | 0.12 | 42.3 | 341 B | 0.15 | 41.1 | 16.0 KB |
+| layered | 10000 | 10.4 | 184 | 14.65 MB | 17.4 | 215 | 14.65 MB |
+| gpu | 10000 | 0.16 | 371 | 75.2 KB | 0.55 | 322 | 153.4 KB |
+| gpu-cpuframe | 10000 | 0.35 | 331 | 114.3 KB | 0.78 | 279 | 192.4 KB |
+| gpu-motion | 10000 | 0.17 | 363 | 75.2 KB | 0.24 | 295 | 150.6 KB |
+| gpu-pull | 10000 | 0.17 | 215 | 75.2 KB | 0.58 | 159 | 153.4 KB |
+| layered | 50000 | 80.1 | 948 | 73.24 MB | 66.6 | 892 | 73.24 MB |
+| gpu | 50000 | 0.45 | 1758 | 387.7 KB | 1.24 | 1250 | 778.4 KB |
+| gpu-cpuframe | 50000 | 1.55 | 1556 | 583.1 KB | 2.01 | 1013 | 973.7 KB |
+| gpu-motion | 50000 | 0.44 | 1678 | 387.7 KB | 0.48 | 1127 | 776.1 KB |
+| gpu-pull | 50000 | 0.46 | 1008 | 387.7 KB | 1.04 | 476 | 778.4 KB |
+
+The CPU side is what moves: at 10000 characters `layered` spends 10-17 ms per
+frame building and uploading 14.6 MB of particles, the GPU modes 0.2-0.8 ms. A
+still GPU crowd uploads only the records of the characters whose one-shot
+restarts (a third of this crowd plays a 960 ms `shotgun_shoot`: about 58
+records of 8 B per frame at 10000); `flush()` sends them as one span from the
+first to the last (75 KB, one call) because more than 16 runs cost more calls
+than bytes: `new GpuCrowd(character, n, variant, { maxRuns: Infinity })` sends
+exactly the changed records instead. Walking costs 8 B per character per frame
+when the CPU moves the crowd, and only the wraps and restarts with `gpu-motion`
+(395 B at 1000, 1.2 KB at 2000; from 10000 on its scattered records are sent as spans too, 150 KB). `gpu-cpuframe` adds its 4 B per character.
+On the GTX 1650 the page (**Download → Benchmark**) gives the real GPU column.
+
 **Limits.** Two characters at the same ground y whose index differs by a
 multiple of 16 (12 layers: 4 index bits) can interleave their layers where they
 overlap; at different ground y the lower one is in front, where Pixi draws the
