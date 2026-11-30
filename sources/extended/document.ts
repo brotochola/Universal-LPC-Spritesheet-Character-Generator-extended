@@ -50,6 +50,7 @@ export function buildExtendedDocument(
       bodyType: region.bodyType,
       generator: EXTENDED_GENERATOR,
       rotation: region.rotation,
+      camera: { view: "lpc", yIsHeight: true },
       ...(maps && { maps }),
     },
     pieces: atlas.pieces,

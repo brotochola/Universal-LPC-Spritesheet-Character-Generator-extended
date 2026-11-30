@@ -258,60 +258,12 @@ test("blast: lying, the body rises LIFT px, flails at that height, drops faster"
   }
 });
 
-test("blast: a fixed ground point where the feet stood, in every frame", () => {
-  for (const bt of BTS) {
-    const grounds: Partial<Record<Dir, Point>> = {};
-    for (const d of DIRS) {
-      for (const id of IDS) {
-        for (const f of frames(bt, id, d)) {
-          const g = f.points?.ground;
-          assert.ok(g, `${bt} ${id} ${d}`);
-          grounds[d] ??= g;
-          assert.deepEqual(g, grounds[d], `${bt} ${id} ${d}`);
-        }
-      }
-    }
-    // the standing frames' soles: the middle of the cell facing the camera or away from it,
-    // a little behind it from the side (LPC's side frames are mirrors of each other)
-    assert.deepEqual(grounds.up, [32, 62]);
-    assert.deepEqual(grounds.down, [32, 62]);
-    assert.equal(grounds.left![1], 62);
-    assert.equal(grounds.right![1], 62);
-    assert.equal(grounds.left![0] + grounds.right![0], 64);
-    assert.ok(grounds.right![0] < 32);
-  }
-});
-
-test("blast: the shadow moves from the feet to under the body", () => {
-  for (const bt of BTS) {
-    for (const d of DIRS) {
-      const launch = frames(bt, "blast_launch", d);
-      const fly = frames(bt, "blast_fly", d);
-      const land = frames(bt, "blast_land", d);
-      const ground = launch[0].points!.ground;
-      const flying = fly[0].points!.shadow;
-      const rest = land[land.length - 1].points!.shadow;
-      assert.ok(flying && rest);
-      // standing, under the feet; off them, moving out to under the flying body
-      assert.deepEqual(launch[0].points!.shadow, ground);
-      for (const f of fly) assert.deepEqual(f.points!.shadow, flying);
-      const far = (p: Point): number =>
-        Math.hypot(p[0] - ground[0], p[1] - ground[1]);
-      const out = launch.map((f) => far(f.points!.shadow));
-      for (let i = 1; i < out.length; i++) assert.ok(out[i] >= out[i - 1]);
-      assert.ok(out[out.length - 1] <= far(flying));
-      // under the lying body at the end: ahead of the feet from the side (and facing away,
-      // as falling left), behind them towards the camera (LPC's hurt lies with its head
-      // where the feet stood)
-      if (d !== "up") assert.deepEqual(flying, rest);
-      const [dx, dy] = [rest[0] - ground[0], rest[1] - ground[1]];
-      if (d === "right") assert.ok(dx > 20 && Math.abs(dy) < 12);
-      if (d === "left" || d === "up") assert.ok(dx < -20 && Math.abs(dy) < 12);
-      if (d === "down") assert.ok(dy < -10 && Math.abs(dx) < 6);
-      // facing away it flies over hurt 5 turned round, ahead of the feet
-      if (d === "up") assert.ok(flying[1] < ground[1] - 12);
-    }
-  }
+test("blast: no points: the floor is the action's ground, Y above it is height", () => {
+  for (const bt of BTS)
+    for (const d of DIRS)
+      for (const id of IDS)
+        for (const f of frames(bt, id, d))
+          assert.equal(f.points, undefined, `${bt} ${id} ${d}`);
 });
 
 test("blast: launch on the jolt, land on the hit, down when it lies still", () => {

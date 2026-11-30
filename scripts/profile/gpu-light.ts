@@ -1,17 +1,17 @@
 /**
  * Lighting mode of the GPU crowd renderer (gpu-crowd.ts): the same tables, the same frame
  * lookup from the clock, plus the lighting maps of the export (`meta.maps`: card-space
- * normals and relief, same layout as the atlas) and each frame's card (`pitch`, `lift`,
- * `points.ground`, the pack's `frameLight` table). The model is the "Luz 2.5D" scene's:
+ * normals and relief, same layout as the atlas) and each frame's floor point (the pack's
+ * `frameGround` table). The model is the "Luz 2.5D" scene's:
  *
  * - world: X east, Y south (on the floor), Z up; screen_x = X, screen_y = A·Y − B·Z;
- * - a frame is a card hinged on its ground line (lifted `lift` screen px), leaning back
- *   `pitch` degrees (0 standing, 90 lying); a pixel `up` screen px above the hinge lies
- *   `d = up / (A·sin p + B·cos p)` along the card, then `relief` px towards the camera
- *   along the view ray (its screen position does not change);
+ * - every frame is an upright card on its floor point (`meta.camera.yIsHeight`: lying
+ *   bodies are drawn sideways): a pixel `up` px above the ground row is `up / B` above the
+ *   floor, then `relief` px towards the camera along the view ray (its screen position
+ *   does not change);
  * - normals: card space (x right, y up the sprite, z out), through the layer's
  *   `rotate(r)·scale(sx, sy)` (inverse transpose), then onto the card, which faces the
- *   camera from `elevation` (28°) standing and the sky lying;
+ *   camera from `elevation` (28°);
  * - light: Lambert, a flashlight cone with a soft edge, (1 − d/range)² attenuation,
  *   Blinn-Phong specular, ambient colour.
  *
@@ -102,11 +102,11 @@ uniform usampler2D uClips;
 uniform usampler2D uLut;
 uniform sampler2D uPosTex;
 uniform usampler2D uAnimTex;
-uniform sampler2D uFrameLight;
+uniform sampler2D uGround;
 uniform uint uTime;
 uniform int uL;
 ivec2 at(uint i) { return ivec2(int(i & ${TABLE_WIDTH - 1}u), int(i >> ${Math.log2(TABLE_WIDTH)}u)); }
-struct Layer { bool ok; vec2 pos; uvec4 L; vec2 size; vec2 o; vec2 u; vec2 w; vec4 light; };
+struct Layer { bool ok; vec2 pos; uvec4 L; vec2 size; vec2 o; vec2 u; vec2 w; vec2 ground; };
 Layer findLayer(int c, int k) {
   Layer y;
   y.pos = texelFetch(uPosTex, at(uint(c)), 0).xy;
@@ -122,7 +122,7 @@ Layer findLayer(int c, int k) {
   y.L = texelFetch(uLayers, at(row), 0);
   y.size = vec2(float(y.L.y & 0xfffu), float((y.L.y >> 12) & 0xfffu));
   y.ok = uint(k) < (word >> 24) && y.size.x > 0.0;
-  y.light = texelFetch(uFrameLight, at(row), 0);
+  y.ground = texelFetch(uGround, at(row), 0).xy;
   if ((y.L.w & 0x100u) == 0u) {
     y.o = vec2(float(int(y.L.z << 16) >> 16), float(int(y.L.z) >> 16)) * 0.0625;
     y.u = vec2(float(y.L.w & 3u), float((y.L.w >> 2) & 3u)) - 1.0;
@@ -143,20 +143,19 @@ Layer findLayer(int c, int k) {
 /** World position and normal of a sprite pixel on its card. */
 const CARD = /* glsl */ `
 uniform float uElev;
-// light: (pitch°, lift px, ground x, ground y); cell: the pixel in the cell; pos: the cell's top-left
-vec3 cardPoint(vec4 light, vec2 pos, vec2 cell, float relief) {
-  float p = radians(light.x);
-  float up = light.w - light.y - cell.y;
-  float d = up / (A * sin(p) + B * cos(p));
-  vec3 P = vec3(pos.x + cell.x, (pos.y + light.w) / A - d * sin(p), light.y / B + d * cos(p));
-  return P + relief * VIEW;
+// every card stands upright on its floor point: a pixel "up" px above the ground row is
+// up / B above the floor, then the relief moves it towards the camera along the view ray
+// ground: the floor point in the cell; cell: the pixel in the cell; pos: the cell's top-left
+vec3 cardPoint(vec2 ground, vec2 pos, vec2 cell, float relief) {
+  float up = ground.y - cell.y;
+  return vec3(pos.x + cell.x, (pos.y + ground.y) / A, up / B) + relief * VIEW;
 }
-vec3 cardNormal(vec4 light, mat2 M, vec3 nc) {
+// the card faces the camera from uElev up (the scene's elevation for characters)
+vec3 cardNormal(mat2 M, vec3 nc) {
   vec2 s = transpose(inverse(M)) * vec2(nc.x, -nc.y);
   vec3 n = normalize(vec3(s.x, -s.y, nc.z));
-  float tau = uElev + (1.5707963 - uElev) * clamp(light.x / 90.0, 0.0, 1.0);
-  vec3 outv = vec3(0.0, cos(tau), sin(tau));
-  vec3 upv = vec3(0.0, -sin(tau), cos(tau));
+  vec3 outv = vec3(0.0, cos(uElev), sin(uElev));
+  vec3 upv = vec3(0.0, -sin(uElev), cos(uElev));
   return normalize(vec3(n.x, 0.0, 0.0) + n.y * upv + n.z * outv);
 }
 `;
@@ -236,7 +235,7 @@ uniform vec2 uInvAtlas;
 out vec2 vUV;
 out vec2 vCell;
 flat out vec2 vPos;
-flat out vec4 vLight;
+flat out vec2 vGround;
 flat out vec4 vM;
 flat out float vAlpha;
 flat out float vId;
@@ -257,7 +256,7 @@ void main() {
   vUV = (vec2(float(y.L.x & 0xffffu), float(y.L.x >> 16)) + corner * y.size) * uInvAtlas;
   vCell = cell;
   vPos = y.pos;
-  vLight = y.light;
+  vGround = y.ground;
   vM = vec4(y.u, y.w);
   vAlpha = float(y.L.y >> 24) / 255.0;
   vId = float(c);
@@ -275,7 +274,7 @@ uniform float uReliefScale;
 in vec2 vUV;
 in vec2 vCell;
 flat in vec2 vPos;
-flat in vec4 vLight;
+flat in vec2 vGround;
 flat in vec4 vM;
 flat in float vAlpha;
 flat in float vId;
@@ -285,8 +284,8 @@ void main() {
   if (uPass == 0u && c.a < 0.5) discard;
   vec3 nc = texture(uNormal, vUV).rgb * 2.0 - 1.0;
   float relief = texture(uHeight, vUV).r * 255.0 / uReliefScale;
-  vec3 P = cardPoint(vLight, vPos, vCell, relief);
-  vec3 n = cardNormal(vLight, mat2(vM.xy, vM.zw), nc);
+  vec3 P = cardPoint(vGround, vPos, vCell, relief);
+  vec3 n = cardNormal(mat2(vM.xy, vM.zw), nc);
   vec3 rgb;
   if (uView == 1) rgb = vec3(n.x * 0.5 + 0.5, -n.y * 0.5 + 0.5, n.z * 0.5 + 0.5) * c.a;
   else if (uView == 2) {
@@ -364,7 +363,7 @@ void main() {
   }
   float relief = max(texelFetch(uHeight, tc, 0).r * 255.0 / uReliefScale, 0.75);
   vec2 cell = y.o + y.u * (float(i) + 0.5) + y.w * (float(j) + 0.5);
-  vec3 P = cardPoint(y.light, y.pos, cell, e == 1 ? relief : -relief);
+  vec3 P = cardPoint(y.ground, y.pos, cell, e == 1 ? relief : -relief);
   P.y += e == 1 ? 0.75 : -0.75; // cover the floor rows between card rows
   vZ = P.z;
   vId = float(c);
@@ -534,17 +533,17 @@ export class LitCharacter {
       ...Object.values(doc.pieces).map((p) => p.rect[2] * p.rect[3]),
     );
     const gl = stage.gl;
-    const light = this.base.packed.frameLight;
+    const light = this.base.packed.frameGround;
     this.textures = [
       dataTexture(
         gl,
         LIT_UNITS.light,
-        gl.RGBA32F,
-        gl.RGBA,
+        gl.RG32F,
+        gl.RG,
         gl.FLOAT,
         light,
-        light.length / 4,
-        4,
+        light.length / 2,
+        2,
       ),
       imageTexture(gl, LIT_UNITS.normal, maps.normal),
       imageTexture(gl, LIT_UNITS.height, maps.height),
@@ -660,7 +659,7 @@ export class LitRenderer {
       ["uPosTex", UNITS.pos],
       ["uAnimTex", UNITS.anim],
       ["uAtlas", UNITS.atlas],
-      ["uFrameLight", LIT_UNITS.light],
+      ["uGround", LIT_UNITS.light],
       ["uNormal", LIT_UNITS.normal],
       ["uHeight", LIT_UNITS.height],
     ] as const)

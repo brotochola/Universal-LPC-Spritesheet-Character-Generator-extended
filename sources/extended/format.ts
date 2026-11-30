@@ -58,15 +58,6 @@ export type ExtendedFrame = {
   points?: Record<string, Point>;
   /** Named events fired when the frame starts (e.g. `fire`). */
   events?: string[];
-  /**
-   * Card pitch in degrees, for lighting: how far the character's card leans back
-   * around its ground line (the row of `points.ground`, default `[32, 62]`). 0 (the
-   * default) stands, 90 lies on the floor (a body seen from above), in between while
-   * it goes down.
-   */
-  pitch?: number;
-  /** Screen px the card's ground line is drawn above `points.ground` (a body in the air). */
-  lift?: number;
 };
 
 /** Where the soles of LPC's standing frames touch the floor, by direction (cell px). */
@@ -251,7 +242,7 @@ export type ExportedAction = ExtendedAction & {
  *   camera ray, in px × `heightScale` (8 bits); A the atlas alpha.
  *
  * Pre-turned pieces have their normals turned with them; a layer's own `r`, `sx`, `sy`
- * and the frame's `pitch` are applied by the reader.
+ * are applied by the reader.
  */
 export type ExtendedMaps = {
   normal: string;
@@ -276,6 +267,12 @@ export type ExtendedDocument = {
     rotation?: string;
     /** Lighting maps with the same layout as the atlas (optional; see `ExtendedMaps`). */
     maps?: ExtendedMaps;
+    /**
+     * Every frame is drawn with LPC's fixed 3/4 camera, and inside a cell the distance
+     * above the action's `ground` point is height above the floor (bodies lying on the
+     * floor are drawn sideways, so it always holds). The game picks its own projection.
+     */
+    camera?: { view: "lpc"; yIsHeight: true };
   };
   /** Every piece, by name: `walk_up_3.head`, `run_left_2.lower`, `shotgun`... */
   pieces: Record<string, ExportedPiece>;

@@ -38,7 +38,6 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(__file__))
 import build_guns as guns  # noqa: E402  (arm masks, the weapons' mask reference)
 import build_fall as fall  # noqa: E402  (frames, feet, keeping a turned frame on the ground)
-import pitch  # noqa: E402  (card pitch per frame)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SHEETS = os.path.join(ROOT, "spritesheets")
@@ -259,8 +258,6 @@ def main():
                     {"id": "die_shot_spin", "label": "Shot, spins and drops", "bake": False}],
         "bodyTypes": {bt: build(bt) for bt in BODY_TYPES},
     }
-    # thrown back lies on its back as fall_backward does (pitch read from its turns)
-    pitch.apply(doc["bodyTypes"])
     with open(OUT_JSON, "w") as fh:
         json.dump(doc, fh, indent=1)
         fh.write("\n")

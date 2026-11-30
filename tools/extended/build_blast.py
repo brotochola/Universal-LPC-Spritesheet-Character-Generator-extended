@@ -18,11 +18,9 @@ blast_land    one step on from any frame of the flight the body drops, faster an
               and settles in `fall_forward`'s last frame, held so a game can stop there.
 
 The game moves the character across the map (where it flies to is code); the frames only
-draw the body: its height above the ground and its turn are in the layers' `y` and `r`. Every
-frame has `points.ground`, the point on the ground where the feet stood (the standing frame's
-soles), which never moves, and `points.shadow`, where a shadow goes under the body: the middle
-of the lying body (`fall_forward`'s last frame) once it is off its feet, moving there from the
-ground point as the launch tips it over.
+draw the body: its height above the ground and its turn are in the layers' `y` and `r`. The
+frames carry no points: the floor is the action's `ground` (where the feet stood), and a
+pixel's height in the cell above it is its height above the floor (`meta.camera`).
 
   right  the jolt on the feet (spellcast 4: the arms flung) and the body whipped back (10°,
   left   spellcast 5: the arms thrown up), both with the standing frame's head and hair
@@ -416,13 +414,10 @@ def build(bt):
                                fpiece["pivot"])
 
         def frame(t, layers, k=1.0, events=None, rest=None, lift=0):
-            r = rest or rest_shadow
-            shadow = [round(ground[0] + k * (r[0] - ground[0])), round(ground[1] + k * (r[1] - ground[1]))]
-            fr = {"t": t, "layers": layers, "points": {"ground": ground, "shadow": shadow}}
+            # the floor is the action's `ground` (the feet): the body's height above it is
+            # its height in the cell, so no points are needed
+            fr = {"t": t, "layers": layers}
             if events: fr["events"] = events
-            # the card leans back as the shadow moves out (k), and is drawn `lift` px up
-            if k > 0: fr["pitch"] = round(90 * min(1.0, k))
-            if lift > 0: fr["lift"] = lift
             return fr
 
         if d in ("left", "right"):
@@ -498,7 +493,6 @@ def side_actions(a, d, final, frame):
     land.append(frame(80, [dict(l, y=l.get("y", 0) - 3) for l in twist], lift=3))
     land.append(frame(T_SETTLE, a.fall_last(d, 1)["layers"]))
     last = final
-    last["points"] = {"ground": land[0]["points"]["ground"], "shadow": land[0]["points"]["shadow"]}
     land.append(last)
     return launch, fly, land
 
@@ -581,7 +575,6 @@ def front_actions(a, d, body, final, frame, rest_shadow):
         near = [dict(l, y=l.get("y", 0) - 1) for l in final["layers"]]
         land.append(at(T_SETTLE, near))
         last = final
-        last["points"] = land[0]["points"]
         land.append(last)
         return launch, fly, land
     # away from the camera: dropping it turns over towards its left around its feet, then hits
@@ -595,7 +588,6 @@ def front_actions(a, d, body, final, frame, rest_shadow):
     land.append(frame(80, [dict(l, y=l.get("y", 0) - 3) for l in twist], lift=3))
     land.append(frame(T_SETTLE, a.fall_last(d, 1)["layers"]))
     last = final
-    last["points"] = land[-1]["points"]
     land.append(last)
     return launch, fly, land
 

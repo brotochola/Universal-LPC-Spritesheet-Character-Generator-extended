@@ -332,10 +332,10 @@ export type PackedCharacter = {
   /** 4 words per layer (RGBA32UI). */
   layers: Uint32Array;
   /**
-   * 4 floats per layer (RGBA32F), its frame's card for lighting: pitch (degrees), lift (px),
-   * ground point x, y in the cell (`points.ground`, default `DEFAULT_GROUND`).
+   * 2 floats per layer (RG32F), for lighting: its frame's floor point in the cell
+   * (`points.ground`, else the action's `ground`, else `DEFAULT_GROUND`).
    */
-  frameLight: Float32Array;
+  frameGround: Float32Array;
   /** 8 floats per GENERAL layer (2 RGBA32F texels). */
   side: Float32Array;
   /** 4 words per clip (RGBA32UI). */
@@ -386,7 +386,7 @@ export function packCharacter(
   const clips: PackedClip[] = [];
   const clipIndex = new Map<string, number>();
   const layerWords: number[] = [];
-  const frameLight: number[] = [];
+  const frameGround: number[] = [];
   const sideFloats: number[] = [];
   const lut: number[] = [];
   const frameWords: number[] = [];
@@ -407,7 +407,6 @@ export function packCharacter(
       let clipMax = 0;
       let translucent = false;
       frames.forEach((frame, i) => {
-        const pitch = frame.pitch ?? 0;
         const ground =
           frame.points?.ground ?? def.ground?.[dir] ?? DEFAULT_GROUND;
         const first = layerWords.length / 4;
@@ -420,7 +419,7 @@ export function packCharacter(
             partialAlpha(layer.p),
           );
           layerWords.push(...packed.words);
-          frameLight.push(pitch, frame.lift ?? 0, ground[0], ground[1]);
+          frameGround.push(ground[0], ground[1]);
           if (packed.side) {
             sideFloats.push(...packed.side);
             generalLayers++;
@@ -486,7 +485,7 @@ export function packCharacter(
     clips,
     clipIndex,
     layers: Uint32Array.from(layerWords),
-    frameLight: Float32Array.from(frameLight),
+    frameGround: Float32Array.from(frameGround),
     side: Float32Array.from(sideFloats),
     clipTable,
     lut: Uint32Array.from(lut),

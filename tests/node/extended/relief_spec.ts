@@ -171,7 +171,7 @@ test("packMaps uses the atlas layout and alpha", () => {
   assert.equal(out.height.data[19], 200);
 });
 
-test(".lpc keeps the maps; packCharacter carries pitch, lift and ground", async () => {
+test(".lpc keeps the maps; packCharacter carries the floor point", async () => {
   const doc = { format: "lpc-extended" };
   const png = new Uint8Array([1, 2]);
   const back = await decodeLpc(
@@ -201,8 +201,6 @@ test(".lpc keeps the maps; packCharacter carries pitch, lift and ground", async 
             {
               t: 100,
               layers: [{ p: "a" }, { p: "a" }],
-              pitch: 90,
-              lift: 3,
               points: { ground: [30, 60] },
             },
           ],
@@ -213,8 +211,5 @@ test(".lpc keeps the maps; packCharacter carries pitch, lift and ground", async 
       },
     },
   });
-  assert.deepEqual(
-    [...packed.frameLight],
-    [0, 0, 32, 62, 90, 3, 30, 60, 90, 3, 30, 60],
-  );
+  assert.deepEqual([...packed.frameGround], [32, 62, 30, 60, 30, 60]);
 });

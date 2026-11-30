@@ -467,7 +467,8 @@ So far, for the `male` and `female` body types:
     forward* facing away from the camera ends that way too). The last frame is held 600
     ms (event `down`).
 
-  Every frame has `points.ground` and `points.shadow` (see the game section). From the
+  The frames carry no points: the floor is the action's `ground` and the body's height
+  is its height in the cell (`meta.camera`; see the game section). From the
   side the jump frames are LPC's body and gear with the standing frame's head and hair
   glued where the jump's head is (the jump's long hair has thin wind strands that float
   beside a turned body), all turning around the jump's feet. Facing the camera or away
@@ -678,26 +679,22 @@ scale mirrors. `a` is alpha. Omitted values are `0` / `1`.
 Every piece is a rectangle of the same PNG, so a whole crowd can be drawn with a
 single Pixi `ParticleContainer` (one `Particle` per layer).
 
-**Floor and card (for lighting and games).**
+**Camera and floor (for lighting and games).**
 
+- `meta.camera = { "view": "lpc", "yIsHeight": true }`: every frame of every action is
+  drawn with LPC's fixed 3/4 camera, and inside a cell the distance a pixel is above
+  the action's `ground` point is its height above the floor. Bodies lying on the floor
+  are drawn sideways (from the side, or as when falling left), so the rule holds in
+  every frame, lying ones included. The game engine picks its own projection.
 - `ground` on an action, `{ up: [x, y], left: …, down: …, right: … }`: the cell point
   the character stands on in each direction, the soles of the standing frame. The
   export writes it on every action (`groundPoint()` in
   [`format.ts`](../../sources/extended/format.ts): `[32, 62]` facing the camera or away,
-  `[34, 62]` facing left and `[30, 62]` facing right, `[35, 62]` / `[29, 62]` for the female body: measured on the base body);
-  it stays where the feet stood while the body is in the air or lying.
-- `points.ground` on a frame overrides it: the blast writes it on every frame (the
-  same point). No action moves its body along the floor inside the cell.
-- `pitch` on a frame (degrees, default 0): how far the character's card leans back
-  around its ground line. 0 stands, 90 lies on the floor (a body seen from above), in
-  between while it goes down. Height above the floor is `ground.y − pixel.y` (÷ B in
-  world px) only on a standing card; on a card at pitch p a pixel `up` px above the
-  ground row lies `up / (A·sin p + B·cos p)` along the card. Set by the generators
-  ([`pitch.py`](pitch.py)): turned falls lean as far as they are turned (`min(|r|, 90)`),
-  LPC's `hurt` collapse 0/15/35/60/80/90, the blast as its shadow moves out; the rest
-  stands.
-- `lift` on a frame (screen px, default 0): the card's ground line is drawn that far
-  above the ground point (the blast's body in the air).
+  `[34, 62]` facing left and `[30, 62]` facing right, `[35, 62]` / `[29, 62]` for the
+  female body: measured on the base body); it stays where the feet stood while the body
+  is in the air or lying. Game movement (a knock-back, a flight) is done in code.
+- `points.ground` on a frame would override it where a body slides along the floor
+  inside the cell; no action does now.
 
 **Lighting maps.** The ZIP and the `.lpc` carry two more PNGs with exactly the size and
 rects of the atlas (`meta.maps`), so a piece's UVs read them too:
@@ -722,8 +719,7 @@ frame** of the standard sheet and the pieces are cut from it with their own mask
 ([`piece-maps.ts`](../../sources/extended/piece-maps.ts)), so a cut edge has no false
 bevel; pixels the frame does not show take the nearest one it does; props get their own
 relief. Pre-turned pieces turn their maps with them (nearest, then the vectors are
-turned and mirrored). A layer's own `r`, `sx`, `sy` and the frame's `pitch` are the
-reader's job. The maps are made only when exported (the atlas is built a second time
+turned and mirrored). A layer's own `r`, `sx` and `sy` are the reader's job. The maps are made only when exported (the atlas is built a second time
 with them); `.lpc` stores them as `maps: { normal, height }` PNG bytes, and readers
 without lighting ignore them.
 
@@ -994,19 +990,20 @@ set the light and ambient colours; checkboxes turn the floor and body shadows on
 B up), the height above the floor, or the light alone.
 
 The renderer ([`gpu-light.ts`](../../scripts/profile/gpu-light.ts)) is the GPU crowd
-renderer with one more table, `frameLight` (pitch, lift, ground point per layer row),
-and the two maps. Per pixel: the world point is on the frame's card (hinged on the
-ground row, raised `lift`, leaning `pitch`) plus the relief along the camera ray; the
+renderer with one more table, `frameGround` (the frame's floor point per layer row),
+and the two maps. Per pixel: the world point is on the frame's upright card, `up / B`
+above the floor for a pixel `up` px above the ground row (`meta.camera.yIsHeight`), plus
+the relief along the camera ray; the
 normal goes through the layer's `rotate(r)·scale(sx, sy)` (inverse transpose), then
 onto the card, which faces the camera from 28° up standing (the scene's `personaje`
-elevation) and the sky lying. Shading is the scene's: Lambert, a cone with a soft edge,
+elevation). Shading is the scene's: Lambert, a cone with a soft edge,
 `(1 − d/range)²`, Blinn-Phong specular, ambient colour.
 
 **Shadows** (the scene's GPU engine). Every frame the characters are drawn into a floor
 heightfield, one texel per floor px (X, Y), RGBA8: the highest Z in 1/32 px and the
 character index. Each opaque texel of each layer is a line from its point on the card
 plus the relief to the mirrored point behind the card (a standing card gets its back
-half); a lying card (pitch 90) lies at Z ≈ relief, so it casts a low, flat shadow. An 8x8
+half); a body lying sideways is low in its card, so it casts a low, flat shadow. An 8x8
 maxima grid lets rays skip empty floor. The floor marches each pixel towards the light
 (4 shifted rays for a soft edge); a character pixel marches from 2.5 px out along its
 normal and skips its own character's texels (a card does not shadow itself).
@@ -1049,8 +1046,6 @@ app.ticker.add(({ deltaMS: dt }) => {
     c.y += vy * dt;
     flown += speed * dt;
   }
-  const [sx, sy] = c.frame.points.shadow; // the shadow, under the body
-  shadow.position.set(c.x + sx, c.y + sy);
 });
 ```
 
@@ -1059,25 +1054,12 @@ step after any frame of it, so the actions follow each other without a held or
 repeated frame. The landing ends on *fall forward*'s last frame (`down`, held 600
 ms), so the game can stop there or go on with whatever it plays after a fall.
 
-Two points, in cell pixels, in every frame:
-
-- `points.ground`, the same in every frame of the three actions in a direction: the
-  point on the ground where the standing frame's soles were (`[32, 62]` facing the
-  camera or away from it; from the side `[30, 62]` / `[34, 62]` for the male body,
-  `[29, 62]` / `[35, 62]` for the female one). Keep it as the character's anchor (for
-  sorting and physics).
-- `points.shadow`, where to draw a shadow under the body: the middle of the lying body
-  (*fall forward*'s last frame, measured on the base body) in the flight and the
-  landing, `[62, 53]` flying right, `[10, 53]` left and `[35, 47]` towards the
-  camera, for both body types; away from the camera `[29, 43]` under the flying body,
-  moving to `[10, 53]` (lying as when falling left) as it turns over on the way down.
-  It is the ground point on the launch's first frame (standing) and moves out as the
-  launch tips the body over: from the side by the turn over 90° (0, 0 for the whip
-  back, 0.44 and 0.69 of the way), facing the camera or away from it 0, 0.1, 0.8 and
-  all of the way. A shadow of about
-  40×8 px from the side and 24×10 px facing the camera or away from it covers the lying
-  body; while the shadow point moves from the ground point it can grow from a standing
-  shadow (about 16×6) to that.
+The frames carry no points: the character's anchor (for sorting and physics) is the
+action's `ground` (`[32, 62]` facing the camera or away from it; from the side
+`[34, 62]` / `[30, 62]` facing left / right for the male body, `[35, 62]` / `[29, 62]`
+for the female one), and a pixel's height above the floor is how far it is above that
+point (`meta.camera.yIsHeight`), so a shadow can be placed under the body from the
+frame itself.
 
 The body is drawn above its place on the ground by its height: 0 standing and lying,
 8, 12 and 14 px in the launch, 13-16 px flying (from the side), 12-16 (facing the
