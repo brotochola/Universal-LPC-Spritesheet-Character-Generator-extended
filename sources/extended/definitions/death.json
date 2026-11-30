@@ -706,12 +706,26 @@
           "frame": 2,
           "pivot": [32, 62]
         },
-        "hurt_5": {
+        "shoot_up_2": {
           "kind": "frame",
-          "anim": "hurt",
-          "dir": "down",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 2,
+          "pivot": [35, 64]
+        },
+        "shoot_up_11": {
+          "kind": "frame",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 11,
+          "pivot": [34, 64]
+        },
+        "thrust_up_5": {
+          "kind": "frame",
+          "anim": "thrust",
+          "dir": "up",
           "frame": 5,
-          "pivot": [32, 62]
+          "pivot": [36, 64]
         },
         "jump_up_1": {
           "kind": "frame",
@@ -853,27 +867,6 @@
           "frame": 2,
           "pivot": [26, 62]
         },
-        "shoot_up_2": {
-          "kind": "frame",
-          "anim": "shoot",
-          "dir": "up",
-          "frame": 2,
-          "pivot": [35, 64]
-        },
-        "shoot_up_11": {
-          "kind": "frame",
-          "anim": "shoot",
-          "dir": "up",
-          "frame": 11,
-          "pivot": [34, 64]
-        },
-        "thrust_up_5": {
-          "kind": "frame",
-          "anim": "thrust",
-          "dir": "up",
-          "frame": 5,
-          "pivot": [36, 64]
-        },
         "spellcast_left_5": {
           "kind": "frame",
           "anim": "spellcast",
@@ -915,6 +908,13 @@
           "dir": "down",
           "frame": 4,
           "pivot": [32, 32]
+        },
+        "hurt_5": {
+          "kind": "frame",
+          "anim": "hurt",
+          "dir": "down",
+          "frame": 5,
+          "pivot": [32, 62]
         },
         "hurt_1": {
           "kind": "frame",
@@ -3481,9 +3481,10 @@
                 "t": 110,
                 "layers": [
                   {
-                    "p": "hurt_5",
-                    "y": -35,
-                    "r": 180
+                    "p": "shoot_up_2",
+                    "y": -7,
+                    "r": -80,
+                    "sx": -1
                   }
                 ]
               },
@@ -3491,9 +3492,10 @@
                 "t": 110,
                 "layers": [
                   {
-                    "p": "hurt_5",
-                    "y": -34,
-                    "r": 180
+                    "p": "shoot_up_11",
+                    "y": -9,
+                    "r": -90,
+                    "sx": -1
                   }
                 ]
               },
@@ -3501,9 +3503,10 @@
                 "t": 900,
                 "layers": [
                   {
-                    "p": "hurt_5",
-                    "y": -34,
-                    "r": 180
+                    "p": "thrust_up_5",
+                    "y": -9,
+                    "r": -90,
+                    "sx": -1
                   }
                 ],
                 "events": ["down"]
@@ -4149,9 +4152,10 @@
                 "t": 110,
                 "layers": [
                   {
-                    "p": "hurt_5",
-                    "y": -35,
-                    "r": 180
+                    "p": "shoot_up_2",
+                    "y": -7,
+                    "r": -80,
+                    "sx": -1
                   }
                 ]
               },
@@ -4159,9 +4163,10 @@
                 "t": 110,
                 "layers": [
                   {
-                    "p": "hurt_5",
-                    "y": -34,
-                    "r": 180
+                    "p": "shoot_up_11",
+                    "y": -9,
+                    "r": -90,
+                    "sx": -1
                   }
                 ]
               },
@@ -4169,9 +4174,10 @@
                 "t": 900,
                 "layers": [
                   {
-                    "p": "hurt_5",
-                    "y": -34,
-                    "r": 180
+                    "p": "thrust_up_5",
+                    "y": -9,
+                    "r": -90,
+                    "sx": -1
                   }
                 ],
                 "events": ["down"]
@@ -5094,12 +5100,26 @@
           "frame": 2,
           "pivot": [32, 62]
         },
-        "hurt_5": {
+        "shoot_up_2": {
           "kind": "frame",
-          "anim": "hurt",
-          "dir": "down",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 2,
+          "pivot": [35, 64]
+        },
+        "shoot_up_11": {
+          "kind": "frame",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 11,
+          "pivot": [34, 64]
+        },
+        "thrust_up_5": {
+          "kind": "frame",
+          "anim": "thrust",
+          "dir": "up",
           "frame": 5,
-          "pivot": [32, 62]
+          "pivot": [36, 64]
         },
         "jump_up_1": {
           "kind": "frame",
@@ -5241,27 +5261,6 @@
           "frame": 2,
           "pivot": [26, 62]
         },
-        "shoot_up_2": {
-          "kind": "frame",
-          "anim": "shoot",
-          "dir": "up",
-          "frame": 2,
-          "pivot": [35, 64]
-        },
-        "shoot_up_11": {
-          "kind": "frame",
-          "anim": "shoot",
-          "dir": "up",
-          "frame": 11,
-          "pivot": [34, 64]
-        },
-        "thrust_up_5": {
-          "kind": "frame",
-          "anim": "thrust",
-          "dir": "up",
-          "frame": 5,
-          "pivot": [36, 64]
-        },
         "spellcast_left_5": {
           "kind": "frame",
           "anim": "spellcast",
@@ -5303,6 +5302,13 @@
           "dir": "down",
           "frame": 4,
           "pivot": [32, 32]
+        },
+        "hurt_5": {
+          "kind": "frame",
+          "anim": "hurt",
+          "dir": "down",
+          "frame": 5,
+          "pivot": [32, 62]
         },
         "hurt_1": {
           "kind": "frame",
@@ -7861,9 +7867,10 @@
                 "t": 110,
                 "layers": [
                   {
-                    "p": "hurt_5",
-                    "y": -35,
-                    "r": 180
+                    "p": "shoot_up_2",
+                    "y": -7,
+                    "r": -80,
+                    "sx": -1
                   }
                 ]
               },
@@ -7871,9 +7878,10 @@
                 "t": 110,
                 "layers": [
                   {
-                    "p": "hurt_5",
-                    "y": -34,
-                    "r": 180
+                    "p": "shoot_up_11",
+                    "y": -9,
+                    "r": -90,
+                    "sx": -1
                   }
                 ]
               },
@@ -7881,9 +7889,10 @@
                 "t": 900,
                 "layers": [
                   {
-                    "p": "hurt_5",
-                    "y": -34,
-                    "r": 180
+                    "p": "thrust_up_5",
+                    "y": -9,
+                    "r": -90,
+                    "sx": -1
                   }
                 ],
                 "events": ["down"]
@@ -8529,9 +8538,10 @@
                 "t": 110,
                 "layers": [
                   {
-                    "p": "hurt_5",
-                    "y": -35,
-                    "r": 180
+                    "p": "shoot_up_2",
+                    "y": -7,
+                    "r": -80,
+                    "sx": -1
                   }
                 ]
               },
@@ -8539,9 +8549,10 @@
                 "t": 110,
                 "layers": [
                   {
-                    "p": "hurt_5",
-                    "y": -34,
-                    "r": 180
+                    "p": "shoot_up_11",
+                    "y": -9,
+                    "r": -90,
+                    "sx": -1
                   }
                 ]
               },
@@ -8549,9 +8560,10 @@
                 "t": 900,
                 "layers": [
                   {
-                    "p": "hurt_5",
-                    "y": -34,
-                    "r": 180
+                    "p": "thrust_up_5",
+                    "y": -9,
+                    "r": -90,
+                    "sx": -1
                   }
                 ],
                 "events": ["down"]

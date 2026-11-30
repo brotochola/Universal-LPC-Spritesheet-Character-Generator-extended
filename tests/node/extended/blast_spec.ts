@@ -257,12 +257,12 @@ test("blast: the shadow moves from the feet to under the lying body", () => {
       const out = launch.map((f) => far(f.points!.shadow));
       for (let i = 1; i < out.length; i++) assert.ok(out[i] >= out[i - 1]);
       assert.ok(out[out.length - 1] <= far(rest));
-      // where the lying body is: ahead of the feet from the side and away from the camera,
-      // behind them towards it (LPC's hurt lies with its head where the feet stood)
+      // where the lying body is: ahead of the feet from the side, behind them towards the
+      // camera (LPC's hurt lies with its head where the feet stood)
       const [dx, dy] = [rest[0] - ground[0], rest[1] - ground[1]];
       if (d === "right") assert.ok(dx > 20 && Math.abs(dy) < 12);
-      if (d === "left") assert.ok(dx < -20 && Math.abs(dy) < 12);
-      if (d === "up") assert.ok(dy < -12 && Math.abs(dx) < 6);
+      // (facing away it ends as falling left does)
+      if (d === "left" || d === "up") assert.ok(dx < -20 && Math.abs(dy) < 12);
       if (d === "down") assert.ok(dy < -10 && Math.abs(dx) < 6);
     }
   }

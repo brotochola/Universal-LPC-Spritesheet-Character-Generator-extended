@@ -1086,6 +1086,11 @@ test("fall definition: existing frames and pieces of them, no new art", () => {
       { p: last("left").p, r: last("left").r, sx: last("left").sx },
       { p: "thrust_up_5", r: -90, sx: -1 },
     );
+    // facing away from the camera it ends lying as when falling left
+    assert.deepEqual(
+      forward.directions.up[5].layers,
+      forward.directions.left[5].layers,
+    );
     // backward, sides: the drawing it falls with stays on the ground
     for (const dir of ["left", "right"] as const) {
       const frames = backward.directions[dir];

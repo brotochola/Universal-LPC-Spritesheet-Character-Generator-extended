@@ -14,8 +14,9 @@ fall_forward
          (1h_slash right 2) and lands seen from behind (shoot up 2 / 11, then
          thrust up 5), so the face never shows: those back views turned 90 degrees.
   left   the same frames mirrored (sx = -1) and turned the other way.
-  up     raises the arms from behind (spellcast up 4, 5) and ends as LPC's hurt
-         5 turned 180 degrees: face down, head away from the camera.
+  up     from behind leans over to its left (idle up 0 turned 25 degrees) and twists
+         down onto the ground through the same back views as falling left (shoot up 2,
+         11, thrust up 5, mirrored), ending in that fall's pose.
 
 fall_backward
   up     facing north, falls towards the camera and ends face up: knees bend
@@ -105,6 +106,10 @@ def ground_offset(mask, pivot, deg):
 BACK_PIVOT = (32, 39)
 # the ground line: where the feet of a standing frame end
 GROUND = 62
+# falling forward facing away from the camera: after leaning left (idle up 0 turned 25°),
+# these back views, mirrored as when falling left, (anim, frame, degrees, bounce)
+UP_LANDING = [("shoot", 2, -55, 0), ("shoot", 2, -80, 0), ("shoot", 11, -90, -1),
+              ("thrust", 5, -90, 0)]
 # lying on the back seen from the feet: the torso is cut at the hips and lowered onto the
 # soles (the shoes of a back view, below SOLES); the head sinks NECK more on the shoulders
 HIPS, SOLES, LYING_DROP, NECK = 50, 54, 5, 2
@@ -196,14 +201,10 @@ def build(bt):
     forward, backward = {}, {}
 
     # ---- fall_forward ----------------------------------------------------------------
-    # up: from behind, arms up, then LPC's hurt 5 turned around, resting where the feet
-    # were. First, so hurt 5 keeps the feet as its pivot (down draws it unturned).
+    # hurt 5 turns around the feet (other definitions turn it half a turn); first, so it keeps
+    # that pivot (down draws it unturned)
     hurt5 = frame("hurt", "down", 5, (32, 62))
     assert pieces[hurt5]["pivot"] == [32, 62]
-    lying = ground_offset(base(bt, "hurt", "down", 5), (32, 62), 180)
-    forward["up"] = timed([L(frame("idle", "up", 0)), L(frame("spellcast", "up", 4)),
-                           L(frame("spellcast", "up", 5), y=2), L(hurt5, y=lying - 1, r=180),
-                           L(hurt5, y=lying, r=180), L(hurt5, y=lying, r=180)])
     forward["down"] = timed([L(frame("hurt", "down", i, (32, 32))) for i in range(6)])
     # right: lands seen from behind; left: the same drawings mirrored
     landing = [("1h_slash", "right", 2, 55, 0), ("shoot", "up", 2, 80, 0),
@@ -213,6 +214,13 @@ def build(bt):
         for anim, src, f, deg, bounce in landing:
             seq += tipping([(anim, f, deg * sign, bounce)], src, mirrored=sign < 0)
         forward[d] = timed(seq)
+    # up: seen from behind it leans over to its left and twists down onto the ground, ending
+    # in the same pose as falling left (the back views of that fall, mirrored)
+    seq = tipping([("idle", 0, 0, 0), ("idle", 0, -25, 0)], "up")
+    for anim, f, deg, bounce in UP_LANDING:
+        seq += tipping([(anim, f, deg, bounce)], "up", mirrored=True)
+    forward["up"] = timed(seq)
+    assert forward["up"][-1]["layers"] == forward["left"][-1]["layers"]
 
     # ---- fall_backward ---------------------------------------------------------------
     def turned(anim, d, f, head_from_hurt, head_dy=0):

@@ -130,7 +130,9 @@ So far, for the `male` and `female` body types:
     twists while falling (`1h_slash_right_2`) and lands **seen from behind**
     (`shoot_up_2`, `shoot_up_11`, `thrust_up_5` turned 90°), so the face never
     shows; `left`: the same drawings mirrored (`sx: -1`) and turned the other
-    way; `up`: arms up from behind, then LPC's `hurt_5` turned 180°;
+    way; `up`: from behind it leans over to its left (`idle_up_0` turned 25°) and
+    twists down through the left fall's back views (`shoot_up_2`, `shoot_up_11`,
+    `thrust_up_5`, mirrored), ending in the same pose as falling left;
   - backward, `right`/`left`: tips over backwards with the arms flying up
     (`spellcast_*_4`, `_5`) and stays on the ground like that, face up; `up`:
     drops sitting and ends on the back, rebuilt from **pieces** (body, head,

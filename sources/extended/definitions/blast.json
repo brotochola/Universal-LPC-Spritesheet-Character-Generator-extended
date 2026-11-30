@@ -364,12 +364,12 @@
           "fill": 6,
           "pivot": [32, 45]
         },
-        "hurt_5": {
+        "thrust_up_5": {
           "kind": "frame",
-          "anim": "hurt",
-          "dir": "down",
+          "anim": "thrust",
+          "dir": "up",
           "frame": 5,
-          "pivot": [32, 62]
+          "pivot": [36, 64]
         },
         "spellcast_up_4": {
           "kind": "frame",
@@ -392,13 +392,6 @@
           "frame": 4,
           "cut": 42,
           "pivot": [32, 42]
-        },
-        "thrust_up_5": {
-          "kind": "frame",
-          "anim": "thrust",
-          "dir": "up",
-          "frame": 5,
-          "pivot": [36, 64]
         },
         "1h_slash_right_2": {
           "kind": "frame",
@@ -474,6 +467,13 @@
           "dir": "up",
           "frame": 11,
           "pivot": [34, 64]
+        },
+        "hurt_5": {
+          "kind": "frame",
+          "anim": "hurt",
+          "dir": "down",
+          "frame": 5,
+          "pivot": [32, 62]
         },
         "hurt_1": {
           "kind": "frame",
@@ -580,7 +580,7 @@
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [32, 60]
+                  "shadow": [30, 61]
                 }
               },
               {
@@ -588,65 +588,73 @@
                 "layers": [
                   {
                     "p": "jump_up_4.blast-legs",
-                    "x": -3,
-                    "y": -1
+                    "x": -18,
+                    "y": 13
                   },
                   {
                     "p": "hurt_5.blast-headback",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gearback",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-arml",
-                    "y": -11,
+                    "x": -15,
+                    "y": 3,
                     "r": 166
                   },
                   {
                     "p": "hurt_5.blast-armr",
-                    "x": -2,
-                    "y": -17,
+                    "x": -17,
+                    "y": -3,
                     "r": 146
                   },
                   {
                     "p": "hurt_5.blast-core",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gear",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-hang",
-                    "y": -18,
+                    "x": -15,
+                    "y": -4,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-head",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-armlx",
-                    "y": -11,
+                    "x": -15,
+                    "y": 3,
                     "r": 166
                   },
                   {
                     "p": "hurt_5.blast-armrx",
-                    "x": -2,
-                    "y": -17,
+                    "x": -17,
+                    "y": -3,
                     "r": 146
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [30, 47]
+                  "shadow": [14, 55]
                 }
               },
               {
@@ -654,72 +662,74 @@
                 "layers": [
                   {
                     "p": "hurt_5.blast-headback",
-                    "y": -14,
+                    "x": -15,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gearback",
-                    "y": -14,
+                    "x": -15,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-legl",
-                    "x": -2,
-                    "y": -14,
+                    "x": -17,
                     "r": 171
                   },
                   {
                     "p": "hurt_5.blast-legr",
-                    "x": -2,
-                    "y": -15,
+                    "x": -17,
+                    "y": -1,
                     "r": 171
                   },
                   {
                     "p": "hurt_5.blast-arml",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 166
                   },
                   {
                     "p": "hurt_5.blast-armr",
-                    "x": -2,
-                    "y": -19,
+                    "x": -17,
+                    "y": -5,
                     "r": 146
                   },
                   {
                     "p": "hurt_5.blast-core",
-                    "y": -14,
+                    "x": -15,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gear",
-                    "y": -14,
+                    "x": -15,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-hang",
-                    "y": -20,
+                    "x": -15,
+                    "y": -6,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-head",
-                    "y": -14,
+                    "x": -15,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-armlx",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 166
                   },
                   {
                     "p": "hurt_5.blast-armrx",
-                    "x": -2,
-                    "y": -19,
+                    "x": -17,
+                    "y": -5,
                     "r": 146
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 }
               }
             ],
@@ -1223,70 +1233,80 @@
                 "layers": [
                   {
                     "p": "hurt_5.blast-headback",
-                    "y": -16,
+                    "x": -15,
+                    "y": -2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gearback",
-                    "y": -16,
+                    "x": -15,
+                    "y": -2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-legl",
-                    "x": -3,
-                    "y": -16,
+                    "x": -18,
+                    "y": -2,
                     "r": 162
                   },
                   {
                     "p": "hurt_5.blast-legr",
-                    "x": -3,
-                    "y": -17,
+                    "x": -18,
+                    "y": -3,
                     "r": 162
                   },
                   {
                     "p": "hurt_5.blast-arml",
-                    "y": -17,
+                    "x": -15,
+                    "y": -3,
                     "r": 190
                   },
                   {
                     "p": "hurt_5.blast-armr",
-                    "y": -18,
+                    "x": -15,
+                    "y": -4,
                     "r": 170
                   },
                   {
                     "p": "hurt_5.blast-core",
-                    "y": -16,
+                    "x": -15,
+                    "y": -2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gear",
-                    "y": -16,
+                    "x": -15,
+                    "y": -2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-hang",
-                    "y": -22,
+                    "x": -15,
+                    "y": -8,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-head",
-                    "y": -16,
+                    "x": -15,
+                    "y": -2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-armlx",
-                    "y": -17,
+                    "x": -15,
+                    "y": -3,
                     "r": 190
                   },
                   {
                     "p": "hurt_5.blast-armrx",
-                    "y": -18,
+                    "x": -15,
+                    "y": -4,
                     "r": 170
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 }
               },
               {
@@ -1294,72 +1314,80 @@
                 "layers": [
                   {
                     "p": "hurt_5.blast-headback",
-                    "y": -15,
+                    "x": -15,
+                    "y": -1,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-gearback",
-                    "y": -15,
+                    "x": -15,
+                    "y": -1,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-legl",
-                    "x": -2,
-                    "y": -15,
+                    "x": -17,
+                    "y": -1,
                     "r": 175
                   },
                   {
                     "p": "hurt_5.blast-legr",
-                    "x": -2,
-                    "y": -16,
+                    "x": -17,
+                    "y": -2,
                     "r": 175
                   },
                   {
                     "p": "hurt_5.blast-arml",
-                    "x": 1,
-                    "y": -17,
+                    "x": -14,
+                    "y": -3,
                     "r": 218
                   },
                   {
                     "p": "hurt_5.blast-armr",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 198
                   },
                   {
                     "p": "hurt_5.blast-core",
-                    "y": -15,
+                    "x": -15,
+                    "y": -1,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-gear",
-                    "y": -15,
+                    "x": -15,
+                    "y": -1,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-hang",
-                    "y": -21,
+                    "x": -15,
+                    "y": -7,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-head",
-                    "y": -15,
+                    "x": -15,
+                    "y": -1,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-armlx",
-                    "x": 1,
-                    "y": -17,
+                    "x": -14,
+                    "y": -3,
                     "r": 218
                   },
                   {
                     "p": "hurt_5.blast-armrx",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 198
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 }
               },
               {
@@ -1367,72 +1395,80 @@
                 "layers": [
                   {
                     "p": "hurt_5.blast-headback",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-gearback",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-legl",
-                    "x": 2,
-                    "y": -13,
+                    "x": -13,
+                    "y": 1,
                     "r": 193
                   },
                   {
                     "p": "hurt_5.blast-legr",
-                    "x": 1,
-                    "y": -12,
+                    "x": -14,
+                    "y": 2,
                     "r": 193
                   },
                   {
                     "p": "hurt_5.blast-arml",
-                    "x": 1,
-                    "y": -15,
+                    "x": -14,
+                    "y": -1,
                     "r": 218
                   },
                   {
                     "p": "hurt_5.blast-armr",
-                    "y": -11,
+                    "x": -15,
+                    "y": 3,
                     "r": 198
                   },
                   {
                     "p": "hurt_5.blast-core",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-gear",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-hang",
-                    "y": -19,
+                    "x": -15,
+                    "y": -5,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-head",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-armlx",
-                    "x": 1,
-                    "y": -15,
+                    "x": -14,
+                    "y": -1,
                     "r": 218
                   },
                   {
                     "p": "hurt_5.blast-armrx",
-                    "y": -11,
+                    "x": -15,
+                    "y": 3,
                     "r": 198
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 }
               },
               {
@@ -1440,70 +1476,78 @@
                 "layers": [
                   {
                     "p": "hurt_5.blast-headback",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gearback",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-legl",
-                    "x": 3,
-                    "y": -12,
+                    "x": -12,
+                    "y": 2,
                     "r": 198
                   },
                   {
                     "p": "hurt_5.blast-legr",
-                    "x": 3,
-                    "y": -10,
+                    "x": -12,
+                    "y": 4,
                     "r": 198
                   },
                   {
                     "p": "hurt_5.blast-arml",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 190
                   },
                   {
                     "p": "hurt_5.blast-armr",
-                    "y": -14,
+                    "x": -15,
                     "r": 170
                   },
                   {
                     "p": "hurt_5.blast-core",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gear",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-hang",
-                    "y": -18,
+                    "x": -15,
+                    "y": -4,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-head",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-armlx",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 190
                   },
                   {
                     "p": "hurt_5.blast-armrx",
-                    "y": -14,
+                    "x": -15,
                     "r": 170
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 }
               },
               {
@@ -1511,72 +1555,80 @@
                 "layers": [
                   {
                     "p": "hurt_5.blast-headback",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-gearback",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-legl",
-                    "x": 2,
-                    "y": -13,
+                    "x": -13,
+                    "y": 1,
                     "r": 185
                   },
                   {
                     "p": "hurt_5.blast-legr",
-                    "x": 2,
-                    "y": -12,
+                    "x": -13,
+                    "y": 2,
                     "r": 185
                   },
                   {
                     "p": "hurt_5.blast-arml",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 162
                   },
                   {
                     "p": "hurt_5.blast-armr",
-                    "x": -3,
-                    "y": -18,
+                    "x": -18,
+                    "y": -4,
                     "r": 142
                   },
                   {
                     "p": "hurt_5.blast-core",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-gear",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-hang",
-                    "y": -19,
+                    "x": -15,
+                    "y": -5,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-head",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-armlx",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 162
                   },
                   {
                     "p": "hurt_5.blast-armrx",
-                    "x": -3,
-                    "y": -18,
+                    "x": -18,
+                    "y": -4,
                     "r": 142
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 }
               },
               {
@@ -1584,72 +1636,78 @@
                 "layers": [
                   {
                     "p": "hurt_5.blast-headback",
-                    "y": -15,
+                    "x": -15,
+                    "y": -1,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-gearback",
-                    "y": -15,
+                    "x": -15,
+                    "y": -1,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-legl",
-                    "x": -2,
-                    "y": -15,
+                    "x": -17,
+                    "y": -1,
                     "r": 167
                   },
                   {
                     "p": "hurt_5.blast-legr",
-                    "x": -2,
-                    "y": -16,
+                    "x": -17,
+                    "y": -2,
                     "r": 167
                   },
                   {
                     "p": "hurt_5.blast-arml",
-                    "y": -14,
+                    "x": -15,
                     "r": 162
                   },
                   {
                     "p": "hurt_5.blast-armr",
-                    "x": -3,
-                    "y": -20,
+                    "x": -18,
+                    "y": -6,
                     "r": 142
                   },
                   {
                     "p": "hurt_5.blast-core",
-                    "y": -15,
+                    "x": -15,
+                    "y": -1,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-gear",
-                    "y": -15,
+                    "x": -15,
+                    "y": -1,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-hang",
-                    "y": -21,
+                    "x": -15,
+                    "y": -7,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-head",
-                    "y": -15,
+                    "x": -15,
+                    "y": -1,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-armlx",
-                    "y": -14,
+                    "x": -15,
                     "r": 162
                   },
                   {
                     "p": "hurt_5.blast-armrx",
-                    "x": -3,
-                    "y": -20,
+                    "x": -18,
+                    "y": -6,
                     "r": 142
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 }
               }
             ],
@@ -3137,68 +3195,80 @@
                 "layers": [
                   {
                     "p": "hurt_5.blast-headback",
-                    "y": -11,
+                    "x": -15,
+                    "y": 3,
                     "r": 182
                   },
                   {
                     "p": "hurt_5.blast-gearback",
-                    "y": -11,
+                    "x": -15,
+                    "y": 3,
                     "r": 182
                   },
                   {
                     "p": "hurt_5.blast-legl",
-                    "y": -11,
+                    "x": -15,
+                    "y": 3,
                     "r": 182
                   },
                   {
                     "p": "hurt_5.blast-legr",
-                    "y": -11,
+                    "x": -15,
+                    "y": 3,
                     "r": 182
                   },
                   {
                     "p": "hurt_5.blast-arml",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 192
                   },
                   {
                     "p": "hurt_5.blast-armr",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 172
                   },
                   {
                     "p": "hurt_5.blast-core",
-                    "y": -11,
+                    "x": -15,
+                    "y": 3,
                     "r": 182
                   },
                   {
                     "p": "hurt_5.blast-gear",
-                    "y": -11,
+                    "x": -15,
+                    "y": 3,
                     "r": 182
                   },
                   {
                     "p": "hurt_5.blast-hang",
-                    "y": -17,
+                    "x": -15,
+                    "y": -3,
                     "r": 182
                   },
                   {
                     "p": "hurt_5.blast-head",
-                    "y": -11,
+                    "x": -15,
+                    "y": 3,
                     "r": 182
                   },
                   {
                     "p": "hurt_5.blast-armlx",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 192
                   },
                   {
                     "p": "hurt_5.blast-armrx",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 172
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 }
               },
               {
@@ -3206,72 +3276,80 @@
                 "layers": [
                   {
                     "p": "hurt_5.blast-headback",
-                    "y": 1,
+                    "x": -15,
+                    "y": 15,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gearback",
-                    "y": 1,
+                    "x": -15,
+                    "y": 15,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-legl",
-                    "x": -3,
-                    "y": 1,
+                    "x": -18,
+                    "y": 15,
                     "r": 164
                   },
                   {
                     "p": "hurt_5.blast-legr",
-                    "x": 3,
-                    "y": 3,
+                    "x": -12,
+                    "y": 17,
                     "r": 196
                   },
                   {
                     "p": "hurt_5.blast-arml",
-                    "x": 1,
+                    "x": -14,
+                    "y": 14,
                     "r": 200
                   },
                   {
                     "p": "hurt_5.blast-armr",
-                    "x": -1,
-                    "y": -2,
+                    "x": -16,
+                    "y": 12,
                     "r": 160
                   },
                   {
                     "p": "hurt_5.blast-core",
-                    "y": 1,
+                    "x": -15,
+                    "y": 15,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gear",
-                    "y": 1,
+                    "x": -15,
+                    "y": 15,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-hang",
-                    "y": -2,
+                    "x": -15,
+                    "y": 12,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-head",
-                    "y": 1,
+                    "x": -15,
+                    "y": 15,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-armlx",
-                    "x": 1,
+                    "x": -14,
+                    "y": 14,
                     "r": 200
                   },
                   {
                     "p": "hurt_5.blast-armrx",
-                    "x": -1,
-                    "y": -2,
+                    "x": -16,
+                    "y": 12,
                     "r": 160
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 },
                 "events": ["land"]
               },
@@ -3280,97 +3358,111 @@
                 "layers": [
                   {
                     "p": "hurt_5.blast-headback",
-                    "y": -3,
+                    "x": -15,
+                    "y": 11,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gearback",
-                    "y": -3,
+                    "x": -15,
+                    "y": 11,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-legl",
-                    "y": -3,
+                    "x": -15,
+                    "y": 11,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-legr",
-                    "y": -3,
+                    "x": -15,
+                    "y": 11,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-arml",
-                    "y": -3,
+                    "x": -15,
+                    "y": 11,
                     "r": 185
                   },
                   {
                     "p": "hurt_5.blast-armr",
-                    "y": -4,
+                    "x": -15,
+                    "y": 10,
                     "r": 175
                   },
                   {
                     "p": "hurt_5.blast-core",
-                    "y": -3,
+                    "x": -15,
+                    "y": 11,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gear",
-                    "y": -3,
+                    "x": -15,
+                    "y": 11,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-hang",
-                    "y": -3,
+                    "x": -15,
+                    "y": 11,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-head",
-                    "y": -3,
+                    "x": -15,
+                    "y": 11,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-armlx",
-                    "y": -3,
+                    "x": -15,
+                    "y": 11,
                     "r": 185
                   },
                   {
                     "p": "hurt_5.blast-armrx",
-                    "y": -4,
+                    "x": -15,
+                    "y": 10,
                     "r": 175
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 }
               },
               {
                 "t": 80,
                 "layers": [
                   {
-                    "p": "hurt_5",
-                    "y": -35,
-                    "r": 180
+                    "p": "thrust_up_5",
+                    "y": -10,
+                    "r": -90,
+                    "sx": -1
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 }
               },
               {
                 "t": 600,
                 "layers": [
                   {
-                    "p": "hurt_5",
-                    "y": -34,
-                    "r": 180
+                    "p": "thrust_up_5",
+                    "y": -9,
+                    "r": -90,
+                    "sx": -1
                   }
                 ],
                 "events": ["down"],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 }
               }
             ],
@@ -4497,12 +4589,12 @@
           "fill": 6,
           "pivot": [32, 45]
         },
-        "hurt_5": {
+        "thrust_up_5": {
           "kind": "frame",
-          "anim": "hurt",
-          "dir": "down",
+          "anim": "thrust",
+          "dir": "up",
           "frame": 5,
-          "pivot": [32, 62]
+          "pivot": [36, 64]
         },
         "spellcast_up_4": {
           "kind": "frame",
@@ -4525,13 +4617,6 @@
           "frame": 4,
           "cut": 42,
           "pivot": [32, 42]
-        },
-        "thrust_up_5": {
-          "kind": "frame",
-          "anim": "thrust",
-          "dir": "up",
-          "frame": 5,
-          "pivot": [36, 64]
         },
         "1h_slash_right_2": {
           "kind": "frame",
@@ -4607,6 +4692,13 @@
           "dir": "up",
           "frame": 11,
           "pivot": [34, 64]
+        },
+        "hurt_5": {
+          "kind": "frame",
+          "anim": "hurt",
+          "dir": "down",
+          "frame": 5,
+          "pivot": [32, 62]
         },
         "hurt_1": {
           "kind": "frame",
@@ -4713,7 +4805,7 @@
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [32, 60]
+                  "shadow": [30, 61]
                 }
               },
               {
@@ -4721,65 +4813,73 @@
                 "layers": [
                   {
                     "p": "jump_up_4.blast-legs",
-                    "x": -3,
-                    "y": -1
+                    "x": -18,
+                    "y": 13
                   },
                   {
                     "p": "hurt_5.blast-headback",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gearback",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-arml",
-                    "y": -11,
+                    "x": -15,
+                    "y": 3,
                     "r": 166
                   },
                   {
                     "p": "hurt_5.blast-armr",
-                    "x": -2,
-                    "y": -17,
+                    "x": -17,
+                    "y": -3,
                     "r": 146
                   },
                   {
                     "p": "hurt_5.blast-core",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gear",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-hang",
-                    "y": -18,
+                    "x": -15,
+                    "y": -4,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-head",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-armlx",
-                    "y": -11,
+                    "x": -15,
+                    "y": 3,
                     "r": 166
                   },
                   {
                     "p": "hurt_5.blast-armrx",
-                    "x": -2,
-                    "y": -17,
+                    "x": -17,
+                    "y": -3,
                     "r": 146
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [30, 47]
+                  "shadow": [14, 55]
                 }
               },
               {
@@ -4787,72 +4887,74 @@
                 "layers": [
                   {
                     "p": "hurt_5.blast-headback",
-                    "y": -14,
+                    "x": -15,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gearback",
-                    "y": -14,
+                    "x": -15,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-legl",
-                    "x": -2,
-                    "y": -14,
+                    "x": -17,
                     "r": 171
                   },
                   {
                     "p": "hurt_5.blast-legr",
-                    "x": -2,
-                    "y": -15,
+                    "x": -17,
+                    "y": -1,
                     "r": 171
                   },
                   {
                     "p": "hurt_5.blast-arml",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 166
                   },
                   {
                     "p": "hurt_5.blast-armr",
-                    "x": -2,
-                    "y": -19,
+                    "x": -17,
+                    "y": -5,
                     "r": 146
                   },
                   {
                     "p": "hurt_5.blast-core",
-                    "y": -14,
+                    "x": -15,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gear",
-                    "y": -14,
+                    "x": -15,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-hang",
-                    "y": -20,
+                    "x": -15,
+                    "y": -6,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-head",
-                    "y": -14,
+                    "x": -15,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-armlx",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 166
                   },
                   {
                     "p": "hurt_5.blast-armrx",
-                    "x": -2,
-                    "y": -19,
+                    "x": -17,
+                    "y": -5,
                     "r": 146
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 }
               }
             ],
@@ -5356,70 +5458,80 @@
                 "layers": [
                   {
                     "p": "hurt_5.blast-headback",
-                    "y": -16,
+                    "x": -15,
+                    "y": -2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gearback",
-                    "y": -16,
+                    "x": -15,
+                    "y": -2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-legl",
-                    "x": -3,
-                    "y": -15,
+                    "x": -18,
+                    "y": -1,
                     "r": 162
                   },
                   {
                     "p": "hurt_5.blast-legr",
-                    "x": -3,
-                    "y": -18,
+                    "x": -18,
+                    "y": -4,
                     "r": 162
                   },
                   {
                     "p": "hurt_5.blast-arml",
-                    "y": -17,
+                    "x": -15,
+                    "y": -3,
                     "r": 190
                   },
                   {
                     "p": "hurt_5.blast-armr",
-                    "y": -18,
+                    "x": -15,
+                    "y": -4,
                     "r": 170
                   },
                   {
                     "p": "hurt_5.blast-core",
-                    "y": -16,
+                    "x": -15,
+                    "y": -2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gear",
-                    "y": -16,
+                    "x": -15,
+                    "y": -2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-hang",
-                    "y": -22,
+                    "x": -15,
+                    "y": -8,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-head",
-                    "y": -16,
+                    "x": -15,
+                    "y": -2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-armlx",
-                    "y": -17,
+                    "x": -15,
+                    "y": -3,
                     "r": 190
                   },
                   {
                     "p": "hurt_5.blast-armrx",
-                    "y": -18,
+                    "x": -15,
+                    "y": -4,
                     "r": 170
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 }
               },
               {
@@ -5427,72 +5539,80 @@
                 "layers": [
                   {
                     "p": "hurt_5.blast-headback",
-                    "y": -15,
+                    "x": -15,
+                    "y": -1,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-gearback",
-                    "y": -15,
+                    "x": -15,
+                    "y": -1,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-legl",
-                    "x": -2,
-                    "y": -15,
+                    "x": -17,
+                    "y": -1,
                     "r": 175
                   },
                   {
                     "p": "hurt_5.blast-legr",
-                    "x": -2,
-                    "y": -16,
+                    "x": -17,
+                    "y": -2,
                     "r": 175
                   },
                   {
                     "p": "hurt_5.blast-arml",
-                    "x": 1,
-                    "y": -17,
+                    "x": -14,
+                    "y": -3,
                     "r": 218
                   },
                   {
                     "p": "hurt_5.blast-armr",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 198
                   },
                   {
                     "p": "hurt_5.blast-core",
-                    "y": -15,
+                    "x": -15,
+                    "y": -1,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-gear",
-                    "y": -15,
+                    "x": -15,
+                    "y": -1,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-hang",
-                    "y": -21,
+                    "x": -15,
+                    "y": -7,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-head",
-                    "y": -15,
+                    "x": -15,
+                    "y": -1,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-armlx",
-                    "x": 1,
-                    "y": -17,
+                    "x": -14,
+                    "y": -3,
                     "r": 218
                   },
                   {
                     "p": "hurt_5.blast-armrx",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 198
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 }
               },
               {
@@ -5500,72 +5620,80 @@
                 "layers": [
                   {
                     "p": "hurt_5.blast-headback",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-gearback",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-legl",
-                    "x": 2,
-                    "y": -13,
+                    "x": -13,
+                    "y": 1,
                     "r": 193
                   },
                   {
                     "p": "hurt_5.blast-legr",
-                    "x": 1,
-                    "y": -12,
+                    "x": -14,
+                    "y": 2,
                     "r": 193
                   },
                   {
                     "p": "hurt_5.blast-arml",
-                    "x": 1,
-                    "y": -15,
+                    "x": -14,
+                    "y": -1,
                     "r": 218
                   },
                   {
                     "p": "hurt_5.blast-armr",
-                    "y": -11,
+                    "x": -15,
+                    "y": 3,
                     "r": 198
                   },
                   {
                     "p": "hurt_5.blast-core",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-gear",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-hang",
-                    "y": -19,
+                    "x": -15,
+                    "y": -5,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-head",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 184
                   },
                   {
                     "p": "hurt_5.blast-armlx",
-                    "x": 1,
-                    "y": -15,
+                    "x": -14,
+                    "y": -1,
                     "r": 218
                   },
                   {
                     "p": "hurt_5.blast-armrx",
-                    "y": -11,
+                    "x": -15,
+                    "y": 3,
                     "r": 198
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 }
               },
               {
@@ -5573,70 +5701,78 @@
                 "layers": [
                   {
                     "p": "hurt_5.blast-headback",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gearback",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-legl",
-                    "x": 3,
-                    "y": -12,
+                    "x": -12,
+                    "y": 2,
                     "r": 198
                   },
                   {
                     "p": "hurt_5.blast-legr",
-                    "x": 3,
-                    "y": -9,
+                    "x": -12,
+                    "y": 5,
                     "r": 198
                   },
                   {
                     "p": "hurt_5.blast-arml",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 190
                   },
                   {
                     "p": "hurt_5.blast-armr",
-                    "y": -14,
+                    "x": -15,
                     "r": 170
                   },
                   {
                     "p": "hurt_5.blast-core",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gear",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-hang",
-                    "y": -18,
+                    "x": -15,
+                    "y": -4,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-head",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-armlx",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 190
                   },
                   {
                     "p": "hurt_5.blast-armrx",
-                    "y": -14,
+                    "x": -15,
                     "r": 170
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 }
               },
               {
@@ -5644,72 +5780,80 @@
                 "layers": [
                   {
                     "p": "hurt_5.blast-headback",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-gearback",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-legl",
-                    "x": 2,
-                    "y": -13,
+                    "x": -13,
+                    "y": 1,
                     "r": 185
                   },
                   {
                     "p": "hurt_5.blast-legr",
-                    "x": 2,
-                    "y": -12,
+                    "x": -13,
+                    "y": 2,
                     "r": 185
                   },
                   {
                     "p": "hurt_5.blast-arml",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 162
                   },
                   {
                     "p": "hurt_5.blast-armr",
-                    "x": -3,
-                    "y": -18,
+                    "x": -18,
+                    "y": -4,
                     "r": 142
                   },
                   {
                     "p": "hurt_5.blast-core",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-gear",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-hang",
-                    "y": -19,
+                    "x": -15,
+                    "y": -5,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-head",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-armlx",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 162
                   },
                   {
                     "p": "hurt_5.blast-armrx",
-                    "x": -3,
-                    "y": -18,
+                    "x": -18,
+                    "y": -4,
                     "r": 142
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 }
               },
               {
@@ -5717,72 +5861,77 @@
                 "layers": [
                   {
                     "p": "hurt_5.blast-headback",
-                    "y": -15,
+                    "x": -15,
+                    "y": -1,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-gearback",
-                    "y": -15,
+                    "x": -15,
+                    "y": -1,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-legl",
-                    "x": -2,
-                    "y": -14,
+                    "x": -17,
                     "r": 167
                   },
                   {
                     "p": "hurt_5.blast-legr",
-                    "x": -2,
-                    "y": -16,
+                    "x": -17,
+                    "y": -2,
                     "r": 167
                   },
                   {
                     "p": "hurt_5.blast-arml",
-                    "y": -14,
+                    "x": -15,
                     "r": 162
                   },
                   {
                     "p": "hurt_5.blast-armr",
-                    "x": -3,
-                    "y": -20,
+                    "x": -18,
+                    "y": -6,
                     "r": 142
                   },
                   {
                     "p": "hurt_5.blast-core",
-                    "y": -15,
+                    "x": -15,
+                    "y": -1,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-gear",
-                    "y": -15,
+                    "x": -15,
+                    "y": -1,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-hang",
-                    "y": -21,
+                    "x": -15,
+                    "y": -7,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-head",
-                    "y": -15,
+                    "x": -15,
+                    "y": -1,
                     "r": 176
                   },
                   {
                     "p": "hurt_5.blast-armlx",
-                    "y": -14,
+                    "x": -15,
                     "r": 162
                   },
                   {
                     "p": "hurt_5.blast-armrx",
-                    "x": -3,
-                    "y": -20,
+                    "x": -18,
+                    "y": -6,
                     "r": 142
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 }
               }
             ],
@@ -7270,68 +7419,80 @@
                 "layers": [
                   {
                     "p": "hurt_5.blast-headback",
-                    "y": -11,
+                    "x": -15,
+                    "y": 3,
                     "r": 182
                   },
                   {
                     "p": "hurt_5.blast-gearback",
-                    "y": -11,
+                    "x": -15,
+                    "y": 3,
                     "r": 182
                   },
                   {
                     "p": "hurt_5.blast-legl",
-                    "y": -11,
+                    "x": -15,
+                    "y": 3,
                     "r": 182
                   },
                   {
                     "p": "hurt_5.blast-legr",
-                    "y": -11,
+                    "x": -15,
+                    "y": 3,
                     "r": 182
                   },
                   {
                     "p": "hurt_5.blast-arml",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 192
                   },
                   {
                     "p": "hurt_5.blast-armr",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 172
                   },
                   {
                     "p": "hurt_5.blast-core",
-                    "y": -11,
+                    "x": -15,
+                    "y": 3,
                     "r": 182
                   },
                   {
                     "p": "hurt_5.blast-gear",
-                    "y": -11,
+                    "x": -15,
+                    "y": 3,
                     "r": 182
                   },
                   {
                     "p": "hurt_5.blast-hang",
-                    "y": -17,
+                    "x": -15,
+                    "y": -3,
                     "r": 182
                   },
                   {
                     "p": "hurt_5.blast-head",
-                    "y": -11,
+                    "x": -15,
+                    "y": 3,
                     "r": 182
                   },
                   {
                     "p": "hurt_5.blast-armlx",
-                    "y": -12,
+                    "x": -15,
+                    "y": 2,
                     "r": 192
                   },
                   {
                     "p": "hurt_5.blast-armrx",
-                    "y": -13,
+                    "x": -15,
+                    "y": 1,
                     "r": 172
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 }
               },
               {
@@ -7339,72 +7500,80 @@
                 "layers": [
                   {
                     "p": "hurt_5.blast-headback",
-                    "y": 1,
+                    "x": -15,
+                    "y": 15,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gearback",
-                    "y": 1,
+                    "x": -15,
+                    "y": 15,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-legl",
-                    "x": -3,
-                    "y": 2,
+                    "x": -18,
+                    "y": 16,
                     "r": 164
                   },
                   {
                     "p": "hurt_5.blast-legr",
-                    "x": 2,
-                    "y": 4,
+                    "x": -13,
+                    "y": 18,
                     "r": 196
                   },
                   {
                     "p": "hurt_5.blast-arml",
-                    "x": 1,
+                    "x": -14,
+                    "y": 14,
                     "r": 200
                   },
                   {
                     "p": "hurt_5.blast-armr",
-                    "x": -1,
-                    "y": -2,
+                    "x": -16,
+                    "y": 12,
                     "r": 160
                   },
                   {
                     "p": "hurt_5.blast-core",
-                    "y": 1,
+                    "x": -15,
+                    "y": 15,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gear",
-                    "y": 1,
+                    "x": -15,
+                    "y": 15,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-hang",
-                    "y": -2,
+                    "x": -15,
+                    "y": 12,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-head",
-                    "y": 1,
+                    "x": -15,
+                    "y": 15,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-armlx",
-                    "x": 1,
+                    "x": -14,
+                    "y": 14,
                     "r": 200
                   },
                   {
                     "p": "hurt_5.blast-armrx",
-                    "x": -1,
-                    "y": -2,
+                    "x": -16,
+                    "y": 12,
                     "r": 160
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 },
                 "events": ["land"]
               },
@@ -7413,97 +7582,111 @@
                 "layers": [
                   {
                     "p": "hurt_5.blast-headback",
-                    "y": -3,
+                    "x": -15,
+                    "y": 11,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gearback",
-                    "y": -3,
+                    "x": -15,
+                    "y": 11,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-legl",
-                    "y": -3,
+                    "x": -15,
+                    "y": 11,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-legr",
-                    "y": -3,
+                    "x": -15,
+                    "y": 11,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-arml",
-                    "y": -3,
+                    "x": -15,
+                    "y": 11,
                     "r": 185
                   },
                   {
                     "p": "hurt_5.blast-armr",
-                    "y": -4,
+                    "x": -15,
+                    "y": 10,
                     "r": 175
                   },
                   {
                     "p": "hurt_5.blast-core",
-                    "y": -3,
+                    "x": -15,
+                    "y": 11,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-gear",
-                    "y": -3,
+                    "x": -15,
+                    "y": 11,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-hang",
-                    "y": -3,
+                    "x": -15,
+                    "y": 11,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-head",
-                    "y": -3,
+                    "x": -15,
+                    "y": 11,
                     "r": 180
                   },
                   {
                     "p": "hurt_5.blast-armlx",
-                    "y": -3,
+                    "x": -15,
+                    "y": 11,
                     "r": 185
                   },
                   {
                     "p": "hurt_5.blast-armrx",
-                    "y": -4,
+                    "x": -15,
+                    "y": 10,
                     "r": 175
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 }
               },
               {
                 "t": 80,
                 "layers": [
                   {
-                    "p": "hurt_5",
-                    "y": -35,
-                    "r": 180
+                    "p": "thrust_up_5",
+                    "y": -10,
+                    "r": -90,
+                    "sx": -1
                   }
                 ],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 }
               },
               {
                 "t": 600,
                 "layers": [
                   {
-                    "p": "hurt_5",
-                    "y": -34,
-                    "r": 180
+                    "p": "thrust_up_5",
+                    "y": -9,
+                    "r": -90,
+                    "sx": -1
                   }
                 ],
                 "events": ["down"],
                 "points": {
                   "ground": [32, 62],
-                  "shadow": [29, 43]
+                  "shadow": [10, 53]
                 }
               }
             ],
