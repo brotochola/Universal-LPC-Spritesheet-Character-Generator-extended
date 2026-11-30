@@ -627,18 +627,23 @@ for (const weapon of ["pistol", "revolver"]) {
             const names = frame.layers.map((l) => l.p);
             const gunAt = names.findIndex((p) => props[p]);
             const gun = frame.layers[gunAt];
-            // hanging from the relaxed hand, pointing down (and forward); towards
+            // from the side pointing forward, never straight down (walking 45
+            // to 60 degrees down, running level to 45 with the swing); towards
             // or away from the viewer seen edge-on, its flat side to the leg
             const side = dir === "left" || dir === "right";
             assert.match(
               gun.p,
               side
-                ? new RegExp(`^${weapon}_d(45|60|75|90)$`)
+                ? new RegExp(
+                    anim === "run"
+                      ? `^${weapon}(_d(15|30|45))?$`
+                      : `^${weapon}_d(45|60)$`,
+                  )
                 : new RegExp(`^${weapon}_edge$`),
             );
             const g = grip(gun);
             const m = frame.points!.muzzle;
-            assert.ok(m[1] > g[1], `${bt} ${anim} ${dir}: muzzle down`);
+            assert.ok(m[1] >= g[1] - 4, `${bt} ${anim} ${dir}: never up`);
             if (dir === "right")
               assert.ok(m[0] >= g[0], `${bt} ${anim}: forward`);
             if (dir === "left")
@@ -668,18 +673,20 @@ for (const weapon of ["pistol", "revolver"]) {
               );
             }
           }
-          // running from the side the gun turns with the arm: pointing down
-          // with the arm forward, at 45 degrees with it back
+          // running from the side the gun turns with the arm: level, pointing
+          // where the character runs, with the arm forward, 45 degrees down with
+          // it back
           if (anim === "run" && (dir === "left" || dir === "right")) {
             const s = dir === "right" ? 1 : -1;
             const swing = frames.map((f) => {
               const gun = f.layers.find((l) => props[l.p])!;
-              return [grip(gun)[0] * s, Number(/_d(\d+)$/.exec(gun.p)![1])];
+              const a = /_d(\d+)$/.exec(gun.p);
+              return [grip(gun)[0] * s, a ? Number(a[1]) : 0];
             });
             const front = Math.max(...swing.map(([x]) => x));
             const back = Math.min(...swing.map(([x]) => x));
             for (const [x, a] of swing) {
-              if (x === front) assert.equal(a, 90, `${bt} run ${dir}: forward`);
+              if (x === front) assert.equal(a, 0, `${bt} run ${dir}: forward`);
               if (x === back) assert.equal(a, 45, `${bt} run ${dir}: back`);
             }
           }

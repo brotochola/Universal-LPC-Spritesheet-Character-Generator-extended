@@ -234,6 +234,8 @@ ROTATIONS = {"r20": 20, "r30": 30, "rn30": -30}
 # degrees (`<w>_d45`...); the one for each frame follows the forearm (`carry_angle`).
 CARRY_ANGLES = (45, 60, 75, 90)
 CARRY_FORWARD = 15  # ...a little more forward than the forearm
+WALK_MAX_ANGLE = 60  # walking it never points straight down: at most this far below level
+RUN_ANGLES = (0, 15, 30, 45)  # running, level with the arm forward to 45 degrees with it back
 AIM = -35  # shooting towards the viewer, the gun goes from the right shoulder down to the support hand
 
 
@@ -1010,8 +1012,9 @@ class Author:
             side = d in ("left", "right")
             seq = []
             hands = [hand_info(self.bt, anim, d, f) for f in frames]
-            # running from the side the gun turns with the arm's swing: pointing down with
-            # the arm stretched forward, at 45 degrees with it back
+            # running from the side the gun turns with the arm's swing: level, pointing
+            # where the character runs, with the arm stretched forward, 45 degrees down
+            # with it back
             reach = [h["fist"][0] * (-1 if d == "left" else 1) for h in hands if h]
             swing = (min(reach), max(reach)) if reach else None
             for i, f in enumerate(frames):
@@ -1027,10 +1030,10 @@ class Author:
                     s = -1 if d == "left" else 1
                     if anim == "run" and swing and swing[1] > swing[0]:
                         t = (G[0] * s - swing[0]) / (swing[1] - swing[0])
-                        a = CARRY_ANGLES[0] + t * (CARRY_ANGLES[-1] - CARRY_ANGLES[0])
-                        ang = min(CARRY_ANGLES, key=lambda c: abs(c - a))
+                        a = RUN_ANGLES[-1] + t * (RUN_ANGLES[0] - RUN_ANGLES[-1])
+                        ang = min(RUN_ANGLES, key=lambda c: abs(c - a))
                     else:
-                        ang = carry_angle(hand["forearm"])
+                        ang = min(carry_angle(hand["forearm"]), WALK_MAX_ANGLE)
                     behind = False
                     grip = G
                 else:
@@ -1048,7 +1051,7 @@ class Author:
                 if ang is None:
                     gun = self.gun_layer(f"{self.w}_edge", grip, 1)
                 else:
-                    gun = self.gun_layer(f"{self.w}_d{ang}", grip, s)
+                    gun = self.gun_layer(self.view(ang), grip, s)
                 body = L(self.frame_piece(*T))
                 if behind:
                     layers = [gun, body]

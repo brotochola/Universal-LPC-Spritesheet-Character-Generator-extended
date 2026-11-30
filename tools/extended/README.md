@@ -51,9 +51,11 @@ So far, for the `male` and `female` body types:
     swing. The right fist is found in every frame on the arm mask (`hand_info` in
     `build_guns.py`: the last pixels of the arm, and the forearm before them) and
     the gun hangs from it pointing down and forward. From the side (the arm on the
-    camera side; `left` mirrors `right`) it turns with the forearm, 45° to 90°
-    below the horizontal, and running it turns with the arm's swing (pointing
-    down with the arm stretched forward, at 45° with it back); towards the viewer
+    camera side; `left` mirrors `right`) it points forward, never straight down:
+    walking it turns with the forearm, 45° to 60° below the horizontal
+    (`WALK_MAX_ANGLE`), and running it turns with the arm's swing, level and
+    pointing where the character runs with the arm stretched forward, 45° down with
+    it back (`RUN_ANGLES`); towards the viewer
     it hangs straight down from the hand on the viewer's left, seen edge-on (its
     flat side faces the leg, as in a PixelLab reference render), held in front of
     the hand and drawn over it, only the barrel showing below the fist
