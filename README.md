@@ -84,8 +84,8 @@ keeps every item and animation of the generator and adds:
   **Normal + height maps** uses that same generator on the spritesheet. **Luz 2.5D**
   lights the character in 2.5D with its normal and relief maps (the ZIP and the
   `.lpc` carry them too): a WebGL2 page with a flashlight that follows the mouse.
-  **Character file (.lpc)** puts that PNG, that JSON and the character's own
-  configuration in one compact file: the reader plays it
+  **Character file (.lpc)** puts that PNG, that JSON, the lighting maps and the
+  character's own configuration in one file, a plain ZIP renamed: the reader plays it
   (`ExtendedCharacter.fromLpc`), and **Open .lpc** brings the character back
   into the editor. **Rotation** picks how body parts turned by an angle (the
   falls, some gun views) are drawn: RotSprite (default, crisp pixel art),

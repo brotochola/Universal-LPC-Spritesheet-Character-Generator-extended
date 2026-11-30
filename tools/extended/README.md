@@ -754,26 +754,42 @@ extended export (atlas PNG + the JSON above) and the editor configuration that
 recreates it. A game loads it, and **Download → Open .lpc** opens it again in the
 generator, editable.
 
-Layout ([`sources/extended/lpc-file.ts`](../../sources/extended/lpc-file.ts)):
+**A `.lpc` is a ZIP**, renamed: open it with any unzip tool, or read it in a game with
+any ZIP library. DEFLATE, written without dependencies
+([`sources/extended/zip.ts`](../../sources/extended/zip.ts), `CompressionStream`), with
+the same files as **ZIP: PNG + extended JSON**
+([`sources/extended/lpc-file.ts`](../../sources/extended/lpc-file.ts)):
 
 ```text
-"LPC"  version (1)  gzip( Pack2 { format: "lpc", version: 1, doc, png, character } )
-3 B    1 B          rest of the file
+lpc.json                       { "format": "lpc", "version": 2,
+                                 "doc": "character-extended.json", "character": "character.json" }
+character-extended.json        the extended JSON (format "lpc-extended", version 2)
+character-extended.png         the atlas (meta.image)
+character-extended-normal.png  the lighting maps (meta.maps), same layout as the atlas
+character-extended-height.png
+character.json                 the editor configuration
+credits.txt, credits.csv
 ```
 
-- `doc`: the extended JSON (`format: "lpc-extended"`, version 2), as an object.
-- `png`: the atlas, as PNG bytes. When the atlas has 256 colours or fewer (a
-  character has 50-60) it is written as a palette PNG with exactly the same
-  pixels, about 70% smaller ([`sources/extended/png.ts`](../../sources/extended/png.ts));
-  otherwise it is the canvas PNG.
-- `character`: what **Export to Clipboard (JSON)** gives (version 2, `bodyType`,
+- Read `lpc.json` first; without it, the names above. The JSON's `meta.image` and
+  `meta.maps` name the PNGs.
+- The atlas is a palette PNG when it has 256 colours or fewer (a character has 50-60):
+  exactly the same pixels, about 70% smaller
+  ([`sources/extended/png.ts`](../../sources/extended/png.ts)).
+- `character.json` is what **Export to Clipboard (JSON)** gives (version 2, `bodyType`,
   `selections`, the URL…), without the layer list.
 
-[Pack2](https://github.com/brotochola/json_binary_pack) is a binary JSON
-serializer that keeps `Uint8Array`s as raw bytes;
-[`sources/extended/pack2.ts`](../../sources/extended/pack2.ts) is a byte-identical
-TypeScript port. The gzip is the browser's `CompressionStream`. Any other first
-bytes are refused ("Not a .lpc file"), as is a newer version.
+Every reader opens it: the app's **Open .lpc** and the lit viewer (`decodeLpc`), and
+the Pixi reader's `readLpc` (also the benchmark's), which carries its own small unzip
+(the central directory and `DecompressionStream("deflate-raw")`). For the male default
+character it is 1.59 MB, against 1.57 MB for the same contents in the old container.
+
+**Old files** (until this version): `"LPC"`, a version byte (1), then the gzip of a
+[Pack2](https://github.com/brotochola/json_binary_pack) document
+`{ format: "lpc", version: 1, doc, png, character, maps }`. Every reader still opens
+them (`"PK"` vs `"LPC"` in the first bytes);
+[`sources/extended/pack2.ts`](../../sources/extended/pack2.ts) is kept only to read
+them. Any other first bytes are refused ("Not a .lpc file"), as is a newer version.
 
 ## Baked spritesheet (ZIP: Spritesheet + JSON + maps)
 

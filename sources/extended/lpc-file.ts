@@ -1,20 +1,32 @@
 // The .lpc file: one character in one file. The extended export (its atlas
-// PNG and the JSON that rebuilds every animation from it) plus the editor
-// configuration that recreates the character, so the same file is loaded by a
-// game and opened again, editable, in the generator.
+// PNG, the JSON that rebuilds every animation from it, the lighting maps) plus
+// the editor configuration that recreates the character, so the same file is
+// loaded by a game and opened again, editable, in the generator.
 //
-// Layout: the bytes "LPC" and a format version (1), then the gzip of a Pack2
-// document (https://github.com/brotochola/json_binary_pack):
-//   { format: "lpc", version: 1, doc, png, character? }
-// `doc` is the extended JSON (format "lpc-extended", version 2) as an object,
-// `png` the atlas PNG bytes, `character` the editor configuration (the JSON the
-// editor exports: version 2, bodyType, selections, url...).
+// A .lpc is a plain ZIP (DEFLATE), renamed: the files of "ZIP: PNG + extended JSON"
+//   lpc.json                       { format: "lpc", version: 2, doc, character? }
+//   character-extended.json        the extended JSON (meta.image, meta.maps name the rest)
+//   character-extended.png         the atlas
+//   character-extended-normal.png  } the lighting maps (meta.maps), same layout
+//   character-extended-height.png  }
+//   character.json                 the editor configuration (version 2, bodyType, selections, url...)
+//   credits.txt, credits.csv
+//
+// Files from before the ZIP ("LPC", version byte 1, gzip of a Pack2 document
+// { format: "lpc", version: 1, doc, png, character?, maps? }) are still read.
 
 import Pack2 from "./pack2.ts";
+import { readZip, writeZip } from "./zip.ts";
 
 export const LPC_EXTENSION = ".lpc";
-export const LPC_VERSION = 1;
+/** The ZIP layout's version (`lpc.json`). */
+export const LPC_VERSION = 2;
+/** The old "LPC" + gzip(Pack2) container's version byte. */
+export const LPC_LEGACY_VERSION = 1;
 const MAGIC = [0x4c, 0x50, 0x43]; // "LPC"
+const MANIFEST = "lpc.json";
+const DOC = "character-extended.json";
+const CHARACTER = "character.json";
 
 /** What a .lpc file holds. */
 export type LpcContents = {
@@ -26,38 +38,95 @@ export type LpcContents = {
   character?: Record<string, unknown>;
   /** The lighting maps (`doc.meta.maps`), PNG bytes with the atlas's layout; optional. */
   maps?: { normal: Uint8Array; height: Uint8Array };
+  /** The credits files, when known. */
+  credits?: { txt: string; csv: string };
 };
-
-/** A .lpc file for the given contents. */
-export async function encodeLpc(contents: LpcContents): Promise<Uint8Array> {
-  const packed = await Pack2.encodeCompressed({
-    format: "lpc",
-    version: LPC_VERSION,
-    doc: contents.doc,
-    png: contents.png,
-    ...(contents.character ? { character: contents.character } : {}),
-    ...(contents.maps ? { maps: contents.maps } : {}),
-  });
-  const out = new Uint8Array(4 + packed.length);
-  out.set(MAGIC);
-  out[3] = LPC_VERSION;
-  out.set(packed, 4);
-  return out;
-}
 
 function isRecord(v: unknown): v is Record<string, unknown> {
   return typeof v === "object" && v !== null && !Array.isArray(v);
 }
 
-/** The contents of a .lpc file. Throws on anything that is not one. */
-export async function decodeLpc(
-  bytes: Uint8Array | ArrayBuffer,
-): Promise<LpcContents> {
-  const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
-  if (u8.length < 4 || MAGIC.some((b, i) => u8[i] !== b)) {
-    throw new Error("Not a .lpc file");
+/** The file names the document gives (`meta.image`, `meta.maps`), or the export's. */
+function names(doc: Record<string, unknown>): {
+  image: string;
+  normal: string;
+  height: string;
+} {
+  const meta = isRecord(doc.meta) ? doc.meta : {};
+  const maps = isRecord(meta.maps) ? meta.maps : {};
+  const str = (v: unknown, d: string): string =>
+    typeof v === "string" && v && !v.includes("/") ? v : d;
+  return {
+    image: str(meta.image, "character-extended.png"),
+    normal: str(maps.normal, "character-extended-normal.png"),
+    height: str(maps.height, "character-extended-height.png"),
+  };
+}
+
+/** A .lpc file (a ZIP) for the given contents. */
+export async function encodeLpc(contents: LpcContents): Promise<Uint8Array> {
+  const enc = new TextEncoder();
+  const json = (v: unknown): Uint8Array =>
+    enc.encode(JSON.stringify(v, null, 1));
+  const n = names(contents.doc);
+  const files: Record<string, Uint8Array> = {
+    [MANIFEST]: json({
+      format: "lpc",
+      version: LPC_VERSION,
+      doc: DOC,
+      ...(contents.character ? { character: CHARACTER } : {}),
+    }),
+    [DOC]: json(contents.doc),
+    [n.image]: contents.png,
+  };
+  if (contents.maps) {
+    files[n.normal] = contents.maps.normal;
+    files[n.height] = contents.maps.height;
   }
-  if (u8[3] !== LPC_VERSION) {
+  if (contents.character) files[CHARACTER] = json(contents.character);
+  if (contents.credits) {
+    files["credits.txt"] = enc.encode(contents.credits.txt);
+    files["credits.csv"] = enc.encode(contents.credits.csv);
+  }
+  return writeZip(files);
+}
+
+async function decodeZip(u8: Uint8Array): Promise<LpcContents> {
+  const files = await readZip(u8);
+  const dec = new TextDecoder();
+  const parse = (name: string): unknown => {
+    const f = files[name];
+    return f ? JSON.parse(dec.decode(f)) : undefined;
+  };
+  const manifest = parse(MANIFEST);
+  const m = isRecord(manifest) ? manifest : {};
+  if (typeof m.version === "number" && m.version > LPC_VERSION)
+    throw new Error(`Unsupported .lpc version ${m.version}`);
+  const doc = parse(typeof m.doc === "string" ? m.doc : DOC);
+  if (!isRecord(doc)) throw new Error("Malformed .lpc file");
+  const n = names(doc);
+  const png = files[n.image];
+  if (!png) throw new Error("Malformed .lpc file");
+  const character = parse(
+    typeof m.character === "string" ? m.character : CHARACTER,
+  );
+  const txt = files["credits.txt"];
+  const csv = files["credits.csv"];
+  return {
+    doc,
+    png,
+    ...(isRecord(character) ? { character } : {}),
+    ...(files[n.normal] && files[n.height]
+      ? { maps: { normal: files[n.normal], height: files[n.height] } }
+      : {}),
+    ...(txt && csv
+      ? { credits: { txt: dec.decode(txt), csv: dec.decode(csv) } }
+      : {}),
+  };
+}
+
+async function decodeLegacy(u8: Uint8Array): Promise<LpcContents> {
+  if (u8[3] !== LPC_LEGACY_VERSION) {
     throw new Error(`Unsupported .lpc version ${u8[3]}`);
   }
   const value = await Pack2.decodeCompressed(u8.slice(4));
@@ -79,4 +148,15 @@ export async function decodeLpc(
       ? { maps: { normal: value.maps.normal, height: value.maps.height } }
       : {}),
   };
+}
+
+/** The contents of a .lpc file (a ZIP, or the old "LPC" container). Throws on anything else. */
+export async function decodeLpc(
+  bytes: Uint8Array | ArrayBuffer,
+): Promise<LpcContents> {
+  const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+  if (u8.length >= 4 && u8[0] === 0x50 && u8[1] === 0x4b) return decodeZip(u8);
+  if (u8.length >= 4 && MAGIC.every((b, i) => u8[i] === b))
+    return decodeLegacy(u8);
+  throw new Error("Not a .lpc file");
 }

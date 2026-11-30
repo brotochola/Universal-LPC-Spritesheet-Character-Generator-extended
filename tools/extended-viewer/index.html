@@ -246,7 +246,7 @@
         Text,
         Texture,
       } from "https://cdn.jsdelivr.net/npm/pixi.js@8.6.6/dist/pixi.min.mjs";
-      // Pack2 (https://github.com/brotochola/json_binary_pack) decodes .lpc files
+      // Pack2 (https://github.com/brotochola/json_binary_pack) decodes old .lpc files
       import Pack2 from "https://cdn.jsdelivr.net/gh/brotochola/json_binary_pack@13f3e7de2863f1f9f0c5d7cb98c0e379c6264f2f/pack2.js";
 
       // ===== READER START =====
@@ -381,9 +381,65 @@
         }
       }
 
+      /** The files of a ZIP (stored or deflated), by name: its central directory. */
+      async function unzip(bytes) {
+        const v = new DataView(
+          bytes.buffer,
+          bytes.byteOffset,
+          bytes.byteLength,
+        );
+        let end = -1;
+        for (
+          let i = bytes.length - 22;
+          i >= Math.max(0, bytes.length - 65557);
+          i--
+        )
+          if (v.getUint32(i, true) === 0x06054b50) {
+            end = i;
+            break;
+          }
+        if (end < 0) throw new Error("Not a ZIP file");
+        const files = {};
+        let p = v.getUint32(end + 16, true);
+        for (let k = v.getUint16(end + 10, true); k > 0; k--) {
+          const method = v.getUint16(p + 10, true);
+          const size = v.getUint32(p + 20, true);
+          const nameLen = v.getUint16(p + 28, true);
+          const local = v.getUint32(p + 42, true);
+          const name = new TextDecoder().decode(
+            bytes.subarray(p + 46, p + 46 + nameLen),
+          );
+          p +=
+            46 +
+            nameLen +
+            v.getUint16(p + 30, true) +
+            v.getUint16(p + 32, true);
+          const start =
+            local +
+            30 +
+            v.getUint16(local + 26, true) +
+            v.getUint16(local + 28, true);
+          const data = bytes.subarray(start, start + size);
+          files[name] =
+            method === 0
+              ? data.slice()
+              : new Uint8Array(
+                  await new Response(
+                    new Blob([data])
+                      .stream()
+                      .pipeThrough(new DecompressionStream("deflate-raw")),
+                  ).arrayBuffer(),
+                );
+        }
+        return files;
+      }
+
       /**
-       * A .lpc file: "LPC", a version byte (1), then the gzip of a Pack2 document
-       * { format: "lpc", version, doc (the JSON), png (Uint8Array), character }.
+       * A .lpc file: a ZIP with lpc.json { format: "lpc", version: 2, doc, character },
+       * the extended JSON (its meta.image and meta.maps name the atlas and the maps) and
+       * character.json; or, from before, "LPC", a version byte (1), then the gzip of a
+       * Pack2 document { format: "lpc", version, doc, png, character, maps }.
+       * Returns { doc, png, character?, maps?: { normal, height } } (PNGs as bytes).
        */
       async function readLpc(source) {
         const buffer =
@@ -393,6 +449,29 @@
               ? await source.arrayBuffer()
               : await (await fetch(source)).arrayBuffer();
         const bytes = new Uint8Array(buffer);
+        if (bytes[0] === 0x50 && bytes[1] === 0x4b) {
+          const files = await unzip(bytes);
+          const json = (name) =>
+            files[name]
+              ? JSON.parse(new TextDecoder().decode(files[name]))
+              : undefined;
+          const manifest = json("lpc.json") ?? {};
+          if (manifest.version > 2)
+            throw new Error(`Unsupported .lpc version ${manifest.version}`);
+          const doc = json(manifest.doc ?? "character-extended.json");
+          const png = doc && files[doc.meta?.image ?? "character-extended.png"];
+          if (!png) throw new Error("Malformed .lpc file");
+          const maps = doc.meta?.maps;
+          return {
+            doc,
+            png,
+            character: json(manifest.character ?? "character.json"),
+            maps:
+              maps && files[maps.normal] && files[maps.height]
+                ? { normal: files[maps.normal], height: files[maps.height] }
+                : undefined,
+          };
+        }
         if (bytes[0] !== 0x4c || bytes[1] !== 0x50 || bytes[2] !== 0x43)
           throw new Error("Not a .lpc file");
         if (bytes[3] !== 1)

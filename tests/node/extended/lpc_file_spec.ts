@@ -4,9 +4,11 @@ import {
   decodeLpc,
   encodeLpc,
   LPC_EXTENSION,
+  LPC_LEGACY_VERSION,
   LPC_VERSION,
 } from "../../../sources/extended/lpc-file.ts";
 import Pack2 from "../../../sources/extended/pack2.ts";
+import { readZip, writeZip } from "../../../sources/extended/zip.ts";
 
 const doc = {
   format: "lpc-extended",
@@ -28,17 +30,55 @@ const character = {
   selections: { hair: { itemId: "hair_ponytail" } },
 };
 
-test(".lpc: magic and version, then the gzip of a Pack2 document", async () => {
-  const bytes = await encodeLpc({ doc, png, character });
-  assert.deepEqual([...bytes.subarray(0, 4)], [0x4c, 0x50, 0x43, LPC_VERSION]);
-  assert.deepEqual([...bytes.subarray(4, 6)], [0x1f, 0x8b], "gzip");
-  const inner = (await Pack2.decodeCompressed(bytes.slice(4))) as Record<
-    string,
-    unknown
-  >;
-  assert.equal(inner.format, "lpc");
-  assert.equal(inner.version, LPC_VERSION);
+test(".lpc: a plain ZIP with the export's files, the character and a manifest", async () => {
+  const maps = { normal: Uint8Array.from([1]), height: Uint8Array.from([2]) };
+  const bytes = await encodeLpc({
+    doc,
+    png,
+    character,
+    maps,
+    credits: { txt: "t", csv: "c" },
+  });
+  assert.deepEqual([...bytes.subarray(0, 2)], [0x50, 0x4b], "PK");
+  const files = await readZip(bytes);
+  assert.deepEqual(Object.keys(files).sort(), [
+    "character-extended-height.png",
+    "character-extended-normal.png",
+    "character-extended.json",
+    "character-extended.png",
+    "character.json",
+    "credits.csv",
+    "credits.txt",
+    "lpc.json",
+  ]);
+  const manifest = JSON.parse(new TextDecoder().decode(files["lpc.json"]));
+  assert.deepEqual(manifest, {
+    format: "lpc",
+    version: LPC_VERSION,
+    doc: "character-extended.json",
+    character: "character.json",
+  });
+  const back = await decodeLpc(bytes);
+  assert.deepEqual([...back.maps!.normal], [1]);
+  assert.deepEqual(back.credits, { txt: "t", csv: "c" });
   assert.equal(LPC_EXTENSION, ".lpc");
+});
+
+test('.lpc: the old "LPC" + gzip(Pack2) container still opens', async () => {
+  const packed = await Pack2.encodeCompressed({
+    format: "lpc",
+    version: LPC_LEGACY_VERSION,
+    doc,
+    png,
+    character,
+  });
+  const old = new Uint8Array(4 + packed.length);
+  old.set([0x4c, 0x50, 0x43, LPC_LEGACY_VERSION]);
+  old.set(packed, 4);
+  const back = await decodeLpc(old);
+  assert.deepEqual(back.doc, doc);
+  assert.deepEqual([...back.png], [...png]);
+  assert.deepEqual(back.character, character);
 });
 
 test(".lpc: round trip of the export and the character", async () => {
@@ -59,14 +99,18 @@ test(".lpc: anything else is refused", async () => {
     /Not a \.lpc file/,
   );
   await assert.rejects(decodeLpc(png), /Not a \.lpc file/);
-  const good = await encodeLpc({ doc, png });
-  const future = good.slice();
-  future[3] = 9;
+  const future = await writeZip({
+    "lpc.json": new TextEncoder().encode('{"format":"lpc","version":9}'),
+  });
   await assert.rejects(decodeLpc(future), /Unsupported \.lpc version 9/);
-  // a well-formed container with the wrong document inside
+  // a ZIP without the document, and an old container with the wrong document inside
+  await assert.rejects(
+    decodeLpc(await writeZip({ "a.txt": Uint8Array.from([1]) })),
+    /Malformed \.lpc file/,
+  );
   const packed = await Pack2.encodeCompressed({ format: "zip", doc, png });
   const wrong = new Uint8Array(4 + packed.length);
-  wrong.set([0x4c, 0x50, 0x43, LPC_VERSION]);
+  wrong.set([0x4c, 0x50, 0x43, LPC_LEGACY_VERSION]);
   wrong.set(packed, 4);
   await assert.rejects(decodeLpc(wrong), /Malformed \.lpc file/);
 });

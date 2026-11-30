@@ -181,11 +181,13 @@ export async function currentLpcFile(
     unknown
   >;
   delete character.layers;
+  const credits = creditsWithExtended(catalog, state);
   return encodeLpc({
     doc: doc as unknown as Record<string, unknown>,
     png: await atlasPngBytes(atlas.canvas),
     character,
     maps,
+    credits: { txt: creditsToTxt(credits), csv: creditsToCsv(credits) },
   });
 }
 
