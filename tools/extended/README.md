@@ -84,11 +84,14 @@ So far, for the `male` and `female` body types:
     muzzle point moves with it);
   - `<w>_aim_walk` (*aim walk*): that upper body as one rigid block over LPC's walk
     legs (frames 1-8 at 100 ms, like `<w>_walk`), the arms and the gun with it, so
-    the hands never leave the gun and the head never bobs; its waist is set on the
-    walk's hips (`waist_dx`, in their middle when the torso is narrower). From the
-    side the walk's near hand swings over the back
-    of the hip in frames 1-2 and cut out it leaves a notch, so the hips of walk frame
-    5 (the hand behind them) go under the legs. Towards and away from the viewer the
+    the hands never leave the gun; the block bobs a pixel where LPC's walk does (its
+    head a pixel lower). Its waist is set on the walk's hips (`waist_dx`, in their
+    middle when the torso is narrower), and the walk's own waist (belt, waistband)
+    goes over the bottom of the torso, which ends `WALK_WAIST` rows higher than the
+    standing one (`.aim-torso-walk`), so the join is LPC's. From the side the walk's
+    near hand swings over the hips and the far thigh (frames 1, 2 and 8: `HIPS_MIN`)
+    and cut out it leaves holes, so the hips of the archer's frame (`shoot_*_6`, both
+    arms up off them) go under the legs there. Towards and away from the viewer the
     aiming torso is turned a little (the bow pose) over legs that walk straight;
     `<w>_aim_back` (*aim walk backwards*) is the same frames in reverse, for
     retreating. A 4-direction game strafes with `<w>_aim_walk` while the sprite moves
@@ -1458,7 +1461,10 @@ and `.aim-arms`, the arms taken with a pixel around them and, above the rows of 
 mask, from the bare arms (`bare_arms`, `raised_arms`), so unmoved they rebuild the
 shot's first frame exactly. The roles in `held` say what the breath leaves (`STILL`:
 the legs). `.aim-hips` is the hip band under the
-side walk legs (`HIPS_FRAME`, `HIPS_BAND`). `AIM_SCRIPT` is the breathing,
+side walk legs (`HIPS_FRAME`, `HIPS_BAND`, `HIPS_MIN`); `.aim-torso-walk` the walking
+torso (`WALK_WAIST`). From the side the shots and aims of every gun take the walk's head
+and back hair glued at the neck (`Author.walk_head`: `walk_*_0.aim-head`, the hair as
+it hangs walking, a ponytail included). `AIM_SCRIPT` is the breathing,
 `AIM_WALK_MS` the walk timing. From the side the long guns' pose is `Author.side_pose`
 (`SHOOT["right"]`: the frame, the head's frame, where the fists are, how far the near
 arm moves, where its hand is drawn again over the gun, and the frame and rows of the

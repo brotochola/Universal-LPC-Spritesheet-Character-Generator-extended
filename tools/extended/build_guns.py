@@ -877,12 +877,8 @@ class Author:
         hand &= rows >= G[1] + c["hand"][1]                # under the receiver, on the grip
         nearp = self.named(pname(*S, "aim-near"), "arms", *S, rects=[], whole=mask_runs(ring))
         handp = self.named(pname(*S, "aim-nearhand"), "arms", *S, rects=[], whole=mask_runs(hand))
-        # the walk's head and back hair, glued at the archer's neck
-        hS = head_anchor(self.bt, *S); hW = head_anchor(self.bt, *W)
-        hx, hy = hS[0] - hW[0], hS[1] - hW[1]
-        head = self.named(pname(*W, "aim-head"), "head", *W, onBody=chin(self.bt, *W))
-        back = self.named(pname(*W, "aim-headback"), "headback", *W, fill=FILL)
-        P = [("back", L(back, hx, hy)), ("back", L(self.piece("gearback", *S, fill=FILL)))]
+        head, back = self.walk_head(S, W)
+        P = [("back", back), ("back", L(self.piece("gearback", *S, fill=FILL)))]
         gear = L(self.piece("gear", *S, fill=FILL))
         # LPC never draws the back of the torso behind the near arm: moved, that arm leaves
         # a notch there. The archer's back once the elbow is up (`back`), from a little under
@@ -896,7 +892,7 @@ class Author:
                                         whole=[r for r in keep if r[0] < r[2] and r[1] < r[3]]))))
         legs, torso, far = self.split_side(S, ring)
         P += [("legs", L(legs)), ("torso", L(torso)), ("torso", gear), ("arms", L(far))]
-        P += [("arms", L(nearp, nx, ny)), ("head", L(head, hx, hy))]
+        P += [("arms", L(nearp, nx, ny)), ("head", head)]
         w = self.w; m1 = 1 if s < 0 else 0
         _, gpv = self.props[w]
         P.append(("gun", L(w, G[0] - gpv[0] + m1, G[1] - gpv[1], 0, s)))
@@ -905,6 +901,15 @@ class Author:
             P.append(("gun", L(f"{w}_forend", G[0] - fpv[0] + m1, G[1] - fpv[1], 0, s)))
         P += [("arms", L(fist)), ("arms", L(handp, nx, ny))]
         return P, G, S
+
+    def walk_head(self, S, W):
+        """The walk's head and back hair (`walk_*_0`: the eye open, the hair as it hangs
+        when walking, a ponytail or long locks included) as layers glued at frame S's neck."""
+        hS = head_anchor(self.bt, *S); hW = head_anchor(self.bt, *W)
+        hx, hy = hS[0] - hW[0], hS[1] - hW[1]
+        head = self.named(pname(*W, "aim-head"), "head", *W)
+        back = self.named(pname(*W, "aim-headback"), "headback", *W, fill=FILL)
+        return L(head, hx, hy), L(back, hx, hy)
 
     def split_side(self, S, near):
         """`split_pose` for the side aim: the legs, the torso without the arms, and the far
@@ -1057,8 +1062,12 @@ class Author:
         viewer it is mirrored, so the arm hidden in front of the body is the right one,
         and the right arm of the rifles' pose (`shoot_up_6`) holds the gun up by the head."""
         d = T[1]; sx = -1 if d == "up" else 1
-        P = [("back", L(self.piece("headback", *T, fill=FILL), sx=sx)),
-             ("back", L(self.piece("gearback", *T, fill=FILL), sx=sx))]
+        side = d in ("left", "right")
+        if side:                          # the walk's head: the hair as it hangs walking
+            head, back = self.walk_head(T, ("walk", d, 0))
+        else:
+            head, back = L(self.head_piece(T), sx=sx), L(self.piece("headback", *T, fill=FILL), sx=sx)
+        P = [("back", back), ("back", L(self.piece("gearback", *T, fill=FILL), sx=sx))]
         gear = L(self.piece("gear", *T, fill=FILL), sx=sx)
         if split:
             legs, torso, arms = self.split_pose(T)
@@ -1068,7 +1077,7 @@ class Author:
         if d == "up":
             P.append(("head", self.hair_fill(T, sx)))
             P.append(("arms", self.up_gun_arm(T)[0]))
-        P.append(("head", L(self.head_piece(T), sx=sx)))
+        P.append(("head", head))
         return P
 
     def hand_gun(self, T, st):
@@ -1286,9 +1295,11 @@ class Author:
 
     def aim_walk(self, ms, back=False, strafe=None):
         """Walking while aiming: the held pose's upper body as one rigid block (torso, arms,
-        gun and head: no bob, the head steady, the hands on the gun) over LPC's walk legs
-        (frames 1-8, the legs of `<w>_walk`), its waist set on the walk's hips
-        (`waist_dx`). `back`: the same frames in reverse, walking backwards. `strafe`
+        gun and head, the hands on the gun) over LPC's walk legs (frames 1-8, the legs of
+        `<w>_walk`), bobbing with LPC's walk (a pixel down where its head goes down), its
+        waist set on the walk's hips (`waist_dx`). The walk's own waist (belt, waistband)
+        goes over the bottom of the torso (cut `WALK_WAIST` rows higher), so the join is
+        LPC's. `back`: the same frames in reverse, walking backwards. `strafe`
         ("right" or "left", the shooter's own side): the legs walk that way, across the
         aim (facing the viewer, stepping to the right walks to the left of the screen)."""
         out = {}
@@ -1296,28 +1307,62 @@ class Author:
             parts, muzzle, S, mirror = self.held(face)
             d = STRAFE[strafe][face] if strafe else face        # the way the legs walk
             dx = waist_dx(self.bt, S, d, mirror)
-            # from the side the walk's near hand swings over the back of the hip (frames 1
-            # and 2), and cut out it leaves a notch there: the hips of a frame where that hand
-            # hangs behind them (a band under the waist), drawn under the walking legs and
-            # dipping with them, fill it
-            W = ("walk", d, HIPS_FRAME); hyW = head_anchor(self.bt, *W)[1]
+            # from the side the walk's near hand swings over the hips and the far thigh, and
+            # cut out it leaves holes there: the hips of a frame where both arms are up off
+            # them (a band under the waist), drawn under the walking legs and dipping with
+            # them, fill them
+            W = (HIPS_FRAME[0], d, HIPS_FRAME[1]); hyW = head_anchor(self.bt, *W)[1]
             hips = (self.named(pname(*W, "aim-hips"), "body", *W, erase=EVERYWHERE,
                                whole=[[0, 0, 64, hyW + 28], [0, hyW + HIPS_BAND, 64, 64]], fill=FILL)
                     if d in ("left", "right") else None)
+            # the torso that walks ends where the walk's waist begins
+            parts = [(role, L(self.walk_torso(l["p"]), *[l.get(k, dv) for k, dv in
+                                                        (("x", 0), ("y", 0), ("r", 0), ("sx", 1))]))
+                     if l["p"].endswith(".aim-torso") else (role, l) for role, l in parts]
+            # the walk's legs go after the torso (and the gear on it), before the arms
+            at = next(i for i, (role, _) in enumerate(parts) if role == "legs")
+            end = at + 1
+            while end < len(parts) and parts[end][0] == "torso":
+                end += 1
+            hy0 = head_anchor(self.bt, "walk", d, 0)[1]
             seq = []
             for f in range(1, 9):
                 T = ("walk", d, f)
                 hyT = head_anchor(self.bt, *T)[1]
+                bob = hyT - hy0
                 legs = [L(self.piece("lower", *T, cut=hyT + 28))]
-                if hips:
+                if hips and self.hand_over_hips(T, W):
                     legs.insert(0, L(hips, 0, hyT - hyW))
                 layers = []
-                for role, l in parts:
-                    layers += legs if role == "legs" else [moved(l, dx)]
-                seq.append({"t": ms, "layers": layers, "points": {"muzzle": [muzzle[0] + dx, muzzle[1]]}})
+                for i, (role, l) in enumerate(parts):
+                    if role != "legs":
+                        layers.append(moved(l, dx, bob))
+                    if i == end - 1:
+                        layers += legs
+                seq.append({"t": ms, "layers": layers, "points": {"muzzle": [muzzle[0] + dx, muzzle[1] + bob]}})
             out[face] = seq[::-1] if back else seq
         kind = f"strafe_{strafe}" if strafe else ("back" if back else "walk")
         return {"label": AIM_LABELS[kind].format(self.spec["label"]), "loop": True, "directions": out}
+
+    def hand_over_hips(self, T, W):
+        """Whether walk frame T's arm lies over the hips band of frame W (cut out, it
+        leaves holes there; elsewhere the band would show behind narrower hips)."""
+        hyT = head_anchor(self.bt, *T)[1]; hyW = head_anchor(self.bt, *W)[1]
+        body = base_cell(os.path.join(SHEETS, mask_reference(self.bt)["body"], W[0] + ".png"), W[1], W[2])[..., 3] > 0
+        band = np.zeros((64, 64), bool)
+        band[hyW + 28:hyW + HIPS_BAND] = True
+        band &= body & ~bare_arms(self.bt, *W)
+        band = np.roll(band, hyT - hyW, 0)
+        return int((bare_arms(self.bt, *T) & band).sum()) >= HIPS_MIN
+
+    def walk_torso(self, name):
+        """The aiming torso `name` ending `WALK_WAIST` rows higher, for walking."""
+        rec = dict(self.pieces[name])
+        cut = head_anchor(self.bt, rec["anim"], rec["dir"], rec["frame"])[1] + AIM_CUT
+        rec["whole"] = [r for r in rec["whole"] if r != [0, cut, 64, 64]] + [[0, cut - WALK_WAIST, 64, 64]]
+        walk = name.replace(".aim-torso", ".aim-torso-walk")
+        self.pieces[walk] = rec
+        return walk
 
     # ------------------------------------------------------------- melee with the gun
     def whole_frame(self, anim, d, f):
@@ -1715,13 +1760,15 @@ AIM_SCRIPT = [
     dict(t=650, breath=0),
     dict(t=650, breath=1),
 ]
+WALK_WAIST = 3         # walking, the torso ends this many rows above `AIM_CUT`: the walk's waist
 AIM_WALK_MS = 100      # like `<w>_walk`, so a game can switch between them on any frame
 AIM_CUT = 31           # aiming poses are cut at the waist, this many rows under the head's top
 STILL = ("legs",)      # what the breath leaves; the rest (arms, hands and gun too) moves as one
 UP_ARM_INSET = 2       # the borrowed gun arm (away from the viewer) overlaps the shoulder this much
 UP_ELBOW_OUT = 1       # the borrowed left elbow (rifles, away from the viewer) sticks out this much
-HIPS_FRAME = 5         # walking from the side, the hips of this walk frame (the near hand behind them)...
-HIPS_BAND = 34         # ...rows `cut` to head top + this, go under the legs
+HIPS_FRAME = ("shoot", 6)  # walking from the side, the hips of this frame (the arms up, off them)...
+HIPS_BAND = 37         # ...rows `cut` to head top + this, go under the legs, in the frames
+HIPS_MIN = 25          # where the walk's hand covers at least this many of its pixels
 AIM_LABELS = {"aim": "{} aim", "walk": "{} aim walk", "back": "{} aim walk backwards",
               "strafe_right": "{} aim, strafe right", "strafe_left": "{} aim, strafe left"}
 # Strafing: the way the legs walk for each facing, stepping to the shooter's right or left.

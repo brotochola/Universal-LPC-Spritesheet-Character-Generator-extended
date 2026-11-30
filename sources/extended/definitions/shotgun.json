@@ -1750,8 +1750,7 @@
           "kind": "head",
           "anim": "walk",
           "dir": "left",
-          "frame": 0,
-          "onBody": 36
+          "frame": 0
         },
         "walk_left_0.aim-headback": {
           "kind": "headback",
@@ -1932,8 +1931,7 @@
           "kind": "head",
           "anim": "walk",
           "dir": "right",
-          "frame": 0,
-          "onBody": 36
+          "frame": 0
         },
         "walk_right_0.aim-headback": {
           "kind": "headback",
@@ -2196,27 +2194,136 @@
             [29, 46, 36, 47]
           ]
         },
-        "walk_left_5.aim-hips": {
+        "shoot_up_6.aim-torso-walk": {
           "kind": "body",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 5,
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 6,
           "erase": [[0, 0, 64, 64]],
           "whole": [
-            [0, 0, 64, 44],
-            [0, 50, 64, 64]
+            [41, 28, 44, 29],
+            [39, 29, 45, 30],
+            [38, 30, 46, 31],
+            [37, 31, 47, 33],
+            [22, 32, 25, 33],
+            [22, 33, 26, 35],
+            [36, 33, 47, 34],
+            [35, 34, 47, 37],
+            [23, 35, 26, 36],
+            [35, 37, 46, 38],
+            [35, 38, 45, 39],
+            [35, 39, 44, 40],
+            [35, 40, 43, 41],
+            [35, 41, 42, 42],
+            [35, 42, 41, 43],
+            [35, 43, 40, 44],
+            [35, 44, 38, 46],
+            [0, 44, 64, 64]
           ],
           "fill": 6
         },
-        "walk_right_5.aim-hips": {
+        "shoot_left_6.aim-hips": {
           "kind": "body",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 5,
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 6,
           "erase": [[0, 0, 64, 64]],
           "whole": [
-            [0, 0, 64, 44],
-            [0, 50, 64, 64]
+            [0, 0, 64, 43],
+            [0, 52, 64, 64]
+          ],
+          "fill": 6
+        },
+        "shoot_left_4.aim-torso-walk": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 4,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [14, 31, 20, 32],
+            [13, 32, 24, 33],
+            [38, 32, 46, 33],
+            [12, 33, 28, 36],
+            [37, 33, 47, 34],
+            [35, 34, 48, 35],
+            [34, 35, 49, 36],
+            [12, 36, 27, 38],
+            [33, 36, 49, 39],
+            [12, 38, 26, 39],
+            [13, 39, 26, 40],
+            [33, 39, 48, 40],
+            [22, 40, 26, 41],
+            [33, 40, 47, 41],
+            [33, 41, 45, 42],
+            [34, 42, 41, 43],
+            [0, 43, 64, 64]
+          ],
+          "fill": 6
+        },
+        "shoot_down_6.aim-torso-walk": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 6,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [20, 27, 23, 28],
+            [19, 28, 25, 29],
+            [18, 29, 26, 32],
+            [18, 32, 29, 33],
+            [18, 33, 30, 34],
+            [18, 34, 31, 35],
+            [19, 35, 31, 36],
+            [20, 36, 31, 37],
+            [35, 36, 39, 37],
+            [21, 37, 31, 38],
+            [33, 37, 39, 38],
+            [21, 38, 39, 40],
+            [22, 40, 39, 41],
+            [23, 41, 39, 42],
+            [27, 42, 38, 45],
+            [28, 45, 37, 46],
+            [29, 46, 36, 47],
+            [0, 43, 64, 64]
+          ],
+          "fill": 6
+        },
+        "shoot_right_6.aim-hips": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 6,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 43],
+            [0, 52, 64, 64]
+          ],
+          "fill": 6
+        },
+        "shoot_right_4.aim-torso-walk": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 4,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [44, 31, 50, 32],
+            [18, 32, 26, 33],
+            [40, 32, 51, 33],
+            [17, 33, 27, 34],
+            [37, 33, 52, 38],
+            [16, 34, 29, 35],
+            [15, 35, 30, 36],
+            [15, 36, 31, 39],
+            [38, 38, 52, 39],
+            [16, 39, 31, 40],
+            [38, 39, 51, 40],
+            [17, 40, 31, 41],
+            [38, 40, 42, 41],
+            [19, 41, 31, 42],
+            [23, 42, 30, 43],
+            [0, 43, 64, 64]
           ],
           "fill": 6
         },
@@ -7761,15 +7868,15 @@
                     "x": 3
                   },
                   {
-                    "p": "walk_up_1.lower"
-                  },
-                  {
-                    "p": "shoot_up_6.aim-torso",
+                    "p": "shoot_up_6.aim-torso-walk",
                     "x": 1
                   },
                   {
                     "p": "shoot_up_6.gear",
                     "x": 1
+                  },
+                  {
+                    "p": "walk_up_1.lower"
                   },
                   {
                     "p": "shoot_up_6.aim-arms",
@@ -7807,19 +7914,19 @@
                   {
                     "p": "spellcast_up_2.elbow",
                     "x": 3
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_up_2.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
                     "x": 1
                   },
@@ -7842,46 +7949,53 @@
                   {
                     "p": "shotgun_back",
                     "x": 38,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "shoot_up_6.headback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_up_6.gearback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "spellcast_up_2.elbow",
-                    "x": 3
+                    "x": 3,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "walk_up_3.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
-                    "x": 1
-                  },
-                  {
-                    "p": "walk_up_0.hairfill-shoot6",
+                    "x": 1,
                     "y": 1
                   },
                   {
+                    "p": "walk_up_0.hairfill-shoot6",
+                    "y": 2
+                  },
+                  {
                     "p": "shoot_up_6.head",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 6]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -7903,19 +8017,19 @@
                   {
                     "p": "spellcast_up_2.elbow",
                     "x": 3
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_up_4.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
                     "x": 1
                   },
@@ -7951,19 +8065,19 @@
                   {
                     "p": "spellcast_up_2.elbow",
                     "x": 3
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_up_5.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
                     "x": 1
                   },
@@ -7999,19 +8113,19 @@
                   {
                     "p": "spellcast_up_2.elbow",
                     "x": 3
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_up_6.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
                     "x": 1
                   },
@@ -8034,46 +8148,53 @@
                   {
                     "p": "shotgun_back",
                     "x": 38,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "shoot_up_6.headback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_up_6.gearback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "spellcast_up_2.elbow",
-                    "x": 3
+                    "x": 3,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "walk_up_7.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
-                    "x": 1
-                  },
-                  {
-                    "p": "walk_up_0.hairfill-shoot6",
+                    "x": 1,
                     "y": 1
                   },
                   {
+                    "p": "walk_up_0.hairfill-shoot6",
+                    "y": 2
+                  },
+                  {
                     "p": "shoot_up_6.head",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 6]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -8097,15 +8218,15 @@
                     "x": 3
                   },
                   {
-                    "p": "walk_up_8.lower"
-                  },
-                  {
-                    "p": "shoot_up_6.aim-torso",
+                    "p": "shoot_up_6.aim-torso-walk",
                     "x": 1
                   },
                   {
                     "p": "shoot_up_6.gear",
                     "x": 1
+                  },
+                  {
+                    "p": "walk_up_8.lower"
                   },
                   {
                     "p": "shoot_up_6.aim-arms",
@@ -8130,66 +8251,75 @@
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_left_0.aim-headback"
+                    "p": "walk_left_0.aim-headback",
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.gearback",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_6.aim-back",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
-                    "p": "walk_left_5.aim-hips"
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_left_6.aim-hips",
+                    "y": 1
                   },
                   {
                     "p": "walk_left_1.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.aim-near",
                     "x": -9,
-                    "y": -2
+                    "y": -1
                   },
                   {
-                    "p": "walk_left_0.aim-head"
+                    "p": "walk_left_0.aim-head",
+                    "y": 1
                   },
                   {
                     "p": "shotgun",
                     "x": 2,
-                    "y": 30,
+                    "y": 31,
                     "sx": -1
                   },
                   {
                     "p": "shotgun_forend",
                     "x": 15,
-                    "y": 32,
+                    "y": 33,
                     "sx": -1
                   },
                   {
                     "p": "shoot_left_4.gunfist",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.aim-nearhand",
                     "x": -9,
-                    "y": -2
+                    "y": -1
                   }
                 ],
                 "points": {
-                  "muzzle": [10, 31]
+                  "muzzle": [10, 32]
                 }
               },
               {
@@ -8207,21 +8337,20 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.aim-hips"
                   },
                   {
                     "p": "walk_left_2.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
                     "x": -1
                   },
@@ -8274,21 +8403,17 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1
                   },
                   {
                     "p": "walk_left_3.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
                     "x": -1
                   },
@@ -8341,21 +8466,17 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1
                   },
                   {
                     "p": "walk_left_4.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
                     "x": -1
                   },
@@ -8397,66 +8518,71 @@
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_left_0.aim-headback"
+                    "p": "walk_left_0.aim-headback",
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.gearback",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_6.aim-back",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
-                    "p": "walk_left_5.aim-hips"
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "walk_left_5.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.aim-near",
                     "x": -9,
-                    "y": -2
+                    "y": -1
                   },
                   {
-                    "p": "walk_left_0.aim-head"
+                    "p": "walk_left_0.aim-head",
+                    "y": 1
                   },
                   {
                     "p": "shotgun",
                     "x": 2,
-                    "y": 30,
+                    "y": 31,
                     "sx": -1
                   },
                   {
                     "p": "shotgun_forend",
                     "x": 15,
-                    "y": 32,
+                    "y": 33,
                     "sx": -1
                   },
                   {
                     "p": "shoot_left_4.gunfist",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.aim-nearhand",
                     "x": -9,
-                    "y": -2
+                    "y": -1
                   }
                 ],
                 "points": {
-                  "muzzle": [10, 31]
+                  "muzzle": [10, 32]
                 }
               },
               {
@@ -8474,21 +8600,17 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1
                   },
                   {
                     "p": "walk_left_6.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
                     "x": -1
                   },
@@ -8541,21 +8663,17 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1
                   },
                   {
                     "p": "walk_left_7.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
                     "x": -1
                   },
@@ -8608,19 +8726,18 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_left_8.lower"
-                  },
-                  {
-                    "p": "shoot_left_4.aim-torso",
+                    "p": "shoot_left_4.aim-torso-walk",
                     "x": -1
                   },
                   {
                     "p": "shoot_left_4.gear",
                     "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.aim-hips"
+                  },
+                  {
+                    "p": "walk_left_8.lower"
                   },
                   {
                     "p": "shoot_left_4.aim-far",
@@ -8674,15 +8791,15 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_down_1.lower"
-                  },
-                  {
-                    "p": "shoot_down_6.aim-torso",
+                    "p": "shoot_down_6.aim-torso-walk",
                     "x": 1
                   },
                   {
                     "p": "shoot_down_6.gear",
                     "x": 1
+                  },
+                  {
+                    "p": "walk_down_1.lower"
                   },
                   {
                     "p": "shoot_down_6.aim-arms",
@@ -8711,20 +8828,20 @@
                   },
                   {
                     "p": "shoot_down_6.gearback",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
                     "x": 1
                   },
                   {
                     "p": "walk_down_2.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
                     "x": 1
                   },
@@ -8747,39 +8864,45 @@
                 "layers": [
                   {
                     "p": "shoot_down_6.headback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_down_6.gearback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "walk_down_3.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shotgun_aim",
                     "x": 22,
-                    "y": 34
+                    "y": 35
                   },
                   {
                     "p": "shoot_down_6.head",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   }
                 ],
                 "points": {
-                  "muzzle": [31, 44]
+                  "muzzle": [31, 45]
                 }
               },
               {
@@ -8791,20 +8914,20 @@
                   },
                   {
                     "p": "shoot_down_6.gearback",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
                     "x": 1
                   },
                   {
                     "p": "walk_down_4.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
                     "x": 1
                   },
@@ -8831,20 +8954,20 @@
                   },
                   {
                     "p": "shoot_down_6.gearback",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
                     "x": 1
                   },
                   {
                     "p": "walk_down_5.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
                     "x": 1
                   },
@@ -8871,20 +8994,20 @@
                   },
                   {
                     "p": "shoot_down_6.gearback",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
                     "x": 1
                   },
                   {
                     "p": "walk_down_6.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
                     "x": 1
                   },
@@ -8907,39 +9030,45 @@
                 "layers": [
                   {
                     "p": "shoot_down_6.headback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_down_6.gearback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "walk_down_7.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shotgun_aim",
                     "x": 22,
-                    "y": 34
+                    "y": 35
                   },
                   {
                     "p": "shoot_down_6.head",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   }
                 ],
                 "points": {
-                  "muzzle": [31, 44]
+                  "muzzle": [31, 45]
                 }
               },
               {
@@ -8954,15 +9083,15 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_down_8.lower"
-                  },
-                  {
-                    "p": "shoot_down_6.aim-torso",
+                    "p": "shoot_down_6.aim-torso-walk",
                     "x": 1
                   },
                   {
                     "p": "shoot_down_6.gear",
                     "x": 1
+                  },
+                  {
+                    "p": "walk_down_8.lower"
                   },
                   {
                     "p": "shoot_down_6.aim-arms",
@@ -8988,64 +9117,73 @@
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_right_0.aim-headback"
+                    "p": "walk_right_0.aim-headback",
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.gearback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_6.aim-back",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips"
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_right_6.aim-hips",
+                    "y": 1
                   },
                   {
                     "p": "walk_right_1.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.aim-near",
                     "x": 9,
-                    "y": -2
+                    "y": -1
                   },
                   {
-                    "p": "walk_right_0.aim-head"
+                    "p": "walk_right_0.aim-head",
+                    "y": 1
                   },
                   {
                     "p": "shotgun",
                     "x": 28,
-                    "y": 30
+                    "y": 31
                   },
                   {
                     "p": "shotgun_forend",
                     "x": 41,
-                    "y": 32
+                    "y": 33
                   },
                   {
                     "p": "shoot_right_4.gunfist",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.aim-nearhand",
                     "x": 9,
-                    "y": -2
+                    "y": -1
                   }
                 ],
                 "points": {
-                  "muzzle": [53, 31]
+                  "muzzle": [53, 32]
                 }
               },
               {
@@ -9063,21 +9201,20 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_6.aim-hips"
                   },
                   {
                     "p": "walk_right_2.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
                     "x": 1
                   },
@@ -9128,21 +9265,17 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_right_3.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
                     "x": 1
                   },
@@ -9193,21 +9326,17 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_right_4.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
                     "x": 1
                   },
@@ -9247,64 +9376,69 @@
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_right_0.aim-headback"
+                    "p": "walk_right_0.aim-headback",
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.gearback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_6.aim-back",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips"
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "walk_right_5.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.aim-near",
                     "x": 9,
-                    "y": -2
+                    "y": -1
                   },
                   {
-                    "p": "walk_right_0.aim-head"
+                    "p": "walk_right_0.aim-head",
+                    "y": 1
                   },
                   {
                     "p": "shotgun",
                     "x": 28,
-                    "y": 30
+                    "y": 31
                   },
                   {
                     "p": "shotgun_forend",
                     "x": 41,
-                    "y": 32
+                    "y": 33
                   },
                   {
                     "p": "shoot_right_4.gunfist",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.aim-nearhand",
                     "x": 9,
-                    "y": -2
+                    "y": -1
                   }
                 ],
                 "points": {
-                  "muzzle": [53, 31]
+                  "muzzle": [53, 32]
                 }
               },
               {
@@ -9322,21 +9456,17 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_right_6.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
                     "x": 1
                   },
@@ -9387,21 +9517,17 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_right_7.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
                     "x": 1
                   },
@@ -9452,19 +9578,18 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_right_8.lower"
-                  },
-                  {
-                    "p": "shoot_right_4.aim-torso",
+                    "p": "shoot_right_4.aim-torso-walk",
                     "x": 1
                   },
                   {
                     "p": "shoot_right_4.gear",
                     "x": 1
+                  },
+                  {
+                    "p": "shoot_right_6.aim-hips"
+                  },
+                  {
+                    "p": "walk_right_8.lower"
                   },
                   {
                     "p": "shoot_right_4.aim-far",
@@ -9531,15 +9656,15 @@
                     "x": 3
                   },
                   {
-                    "p": "walk_up_8.lower"
-                  },
-                  {
-                    "p": "shoot_up_6.aim-torso",
+                    "p": "shoot_up_6.aim-torso-walk",
                     "x": 1
                   },
                   {
                     "p": "shoot_up_6.gear",
                     "x": 1
+                  },
+                  {
+                    "p": "walk_up_8.lower"
                   },
                   {
                     "p": "shoot_up_6.aim-arms",
@@ -9564,46 +9689,53 @@
                   {
                     "p": "shotgun_back",
                     "x": 38,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "shoot_up_6.headback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_up_6.gearback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "spellcast_up_2.elbow",
-                    "x": 3
+                    "x": 3,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "walk_up_7.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
-                    "x": 1
-                  },
-                  {
-                    "p": "walk_up_0.hairfill-shoot6",
+                    "x": 1,
                     "y": 1
                   },
                   {
+                    "p": "walk_up_0.hairfill-shoot6",
+                    "y": 2
+                  },
+                  {
                     "p": "shoot_up_6.head",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 6]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -9625,19 +9757,19 @@
                   {
                     "p": "spellcast_up_2.elbow",
                     "x": 3
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_up_6.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
                     "x": 1
                   },
@@ -9673,19 +9805,19 @@
                   {
                     "p": "spellcast_up_2.elbow",
                     "x": 3
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_up_5.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
                     "x": 1
                   },
@@ -9721,19 +9853,19 @@
                   {
                     "p": "spellcast_up_2.elbow",
                     "x": 3
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_up_4.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
                     "x": 1
                   },
@@ -9756,46 +9888,53 @@
                   {
                     "p": "shotgun_back",
                     "x": 38,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "shoot_up_6.headback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_up_6.gearback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "spellcast_up_2.elbow",
-                    "x": 3
+                    "x": 3,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "walk_up_3.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
-                    "x": 1
-                  },
-                  {
-                    "p": "walk_up_0.hairfill-shoot6",
+                    "x": 1,
                     "y": 1
                   },
                   {
+                    "p": "walk_up_0.hairfill-shoot6",
+                    "y": 2
+                  },
+                  {
                     "p": "shoot_up_6.head",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 6]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -9817,19 +9956,19 @@
                   {
                     "p": "spellcast_up_2.elbow",
                     "x": 3
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_up_2.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
                     "x": 1
                   },
@@ -9867,15 +10006,15 @@
                     "x": 3
                   },
                   {
-                    "p": "walk_up_1.lower"
-                  },
-                  {
-                    "p": "shoot_up_6.aim-torso",
+                    "p": "shoot_up_6.aim-torso-walk",
                     "x": 1
                   },
                   {
                     "p": "shoot_up_6.gear",
                     "x": 1
+                  },
+                  {
+                    "p": "walk_up_1.lower"
                   },
                   {
                     "p": "shoot_up_6.aim-arms",
@@ -9911,21 +10050,20 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.aim-hips"
                   },
                   {
                     "p": "walk_left_8.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
                     "x": -1
                   },
@@ -9978,21 +10116,17 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1
                   },
                   {
                     "p": "walk_left_7.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
                     "x": -1
                   },
@@ -10045,21 +10179,17 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1
                   },
                   {
                     "p": "walk_left_6.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
                     "x": -1
                   },
@@ -10101,66 +10231,71 @@
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_left_0.aim-headback"
+                    "p": "walk_left_0.aim-headback",
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.gearback",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_6.aim-back",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
-                    "p": "walk_left_5.aim-hips"
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "walk_left_5.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.aim-near",
                     "x": -9,
-                    "y": -2
+                    "y": -1
                   },
                   {
-                    "p": "walk_left_0.aim-head"
+                    "p": "walk_left_0.aim-head",
+                    "y": 1
                   },
                   {
                     "p": "shotgun",
                     "x": 2,
-                    "y": 30,
+                    "y": 31,
                     "sx": -1
                   },
                   {
                     "p": "shotgun_forend",
                     "x": 15,
-                    "y": 32,
+                    "y": 33,
                     "sx": -1
                   },
                   {
                     "p": "shoot_left_4.gunfist",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.aim-nearhand",
                     "x": -9,
-                    "y": -2
+                    "y": -1
                   }
                 ],
                 "points": {
-                  "muzzle": [10, 31]
+                  "muzzle": [10, 32]
                 }
               },
               {
@@ -10178,21 +10313,17 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1
                   },
                   {
                     "p": "walk_left_4.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
                     "x": -1
                   },
@@ -10245,21 +10376,17 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1
                   },
                   {
                     "p": "walk_left_3.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
                     "x": -1
                   },
@@ -10312,21 +10439,20 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.aim-hips"
                   },
                   {
                     "p": "walk_left_2.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
                     "x": -1
                   },
@@ -10368,66 +10494,75 @@
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_left_0.aim-headback"
+                    "p": "walk_left_0.aim-headback",
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.gearback",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_6.aim-back",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
-                    "p": "walk_left_5.aim-hips"
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_left_6.aim-hips",
+                    "y": 1
                   },
                   {
                     "p": "walk_left_1.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.aim-near",
                     "x": -9,
-                    "y": -2
+                    "y": -1
                   },
                   {
-                    "p": "walk_left_0.aim-head"
+                    "p": "walk_left_0.aim-head",
+                    "y": 1
                   },
                   {
                     "p": "shotgun",
                     "x": 2,
-                    "y": 30,
+                    "y": 31,
                     "sx": -1
                   },
                   {
                     "p": "shotgun_forend",
                     "x": 15,
-                    "y": 32,
+                    "y": 33,
                     "sx": -1
                   },
                   {
                     "p": "shoot_left_4.gunfist",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.aim-nearhand",
                     "x": -9,
-                    "y": -2
+                    "y": -1
                   }
                 ],
                 "points": {
-                  "muzzle": [10, 31]
+                  "muzzle": [10, 32]
                 }
               }
             ],
@@ -10444,15 +10579,15 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_down_8.lower"
-                  },
-                  {
-                    "p": "shoot_down_6.aim-torso",
+                    "p": "shoot_down_6.aim-torso-walk",
                     "x": 1
                   },
                   {
                     "p": "shoot_down_6.gear",
                     "x": 1
+                  },
+                  {
+                    "p": "walk_down_8.lower"
                   },
                   {
                     "p": "shoot_down_6.aim-arms",
@@ -10477,39 +10612,45 @@
                 "layers": [
                   {
                     "p": "shoot_down_6.headback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_down_6.gearback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "walk_down_7.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shotgun_aim",
                     "x": 22,
-                    "y": 34
+                    "y": 35
                   },
                   {
                     "p": "shoot_down_6.head",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   }
                 ],
                 "points": {
-                  "muzzle": [31, 44]
+                  "muzzle": [31, 45]
                 }
               },
               {
@@ -10521,20 +10662,20 @@
                   },
                   {
                     "p": "shoot_down_6.gearback",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
                     "x": 1
                   },
                   {
                     "p": "walk_down_6.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
                     "x": 1
                   },
@@ -10561,20 +10702,20 @@
                   },
                   {
                     "p": "shoot_down_6.gearback",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
                     "x": 1
                   },
                   {
                     "p": "walk_down_5.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
                     "x": 1
                   },
@@ -10601,20 +10742,20 @@
                   },
                   {
                     "p": "shoot_down_6.gearback",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
                     "x": 1
                   },
                   {
                     "p": "walk_down_4.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
                     "x": 1
                   },
@@ -10637,39 +10778,45 @@
                 "layers": [
                   {
                     "p": "shoot_down_6.headback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_down_6.gearback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "walk_down_3.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shotgun_aim",
                     "x": 22,
-                    "y": 34
+                    "y": 35
                   },
                   {
                     "p": "shoot_down_6.head",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   }
                 ],
                 "points": {
-                  "muzzle": [31, 44]
+                  "muzzle": [31, 45]
                 }
               },
               {
@@ -10681,20 +10828,20 @@
                   },
                   {
                     "p": "shoot_down_6.gearback",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
                     "x": 1
                   },
                   {
                     "p": "walk_down_2.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
                     "x": 1
                   },
@@ -10724,15 +10871,15 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_down_1.lower"
-                  },
-                  {
-                    "p": "shoot_down_6.aim-torso",
+                    "p": "shoot_down_6.aim-torso-walk",
                     "x": 1
                   },
                   {
                     "p": "shoot_down_6.gear",
                     "x": 1
+                  },
+                  {
+                    "p": "walk_down_1.lower"
                   },
                   {
                     "p": "shoot_down_6.aim-arms",
@@ -10769,21 +10916,20 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_6.aim-hips"
                   },
                   {
                     "p": "walk_right_8.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
                     "x": 1
                   },
@@ -10834,21 +10980,17 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_right_7.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
                     "x": 1
                   },
@@ -10899,21 +11041,17 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_right_6.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
                     "x": 1
                   },
@@ -10953,64 +11091,69 @@
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_right_0.aim-headback"
+                    "p": "walk_right_0.aim-headback",
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.gearback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_6.aim-back",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips"
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "walk_right_5.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.aim-near",
                     "x": 9,
-                    "y": -2
+                    "y": -1
                   },
                   {
-                    "p": "walk_right_0.aim-head"
+                    "p": "walk_right_0.aim-head",
+                    "y": 1
                   },
                   {
                     "p": "shotgun",
                     "x": 28,
-                    "y": 30
+                    "y": 31
                   },
                   {
                     "p": "shotgun_forend",
                     "x": 41,
-                    "y": 32
+                    "y": 33
                   },
                   {
                     "p": "shoot_right_4.gunfist",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.aim-nearhand",
                     "x": 9,
-                    "y": -2
+                    "y": -1
                   }
                 ],
                 "points": {
-                  "muzzle": [53, 31]
+                  "muzzle": [53, 32]
                 }
               },
               {
@@ -11028,21 +11171,17 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_right_4.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
                     "x": 1
                   },
@@ -11093,21 +11232,17 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_right_3.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
                     "x": 1
                   },
@@ -11158,21 +11293,20 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_6.aim-hips"
                   },
                   {
                     "p": "walk_right_2.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
                     "x": 1
                   },
@@ -11212,64 +11346,73 @@
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_right_0.aim-headback"
+                    "p": "walk_right_0.aim-headback",
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.gearback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_6.aim-back",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips"
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_right_6.aim-hips",
+                    "y": 1
                   },
                   {
                     "p": "walk_right_1.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.aim-near",
                     "x": 9,
-                    "y": -2
+                    "y": -1
                   },
                   {
-                    "p": "walk_right_0.aim-head"
+                    "p": "walk_right_0.aim-head",
+                    "y": 1
                   },
                   {
                     "p": "shotgun",
                     "x": 28,
-                    "y": 30
+                    "y": 31
                   },
                   {
                     "p": "shotgun_forend",
                     "x": 41,
-                    "y": 32
+                    "y": 33
                   },
                   {
                     "p": "shoot_right_4.gunfist",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.aim-nearhand",
                     "x": 9,
-                    "y": -2
+                    "y": -1
                   }
                 ],
                 "points": {
-                  "muzzle": [53, 31]
+                  "muzzle": [53, 32]
                 }
               }
             ]
@@ -13950,8 +14093,7 @@
           "kind": "head",
           "anim": "walk",
           "dir": "left",
-          "frame": 0,
-          "onBody": 36
+          "frame": 0
         },
         "walk_left_0.aim-headback": {
           "kind": "headback",
@@ -14143,8 +14285,7 @@
           "kind": "head",
           "anim": "walk",
           "dir": "right",
-          "frame": 0,
-          "onBody": 36
+          "frame": 0
         },
         "walk_right_0.aim-headback": {
           "kind": "headback",
@@ -14415,27 +14556,142 @@
             [29, 46, 36, 47]
           ]
         },
-        "walk_left_5.aim-hips": {
+        "shoot_up_6.aim-torso-walk": {
           "kind": "body",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 5,
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 6,
           "erase": [[0, 0, 64, 64]],
           "whole": [
-            [0, 0, 64, 44],
-            [0, 50, 64, 64]
+            [41, 28, 44, 29],
+            [39, 29, 45, 30],
+            [38, 30, 46, 31],
+            [37, 31, 47, 33],
+            [23, 33, 47, 36],
+            [35, 36, 47, 37],
+            [35, 37, 46, 38],
+            [35, 38, 45, 39],
+            [35, 39, 44, 40],
+            [35, 40, 43, 41],
+            [35, 41, 42, 42],
+            [35, 42, 41, 43],
+            [35, 43, 40, 44],
+            [35, 44, 38, 46],
+            [0, 44, 64, 64]
           ],
           "fill": 6
         },
-        "walk_right_5.aim-hips": {
+        "shoot_left_6.aim-hips": {
           "kind": "body",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 5,
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 6,
           "erase": [[0, 0, 64, 64]],
           "whole": [
-            [0, 0, 64, 44],
-            [0, 50, 64, 64]
+            [0, 0, 64, 43],
+            [0, 52, 64, 64]
+          ],
+          "fill": 6
+        },
+        "shoot_left_4.aim-torso-walk": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 4,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [14, 31, 20, 32],
+            [38, 31, 41, 32],
+            [13, 32, 24, 33],
+            [37, 32, 46, 33],
+            [12, 33, 28, 37],
+            [36, 33, 47, 34],
+            [35, 34, 48, 35],
+            [34, 35, 49, 36],
+            [33, 36, 49, 39],
+            [12, 37, 27, 38],
+            [12, 38, 26, 39],
+            [13, 39, 25, 40],
+            [33, 39, 48, 40],
+            [22, 40, 25, 41],
+            [33, 40, 47, 41],
+            [33, 41, 45, 42],
+            [34, 42, 41, 43],
+            [37, 43, 41, 44],
+            [37, 44, 40, 45],
+            [0, 43, 64, 64]
+          ],
+          "fill": 6
+        },
+        "shoot_down_6.aim-torso-walk": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 6,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [20, 27, 23, 28],
+            [19, 28, 25, 29],
+            [18, 29, 26, 32],
+            [18, 32, 29, 33],
+            [18, 33, 30, 34],
+            [35, 33, 38, 34],
+            [18, 34, 31, 35],
+            [34, 34, 38, 36],
+            [19, 35, 31, 36],
+            [20, 36, 31, 37],
+            [34, 36, 39, 37],
+            [21, 37, 31, 38],
+            [33, 37, 39, 38],
+            [21, 38, 39, 40],
+            [22, 40, 39, 41],
+            [23, 41, 39, 42],
+            [27, 42, 38, 45],
+            [28, 45, 37, 46],
+            [29, 46, 36, 47],
+            [0, 43, 64, 64]
+          ],
+          "fill": 6
+        },
+        "shoot_right_6.aim-hips": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 6,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 43],
+            [0, 52, 64, 64]
+          ],
+          "fill": 6
+        },
+        "shoot_right_4.aim-torso-walk": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 4,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [23, 31, 26, 32],
+            [44, 31, 50, 32],
+            [18, 32, 27, 33],
+            [40, 32, 51, 33],
+            [17, 33, 28, 34],
+            [36, 33, 52, 37],
+            [16, 34, 29, 35],
+            [15, 35, 30, 36],
+            [15, 36, 31, 39],
+            [37, 37, 52, 38],
+            [38, 38, 52, 39],
+            [16, 39, 31, 40],
+            [39, 39, 51, 40],
+            [17, 40, 31, 41],
+            [39, 40, 42, 41],
+            [19, 41, 31, 42],
+            [23, 42, 30, 43],
+            [23, 43, 27, 44],
+            [24, 44, 27, 45],
+            [0, 43, 64, 64]
           ],
           "fill": 6
         },
@@ -19972,15 +20228,15 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_up_1.lower"
-                  },
-                  {
-                    "p": "shoot_up_6.aim-torso",
+                    "p": "shoot_up_6.aim-torso-walk",
                     "x": 1
                   },
                   {
                     "p": "shoot_up_6.gear",
                     "x": 1
+                  },
+                  {
+                    "p": "walk_up_1.lower"
                   },
                   {
                     "p": "shoot_up_6.aim-arms",
@@ -20017,20 +20273,20 @@
                   },
                   {
                     "p": "spellcast_up_2.elbow",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
                     "x": 1
                   },
                   {
                     "p": "walk_up_2.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
                     "x": 1
                   },
@@ -20053,46 +20309,53 @@
                   {
                     "p": "shotgun_back",
                     "x": 38,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "shoot_up_6.headback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_up_6.gearback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "spellcast_up_2.elbow",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "walk_up_3.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
-                    "x": 1
-                  },
-                  {
-                    "p": "walk_up_0.hairfill-shoot6",
+                    "x": 1,
                     "y": 1
                   },
                   {
+                    "p": "walk_up_0.hairfill-shoot6",
+                    "y": 2
+                  },
+                  {
                     "p": "shoot_up_6.head",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 6]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -20113,20 +20376,20 @@
                   },
                   {
                     "p": "spellcast_up_2.elbow",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
                     "x": 1
                   },
                   {
                     "p": "walk_up_4.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
                     "x": 1
                   },
@@ -20161,20 +20424,20 @@
                   },
                   {
                     "p": "spellcast_up_2.elbow",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
                     "x": 1
                   },
                   {
                     "p": "walk_up_5.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
                     "x": 1
                   },
@@ -20209,20 +20472,20 @@
                   },
                   {
                     "p": "spellcast_up_2.elbow",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
                     "x": 1
                   },
                   {
                     "p": "walk_up_6.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
                     "x": 1
                   },
@@ -20245,46 +20508,53 @@
                   {
                     "p": "shotgun_back",
                     "x": 38,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "shoot_up_6.headback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_up_6.gearback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "spellcast_up_2.elbow",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "walk_up_7.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
-                    "x": 1
-                  },
-                  {
-                    "p": "walk_up_0.hairfill-shoot6",
+                    "x": 1,
                     "y": 1
                   },
                   {
+                    "p": "walk_up_0.hairfill-shoot6",
+                    "y": 2
+                  },
+                  {
                     "p": "shoot_up_6.head",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 6]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -20308,15 +20578,15 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_up_8.lower"
-                  },
-                  {
-                    "p": "shoot_up_6.aim-torso",
+                    "p": "shoot_up_6.aim-torso-walk",
                     "x": 1
                   },
                   {
                     "p": "shoot_up_6.gear",
                     "x": 1
+                  },
+                  {
+                    "p": "walk_up_8.lower"
                   },
                   {
                     "p": "shoot_up_6.aim-arms",
@@ -20341,66 +20611,75 @@
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_left_0.aim-headback"
+                    "p": "walk_left_0.aim-headback",
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.gearback",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_6.aim-back",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
-                    "p": "walk_left_5.aim-hips"
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_left_6.aim-hips",
+                    "y": 1
                   },
                   {
                     "p": "walk_left_1.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.aim-near",
                     "x": -9,
-                    "y": -2
+                    "y": -1
                   },
                   {
-                    "p": "walk_left_0.aim-head"
+                    "p": "walk_left_0.aim-head",
+                    "y": 1
                   },
                   {
                     "p": "shotgun",
                     "x": 2,
-                    "y": 30,
+                    "y": 31,
                     "sx": -1
                   },
                   {
                     "p": "shotgun_forend",
                     "x": 15,
-                    "y": 32,
+                    "y": 33,
                     "sx": -1
                   },
                   {
                     "p": "shoot_left_4.gunfist",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.aim-nearhand",
                     "x": -9,
-                    "y": -2
+                    "y": -1
                   }
                 ],
                 "points": {
-                  "muzzle": [10, 31]
+                  "muzzle": [10, 32]
                 }
               },
               {
@@ -20418,21 +20697,20 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.aim-hips"
                   },
                   {
                     "p": "walk_left_2.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
                     "x": -1
                   },
@@ -20485,21 +20763,17 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1
                   },
                   {
                     "p": "walk_left_3.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
                     "x": -1
                   },
@@ -20552,21 +20826,17 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1
                   },
                   {
                     "p": "walk_left_4.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
                     "x": -1
                   },
@@ -20608,66 +20878,71 @@
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_left_0.aim-headback"
+                    "p": "walk_left_0.aim-headback",
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.gearback",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_6.aim-back",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
-                    "p": "walk_left_5.aim-hips"
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "walk_left_5.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.aim-near",
                     "x": -9,
-                    "y": -2
+                    "y": -1
                   },
                   {
-                    "p": "walk_left_0.aim-head"
+                    "p": "walk_left_0.aim-head",
+                    "y": 1
                   },
                   {
                     "p": "shotgun",
                     "x": 2,
-                    "y": 30,
+                    "y": 31,
                     "sx": -1
                   },
                   {
                     "p": "shotgun_forend",
                     "x": 15,
-                    "y": 32,
+                    "y": 33,
                     "sx": -1
                   },
                   {
                     "p": "shoot_left_4.gunfist",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.aim-nearhand",
                     "x": -9,
-                    "y": -2
+                    "y": -1
                   }
                 ],
                 "points": {
-                  "muzzle": [10, 31]
+                  "muzzle": [10, 32]
                 }
               },
               {
@@ -20685,21 +20960,17 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1
                   },
                   {
                     "p": "walk_left_6.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
                     "x": -1
                   },
@@ -20752,21 +21023,17 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1
                   },
                   {
                     "p": "walk_left_7.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
                     "x": -1
                   },
@@ -20819,19 +21086,18 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_left_8.lower"
-                  },
-                  {
-                    "p": "shoot_left_4.aim-torso",
+                    "p": "shoot_left_4.aim-torso-walk",
                     "x": -1
                   },
                   {
                     "p": "shoot_left_4.gear",
                     "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.aim-hips"
+                  },
+                  {
+                    "p": "walk_left_8.lower"
                   },
                   {
                     "p": "shoot_left_4.aim-far",
@@ -20885,15 +21151,15 @@
                     "x": 2
                   },
                   {
-                    "p": "walk_down_1.lower"
-                  },
-                  {
-                    "p": "shoot_down_6.aim-torso",
+                    "p": "shoot_down_6.aim-torso-walk",
                     "x": 2
                   },
                   {
                     "p": "shoot_down_6.gear",
                     "x": 2
+                  },
+                  {
+                    "p": "walk_down_1.lower"
                   },
                   {
                     "p": "shoot_down_6.aim-arms",
@@ -20922,20 +21188,20 @@
                   },
                   {
                     "p": "shoot_down_6.gearback",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
                     "x": 2
                   },
                   {
                     "p": "walk_down_2.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 2
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 2
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
                     "x": 2
                   },
@@ -20958,39 +21224,45 @@
                 "layers": [
                   {
                     "p": "shoot_down_6.headback",
-                    "x": 2
+                    "x": 2,
+                    "y": 1
                   },
                   {
                     "p": "shoot_down_6.gearback",
-                    "x": 2
+                    "x": 2,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 2,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
+                    "x": 2,
+                    "y": 1
                   },
                   {
                     "p": "walk_down_3.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 2
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 2
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
-                    "x": 2
+                    "x": 2,
+                    "y": 1
                   },
                   {
                     "p": "shotgun_aim",
                     "x": 23,
-                    "y": 34
+                    "y": 35
                   },
                   {
                     "p": "shoot_down_6.head",
-                    "x": 2
+                    "x": 2,
+                    "y": 1
                   }
                 ],
                 "points": {
-                  "muzzle": [32, 44]
+                  "muzzle": [32, 45]
                 }
               },
               {
@@ -21002,20 +21274,20 @@
                   },
                   {
                     "p": "shoot_down_6.gearback",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
                     "x": 2
                   },
                   {
                     "p": "walk_down_4.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 2
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 2
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
                     "x": 2
                   },
@@ -21042,20 +21314,20 @@
                   },
                   {
                     "p": "shoot_down_6.gearback",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
                     "x": 2
                   },
                   {
                     "p": "walk_down_5.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 2
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 2
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
                     "x": 2
                   },
@@ -21082,20 +21354,20 @@
                   },
                   {
                     "p": "shoot_down_6.gearback",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
                     "x": 2
                   },
                   {
                     "p": "walk_down_6.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 2
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 2
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
                     "x": 2
                   },
@@ -21118,39 +21390,45 @@
                 "layers": [
                   {
                     "p": "shoot_down_6.headback",
-                    "x": 2
+                    "x": 2,
+                    "y": 1
                   },
                   {
                     "p": "shoot_down_6.gearback",
-                    "x": 2
+                    "x": 2,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 2,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
+                    "x": 2,
+                    "y": 1
                   },
                   {
                     "p": "walk_down_7.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 2
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 2
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
-                    "x": 2
+                    "x": 2,
+                    "y": 1
                   },
                   {
                     "p": "shotgun_aim",
                     "x": 23,
-                    "y": 34
+                    "y": 35
                   },
                   {
                     "p": "shoot_down_6.head",
-                    "x": 2
+                    "x": 2,
+                    "y": 1
                   }
                 ],
                 "points": {
-                  "muzzle": [32, 44]
+                  "muzzle": [32, 45]
                 }
               },
               {
@@ -21165,15 +21443,15 @@
                     "x": 2
                   },
                   {
-                    "p": "walk_down_8.lower"
-                  },
-                  {
-                    "p": "shoot_down_6.aim-torso",
+                    "p": "shoot_down_6.aim-torso-walk",
                     "x": 2
                   },
                   {
                     "p": "shoot_down_6.gear",
                     "x": 2
+                  },
+                  {
+                    "p": "walk_down_8.lower"
                   },
                   {
                     "p": "shoot_down_6.aim-arms",
@@ -21199,64 +21477,73 @@
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_right_0.aim-headback"
+                    "p": "walk_right_0.aim-headback",
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.gearback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_6.aim-back",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips"
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_right_6.aim-hips",
+                    "y": 1
                   },
                   {
                     "p": "walk_right_1.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.aim-near",
                     "x": 9,
-                    "y": -2
+                    "y": -1
                   },
                   {
-                    "p": "walk_right_0.aim-head"
+                    "p": "walk_right_0.aim-head",
+                    "y": 1
                   },
                   {
                     "p": "shotgun",
                     "x": 28,
-                    "y": 30
+                    "y": 31
                   },
                   {
                     "p": "shotgun_forend",
                     "x": 41,
-                    "y": 32
+                    "y": 33
                   },
                   {
                     "p": "shoot_right_4.gunfist",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.aim-nearhand",
                     "x": 9,
-                    "y": -2
+                    "y": -1
                   }
                 ],
                 "points": {
-                  "muzzle": [53, 31]
+                  "muzzle": [53, 32]
                 }
               },
               {
@@ -21274,21 +21561,20 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_6.aim-hips"
                   },
                   {
                     "p": "walk_right_2.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
                     "x": 1
                   },
@@ -21339,21 +21625,17 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_right_3.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
                     "x": 1
                   },
@@ -21404,21 +21686,17 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_right_4.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
                     "x": 1
                   },
@@ -21458,64 +21736,69 @@
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_right_0.aim-headback"
+                    "p": "walk_right_0.aim-headback",
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.gearback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_6.aim-back",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips"
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "walk_right_5.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.aim-near",
                     "x": 9,
-                    "y": -2
+                    "y": -1
                   },
                   {
-                    "p": "walk_right_0.aim-head"
+                    "p": "walk_right_0.aim-head",
+                    "y": 1
                   },
                   {
                     "p": "shotgun",
                     "x": 28,
-                    "y": 30
+                    "y": 31
                   },
                   {
                     "p": "shotgun_forend",
                     "x": 41,
-                    "y": 32
+                    "y": 33
                   },
                   {
                     "p": "shoot_right_4.gunfist",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.aim-nearhand",
                     "x": 9,
-                    "y": -2
+                    "y": -1
                   }
                 ],
                 "points": {
-                  "muzzle": [53, 31]
+                  "muzzle": [53, 32]
                 }
               },
               {
@@ -21533,21 +21816,17 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_right_6.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
                     "x": 1
                   },
@@ -21598,21 +21877,17 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_right_7.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
                     "x": 1
                   },
@@ -21663,19 +21938,18 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
-                  },
-                  {
-                    "p": "walk_right_8.lower"
-                  },
-                  {
-                    "p": "shoot_right_4.aim-torso",
+                    "p": "shoot_right_4.aim-torso-walk",
                     "x": 1
                   },
                   {
                     "p": "shoot_right_4.gear",
                     "x": 1
+                  },
+                  {
+                    "p": "shoot_right_6.aim-hips"
+                  },
+                  {
+                    "p": "walk_right_8.lower"
                   },
                   {
                     "p": "shoot_right_4.aim-far",
@@ -21742,15 +22016,15 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_up_8.lower"
-                  },
-                  {
-                    "p": "shoot_up_6.aim-torso",
+                    "p": "shoot_up_6.aim-torso-walk",
                     "x": 1
                   },
                   {
                     "p": "shoot_up_6.gear",
                     "x": 1
+                  },
+                  {
+                    "p": "walk_up_8.lower"
                   },
                   {
                     "p": "shoot_up_6.aim-arms",
@@ -21775,46 +22049,53 @@
                   {
                     "p": "shotgun_back",
                     "x": 38,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "shoot_up_6.headback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_up_6.gearback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "spellcast_up_2.elbow",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "walk_up_7.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
-                    "x": 1
-                  },
-                  {
-                    "p": "walk_up_0.hairfill-shoot6",
+                    "x": 1,
                     "y": 1
                   },
                   {
+                    "p": "walk_up_0.hairfill-shoot6",
+                    "y": 2
+                  },
+                  {
                     "p": "shoot_up_6.head",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 6]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -21835,20 +22116,20 @@
                   },
                   {
                     "p": "spellcast_up_2.elbow",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
                     "x": 1
                   },
                   {
                     "p": "walk_up_6.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
                     "x": 1
                   },
@@ -21883,20 +22164,20 @@
                   },
                   {
                     "p": "spellcast_up_2.elbow",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
                     "x": 1
                   },
                   {
                     "p": "walk_up_5.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
                     "x": 1
                   },
@@ -21931,20 +22212,20 @@
                   },
                   {
                     "p": "spellcast_up_2.elbow",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
                     "x": 1
                   },
                   {
                     "p": "walk_up_4.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
                     "x": 1
                   },
@@ -21967,46 +22248,53 @@
                   {
                     "p": "shotgun_back",
                     "x": 38,
-                    "y": 6
+                    "y": 7
                   },
                   {
                     "p": "shoot_up_6.headback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_up_6.gearback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "spellcast_up_2.elbow",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "walk_up_3.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
-                    "x": 1
-                  },
-                  {
-                    "p": "walk_up_0.hairfill-shoot6",
+                    "x": 1,
                     "y": 1
                   },
                   {
+                    "p": "walk_up_0.hairfill-shoot6",
+                    "y": 2
+                  },
+                  {
                     "p": "shoot_up_6.head",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 6]
+                  "muzzle": [41, 7]
                 }
               },
               {
@@ -22027,20 +22315,20 @@
                   },
                   {
                     "p": "spellcast_up_2.elbow",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_up_6.gear",
                     "x": 1
                   },
                   {
                     "p": "walk_up_2.lower"
                   },
                   {
-                    "p": "shoot_up_6.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_up_6.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_up_6.aim-arms",
                     "x": 1
                   },
@@ -22078,15 +22366,15 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_up_1.lower"
-                  },
-                  {
-                    "p": "shoot_up_6.aim-torso",
+                    "p": "shoot_up_6.aim-torso-walk",
                     "x": 1
                   },
                   {
                     "p": "shoot_up_6.gear",
                     "x": 1
+                  },
+                  {
+                    "p": "walk_up_1.lower"
                   },
                   {
                     "p": "shoot_up_6.aim-arms",
@@ -22122,21 +22410,20 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.aim-hips"
                   },
                   {
                     "p": "walk_left_8.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
                     "x": -1
                   },
@@ -22189,21 +22476,17 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1
                   },
                   {
                     "p": "walk_left_7.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
                     "x": -1
                   },
@@ -22256,21 +22539,17 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1
                   },
                   {
                     "p": "walk_left_6.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
                     "x": -1
                   },
@@ -22312,66 +22591,71 @@
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_left_0.aim-headback"
+                    "p": "walk_left_0.aim-headback",
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.gearback",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_6.aim-back",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
-                    "p": "walk_left_5.aim-hips"
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "walk_left_5.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.aim-near",
                     "x": -9,
-                    "y": -2
+                    "y": -1
                   },
                   {
-                    "p": "walk_left_0.aim-head"
+                    "p": "walk_left_0.aim-head",
+                    "y": 1
                   },
                   {
                     "p": "shotgun",
                     "x": 2,
-                    "y": 30,
+                    "y": 31,
                     "sx": -1
                   },
                   {
                     "p": "shotgun_forend",
                     "x": 15,
-                    "y": 32,
+                    "y": 33,
                     "sx": -1
                   },
                   {
                     "p": "shoot_left_4.gunfist",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.aim-nearhand",
                     "x": -9,
-                    "y": -2
+                    "y": -1
                   }
                 ],
                 "points": {
-                  "muzzle": [10, 31]
+                  "muzzle": [10, 32]
                 }
               },
               {
@@ -22389,21 +22673,17 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1
                   },
                   {
                     "p": "walk_left_4.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
                     "x": -1
                   },
@@ -22456,21 +22736,17 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1
                   },
                   {
                     "p": "walk_left_3.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
                     "x": -1
                   },
@@ -22523,21 +22799,20 @@
                     "x": -1
                   },
                   {
-                    "p": "walk_left_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.aim-hips"
                   },
                   {
                     "p": "walk_left_2.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
                     "x": -1
                   },
@@ -22579,66 +22854,75 @@
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_left_0.aim-headback"
+                    "p": "walk_left_0.aim-headback",
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.gearback",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_6.aim-back",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
-                    "p": "walk_left_5.aim-hips"
+                    "p": "shoot_left_4.aim-torso-walk",
+                    "x": -1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_left_4.gear",
+                    "x": -1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_left_6.aim-hips",
+                    "y": 1
                   },
                   {
                     "p": "walk_left_1.lower"
                   },
                   {
-                    "p": "shoot_left_4.aim-torso",
-                    "x": -1
-                  },
-                  {
-                    "p": "shoot_left_4.gear",
-                    "x": -1
-                  },
-                  {
                     "p": "shoot_left_4.aim-far",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.aim-near",
                     "x": -9,
-                    "y": -2
+                    "y": -1
                   },
                   {
-                    "p": "walk_left_0.aim-head"
+                    "p": "walk_left_0.aim-head",
+                    "y": 1
                   },
                   {
                     "p": "shotgun",
                     "x": 2,
-                    "y": 30,
+                    "y": 31,
                     "sx": -1
                   },
                   {
                     "p": "shotgun_forend",
                     "x": 15,
-                    "y": 32,
+                    "y": 33,
                     "sx": -1
                   },
                   {
                     "p": "shoot_left_4.gunfist",
-                    "x": -1
+                    "x": -1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.aim-nearhand",
                     "x": -9,
-                    "y": -2
+                    "y": -1
                   }
                 ],
                 "points": {
-                  "muzzle": [10, 31]
+                  "muzzle": [10, 32]
                 }
               }
             ],
@@ -22655,15 +22939,15 @@
                     "x": 2
                   },
                   {
-                    "p": "walk_down_8.lower"
-                  },
-                  {
-                    "p": "shoot_down_6.aim-torso",
+                    "p": "shoot_down_6.aim-torso-walk",
                     "x": 2
                   },
                   {
                     "p": "shoot_down_6.gear",
                     "x": 2
+                  },
+                  {
+                    "p": "walk_down_8.lower"
                   },
                   {
                     "p": "shoot_down_6.aim-arms",
@@ -22688,39 +22972,45 @@
                 "layers": [
                   {
                     "p": "shoot_down_6.headback",
-                    "x": 2
+                    "x": 2,
+                    "y": 1
                   },
                   {
                     "p": "shoot_down_6.gearback",
-                    "x": 2
+                    "x": 2,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 2,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
+                    "x": 2,
+                    "y": 1
                   },
                   {
                     "p": "walk_down_7.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 2
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 2
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
-                    "x": 2
+                    "x": 2,
+                    "y": 1
                   },
                   {
                     "p": "shotgun_aim",
                     "x": 23,
-                    "y": 34
+                    "y": 35
                   },
                   {
                     "p": "shoot_down_6.head",
-                    "x": 2
+                    "x": 2,
+                    "y": 1
                   }
                 ],
                 "points": {
-                  "muzzle": [32, 44]
+                  "muzzle": [32, 45]
                 }
               },
               {
@@ -22732,20 +23022,20 @@
                   },
                   {
                     "p": "shoot_down_6.gearback",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
                     "x": 2
                   },
                   {
                     "p": "walk_down_6.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 2
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 2
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
                     "x": 2
                   },
@@ -22772,20 +23062,20 @@
                   },
                   {
                     "p": "shoot_down_6.gearback",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
                     "x": 2
                   },
                   {
                     "p": "walk_down_5.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 2
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 2
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
                     "x": 2
                   },
@@ -22812,20 +23102,20 @@
                   },
                   {
                     "p": "shoot_down_6.gearback",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
                     "x": 2
                   },
                   {
                     "p": "walk_down_4.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 2
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 2
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
                     "x": 2
                   },
@@ -22848,39 +23138,45 @@
                 "layers": [
                   {
                     "p": "shoot_down_6.headback",
-                    "x": 2
+                    "x": 2,
+                    "y": 1
                   },
                   {
                     "p": "shoot_down_6.gearback",
-                    "x": 2
+                    "x": 2,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 2,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
+                    "x": 2,
+                    "y": 1
                   },
                   {
                     "p": "walk_down_3.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 2
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 2
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
-                    "x": 2
+                    "x": 2,
+                    "y": 1
                   },
                   {
                     "p": "shotgun_aim",
                     "x": 23,
-                    "y": 34
+                    "y": 35
                   },
                   {
                     "p": "shoot_down_6.head",
-                    "x": 2
+                    "x": 2,
+                    "y": 1
                   }
                 ],
                 "points": {
-                  "muzzle": [32, 44]
+                  "muzzle": [32, 45]
                 }
               },
               {
@@ -22892,20 +23188,20 @@
                   },
                   {
                     "p": "shoot_down_6.gearback",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso-walk",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_down_6.gear",
                     "x": 2
                   },
                   {
                     "p": "walk_down_2.lower"
                   },
                   {
-                    "p": "shoot_down_6.aim-torso",
-                    "x": 2
-                  },
-                  {
-                    "p": "shoot_down_6.gear",
-                    "x": 2
-                  },
-                  {
                     "p": "shoot_down_6.aim-arms",
                     "x": 2
                   },
@@ -22935,15 +23231,15 @@
                     "x": 2
                   },
                   {
-                    "p": "walk_down_1.lower"
-                  },
-                  {
-                    "p": "shoot_down_6.aim-torso",
+                    "p": "shoot_down_6.aim-torso-walk",
                     "x": 2
                   },
                   {
                     "p": "shoot_down_6.gear",
                     "x": 2
+                  },
+                  {
+                    "p": "walk_down_1.lower"
                   },
                   {
                     "p": "shoot_down_6.aim-arms",
@@ -22980,21 +23276,20 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_6.aim-hips"
                   },
                   {
                     "p": "walk_right_8.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
                     "x": 1
                   },
@@ -23045,21 +23340,17 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_right_7.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
                     "x": 1
                   },
@@ -23110,21 +23401,17 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_right_6.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
                     "x": 1
                   },
@@ -23164,64 +23451,69 @@
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_right_0.aim-headback"
+                    "p": "walk_right_0.aim-headback",
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.gearback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_6.aim-back",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips"
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "walk_right_5.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.aim-near",
                     "x": 9,
-                    "y": -2
+                    "y": -1
                   },
                   {
-                    "p": "walk_right_0.aim-head"
+                    "p": "walk_right_0.aim-head",
+                    "y": 1
                   },
                   {
                     "p": "shotgun",
                     "x": 28,
-                    "y": 30
+                    "y": 31
                   },
                   {
                     "p": "shotgun_forend",
                     "x": 41,
-                    "y": 32
+                    "y": 33
                   },
                   {
                     "p": "shoot_right_4.gunfist",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.aim-nearhand",
                     "x": 9,
-                    "y": -2
+                    "y": -1
                   }
                 ],
                 "points": {
-                  "muzzle": [53, 31]
+                  "muzzle": [53, 32]
                 }
               },
               {
@@ -23239,21 +23531,17 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_right_4.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
                     "x": 1
                   },
@@ -23304,21 +23592,17 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1
                   },
                   {
                     "p": "walk_right_3.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
                     "x": 1
                   },
@@ -23369,21 +23653,20 @@
                     "x": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips",
-                    "y": -1
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_6.aim-hips"
                   },
                   {
                     "p": "walk_right_2.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
                     "x": 1
                   },
@@ -23423,64 +23706,73 @@
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_right_0.aim-headback"
+                    "p": "walk_right_0.aim-headback",
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.gearback",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_6.aim-back",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
-                    "p": "walk_right_5.aim-hips"
+                    "p": "shoot_right_4.aim-torso-walk",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_right_4.gear",
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_right_6.aim-hips",
+                    "y": 1
                   },
                   {
                     "p": "walk_right_1.lower"
                   },
                   {
-                    "p": "shoot_right_4.aim-torso",
-                    "x": 1
-                  },
-                  {
-                    "p": "shoot_right_4.gear",
-                    "x": 1
-                  },
-                  {
                     "p": "shoot_right_4.aim-far",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.aim-near",
                     "x": 9,
-                    "y": -2
+                    "y": -1
                   },
                   {
-                    "p": "walk_right_0.aim-head"
+                    "p": "walk_right_0.aim-head",
+                    "y": 1
                   },
                   {
                     "p": "shotgun",
                     "x": 28,
-                    "y": 30
+                    "y": 31
                   },
                   {
                     "p": "shotgun_forend",
                     "x": 41,
-                    "y": 32
+                    "y": 33
                   },
                   {
                     "p": "shoot_right_4.gunfist",
-                    "x": 1
+                    "x": 1,
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.aim-nearhand",
                     "x": 9,
-                    "y": -2
+                    "y": -1
                   }
                 ],
                 "points": {
-                  "muzzle": [53, 31]
+                  "muzzle": [53, 32]
                 }
               }
             ]

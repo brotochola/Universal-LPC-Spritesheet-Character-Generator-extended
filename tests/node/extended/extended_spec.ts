@@ -452,7 +452,8 @@ for (const weapon of ["shotgun", "m16", "ak47"]) {
           [head.kind, head.anim, head.frame],
           ["head", "walk", 0],
         );
-        assert.ok(head.onBody, `${bt} ${dir}: no locks of hair in the air`);
+        // the hair as it hangs walking (a ponytail behind the head included)
+        assert.equal(head.onBody, undefined, `${bt} ${dir}: walk's hair`);
         // the moved arm and its hand move together; the back of the torso
         // LPC leaves undrawn behind that arm goes under the body
         const layer = (end: string) => frame0.layers[at(end)];
@@ -681,16 +682,24 @@ for (const weapon of ["pistol", "revolver"]) {
         );
         for (const frame of shoot[dir]) {
           const names = frame.layers.map((l) => l.p);
+          // from the side the walk's head and back hair, glued at the neck (the
+          // hair as it hangs walking, a ponytail included)
+          const side = dir === "left" || dir === "right";
+          const walkHead = (l: ExtendedLayer) =>
+            side && l.p.startsWith(`walk_${dir}_0.aim-head`);
           const body = frame.layers.filter(
-            (l) => fromShot(l.p, dir) && !l.p.endsWith(".gunhand"),
+            (l) =>
+              (fromShot(l.p, dir) && !l.p.endsWith(".gunhand")) || walkHead(l),
           );
           assert.deepEqual(
             body.map((l) => btDef.pieces[l.p].kind),
             ["headback", "gearback", "body", "gear", "head"],
             `${bt} shoot ${dir}`,
           );
-          const head = btDef.pieces[`shoot_${dir}_10.head`];
-          assert.equal(head.onBody !== undefined, dir !== "up");
+          if (!side) {
+            const head = btDef.pieces[`shoot_${dir}_10.head`];
+            assert.equal(head.onBody !== undefined, dir !== "up");
+          }
           const others = frame.layers.filter(
             (l) => btDef.pieces[l.p] && !body.includes(l),
           );
@@ -767,7 +776,14 @@ function walkLegs(layers: ExtendedLayer[]): string {
 }
 
 /** The walk's legs under an aiming upper body (with the hips band from the side). */
-const WALK_LEGS = /^walk_\w+_\d\.(lower|aim-hips)$/;
+const WALK_LEGS = /^walk_\w+_\d\.lower$|\.aim-hips$/;
+
+/** A layer moved `dy` rows (as the builder writes it: no `y` when it is 0). */
+function shiftY(l: ExtendedLayer, dy: number): ExtendedLayer {
+  const { y, ...rest } = l;
+  const ny = (y ?? 0) + dy;
+  return ny ? { ...rest, y: ny } : rest;
+}
 
 /** Pieces that stay put while aiming breathes: the legs. */
 const STEADY = /\.aim-legs$/;
@@ -818,25 +834,37 @@ for (const weapon of ["shotgun", "m16", "ak47", "pistol", "revolver"]) {
         const heads = (f: { layers: ExtendedLayer[] }) =>
           f.layers.filter((l) => /\.(aim-)?head$/.test(l.p)).map((l) => l.p);
         assert.deepEqual(heads(rest), heads(shot));
-        // walking: LPC's walk legs (frames 1-8) under the aimed upper body, which
-        // does not move at all (no bob: the head stays still, the hands on the gun)
+        // walking: LPC's walk legs (frames 1-8) under the aimed upper body, one
+        // rigid block (the hands on the gun) that bobs a pixel with LPC's walk
         const walk = act("aim_walk").directions[dir];
         assert.deepEqual(
           walk.map((f) => walkLegs(f.layers)),
           [1, 2, 3, 4, 5, 6, 7, 8].map((f) => `walk_${dir}_${f}.lower`),
         );
         const block = (f: { layers: ExtendedLayer[] }) =>
-          JSON.stringify(f.layers.filter((l) => !WALK_LEGS.test(l.p)));
+          f.layers.filter((l) => !WALK_LEGS.test(l.p));
+        const bobs = walk.map((f) => {
+          const dy = (block(f)[0].y ?? 0) - (block(walk[0])[0].y ?? 0);
+          assert.deepEqual(
+            block(f),
+            block(walk[0]).map((l) => shiftY(l, dy)),
+            `${bt} ${dir}: one block`,
+          );
+          return dy;
+        });
         assert.ok(
-          walk.every((f) => block(f) === block(walk[0])),
-          `${bt} ${dir}`,
+          bobs.some((b) => b !== bobs[0]),
+          `${bt} ${dir}: it bobs`,
         );
+        assert.ok(bobs.every((b) => Math.abs(b - bobs[0]) <= 1));
         assert.ok(walk.every((f) => f.t === 100));
-        // the same upper body as standing, moved onto the walk's hips
+        // the same upper body as standing (the torso ending at the walk's waist),
+        // moved onto the walk's hips
         const upper = rest.layers.filter((l) => !l.p.endsWith(".aim-legs"));
-        const walking = walk[0].layers.filter((l) => !WALK_LEGS.test(l.p));
+        const lowest = walk[bobs.indexOf(Math.min(...bobs))];
+        const walking = block(lowest);
         assert.deepEqual(
-          walking.map((l) => l.p),
+          walking.map((l) => l.p.replace(".aim-torso-walk", ".aim-torso")),
           upper.map((l) => l.p),
         );
         const dx = (walking[0].x ?? 0) - (upper[0].x ?? 0);
@@ -845,6 +873,12 @@ for (const weapon of ["shotgun", "m16", "ak47", "pistol", "revolver"]) {
           assert.equal((l.x ?? 0) - (upper[i].x ?? 0), dx);
           assert.equal(l.y ?? 0, upper[i].y ?? 0);
         });
+        // the walk's waist goes over the bottom of the torso
+        const names = lowest.layers.map((l) => l.p);
+        assert.ok(
+          names.findIndex((p) => p.endsWith(".aim-torso-walk")) <
+            names.findIndex((p) => /^walk_\w+_\d\.lower$/.test(p)),
+        );
         // backwards: the same frames in reverse
         assert.deepEqual(act("aim_back").directions[dir], [...walk].reverse());
       }
