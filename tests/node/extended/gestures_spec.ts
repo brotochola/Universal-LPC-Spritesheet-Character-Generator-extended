@@ -44,22 +44,13 @@ const load = (name: string): Definition =>
   JSON.parse(readFileSync(new URL(name, DIR), "utf8")) as Definition;
 const gestures = load("gestures.json");
 const DIRS = ["up", "left", "down", "right"];
-const IDS = [
-  "hands_up",
-  "kneel_hands_up",
-  "radio",
-  "point",
-  "hit_front",
-  "hit_back",
-];
+const IDS = ["hands_up", "kneel_hands_up", "hit_front", "hit_back"];
 
-test("gestures: six actions, labelled, not baked", () => {
+test("gestures: four actions, labelled, not baked", () => {
   assert.equal(gestures.id, "gestures");
   assert.deepEqual(gestures.actions, [
     { id: "hands_up", label: "Hands up", bake: false },
     { id: "kneel_hands_up", label: "Kneeling, hands up", bake: false },
-    { id: "radio", label: "Radio", bake: false },
-    { id: "point", label: "Point / stop", bake: false },
     { id: "hit_front", label: "Hit from the front", bake: false },
     { id: "hit_back", label: "Hit from behind", bake: false },
   ]);
@@ -130,7 +121,7 @@ test("gestures: cut pieces have their own names, frames share the others' recipe
 test("gestures: the held poses loop, the hits do not and fire `hit` first", () => {
   for (const bt of ["male", "female"]) {
     const { actions } = gestures.bodyTypes[bt];
-    for (const id of ["hands_up", "kneel_hands_up", "radio", "point"])
+    for (const id of ["hands_up", "kneel_hands_up"])
       assert.equal(actions[id].loop, true, id);
     for (const id of ["hit_front", "hit_back"]) {
       assert.equal(actions[id].loop, false, id);
@@ -153,8 +144,6 @@ test("gestures: the held poses loop, the hits do not and fire `hit` first", () =
         assert.equal(actions[id].loopFrom, hold, `${id} ${d}`);
       }
     }
-    for (const id of ["radio", "point"])
-      assert.equal(actions[id].loopFrom, undefined, id);
   }
 });
 

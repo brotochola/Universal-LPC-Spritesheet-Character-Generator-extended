@@ -53,8 +53,8 @@ keeps every item and animation of the generator and adds:
   the character it looks back over the shoulder); a phone held in both hands,
   standing or walking, looking at it or looking ahead, the two drawn alike but
   for the head so a game can switch between them on any frame; and gestures for
-  an urban or police game: *hands up*, *kneeling, hands up*, *radio*, *point /
-  stop* and a short *hit from the front* / *from behind*, also built only from
+  an urban or police game: *hands up*, *kneeling, hands up* and a short *hit
+  from the front* / *from behind*, also built only from
   LPC's own drawings; and *talking* with small hand gestures; and hand-to-hand
   combat for brawls and arrests: a *guard*
   (fists up, bouncing), *jab*, *cross*, *kick*, *shove* and a police *baton

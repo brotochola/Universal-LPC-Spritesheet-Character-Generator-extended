@@ -235,18 +235,6 @@ So far, for the `male` and `female` body types:
     half a turn) lies behind it, sole up; from behind, sitting back on the heels:
     the seat of `sit_up_0` on the ground with the soles of the standing frame under
     it. Long back hair is drawn 3 px higher kneeling, so it rests on the legs;
-  - `radio` (*Radio*): the standing frame (`idle_*_0`) with one arm swapped for an
-    archer's drawing arm (`shoot_*_4`, `shoot_up_6`): the hand at the chin and
-    shoulder facing the camera, by the head from behind; from the side that arm
-    points its elbow backwards, so it is drawn mirrored around the shoulder (the
-    elbow up in front of the chest, the hand under the chin). The head leans a pixel
-    towards the radio and back, the hand keys it;
-  - `point` (*Point / stop*): from the side LPC's archer after the release
-    (`shoot_*_10`, the arm straight out, like the one-handed guns); facing the
-    camera the same arm on the standing frame (the fist out at the shoulder);
-    away from the camera, an arm pointing ahead rises past the shoulder, so
-    `spellcast_up_5`'s raised arm on the standing frame. The arm pushes out a pixel
-    twice ("stop!") and holds;
   - `hit_front` / `hit_back` (*Hit from the front* / *from behind*): a short jolt
     without falling, event `hit` on the first frame, not looping: from the side the
     standing frame tips 7-9° around its feet (back from the front, forward from
@@ -254,7 +242,7 @@ So far, for the `male` and `female` body types:
     (`hurt_1`), facing away a flinch (`jump_up_1`), pushed 1-2 px towards or away
     from the camera.
 
-  The loops (`hands_up`, `kneel_hands_up`, `radio`, `point`) have `loop: true`.
+  The loops (`hands_up`, `kneel_hands_up`) have `loop: true`.
   The first frame of `hands_up` and the first two of `kneel_hands_up` are the way
   into the pose: they have `loopFrom` 1 and 2 (the frame with the `hold` event),
   so a reader plays them once and then loops the held pose.
@@ -1386,8 +1374,8 @@ head faces), each in the 4 directions `d` the character moves or faces, all
 
 `python3 tools/extended/build_gestures.py` regenerates
 [`gestures.json`](../../sources/extended/definitions/gestures.json): which frame
-each gesture takes its pieces from and how they move (`RADIO_ARM`,
-`RADIO_SHIFT`, `POINT_PUSH`), where the side kneel cuts the standing legs
+each gesture takes its pieces from and how they move, where the side kneel cuts
+the standing legs
 (`KNEE_SEP`, `KNEE_ROW`, `SHIN_END`, `FOOT_ROW`), the hit tilts (`HIT_TILT`)
 and the timing. Cut pieces are named `<frame>.gesture-<part>`; whole frames
 reuse the recipe (the pivot) the falls, the deaths or the handguns gave them,

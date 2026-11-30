@@ -15,14 +15,6 @@ kneel_hands_up  the arrested pose: the hands up, then down on the knees, breathi
                        (half a turn, sole up);
                 up     from behind, sitting back on the heels: sit up 0's seat on the ground,
                        the soles of the standing frame under it.
-radio           talking into a shoulder radio: the standing frame (idle 0) with one arm
-                swapped for an archer's drawing arm (shoot 4, shoot up 6: the hand at the chin
-                and shoulder; from the side mirrored, so the elbow comes up in front of the
-                chest); the head leans a pixel towards the radio and the hand keys it.
-point           pointing, or ordering "stop": the arm straight out towards the target. From
-                the side the archer after the release (shoot 10, like the one-handed guns);
-                facing the camera that arm on the standing frame; away from the camera an arm
-                raised past the shoulder (spellcast up 5's). The arm pushes out a pixel twice.
 hit_front       a short jolt, without dying: from the side the standing frame tips back (hit
 hit_back        from the front) or forward (from behind) a few degrees around the feet and is
                 pushed a pixel or two, then recovers; facing the camera LPC's own jolt (hurt 1),
@@ -90,25 +82,6 @@ def waist(bt, anim, d, f):
 def bbox(mask):
     ys, xs = np.where(mask)
     return [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]
-
-
-def arm_of(bt, anim, d, f, side):
-    """One arm of the arm mask as (y, x) pixels: `side` "left"/"right" is the viewer's
-    left / right (from the front and the back); "near"/"far" (from the side) is the arm
-    drawn over the torso / the one sticking out."""
-    parts = guns.arm_parts(bt, anim, d, f)[:2]
-    if side in ("left", "right"):
-        by_x = sorted(parts, key=lambda p: p[:, 1].mean())
-        return by_x[0] if side == "left" else by_x[-1]
-    return parts[0] if side == "near" else parts[1]
-
-
-def rect_of(part, pad=1, top=None, bottom=None):
-    x0, y0 = int(part[:, 1].min()) - pad, int(part[:, 0].min()) - pad
-    x1, y1 = int(part[:, 1].max()) + 1 + pad, int(part[:, 0].max()) + 1 + pad
-    if top is not None: y0 = top
-    if bottom is not None: y1 = bottom
-    return [max(0, x0), max(0, y0), min(64, x1), min(64, y1)]
 
 
 class Author:
@@ -342,102 +315,6 @@ def kneel_hands_up(a):
     return out
 
 
-class Swap:
-    """The standing frame (idle 0) with one arm taken out and another frame's arm drawn
-    in its place: the body without the arm, the arm, the head, back hair and gear."""
-
-    def __init__(self, a, tag, d, idle_arm, src, src_arm, top=None, pivot=None, shift=(0, 0), clip=None):
-        bt = a.bt
-        S = ("idle", d, 0)
-        gone = rect_of(arm_of(bt, *S, idle_arm), pad=1, bottom=56)
-        self.body = a.cut(tag, "body", *S, erase=[gone], fill=FILL)
-        ar = rect_of(arm_of(bt, *src, src_arm), pad=1)
-        if clip:   # columns of the source arm to keep, [x0, x1) (its shoulder only fits its own torso)
-            ar = [max(ar[0], clip[0]), ar[1], min(ar[2], clip[1]), ar[3]]
-        self.shift = shift
-        # the arm mask starts at row 33: a hand or an elbow above it is taken whole
-        whole = [[ar[0], top, ar[2], ar[1] + 1]] if top is not None and top < ar[1] else []
-        kw = {"pivot": pivot} if pivot else {}
-        self.arm = a.cut(f"{tag}arm", "arms", *src, rects=[ar], **({"whole": whole} if whole else {}), **kw)
-        self.head = a.cut("head", "head", *S)
-        self.headback = a.cut("headback", "headback", *S, fill=FILL)
-        self.gear = a.cut("gear", "gear", *S, fill=FILL)
-        self.gearback = a.cut("gearback", "gearback", *S, fill=FILL)
-
-    def layers(self, arm=(0, 0), head=(0, 0), sx=1):
-        ax, ay = arm[0] + self.shift[0], arm[1] + self.shift[1]
-        return [L(self.headback, *head), L(self.gearback), L(self.body), L(self.gear),
-                L(self.arm, ax, ay, 0, sx), L(self.head, *head)]
-
-
-# Radio: the arm with the hand at the chin and shoulder (an archer drawing the string), per
-# direction: (frame, which arm). From the side the drawing arm points its elbow backwards: it
-# is drawn mirrored around the shoulder, so the elbow comes up in front of the chest and the
-# hand stays under the chin. The head leans towards the radio (RADIO_LEAN) and back.
-RADIO_ARM = {"down": (("shoot", "down", 4), "left"), "up": (("shoot", "up", 6), "right"),
-             "right": (("shoot", "right", 4), "near"), "left": (("shoot", "left", 4), "near")}
-RADIO_LEAN = {"down": (-1, 0), "up": (1, 0), "right": (0, 1), "left": (0, 1)}
-# the archer's torso is turned: its arm moves this far to meet the standing frame's shoulder,
-# keeping only these columns of it (from behind, not the shoulder line across its back)
-RADIO_SHIFT = {"up": (3, 0), "down": (-1, 0)}
-RADIO_CLIP = {"up": (36, 64)}
-
-
-def radio(a):
-    out = {}
-    for d in DIRS:
-        src, side = RADIO_ARM[d]
-        idle_arm = side if side in ("left", "right") else "near"
-        sx = 1
-        pivot = None
-        if d in ("left", "right"):
-            part = arm_of(a.bt, *src, side)
-            # mirrored around the arm's edge at the shoulder (its inner end)
-            edge = int(part[:, 1].max()) + 1 if d == "right" else int(part[:, 1].min())
-            pivot, sx = [edge, 37], -1
-        sw = Swap(a, "radio", d, idle_arm, src, side, top=24, pivot=pivot,
-                  shift=RADIO_SHIFT.get(d, (0, 0)), clip=RADIO_CLIP.get(d))
-        lean = RADIO_LEAN[d]
-        rest, talk, key = sw.layers(sx=sx), sw.layers(head=lean, sx=sx), sw.layers((0, -1), lean, sx)
-        out[d] = timed([(rest, 700), (talk, 450), (key, 300), (talk, 450)])
-    return out
-
-
-# Point / stop: the arm straight out towards the target. From the side LPC's archer after
-# the release (shoot 10, like the one-handed guns): the arm out at shoulder height, the other
-# hand on the hip. Facing the camera the same arm (the fist out at the shoulder, towards the
-# viewer) on the standing frame; away from the camera an arm pointing ahead rises above the
-# shoulder, beside the head: spellcast up 5's raised arm on the standing frame. The arm
-# pushes out a pixel twice ("stop!"), then holds.
-POINT_PUSH = {"down": (0, 1), "up": (0, -1), "right": (1, 0), "left": (-1, 0)}
-
-
-def point(a):
-    out = {}
-    for d in DIRS:
-        px, py = POINT_PUSH[d]
-        if d in ("left", "right"):
-            T = ("shoot", d, 10)
-            parts = guns.arm_parts(a.bt, *T)[:2]
-            s = 1 if d == "right" else -1
-            out_arm = max(parts, key=lambda p: p[:, 1].max() * s)      # the one pointing ahead
-            ar = rect_of(out_arm, pad=1)
-            body = a.cut("point", "body", *T, erase=[ar], fill=FILL)
-            arm = a.cut("pointarm", "arms", *T, rects=[ar])
-            hd = a.cut("head", "head", *T)
-            hb = a.cut("headback", "headback", *T, fill=FILL)
-            gr = a.cut("gear", "gear", *T, fill=FILL)
-            gb = a.cut("gearback", "gearback", *T, fill=FILL)
-            pose = lambda k: [L(hb), L(gb), L(body), L(gr), L(arm, px * k, py * k), L(hd)]
-        else:
-            src, side = (("shoot", "down", 10), "left") if d == "down" else (("spellcast", "up", 5), "right")
-            # the raised hand (from behind) is above the arm mask's rows: taken whole
-            sw = Swap(a, "point", d, side, src, side, top=18 if d == "up" else None)
-            pose = lambda k, sw=sw: sw.layers((px * k, py * k))
-        out[d] = timed([(pose(0), 500), (pose(1), 110), (pose(0), 110), (pose(1), 110), (pose(0), 700)])
-    return out
-
-
 # Hit reactions: (degrees, px pushed) per frame, from the side; the last frame stands again.
 HIT_TILT = [(7, 1), (9, 2), (5, 1), (2, 0)]
 HIT_T = [70, 90, 90, 90, 160]
@@ -469,8 +346,6 @@ def hit(a, front):
 ACTIONS = [
     ("hands_up", "Hands up", True),
     ("kneel_hands_up", "Kneeling, hands up", True),
-    ("radio", "Radio", True),
-    ("point", "Point / stop", True),
     ("hit_front", "Hit from the front", False),
     ("hit_back", "Hit from behind", False),
 ]
@@ -481,8 +356,6 @@ def build(bt):
     dirs = {
         "hands_up": hands_up(a),
         "kneel_hands_up": kneel_hands_up(a),
-        "radio": radio(a),
-        "point": point(a),
         "hit_front": hit(a, True),
         "hit_back": hit(a, False),
     }

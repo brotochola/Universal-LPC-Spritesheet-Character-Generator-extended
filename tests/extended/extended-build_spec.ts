@@ -152,8 +152,6 @@ describe("extended actions", function () {
       "phone_walk",
       "hands_up",
       "kneel_hands_up",
-      "radio",
-      "point",
       "hit_front",
       "hit_back",
       "talk",
