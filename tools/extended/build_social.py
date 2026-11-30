@@ -498,20 +498,21 @@ def thumbs_up(a):
 #   up     the slash's arm raised out to the side (1h_slash up 9), the fist at shoulder height
 #          (its top above the arm mask's rows taken whole), tucked a pixel under the head's
 #          edge (FLIP_UP_SHIFT); the raise is the same slash's fist lower (1h_slash up 1);
-#   side   seen edge-on a raised middle finger reads as a thumb, so the knuckles face up: the
-#          archer's arm (as the thumbs up) bent at the elbow, the upper arm out at the target
-#          and the forearm with the fist (the arm's last FLIP_FORE columns) turned a quarter up,
-#          the knuckles on top; moved forwards and down as little as keeps the hand and the
-#          finger a pixel clear of the face and of a cap's brim (FLIP_CLEAR, the police cap).
-#          The finger's skin comes from the front view's open hand (a longer column than a
-#          fist has). The raise is the thumbs up's.
+#   side   the archer's arm (as the thumbs up) bent at the elbow: the upper arm out at the
+#          target, lengthened by copies of FLIP_EXT of its columns, the forearm (the
+#          FLIP_FORE columns before the fist) turned a quarter up, and on it the same
+#          flat-topped fist as facing the camera, turned three-quarters to the camera (seen
+#          edge-on, a raised middle finger reads as an index or a thumb), forwards. The
+#          forearm moves forwards and down as little as keeps the hand clear of the face and
+#          of a cap's brim (FLIP_CLEAR, the police cap). The raise is the thumbs up's.
 FIST_FOLD_ROW = 30
 FLIP_DOWN_SHIFT = (-2, 0)
 FLIP_UP = dict(src=("1h_slash", "up", 9), raise_src=("1h_slash", "up", 1))
 FLIP_UP_SHIFT = (-1, 0)
 FLIP_TOP = 16          # a raised hand is above the arm mask's rows: taken whole from here
 FLIP_JAB = (0, -1)
-FLIP_FORE = 10         # the side view's forearm with the fist: the arm's last columns
+FLIP_FORE = 5          # the side view's forearm: the arm's columns before the fist...
+FLIP_FIST_COLS = 6     # ...which are these last ones
 FLIP_EXT = 3           # columns of the arm repeated to lengthen the upper arm
 FLIP_FIST_PIVOT = [18, 34]   # the fist turns (mirrors) around this point of its frame
 FLIP_CLEAR = ["head/heads/human/{bt}", "hat/cloth/police_cap/adult/{anim}/black.png"]
@@ -601,13 +602,15 @@ def side_flip(a, d):
     T = ("shoot", d, 10)
     ar = Archer(a, d)
     whole_arm, _ = arm_piece(a, "thumbarm", T, rect=ar.rect, pivot=ar.pivot)
-    # the forearm and fist: the arm's last FLIP_FORE columns, turned a quarter up around the
-    # first of them, so the fist's front, the knuckles, is on top
+    # the forearm: the FLIP_FORE columns before the fist, turned a quarter up around the
+    # first of them
     if s > 0:
-        lo, hi = ar.front - FLIP_FORE + 1, ar.front + 1
+        hi = ar.front - FLIP_FIST_COLS + 1
+        lo = hi - FLIP_FORE
         px, inner = lo, lo - 1
     else:
-        lo, hi = ar.front, ar.front + FLIP_FORE
+        lo = ar.front + FLIP_FIST_COLS
+        hi = lo + FLIP_FORE
         px, inner = hi, hi
     ys = ar.arm_px[ar.arm_px[:, 1] == (lo if s > 0 else hi - 1)][:, 0]
     pivot = [px, int(ys.min() + ys.max() + 1) // 2]
@@ -615,59 +618,77 @@ def side_flip(a, d):
                            pivot=pivot)
     r = -90 * s
     turned = quarter(fsil, pivot, r)
-    # the upper arm: the arm before them, lengthened by copies of its last FLIP_EXT columns
-    # (an arm is the same all along) to reach under the forearm
+    # the upper arm: the arm before them, lengthened by copies of FLIP_EXT columns of the
+    # forearm by the wrist (an arm is the same all along; by the shoulder a sleeve can cover
+    # it) to reach under the forearm
     before = [lo, 0, 64, 64] if s > 0 else [0, 0, hi, 64]
     upper, usil = arm_piece(a, "flipupper", T, rect=ar.rect, erase=[before])
-    # (the forearm's first columns: by the shoulder a shirt covers part of the bare arm)
-    ext_cols = [lo, 0, lo + FLIP_EXT, 64] if s > 0 else [hi - FLIP_EXT, 0, hi, 64]
+    ext_cols = [hi - FLIP_EXT, 0, hi, 64] if s > 0 else [lo, 0, lo + FLIP_EXT, 64]
     ext, esil = arm_piece(a, "flipext", T, rect=ar.rect,
                           erase=[[0, 0, ext_cols[0], 64], [ext_cols[2], 0, 64, 64]])
-    fist_rows = 7                                          # the fist: the top of the turned arm
-    ttop = int(np.where(turned.any(1))[0].min())
+    # the fist, its back to the camera, mirrored facing right so it reaches forwards
+    fist, ksil, kcut = knuckle_fist(a)
+    P = FLIP_FIST_PIVOT[0]
+    if s > 0:
+        ksil = np.fliplr(np.roll(ksil, 64 - 2 * P, axis=1))   # x -> 2P - 1 - x
+        kcut = [2 * P - kcut[2], kcut[1], 2 * P - kcut[0], kcut[3]]
+    wys, wxs = np.where(ksil)
+    wrist = (float(wxs[wys == wys.max()].mean()), int(wys.max()))
     keep = clearance(bt, *T)
     body = (body_cell(bt, *T)[..., 3] > 0) & ~arm_mask(bt, *T)
-    src_hand = arm_of(bt, *FLIP_FINGER_SRC, FLIP_SIDE_HAND[d])
-    sx0, sx1 = (int(src_hand[:, 1].min()) - 4, int(src_hand[:, 1].max()) + 1)
-    source = (FLIP_FINGER_SRC, [max(0, sx0), FLIP_TOP, sx1, 33])
+    source = finger_source(bt, d)
 
     def place(dx, dy):
-        """(forearm, finger draw mask, extension offsets) with the forearm moved (dx, dy)."""
+        """The forearm moved (dx, dy), the fist on it, the finger: masks and offsets."""
         moved = shift(turned, s * dx, dy)
-        skin, ring = a.finger(T, [0, ttop + dy, 64, ttop + dy + fist_rows], moved, FINGER, source=source,
-                              dry=True)
-        mys, mxs = np.where(moved)
-        mid = int(round(mxs[mys == mys.max()].mean()))       # the forearm's foot, the elbow
-        offs, reach = [], inner
-        while (mid - reach) * s > 0:
-            k = len(offs) + 1
-            offs.append(s * (FLIP_EXT * k - FLIP_EXT))
-            reach = inner + s * FLIP_EXT * k
-        return moved, skin, ring, offs
+        tys, txs = np.where(moved)
+        top = int(tys.min())
+        ox = int(round(float(txs[tys == top].mean()) - wrist[0]))
+        oy = top - wrist[1]
+        drawn = shift(ksil, ox, oy)
+        cut = [kcut[0] + ox, kcut[1] + oy, kcut[2] + ox, kcut[3] + oy]
+        mid = int(round(txs[tys == tys.max()].mean()))       # the forearm's foot, the elbow
+        # copies of the upper arm's columns, the last one ending under the elbow
+        # a copy at offset o covers ext_cols moved o; the first starts where the upper arm ends
+        first = lo - ext_cols[0] if s > 0 else hi - ext_cols[2]
+        last = mid - ext_cols[2] + 1 if s > 0 else mid - ext_cols[0]
+        offs = []
+        o = first
+        while (last - o) * s > 0:
+            offs.append(o)
+            o += s * FLIP_EXT
+        offs.append(last)
+        return moved, drawn, cut, (ox, oy), offs
+
+    def digit(drawn, cut, dry):
+        return a.finger(FIST_SRC, [0, 0, 64, 64], drawn, FINGER + 1, cut=cut, source=source,
+                        dry=dry, near_head=keep, knuckles=True)
 
     best = None
     # the least movement that works (forwards first: down lowers the hand)
-    for dx, dy in sorted(((dx, dy) for dx in range(11) for dy in range(5)), key=lambda v: (sum(v), v[1])):
-        moved, skin, ring, offs = place(dx, dy)
-        # what moves away from LPC's arm: the forearm, its finger, the upper arm's lengthening
-        moving = moved | np.any([shift(esil, o, 0) for o in offs] + [np.zeros_like(esil)], axis=0)
+    for dx, dy in sorted(((dx, dy) for dx in range(15) for dy in range(7)), key=lambda v: (sum(v), v[1])):
+        moved, drawn, cut, _, offs = place(dx, dy)
+        skin, ring = digit(drawn, cut, True)
+        # what moves away from LPC's arm: the forearm, the fist, the finger, the lengthening
+        moving = moved | drawn | np.any([shift(esil, o, 0) for o in offs], axis=0)
         if (dilate4(moving | skin | ring) & keep).any():
             continue
         # the jab moves the forearm and hand a pixel up: clear of the head there too (the
         # finger's outline is a prop: the seam closer does not reach across it)
-        hand = moved | skin
+        hand = moved | drawn | skin
         if not any(bridged(shift(hand, 0, -k), keep, body | usil | shift(ring, 0, -k)) for k in (0, 1)):
             best = (dx, dy)
             break
     assert best, f"{bt} {d}: no place for the hand clear of the head"
     dx, dy = best
-    moved, _, _, offs = place(dx, dy)
-    dig = a.finger(T, [0, ttop + dy, 64, ttop + dy + fist_rows], moved, FINGER, source=source, near_head=keep)
+    moved, drawn, cut, (ox, oy), offs = place(dx, dy)
+    dig = digit(drawn, cut, False)
     jx, jy = FLIP_JAB
 
     def pose(k):
         ax, ay = jx * k, jy * k
-        arm_l = [L(upper)] + [L(ext, o) for o in offs] + [L(fore, s * dx + ax, dy + ay, r)]
+        arm_l = [L(upper)] + [L(ext, o) for o in offs] + [L(fore, s * dx + ax, dy + ay, r),
+                                                         L(fist, ox + ax, oy + ay, 0, -1 if s > 0 else 1)]
         return ar.layers(arm_l + finger_layers(dig, ax, ay))
 
     first = ar.layers([L(whole_arm, 0, 0, s * THUMB_RAISE)])

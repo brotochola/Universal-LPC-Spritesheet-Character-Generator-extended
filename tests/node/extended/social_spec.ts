@@ -228,14 +228,20 @@ test("social: from the side the middle finger's forearm stands up, its arm whole
       ["left", -1],
     ] as const) {
       const layers = actions.flip_off.directions[d][1].layers;
-      // the forearm and fist turned a quarter up (exact: no turned copy of the pixels)
+      // the forearm turned a quarter up (exact: no turned copy of the pixels)
       const fore = layers.find((l) => l.p.endsWith(".social-flipfore"))!;
       assert.equal(fore.r, -90 * s, `${bt} ${d}`);
+      assert.equal(pieces[fore.p].pivot?.length, 2);
       // the upper arm, lengthened by copies of a few of its columns out to the elbow
       const ext = layers.filter((l) => l.p.endsWith(".social-flipext"));
       assert.ok(ext.length >= 1, `${bt} ${d}`);
-      for (const l of ext) assert.equal(Math.sign(l.x ?? 0) * s >= 0, true);
-      assert.equal(pieces[fore.p].pivot?.length, 2);
+      // on it the back of the fist, turned three-quarters to the camera (the same as
+      // facing it), mirrored facing right so it reaches forwards
+      const fist = layers.find((l) => l.p.endsWith(".social-flipfist"))!;
+      assert.equal(fist.sx ?? 1, s > 0 ? -1 : 1, `${bt} ${d}`);
+      assert.ok(
+        actions.flip_off.directions.down[1].layers.some((l) => l.p === fist.p),
+      );
     }
   }
 });
