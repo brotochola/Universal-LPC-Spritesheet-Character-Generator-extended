@@ -26,6 +26,7 @@ import "./extended/pack2_spec.ts";
 import "./extended/lpc-file_spec.ts";
 import "./extended/rotation_spec.ts";
 import "./extended/preview-loop_spec.ts";
+import "./profile/gpu-crowd_spec.ts";
 import "./canvas/normal-maps_spec.ts";
 import "./canvas/renderer-composite_spec.ts";
 import "./canvas/render-work_spec.ts";
