@@ -1429,17 +1429,27 @@
           "erase": [[0, 0, 64, 37]],
           "fill": 6
         },
-        "spellcast_left_5.panic-upper": {
+        "spellcast_left_5.panic-runtorso": {
           "kind": "body",
           "anim": "spellcast",
           "dir": "left",
           "frame": 5,
-          "erase": [[19, 32, 27, 41]],
+          "erase": [[0, 0, 64, 39]],
           "whole": [
-            [0, 10, 24, 37],
+            [0, 0, 24, 39],
+            [38, 0, 64, 39],
             [0, 48, 64, 64]
           ],
           "fill": 6
+        },
+        "spellcast_left_5.panic-rightarm": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "rects": [[38, 33, 64, 64]],
+          "whole": [[38, 10, 64, 37]],
+          "pivot": [37, 33]
         },
         "run_left_1.panic-lower": {
           "kind": "lower",
@@ -1468,20 +1478,6 @@
           "dir": "left",
           "frame": 1,
           "erase": [[0, 0, 64, 38]],
-          "fill": 6
-        },
-        "spellcast_left_4.panic-gear": {
-          "kind": "gear",
-          "anim": "spellcast",
-          "dir": "left",
-          "frame": 4,
-          "fill": 6
-        },
-        "spellcast_left_4.panic-gearback": {
-          "kind": "gearback",
-          "anim": "spellcast",
-          "dir": "left",
-          "frame": 4,
           "fill": 6
         },
         "run_left_2.panic-lower": {
@@ -1513,17 +1509,14 @@
           "erase": [[0, 0, 64, 37]],
           "fill": 6
         },
-        "spellcast_left_4.panic-upper": {
-          "kind": "body",
+        "spellcast_left_5.panic-rightarmupper": {
+          "kind": "arms",
           "anim": "spellcast",
           "dir": "left",
-          "frame": 4,
-          "erase": [[17, 32, 26, 43]],
-          "whole": [
-            [0, 10, 24, 37],
-            [0, 48, 64, 64]
-          ],
-          "fill": 6
+          "frame": 5,
+          "rects": [[38, 33, 64, 37]],
+          "whole": [[38, 10, 64, 37]],
+          "pivot": [37, 33]
         },
         "run_left_3.panic-lower": {
           "kind": "lower",
@@ -1966,17 +1959,27 @@
           "erase": [[0, 0, 64, 37]],
           "fill": 6
         },
-        "spellcast_right_5.panic-upper": {
+        "spellcast_right_5.panic-runtorso": {
           "kind": "body",
           "anim": "spellcast",
           "dir": "right",
           "frame": 5,
-          "erase": [[37, 32, 45, 41]],
+          "erase": [[0, 0, 64, 39]],
           "whole": [
-            [40, 10, 64, 37],
+            [0, 0, 26, 39],
+            [40, 0, 64, 39],
             [0, 48, 64, 64]
           ],
           "fill": 6
+        },
+        "spellcast_right_5.panic-leftarm": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "rects": [[0, 33, 26, 64]],
+          "whole": [[0, 10, 26, 37]],
+          "pivot": [26, 33]
         },
         "run_right_1.panic-lower": {
           "kind": "lower",
@@ -2005,20 +2008,6 @@
           "dir": "right",
           "frame": 1,
           "erase": [[0, 0, 64, 38]],
-          "fill": 6
-        },
-        "spellcast_right_4.panic-gear": {
-          "kind": "gear",
-          "anim": "spellcast",
-          "dir": "right",
-          "frame": 4,
-          "fill": 6
-        },
-        "spellcast_right_4.panic-gearback": {
-          "kind": "gearback",
-          "anim": "spellcast",
-          "dir": "right",
-          "frame": 4,
           "fill": 6
         },
         "run_right_2.panic-lower": {
@@ -2050,17 +2039,14 @@
           "erase": [[0, 0, 64, 37]],
           "fill": 6
         },
-        "spellcast_right_4.panic-upper": {
-          "kind": "body",
+        "spellcast_right_5.panic-leftarmupper": {
+          "kind": "arms",
           "anim": "spellcast",
           "dir": "right",
-          "frame": 4,
-          "erase": [[38, 32, 47, 43]],
-          "whole": [
-            [40, 10, 64, 37],
-            [0, 48, 64, 64]
-          ],
-          "fill": 6
+          "frame": 5,
+          "rects": [[0, 33, 26, 37]],
+          "whole": [[0, 10, 26, 37]],
+          "pivot": [26, 33]
         },
         "run_right_3.panic-lower": {
           "kind": "lower",
@@ -2389,15 +2375,6 @@
           "whole": [[38, 10, 64, 34]],
           "pivot": [37, 33]
         },
-        "spellcast_left_5.panic-rightarm": {
-          "kind": "arms",
-          "anim": "spellcast",
-          "dir": "left",
-          "frame": 5,
-          "rects": [[38, 33, 64, 64]],
-          "whole": [[38, 10, 64, 37]],
-          "pivot": [37, 33]
-        },
         "spellcast_left_4.panic-rightarm": {
           "kind": "arms",
           "anim": "spellcast",
@@ -2668,15 +2645,6 @@
           "frame": 5,
           "rects": [[0, 33, 26, 34]],
           "whole": [[0, 10, 26, 34]],
-          "pivot": [26, 33]
-        },
-        "spellcast_right_5.panic-leftarm": {
-          "kind": "arms",
-          "anim": "spellcast",
-          "dir": "right",
-          "frame": 5,
-          "rects": [[0, 33, 26, 64]],
-          "whole": [[0, 10, 26, 37]],
           "pivot": [26, 33]
         },
         "spellcast_right_4.panic-leftarm": {
@@ -5116,7 +5084,7 @@
                     "p": "run_left_0.panic-lower"
                   },
                   {
-                    "p": "spellcast_left_5.panic-upper",
+                    "p": "spellcast_left_5.panic-runtorso",
                     "y": 1
                   },
                   {
@@ -5126,6 +5094,10 @@
                   {
                     "p": "run_left_0.panic-head",
                     "x": 2
+                  },
+                  {
+                    "p": "spellcast_left_5.panic-rightarm",
+                    "y": 1
                   }
                 ]
               },
@@ -5149,7 +5121,7 @@
                     "p": "run_left_1.panic-lower"
                   },
                   {
-                    "p": "spellcast_left_5.panic-upper",
+                    "p": "spellcast_left_5.panic-runtorso",
                     "y": 2
                   },
                   {
@@ -5159,6 +5131,10 @@
                   {
                     "p": "run_left_1.panic-head",
                     "x": 2
+                  },
+                  {
+                    "p": "spellcast_left_5.panic-rightarm",
+                    "y": 2
                   }
                 ]
               },
@@ -5176,21 +5152,25 @@
                     "y": -1
                   },
                   {
-                    "p": "spellcast_left_4.panic-gearback"
+                    "p": "spellcast_left_5.panic-gearback"
                   },
                   {
                     "p": "run_left_2.panic-lower"
                   },
                   {
-                    "p": "spellcast_left_4.panic-upper"
+                    "p": "spellcast_left_5.panic-runtorso"
                   },
                   {
-                    "p": "spellcast_left_4.panic-gear"
+                    "p": "spellcast_left_5.panic-gear"
                   },
                   {
                     "p": "run_left_2.panic-head",
                     "x": 2,
                     "y": -1
+                  },
+                  {
+                    "p": "spellcast_left_5.panic-rightarmupper",
+                    "r": -20
                   }
                 ]
               },
@@ -5207,23 +5187,28 @@
                     "x": 2
                   },
                   {
-                    "p": "spellcast_left_4.panic-gearback",
+                    "p": "spellcast_left_5.panic-gearback",
                     "y": -1
                   },
                   {
                     "p": "run_left_3.panic-lower"
                   },
                   {
-                    "p": "spellcast_left_4.panic-upper",
+                    "p": "spellcast_left_5.panic-runtorso",
                     "y": -1
                   },
                   {
-                    "p": "spellcast_left_4.panic-gear",
+                    "p": "spellcast_left_5.panic-gear",
                     "y": -1
                   },
                   {
                     "p": "run_left_3.panic-head",
                     "x": 2
+                  },
+                  {
+                    "p": "spellcast_left_5.panic-rightarmupper",
+                    "y": -1,
+                    "r": -20
                   }
                 ]
               },
@@ -5247,7 +5232,7 @@
                     "p": "run_left_4.panic-lower"
                   },
                   {
-                    "p": "spellcast_left_5.panic-upper",
+                    "p": "spellcast_left_5.panic-runtorso",
                     "y": 1
                   },
                   {
@@ -5257,6 +5242,10 @@
                   {
                     "p": "run_left_4.panic-head",
                     "x": 2
+                  },
+                  {
+                    "p": "spellcast_left_5.panic-rightarm",
+                    "y": 1
                   }
                 ]
               },
@@ -5280,7 +5269,7 @@
                     "p": "run_left_5.panic-lower"
                   },
                   {
-                    "p": "spellcast_left_5.panic-upper",
+                    "p": "spellcast_left_5.panic-runtorso",
                     "y": 2
                   },
                   {
@@ -5290,6 +5279,10 @@
                   {
                     "p": "run_left_5.panic-head",
                     "x": 2
+                  },
+                  {
+                    "p": "spellcast_left_5.panic-rightarm",
+                    "y": 2
                   }
                 ]
               },
@@ -5307,21 +5300,25 @@
                     "y": -1
                   },
                   {
-                    "p": "spellcast_left_4.panic-gearback"
+                    "p": "spellcast_left_5.panic-gearback"
                   },
                   {
                     "p": "run_left_6.panic-lower"
                   },
                   {
-                    "p": "spellcast_left_4.panic-upper"
+                    "p": "spellcast_left_5.panic-runtorso"
                   },
                   {
-                    "p": "spellcast_left_4.panic-gear"
+                    "p": "spellcast_left_5.panic-gear"
                   },
                   {
                     "p": "run_left_6.panic-head",
                     "x": 2,
                     "y": -1
+                  },
+                  {
+                    "p": "spellcast_left_5.panic-rightarmupper",
+                    "r": -20
                   }
                 ]
               },
@@ -5338,23 +5335,28 @@
                     "x": 2
                   },
                   {
-                    "p": "spellcast_left_4.panic-gearback",
+                    "p": "spellcast_left_5.panic-gearback",
                     "y": -1
                   },
                   {
                     "p": "run_left_7.panic-lower"
                   },
                   {
-                    "p": "spellcast_left_4.panic-upper",
+                    "p": "spellcast_left_5.panic-runtorso",
                     "y": -1
                   },
                   {
-                    "p": "spellcast_left_4.panic-gear",
+                    "p": "spellcast_left_5.panic-gear",
                     "y": -1
                   },
                   {
                     "p": "run_left_7.panic-head",
                     "x": 2
+                  },
+                  {
+                    "p": "spellcast_left_5.panic-rightarmupper",
+                    "y": -1,
+                    "r": -20
                   }
                 ]
               }
@@ -5620,7 +5622,7 @@
                     "p": "run_right_0.panic-lower"
                   },
                   {
-                    "p": "spellcast_right_5.panic-upper",
+                    "p": "spellcast_right_5.panic-runtorso",
                     "y": 1
                   },
                   {
@@ -5630,6 +5632,10 @@
                   {
                     "p": "run_right_0.panic-head",
                     "x": -2
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarm",
+                    "y": 1
                   }
                 ]
               },
@@ -5653,7 +5659,7 @@
                     "p": "run_right_1.panic-lower"
                   },
                   {
-                    "p": "spellcast_right_5.panic-upper",
+                    "p": "spellcast_right_5.panic-runtorso",
                     "y": 2
                   },
                   {
@@ -5663,6 +5669,10 @@
                   {
                     "p": "run_right_1.panic-head",
                     "x": -2
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarm",
+                    "y": 2
                   }
                 ]
               },
@@ -5680,21 +5690,25 @@
                     "y": -1
                   },
                   {
-                    "p": "spellcast_right_4.panic-gearback"
+                    "p": "spellcast_right_5.panic-gearback"
                   },
                   {
                     "p": "run_right_2.panic-lower"
                   },
                   {
-                    "p": "spellcast_right_4.panic-upper"
+                    "p": "spellcast_right_5.panic-runtorso"
                   },
                   {
-                    "p": "spellcast_right_4.panic-gear"
+                    "p": "spellcast_right_5.panic-gear"
                   },
                   {
                     "p": "run_right_2.panic-head",
                     "x": -2,
                     "y": -1
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarmupper",
+                    "r": 20
                   }
                 ]
               },
@@ -5711,23 +5725,28 @@
                     "x": -2
                   },
                   {
-                    "p": "spellcast_right_4.panic-gearback",
+                    "p": "spellcast_right_5.panic-gearback",
                     "y": -1
                   },
                   {
                     "p": "run_right_3.panic-lower"
                   },
                   {
-                    "p": "spellcast_right_4.panic-upper",
+                    "p": "spellcast_right_5.panic-runtorso",
                     "y": -1
                   },
                   {
-                    "p": "spellcast_right_4.panic-gear",
+                    "p": "spellcast_right_5.panic-gear",
                     "y": -1
                   },
                   {
                     "p": "run_right_3.panic-head",
                     "x": -2
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarmupper",
+                    "y": -1,
+                    "r": 20
                   }
                 ]
               },
@@ -5751,7 +5770,7 @@
                     "p": "run_right_4.panic-lower"
                   },
                   {
-                    "p": "spellcast_right_5.panic-upper",
+                    "p": "spellcast_right_5.panic-runtorso",
                     "y": 1
                   },
                   {
@@ -5761,6 +5780,10 @@
                   {
                     "p": "run_right_4.panic-head",
                     "x": -2
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarm",
+                    "y": 1
                   }
                 ]
               },
@@ -5784,7 +5807,7 @@
                     "p": "run_right_5.panic-lower"
                   },
                   {
-                    "p": "spellcast_right_5.panic-upper",
+                    "p": "spellcast_right_5.panic-runtorso",
                     "y": 2
                   },
                   {
@@ -5794,6 +5817,10 @@
                   {
                     "p": "run_right_5.panic-head",
                     "x": -2
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarm",
+                    "y": 2
                   }
                 ]
               },
@@ -5811,21 +5838,25 @@
                     "y": -1
                   },
                   {
-                    "p": "spellcast_right_4.panic-gearback"
+                    "p": "spellcast_right_5.panic-gearback"
                   },
                   {
                     "p": "run_right_6.panic-lower"
                   },
                   {
-                    "p": "spellcast_right_4.panic-upper"
+                    "p": "spellcast_right_5.panic-runtorso"
                   },
                   {
-                    "p": "spellcast_right_4.panic-gear"
+                    "p": "spellcast_right_5.panic-gear"
                   },
                   {
                     "p": "run_right_6.panic-head",
                     "x": -2,
                     "y": -1
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarmupper",
+                    "r": 20
                   }
                 ]
               },
@@ -5842,23 +5873,28 @@
                     "x": -2
                   },
                   {
-                    "p": "spellcast_right_4.panic-gearback",
+                    "p": "spellcast_right_5.panic-gearback",
                     "y": -1
                   },
                   {
                     "p": "run_right_7.panic-lower"
                   },
                   {
-                    "p": "spellcast_right_4.panic-upper",
+                    "p": "spellcast_right_5.panic-runtorso",
                     "y": -1
                   },
                   {
-                    "p": "spellcast_right_4.panic-gear",
+                    "p": "spellcast_right_5.panic-gear",
                     "y": -1
                   },
                   {
                     "p": "run_right_7.panic-head",
                     "x": -2
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarmupper",
+                    "y": -1,
+                    "r": 20
                   }
                 ]
               }
@@ -10133,17 +10169,27 @@
           "erase": [[0, 0, 64, 37]],
           "fill": 6
         },
-        "spellcast_left_5.panic-upper": {
+        "spellcast_left_5.panic-runtorso": {
           "kind": "body",
           "anim": "spellcast",
           "dir": "left",
           "frame": 5,
-          "erase": [[17, 32, 27, 40]],
+          "erase": [[0, 0, 64, 42]],
           "whole": [
-            [0, 10, 24, 37],
+            [0, 0, 24, 42],
+            [36, 0, 64, 42],
             [0, 48, 64, 64]
           ],
           "fill": 6
+        },
+        "spellcast_left_5.panic-rightarm": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "rects": [[36, 33, 64, 64]],
+          "whole": [[36, 10, 64, 37]],
+          "pivot": [35, 33]
         },
         "run_left_1.panic-lower": {
           "kind": "lower",
@@ -10172,20 +10218,6 @@
           "dir": "left",
           "frame": 1,
           "erase": [[0, 0, 64, 38]],
-          "fill": 6
-        },
-        "spellcast_left_4.panic-gear": {
-          "kind": "gear",
-          "anim": "spellcast",
-          "dir": "left",
-          "frame": 4,
-          "fill": 6
-        },
-        "spellcast_left_4.panic-gearback": {
-          "kind": "gearback",
-          "anim": "spellcast",
-          "dir": "left",
-          "frame": 4,
           "fill": 6
         },
         "run_left_2.panic-lower": {
@@ -10217,17 +10249,14 @@
           "erase": [[0, 0, 64, 37]],
           "fill": 6
         },
-        "spellcast_left_4.panic-upper": {
-          "kind": "body",
+        "spellcast_left_5.panic-rightarmupper": {
+          "kind": "arms",
           "anim": "spellcast",
           "dir": "left",
-          "frame": 4,
-          "erase": [[17, 33, 26, 44]],
-          "whole": [
-            [0, 10, 24, 37],
-            [0, 48, 64, 64]
-          ],
-          "fill": 6
+          "frame": 5,
+          "rects": [[36, 33, 64, 37]],
+          "whole": [[36, 10, 64, 37]],
+          "pivot": [35, 33]
         },
         "run_left_3.panic-lower": {
           "kind": "lower",
@@ -10670,17 +10699,27 @@
           "erase": [[0, 0, 64, 37]],
           "fill": 6
         },
-        "spellcast_right_5.panic-upper": {
+        "spellcast_right_5.panic-runtorso": {
           "kind": "body",
           "anim": "spellcast",
           "dir": "right",
           "frame": 5,
-          "erase": [[37, 32, 47, 40]],
+          "erase": [[0, 0, 64, 42]],
           "whole": [
-            [40, 10, 64, 37],
+            [0, 0, 28, 42],
+            [40, 0, 64, 42],
             [0, 48, 64, 64]
           ],
           "fill": 6
+        },
+        "spellcast_right_5.panic-leftarm": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "rects": [[0, 33, 28, 64]],
+          "whole": [[0, 10, 28, 37]],
+          "pivot": [28, 33]
         },
         "run_right_1.panic-lower": {
           "kind": "lower",
@@ -10709,20 +10748,6 @@
           "dir": "right",
           "frame": 1,
           "erase": [[0, 0, 64, 38]],
-          "fill": 6
-        },
-        "spellcast_right_4.panic-gear": {
-          "kind": "gear",
-          "anim": "spellcast",
-          "dir": "right",
-          "frame": 4,
-          "fill": 6
-        },
-        "spellcast_right_4.panic-gearback": {
-          "kind": "gearback",
-          "anim": "spellcast",
-          "dir": "right",
-          "frame": 4,
           "fill": 6
         },
         "run_right_2.panic-lower": {
@@ -10754,17 +10779,14 @@
           "erase": [[0, 0, 64, 37]],
           "fill": 6
         },
-        "spellcast_right_4.panic-upper": {
-          "kind": "body",
+        "spellcast_right_5.panic-leftarmupper": {
+          "kind": "arms",
           "anim": "spellcast",
           "dir": "right",
-          "frame": 4,
-          "erase": [[38, 33, 47, 44]],
-          "whole": [
-            [40, 10, 64, 37],
-            [0, 48, 64, 64]
-          ],
-          "fill": 6
+          "frame": 5,
+          "rects": [[0, 33, 28, 37]],
+          "whole": [[0, 10, 28, 37]],
+          "pivot": [28, 33]
         },
         "run_right_3.panic-lower": {
           "kind": "lower",
@@ -11093,15 +11115,6 @@
           "whole": [[36, 10, 64, 34]],
           "pivot": [35, 33]
         },
-        "spellcast_left_5.panic-rightarm": {
-          "kind": "arms",
-          "anim": "spellcast",
-          "dir": "left",
-          "frame": 5,
-          "rects": [[36, 33, 64, 64]],
-          "whole": [[36, 10, 64, 37]],
-          "pivot": [35, 33]
-        },
         "spellcast_left_4.panic-rightarm": {
           "kind": "arms",
           "anim": "spellcast",
@@ -11370,15 +11383,6 @@
           "frame": 5,
           "rects": [[0, 33, 28, 34]],
           "whole": [[0, 10, 28, 34]],
-          "pivot": [28, 33]
-        },
-        "spellcast_right_5.panic-leftarm": {
-          "kind": "arms",
-          "anim": "spellcast",
-          "dir": "right",
-          "frame": 5,
-          "rects": [[0, 33, 28, 64]],
-          "whole": [[0, 10, 28, 37]],
           "pivot": [28, 33]
         },
         "spellcast_right_4.panic-leftarm": {
@@ -13833,7 +13837,7 @@
                     "p": "run_left_0.panic-lower"
                   },
                   {
-                    "p": "spellcast_left_5.panic-upper",
+                    "p": "spellcast_left_5.panic-runtorso",
                     "y": 1
                   },
                   {
@@ -13843,6 +13847,10 @@
                   {
                     "p": "run_left_0.panic-head",
                     "x": 2
+                  },
+                  {
+                    "p": "spellcast_left_5.panic-rightarm",
+                    "y": 1
                   }
                 ]
               },
@@ -13866,7 +13874,7 @@
                     "p": "run_left_1.panic-lower"
                   },
                   {
-                    "p": "spellcast_left_5.panic-upper",
+                    "p": "spellcast_left_5.panic-runtorso",
                     "y": 2
                   },
                   {
@@ -13876,6 +13884,10 @@
                   {
                     "p": "run_left_1.panic-head",
                     "x": 2
+                  },
+                  {
+                    "p": "spellcast_left_5.panic-rightarm",
+                    "y": 2
                   }
                 ]
               },
@@ -13893,21 +13905,25 @@
                     "y": -1
                   },
                   {
-                    "p": "spellcast_left_4.panic-gearback"
+                    "p": "spellcast_left_5.panic-gearback"
                   },
                   {
                     "p": "run_left_2.panic-lower"
                   },
                   {
-                    "p": "spellcast_left_4.panic-upper"
+                    "p": "spellcast_left_5.panic-runtorso"
                   },
                   {
-                    "p": "spellcast_left_4.panic-gear"
+                    "p": "spellcast_left_5.panic-gear"
                   },
                   {
                     "p": "run_left_2.panic-head",
                     "x": 2,
                     "y": -1
+                  },
+                  {
+                    "p": "spellcast_left_5.panic-rightarmupper",
+                    "r": -20
                   }
                 ]
               },
@@ -13924,23 +13940,28 @@
                     "x": 2
                   },
                   {
-                    "p": "spellcast_left_4.panic-gearback",
+                    "p": "spellcast_left_5.panic-gearback",
                     "y": -1
                   },
                   {
                     "p": "run_left_3.panic-lower"
                   },
                   {
-                    "p": "spellcast_left_4.panic-upper",
+                    "p": "spellcast_left_5.panic-runtorso",
                     "y": -1
                   },
                   {
-                    "p": "spellcast_left_4.panic-gear",
+                    "p": "spellcast_left_5.panic-gear",
                     "y": -1
                   },
                   {
                     "p": "run_left_3.panic-head",
                     "x": 2
+                  },
+                  {
+                    "p": "spellcast_left_5.panic-rightarmupper",
+                    "y": -1,
+                    "r": -20
                   }
                 ]
               },
@@ -13964,7 +13985,7 @@
                     "p": "run_left_4.panic-lower"
                   },
                   {
-                    "p": "spellcast_left_5.panic-upper",
+                    "p": "spellcast_left_5.panic-runtorso",
                     "y": 1
                   },
                   {
@@ -13974,6 +13995,10 @@
                   {
                     "p": "run_left_4.panic-head",
                     "x": 2
+                  },
+                  {
+                    "p": "spellcast_left_5.panic-rightarm",
+                    "y": 1
                   }
                 ]
               },
@@ -13997,7 +14022,7 @@
                     "p": "run_left_5.panic-lower"
                   },
                   {
-                    "p": "spellcast_left_5.panic-upper",
+                    "p": "spellcast_left_5.panic-runtorso",
                     "y": 2
                   },
                   {
@@ -14007,6 +14032,10 @@
                   {
                     "p": "run_left_5.panic-head",
                     "x": 2
+                  },
+                  {
+                    "p": "spellcast_left_5.panic-rightarm",
+                    "y": 2
                   }
                 ]
               },
@@ -14024,21 +14053,25 @@
                     "y": -1
                   },
                   {
-                    "p": "spellcast_left_4.panic-gearback"
+                    "p": "spellcast_left_5.panic-gearback"
                   },
                   {
                     "p": "run_left_6.panic-lower"
                   },
                   {
-                    "p": "spellcast_left_4.panic-upper"
+                    "p": "spellcast_left_5.panic-runtorso"
                   },
                   {
-                    "p": "spellcast_left_4.panic-gear"
+                    "p": "spellcast_left_5.panic-gear"
                   },
                   {
                     "p": "run_left_6.panic-head",
                     "x": 2,
                     "y": -1
+                  },
+                  {
+                    "p": "spellcast_left_5.panic-rightarmupper",
+                    "r": -20
                   }
                 ]
               },
@@ -14055,23 +14088,28 @@
                     "x": 2
                   },
                   {
-                    "p": "spellcast_left_4.panic-gearback",
+                    "p": "spellcast_left_5.panic-gearback",
                     "y": -1
                   },
                   {
                     "p": "run_left_7.panic-lower"
                   },
                   {
-                    "p": "spellcast_left_4.panic-upper",
+                    "p": "spellcast_left_5.panic-runtorso",
                     "y": -1
                   },
                   {
-                    "p": "spellcast_left_4.panic-gear",
+                    "p": "spellcast_left_5.panic-gear",
                     "y": -1
                   },
                   {
                     "p": "run_left_7.panic-head",
                     "x": 2
+                  },
+                  {
+                    "p": "spellcast_left_5.panic-rightarmupper",
+                    "y": -1,
+                    "r": -20
                   }
                 ]
               }
@@ -14337,7 +14375,7 @@
                     "p": "run_right_0.panic-lower"
                   },
                   {
-                    "p": "spellcast_right_5.panic-upper",
+                    "p": "spellcast_right_5.panic-runtorso",
                     "y": 1
                   },
                   {
@@ -14347,6 +14385,10 @@
                   {
                     "p": "run_right_0.panic-head",
                     "x": -2
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarm",
+                    "y": 1
                   }
                 ]
               },
@@ -14370,7 +14412,7 @@
                     "p": "run_right_1.panic-lower"
                   },
                   {
-                    "p": "spellcast_right_5.panic-upper",
+                    "p": "spellcast_right_5.panic-runtorso",
                     "y": 2
                   },
                   {
@@ -14380,6 +14422,10 @@
                   {
                     "p": "run_right_1.panic-head",
                     "x": -2
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarm",
+                    "y": 2
                   }
                 ]
               },
@@ -14397,21 +14443,25 @@
                     "y": -1
                   },
                   {
-                    "p": "spellcast_right_4.panic-gearback"
+                    "p": "spellcast_right_5.panic-gearback"
                   },
                   {
                     "p": "run_right_2.panic-lower"
                   },
                   {
-                    "p": "spellcast_right_4.panic-upper"
+                    "p": "spellcast_right_5.panic-runtorso"
                   },
                   {
-                    "p": "spellcast_right_4.panic-gear"
+                    "p": "spellcast_right_5.panic-gear"
                   },
                   {
                     "p": "run_right_2.panic-head",
                     "x": -2,
                     "y": -1
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarmupper",
+                    "r": 20
                   }
                 ]
               },
@@ -14428,23 +14478,28 @@
                     "x": -2
                   },
                   {
-                    "p": "spellcast_right_4.panic-gearback",
+                    "p": "spellcast_right_5.panic-gearback",
                     "y": -1
                   },
                   {
                     "p": "run_right_3.panic-lower"
                   },
                   {
-                    "p": "spellcast_right_4.panic-upper",
+                    "p": "spellcast_right_5.panic-runtorso",
                     "y": -1
                   },
                   {
-                    "p": "spellcast_right_4.panic-gear",
+                    "p": "spellcast_right_5.panic-gear",
                     "y": -1
                   },
                   {
                     "p": "run_right_3.panic-head",
                     "x": -2
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarmupper",
+                    "y": -1,
+                    "r": 20
                   }
                 ]
               },
@@ -14468,7 +14523,7 @@
                     "p": "run_right_4.panic-lower"
                   },
                   {
-                    "p": "spellcast_right_5.panic-upper",
+                    "p": "spellcast_right_5.panic-runtorso",
                     "y": 1
                   },
                   {
@@ -14478,6 +14533,10 @@
                   {
                     "p": "run_right_4.panic-head",
                     "x": -2
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarm",
+                    "y": 1
                   }
                 ]
               },
@@ -14501,7 +14560,7 @@
                     "p": "run_right_5.panic-lower"
                   },
                   {
-                    "p": "spellcast_right_5.panic-upper",
+                    "p": "spellcast_right_5.panic-runtorso",
                     "y": 2
                   },
                   {
@@ -14511,6 +14570,10 @@
                   {
                     "p": "run_right_5.panic-head",
                     "x": -2
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarm",
+                    "y": 2
                   }
                 ]
               },
@@ -14528,21 +14591,25 @@
                     "y": -1
                   },
                   {
-                    "p": "spellcast_right_4.panic-gearback"
+                    "p": "spellcast_right_5.panic-gearback"
                   },
                   {
                     "p": "run_right_6.panic-lower"
                   },
                   {
-                    "p": "spellcast_right_4.panic-upper"
+                    "p": "spellcast_right_5.panic-runtorso"
                   },
                   {
-                    "p": "spellcast_right_4.panic-gear"
+                    "p": "spellcast_right_5.panic-gear"
                   },
                   {
                     "p": "run_right_6.panic-head",
                     "x": -2,
                     "y": -1
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarmupper",
+                    "r": 20
                   }
                 ]
               },
@@ -14559,23 +14626,28 @@
                     "x": -2
                   },
                   {
-                    "p": "spellcast_right_4.panic-gearback",
+                    "p": "spellcast_right_5.panic-gearback",
                     "y": -1
                   },
                   {
                     "p": "run_right_7.panic-lower"
                   },
                   {
-                    "p": "spellcast_right_4.panic-upper",
+                    "p": "spellcast_right_5.panic-runtorso",
                     "y": -1
                   },
                   {
-                    "p": "spellcast_right_4.panic-gear",
+                    "p": "spellcast_right_5.panic-gear",
                     "y": -1
                   },
                   {
                     "p": "run_right_7.panic-head",
                     "x": -2
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarmupper",
+                    "y": -1,
+                    "r": 20
                   }
                 ]
               }

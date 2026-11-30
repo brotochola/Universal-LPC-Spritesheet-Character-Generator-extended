@@ -206,10 +206,17 @@ test("carry_panic: the panic run is on the run's legs under raised arms", () => 
           ["run", i],
         );
         if (d === "left" || d === "right") {
-          // up by the head and flung out (the far arm left out)
-          const upper = f.layers.find((l) => l.p.endsWith(".panic-upper"))!;
-          assert.equal(pieces[upper.p].anim, "spellcast");
-          poses.add(pieces[upper.p].frame);
+          // spellcast 5's upper body (the far arm left out); the near arm waves high, up
+          // and back as drawn or turned forward over the head
+          const torso = f.layers.find((l) => l.p.endsWith(".panic-runtorso"))!;
+          assert.deepEqual(
+            [pieces[torso.p].anim, pieces[torso.p].frame],
+            ["spellcast", 5],
+          );
+          const arm = f.layers.find((l) =>
+            /\.panic-(left|right)arm/.test(l.p),
+          )!;
+          poses.add(Math.abs(arm.r ?? 0));
           return;
         }
         // from the front and the back both hands are simply raised and still: the hands-up
@@ -225,7 +232,10 @@ test("carry_panic: the panic run is on the run's legs under raised arms", () => 
         );
       });
       if (d === "left" || d === "right")
-        assert.deepEqual([...poses].sort(), [4, 5]);
+        assert.deepEqual(
+          [...poses].sort((a, b) => a - b),
+          [0, 20],
+        );
       // no frame rises more than 2 px above the one before
       const top = seq.map(
         (f) => f.layers.find((l) => l.p.endsWith(".panic-head"))!.y ?? 0,

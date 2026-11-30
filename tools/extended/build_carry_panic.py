@@ -394,26 +394,29 @@ TURNED_ROOT = 34     # a turned arm keeps no more of its root than this row: bel
                      # the sleeve's cut end would turn outwards, a raw edge beside the neck
 
 
-def arm_piece(a, tag, anim, d, f, side, whole_arm=False, top=10):
+def arm_piece(a, tag, anim, d, f, side, whole_arm=False, top=10, root=None):
     """One arm beside the torso (`left` / `right` on screen), sleeves too, pivoting at its
-    shoulder: down to its root (to be turned), or with its underside (`whole_arm`, drawn as
-    LPC drew it)."""
+    shoulder: down to its root (to be turned; `root` the row it ends at), or with its
+    underside (`whole_arm`, drawn as LPC drew it)."""
     xl, xr = torso_cols(a.bt, anim, d, f, ARMPIT)
-    bottom, wbottom = (64, ARMPIT) if whole_arm else (TURNED_ROOT, TURNED_ROOT)
+    root = root or TURNED_ROOT
+    bottom, wbottom = (64, ARMPIT) if whole_arm else (root, root)
     if side == "left":
         rects, whole, pivot = [[0, 33, xl, bottom]], [[0, top, xl, wbottom]], [xl, 33]
     else:
         rects, whole, pivot = [[xr, 33, 64, bottom]], [[xr, top, 64, wbottom]], [xr - 1, 33]
-    return a.cut(f"{tag}-{side}arm{'' if whole_arm else 'top'}", "arms", anim, d, f, rects=rects, whole=whole,
+    suffix = "" if whole_arm else ("top" if root == TURNED_ROOT else "upper")
+    return a.cut(f"{tag}-{side}arm{suffix}", "arms", anim, d, f, rects=rects, whole=whole,
                  pivot=pivot)
 
 
 # ----------------------------------------------------------------------------- panic run
 RUN = range(0, 8)
 RUN_MS = 100
-# from the side the arms flail: up by the head (spellcast 5), flung out (spellcast 4); from
-# the front and the back both hands are simply raised (spellcast 5), still
-FLAIL = [5, 5, 4, 4, 5, 5, 4, 4]
+# from the side the near arm waves high: spellcast 5's raised arm up and back as drawn, then
+# turned forward this many degrees, standing up over the head; from the front and the back
+# both hands are simply raised (spellcast 5), still
+FLAIL = [0, 0, 20, 20, 0, 0, 20, 20]
 # the run's own rise peaks on frames 3 and 7: eased in a pixel on the frames before
 BOUNCE = [0, 0, -1, 0, 0, 0, -1, 0]
 HIPS = 3             # rows of the upright hips drawn over the run's legs
@@ -440,7 +443,7 @@ def panic_run(a):
         for i, f in enumerate(RUN):
             T = ("run", d, f)
             side = d in ("left", "right")
-            A = ("spellcast", d, FLAIL[i] if side else 5)
+            A = ("spellcast", d, 5)
             hxT, hyT = guns.head_anchor(bt, *T)
             hxA, hyA = guns.head_anchor(bt, *A)
             dy = hyT - hyA + BOUNCE[i]
@@ -452,21 +455,21 @@ def panic_run(a):
             hair = hair_tail(a, "panic", T, TAIL_LIFT[d])
             if side:
                 # the upright hips cover the top of the run's (narrower when the legs turn); the
-                # far arm is left out: LPC draws its hand as a dark blob in front of the face
+                # far arm is left out (LPC draws its hand as a dark blob in front of the face).
+                # The near arm is spellcast 5's raised one, up and back as drawn, then turned
+                # forward around its shoulder until it stands up over the head: it waves high
                 s = 1 if d == "right" else -1
-                xl, xr = torso_cols(bt, *A, ARMPIT)
-                front = [xr, 10, 64, ARMPIT] if s > 0 else [0, 10, xl, ARMPIT]
-                far = arm_of(bt, *A, "far")
-                erase = [rect_of(far)] if far is not None else []
-                upper = a.cut("panic-upper", "body", *A, erase=erase, whole=[front, [0, hyA + 30 + HIPS, 64, 64]],
-                              fill=FILL)
-                arms = []
+                upper = raised_torso(a, "panic", *A, bottom=hyA + 30 + HIPS, name="runtorso")
+                # (turned, without the underside below the armpit, which would swing out)
+                near = arm_piece(a, "panic", *A, "left" if s > 0 else "right", whole_arm=not FLAIL[i],
+                                 root=ARMPIT)
+                arms = [L(near, 0, dy, FLAIL[i] * s)]
             else:
                 # both hands simply raised and still, shoulders and all: the hands-up upper body
                 # (spellcast 5, as drawn); its upright hips cover the top of the run's legs
                 upper = a.cut("panic-upper", "upper", *A, cut=hyA + 30 + HIPS)
                 arms = []
-            # the arms over the head: a hand slapped onto it shows
+            # the near arm is on the camera's side of the head: drawn over it
             layers = (hair(hx, BOUNCE[i]) + [L(gearback, 0, dy), L(lower), L(upper, 0, dy), L(gear, 0, dy),
                                              L(head, hx, BOUNCE[i])] + arms)
             seq.append({"t": RUN_MS, "layers": layers})

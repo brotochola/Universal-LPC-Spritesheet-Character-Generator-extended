@@ -403,9 +403,10 @@ So far, for the `male` and `female` body types:
     upright upper body, the run's own head and hair drawn upright on it, a pixel of
     lift eased in before the run's highest frames. From the front and the back both
     hands are simply raised and still, shoulders and all: the hands-up upper body
-    (`spellcast_*_5` as drawn). From the side the arms flail up
-    by the head (`spellcast_*_5`) and flung out (`spellcast_*_4`) every two frames,
-    the far arm left out (LPC draws its hand as a dark blob in front of the face).
+    (`spellcast_*_5` as drawn). From the side the near arm waves high over the head:
+    `spellcast_*_5`'s raised arm up and back as drawn, then turned 20° forward
+    (RotSprite) until it stands up, every two frames, the far arm left out (LPC
+    draws its hand as a dark blob in front of the face).
     The upright hips cover the top 3 rows of the run's legs (they turn and narrow
     mid-stride), and long back hair below the chin is drawn 10 px higher (14 from the
     side), under the rest of the hair and the body, so it ends with its own tip
@@ -1337,7 +1338,7 @@ pixels around it) is drawn again over them. `SWAY` / `SWAY_FRONT` say which fram
 use a swung view, `CARRY` which arm holds the bag from the front and the back, `OUT`
 and `FAR_FORWARD` how far it moves off the fist there and facing left, `HIP_ROWS` the
 standing hips under the walk's legs, `IDLE` the standing frames. The panic run's
-arms follow `FLAIL` (spellcast frame per run frame, from the side), its rise `BOUNCE`, its
+near arm follows `FLAIL` (degrees turned forward, from the side), its rise `BOUNCE`, its
 hair `TAIL_LIFT`. The cower's way down is `INTRO_T`, its arms turn `COWER_ARM`
 degrees (`SIDE_TILT`, `CROUCH_TILT`, `SIDE_ARM` from the side, `TURNED_ROOT` where a
 turned arm's root ends), the head sinks `COWER_DUCK` (`LANDING_DUCK` on the knees),
