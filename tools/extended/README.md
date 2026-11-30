@@ -296,13 +296,16 @@ So far, for the `male` and `female` body types:
     edge), the raise is the same slash's fist lower (`1h_slash_up_1`). Seen
     edge-on from the side a raised
     finger reads as an index or a thumb, so the hand turns three-quarters to the
-    camera: the archer's arm bent at the elbow, the upper arm out at the target
-    (lengthened by copies of three of its columns by the wrist), the forearm (5
-    columns) turned a quarter up (exact, no turned pixels) and on it the same
-    flat-topped fist as facing the camera, mirrored to reach forwards. The forearm
-    moves forwards and down as little as keeps the hand clear of the face and of
-    a cap's brim (the police cap's), so the app's seam closer never joins them;
-    the raise is the thumbs up's.
+    camera: the archer's arm bent at the elbow, the upper arm forwards at chest
+    height (lengthened by copies of one of its columns, so a sleeve shows no
+    seams), the forearm (5 columns) turned a quarter up in front of the chin
+    (exact, no turned pixels) and on it, at eye height in front of the face, the
+    same flat-topped fist as facing the camera, mirrored to reach forwards. The
+    hand is drawn over a cap's brim and the hair. The forearm moves forwards (and
+    down) as little as keeps the app's seam closer from gluing the hand to the
+    face or leaving a speck between it and the head, the body, the police cap or
+    long hair, and by the same amount both ways, so facing right is the mirror of
+    facing left; the raise is the thumbs up's.
 
     Both gestures: the raise (event `raise`, 110 ms) plays once (`loopFrom` 1),
     then the gesture is held (event `hold`) with two one-pixel jabs of the hand,
@@ -1322,10 +1325,15 @@ clash with another definition's pieces of the same frame; the outlines are
   `FLIP_DOWN_SHIFT` places it facing the camera. From behind `FLIP_UP`,
   `FLIP_UP_SHIFT` and `FLIP_TOP` (the raised hand is taken whole from this row
   to the arm mask's first row). From the side `FLIP_FORE` (the forearm's columns,
-  turned up) before `FLIP_FIST_COLS` (the fist's, left out), `FLIP_EXT` (the
-  columns repeated to lengthen the upper arm), `FLIP_CLEAR` (what the hand keeps
-  clear of: `bridged()` stands in for the seam closer). `FLIP_HAIR` is the long
-  hair the digits' tips are outlined against.
+  turned up) before `FLIP_FIST_COLS` (the fist's, left out), `FLIP_EXT_AT` (the
+  upper arm ends this far from the forearm, and its last column is repeated out
+  to the elbow), `FLIP_SIDE_PLACES` (where the forearm can go, in the order
+  tried; `flip_off` takes the first that `side_flip`'s test passes both ways).
+  The test keeps the forearm out of the seam closer's reach of the face
+  (`FLIP_CLEAR`'s head) and asks `specks()` (a stand-in for the closer: a 3 px
+  gap is filled only in its middle) about the head, the body, the police cap and
+  each long hair of `FLIP_HAIR` (which the digits' tips are outlined against
+  too), alone and together.
   `finger_source()` (`FLIP_FINGER_SRC` / `FLIP_SIDE_HAND`) is where the finger's
   skin comes from.
 - `GESTURE_T` is the timing of both gestures, and `loop_from()` gives them their
@@ -1576,7 +1584,9 @@ python3 tools/extended/build_police_cap.py
 - The middle finger from the side bends the archer's arm with its forearm turned
   up and the upper arm lengthened, and shows the back of the hand three-quarters
   to the camera (seen edge-on, a raised middle finger cannot be told from an
-  index or a thumb); the outline of the thumb and the finger is one dark colour,
+  index or a thumb); keeping the seam closer from leaving specks by long hair
+  holds the hand 8-9 px in front of the face, further than a drawn one
+  would be; the outline of the thumb and the finger is one dark colour,
   LPC's for most skins, a shade off for the darkest ones. A hat with a wider brim
   than the police cap can still come close to the side view's hand.
 - The blast's body facing the camera or away from it is LPC's `hurt_5`, foreshortened

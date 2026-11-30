@@ -502,13 +502,16 @@ def thumbs_up(a):
 #   up     the slash's arm raised out to the side (1h_slash up 9), the fist at shoulder height
 #          (its top above the arm mask's rows taken whole), tucked a pixel under the head's
 #          edge (FLIP_UP_SHIFT); the raise is the same slash's fist lower (1h_slash up 1);
-#   side   the archer's arm (as the thumbs up) bent at the elbow: the upper arm out at the
-#          target, lengthened by copies of FLIP_EXT of its columns, the forearm (the
-#          FLIP_FORE columns before the fist) turned a quarter up, and on it the same
-#          flat-topped fist as facing the camera, turned three-quarters to the camera (seen
-#          edge-on, a raised middle finger reads as an index or a thumb), forwards. The
-#          forearm moves forwards and down as little as keeps the hand clear of the face and
-#          of a cap's brim (FLIP_CLEAR, the police cap). The raise is the thumbs up's.
+#   side   the archer's arm (as the thumbs up) bent at the elbow: the upper arm forwards at
+#          chest height (LPC's arm, lengthened by copies of its column FLIP_EXT_AT from the
+#          forearm), the forearm (the FLIP_FORE columns before the fist) turned a quarter up
+#          in front of the chin, and on it, at eye height in front of the face, the same flat-topped
+#          fist as facing the camera, turned three-quarters to the camera (seen edge-on, a
+#          raised middle finger reads as an index or a thumb). The hand is drawn over a cap's
+#          brim and the hair; the forearm moves as little forwards (and down) from the
+#          shoulder as keeps the app's seam closer from gluing the hand to the face or leaving
+#          a speck by the head, the body, the police cap (FLIP_CLEAR) or long hair
+#          (FLIP_HAIR) (FLIP_SIDE_PLACES, the same both ways). The raise is the thumbs up's.
 FIST_FOLD_ROW = 30
 FLIP_DOWN_SHIFT = THUMB_DOWN_SHIFT
 FLIP_UP = dict(src=("1h_slash", "up", 9), raise_src=("1h_slash", "up", 1))
@@ -517,8 +520,10 @@ FLIP_TOP = 16          # a raised hand is above the arm mask's rows: taken whole
 FLIP_JAB = (0, -1)
 FLIP_FORE = 5          # the side view's forearm: the arm's columns before the fist...
 FLIP_FIST_COLS = 6     # ...which are these last ones
-FLIP_EXT = 3           # columns of the arm repeated to lengthen the upper arm
+FLIP_EXT_AT = 1        # the upper arm ends (and its column is repeated) this far from the fist
 FLIP_FIST_PIVOT = [18, 34]   # the fist turns (mirrors) around this point of its frame
+# where the side view's forearm can go (dx forwards, dy down), in the order tried
+FLIP_SIDE_PLACES = sorted(((dx, dy) for dx in range(24) for dy in range(4)), key=lambda v: (v[1], v[0]))
 FLIP_CLEAR = ["head/heads/human/{bt}", "hat/cloth/police_cap/adult/{anim}/black.png"]
 FLIP_HAIR = ["hair/xlong/adult/fg", "hair/xlong/adult/bg", "hair/ponytail/adult/fg", "hair/ponytail/adult/bg"]
 FLIP_FINGER_SRC = ("spellcast", "down", 5)
@@ -557,11 +562,14 @@ def quarter(mask, pivot, r):
     return out
 
 
-def clearance(bt, anim, d, f, hair=False):
+def clearance(bt, anim, d, f, hair=False, cap=True, paths=None):
     """What the side view's hand keeps clear of: the base head and a cap's brim (and with
-    `hair`, long hair: what a digit raised by the head is outlined against)."""
+    `hair`, long hair: what a digit raised by the head is outlined against); with `paths`,
+    those sheets instead."""
     m = np.zeros((64, 64), bool)
-    for path in FLIP_CLEAR + (FLIP_HAIR if hair else []):
+    if paths is None:
+        paths = (FLIP_CLEAR if cap else FLIP_CLEAR[:1]) + (FLIP_HAIR if hair else [])
+    for path in paths:
         path = path.format(bt=bt, anim=fall.sheet_name(anim))
         if not path.endswith(".png"):
             path = f"{path}/{fall.sheet_name(anim)}.png"
@@ -571,65 +579,66 @@ def clearance(bt, anim, d, f, hair=False):
     return m
 
 
-def bridged(a, b, others):
-    """Would the app's seam closer join masks `a` and `b`? It fills a transparent pixel that
-    has, on opposite sides along a row or a column, the nearest opaque pixels (at most 2 px
-    away) of two pieces placed differently; `others` are other opaque pixels in between."""
+def specks(a, b, others):
+    """Would the app's seam closer leave a speck between masks `a` and `b`? A gap of 1 or 2
+    transparent pixels between two pieces it fills whole (they touch), a gap of 3 only in
+    its middle: a lone pixel. True where a run of exactly 3 transparent pixels along a row
+    or a column has `a` at one end and `b` at the other (`others`: opaque in between)."""
     opaque = a | b | others
-    for y in range(64):
-        for x in range(64):
-            if opaque[y, x]:
-                continue
-            for dx, dy in ((1, 0), (0, 1)):
-                ends = []
-                for sgn in (-1, 1):
-                    hit = None
-                    for k in (1, 2):
-                        nx, ny = x + sgn * dx * k, y + sgn * dy * k
-                        if 0 <= nx < 64 and 0 <= ny < 64 and opaque[ny, nx]:
-                            hit = "a" if a[ny, nx] else "b" if b[ny, nx] else None
-                            break
-                    ends.append(hit)
-                if set(ends) == {"a", "b"}:
-                    return True
+    for m, am, bm in ((opaque, a, b), (opaque.T, a.T, b.T)):
+        for y in range(64):
+            row = m[y]
+            for x in range(1, 61):
+                if row[x - 1] and not row[x:x + 3].any() and row[x + 3]:
+                    ends = {"a" if am[y, x - 1] else "b" if bm[y, x - 1] else None,
+                            "a" if am[y, x + 3] else "b" if bm[y, x + 3] else None}
+                    if ends == {"a", "b"}:
+                        return True
     return False
 
 
 def shift(m, dx, dy):
-    return np.roll(np.roll(m, dx, axis=1), dy, axis=0)
+    """Mask `m` moved (dx, dy); what leaves the cell is gone."""
+    out = np.zeros_like(m)
+    h, w = m.shape
+    out[max(0, dy):min(h, h + dy), max(0, dx):min(w, w + dx)] = \
+        m[max(0, -dy):min(h, h - dy), max(0, -dx):min(w, w - dx)]
+    return out
 
 
-def side_flip(a, d):
-    """The side view of the middle finger: (first frame, pose(k))."""
+def side_flip(a, d, best=None):
+    """The side view of the middle finger, the forearm moved `best` (dx forwards, dy down):
+    (first frame, pose(k)); with no `best`, the test of a place instead: fits(dx, dy)."""
     bt = a.bt
     s = 1 if d == "right" else -1
     T = ("shoot", d, 10)
     ar = Archer(a, d)
-    whole_arm, _ = arm_piece(a, "thumbarm", T, rect=ar.rect, pivot=ar.pivot)
+    whole_arm, wsil = arm_piece(a, "thumbarm", T, rect=ar.rect, pivot=ar.pivot)
     # the forearm: the FLIP_FORE columns before the fist, turned a quarter up around the
     # first of them
     if s > 0:
         hi = ar.front - FLIP_FIST_COLS + 1
         lo = hi - FLIP_FORE
-        px, inner = lo, lo - 1
+        px = lo
     else:
         lo = ar.front + FLIP_FIST_COLS
         hi = lo + FLIP_FORE
-        px, inner = hi, hi
+        px = hi
     ys = ar.arm_px[ar.arm_px[:, 1] == (lo if s > 0 else hi - 1)][:, 0]
     pivot = [px, int(ys.min() + ys.max() + 1) // 2]
     fore, fsil = arm_piece(a, "flipfore", T, rect=ar.rect, erase=[[0, 0, lo, 64], [hi, 0, 64, 64]],
                            pivot=pivot)
     r = -90 * s
     turned = quarter(fsil, pivot, r)
-    # the upper arm: the arm before them, lengthened by copies of FLIP_EXT columns of the
-    # forearm by the wrist (an arm is the same all along; by the shoulder a sleeve can cover
-    # it) to reach under the forearm
-    before = [lo, 0, 64, 64] if s > 0 else [0, 0, hi, 64]
+    # the upper arm: LPC's arm up to FLIP_EXT_AT columns short of the fist (the forearm's
+    # columns too: their turned copy moves away), lengthened out to the elbow by copies of
+    # its last column, one a pixel further each (an arm is the same all along: one column
+    # repeated has no seams or cuffs in it)
+    end = hi - FLIP_EXT_AT if s > 0 else lo + FLIP_EXT_AT
+    before = [end, 0, 64, 64] if s > 0 else [0, 0, end, 64]
     upper, usil = arm_piece(a, "flipupper", T, rect=ar.rect, erase=[before])
-    ext_cols = [hi - FLIP_EXT, 0, hi, 64] if s > 0 else [lo, 0, lo + FLIP_EXT, 64]
-    ext, esil = arm_piece(a, "flipext", T, rect=ar.rect,
-                          erase=[[0, 0, ext_cols[0], 64], [ext_cols[2], 0, 64, 64]])
+    col = end - 1 if s > 0 else end
+    ext, esil = arm_piece(a, "flipext", T, rect=ar.rect, erase=[[0, 0, col, 64], [col + 1, 0, 64, 64]])
     # the fist, its back to the camera, mirrored facing right so it reaches forwards
     fist, ksil, kcut = knuckle_fist(a)
     P = FLIP_FIST_PIVOT[0]
@@ -638,8 +647,13 @@ def side_flip(a, d):
         kcut = [2 * P - kcut[2], kcut[1], 2 * P - kcut[0], kcut[3]]
     wys, wxs = np.where(ksil)
     wrist = (float(wxs[wys == wys.max()].mean()), int(wys.max()))
-    keep = clearance(bt, *T)
+    face = clearance(bt, *T, cap=False)
+    near = clearance(bt, *T, hair=True)
+    # a speck can open against any of them alone (a character wears one cap and one hair)
+    cap = clearance(bt, *T, paths=FLIP_CLEAR[1:])
+    hairs = [clearance(bt, *T, paths=FLIP_HAIR[i:i + 2]) for i in range(0, len(FLIP_HAIR), 2)]
     body = (body_cell(bt, *T)[..., 3] > 0) & ~arm_mask(bt, *T)
+    looks = [face | body | c | h for c in (np.zeros_like(cap), cap) for h in [np.zeros_like(cap)] + hairs]
     source = finger_source(bt, d)
 
     def place(dx, dy):
@@ -652,38 +666,36 @@ def side_flip(a, d):
         drawn = shift(ksil, ox, oy)
         cut = [kcut[0] + ox, kcut[1] + oy, kcut[2] + ox, kcut[3] + oy]
         mid = int(round(txs[tys == tys.max()].mean()))       # the forearm's foot, the elbow
-        # copies of the upper arm's columns, the last one ending under the elbow
-        # a copy at offset o covers ext_cols moved o; the first starts where the upper arm ends
-        first = lo - ext_cols[0] if s > 0 else hi - ext_cols[2]
-        last = mid - ext_cols[2] + 1 if s > 0 else mid - ext_cols[0]
-        offs = []
-        o = first
-        while (last - o) * s > 0:
-            offs.append(o)
-            o += s * FLIP_EXT
-        offs.append(last)
+        # copies of the upper arm's last column (a copy at offset o covers column col + o),
+        # from the next one out to the one under the elbow
+        offs = list(range(s, mid - col + s, s))
         return moved, drawn, cut, (ox, oy), offs
 
     def digit(drawn, cut, dry):
         return a.finger(FIST_SRC, [0, 0, 64, 64], drawn, FINGER + 1, cut=cut, source=source,
-                        dry=dry, near_head=keep, knuckles=True)
+                        dry=dry, near_head=near, knuckles=True)
 
-    best = None
-    # the least movement that works (forwards first: down lowers the hand)
-    for dx, dy in sorted(((dx, dy) for dx in range(15) for dy in range(7)), key=lambda v: (sum(v), v[1])):
+    # the hand in front of the face, drawn over a cap's brim and the hair, never within the
+    # seam closer's reach of the face (it would glue them together), and nowhere it would
+    # leave a speck between the hand and the head, the body, a cap or long hair
+    off_face = dilate4(dilate4(face))
+
+    def fits(dx, dy):
         moved, drawn, cut, _, offs = place(dx, dy)
         skin, ring = digit(drawn, cut, True)
         # what moves away from LPC's arm: the forearm, the fist, the finger, the lengthening
-        moving = moved | drawn | np.any([shift(esil, o, 0) for o in offs], axis=0)
-        if (dilate4(moving | skin | ring) & keep).any():
-            continue
-        # the jab moves the forearm and hand a pixel up: clear of the head there too (the
-        # finger's outline is a prop: the seam closer does not reach across it)
+        # (where a copy lies over LPC's own arm it only stands in for it)
+        moving = moved | drawn | (np.any([shift(esil, o, 0) for o in offs], axis=0) & ~wsil)
+        if ((moving | skin | ring) & off_face).any():
+            return False
+        # the jab moves the forearm and hand a pixel up: there too (the finger's outline is a
+        # prop: the seam closer does not reach across it)
         hand = moved | drawn | skin
-        if not any(bridged(shift(hand, 0, -k), keep, body | usil | shift(ring, 0, -k)) for k in (0, 1)):
-            best = (dx, dy)
-            break
-    assert best, f"{bt} {d}: no place for the hand clear of the head"
+        return not any(specks(shift(hand, 0, -k), look & ~shift(hand, 0, -k), body | usil | shift(ring, 0, -k))
+                       for k in (0, 1) for look in looks)
+
+    if best is None:
+        return fits
     dx, dy = best
     moved, drawn, cut, (ox, oy), offs = place(dx, dy)
     dig = digit(drawn, cut, False)
@@ -691,9 +703,10 @@ def side_flip(a, d):
 
     def pose(k):
         ax, ay = jx * k, jy * k
-        arm_l = [L(upper)] + [L(ext, o) for o in offs] + [L(fore, s * dx + ax, dy + ay, r),
-                                                         L(fist, ox + ax, oy + ay, 0, -1 if s > 0 else 1)]
-        return ar.layers(arm_l + finger_layers(dig, ax, ay))
+        arm_l = [L(upper)] + [L(ext, o) for o in offs] + [L(fore, s * dx + ax, dy + ay, r)]
+        # the hand in front of the face, a cap's brim and the hair
+        hand_l = [L(fist, ox + ax, oy + ay, 0, -1 if s > 0 else 1)] + finger_layers(dig, ax, ay)
+        return ar.layers(arm_l, over=hand_l)
 
     first = ar.layers([L(whole_arm, 0, 0, s * THUMB_RAISE)])
     return first, pose
@@ -703,9 +716,14 @@ def flip_off(a):
     out = {}
     bt = a.bt
     jx, jy = FLIP_JAB
+    # from the side the hand as near the face as it can be, at eye height first (down lowers
+    # it), at the same place both ways: LPC's left and right frames are mirrors
+    fits = [side_flip(a, d) for d in ("left", "right")]
+    best = next((v for v in FLIP_SIDE_PLACES if all(f(*v) for f in fits)), None)
+    assert best, f"{bt}: no place from the side for the hand clear of the head"
     for d in DIRS:
         if d in ("left", "right"):
-            out[d] = held(*side_flip(a, d))
+            out[d] = held(*side_flip(a, d, best))
             continue
         if d == "down":
             p = Pose(a, d, drop=["left"], cap=THUMB_DOWN_CAP)

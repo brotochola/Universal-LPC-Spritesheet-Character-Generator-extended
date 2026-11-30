@@ -232,9 +232,15 @@ test("social: from the side the middle finger's forearm stands up, its arm whole
       const fore = layers.find((l) => l.p.endsWith(".social-flipfore"))!;
       assert.equal(fore.r, -90 * s, `${bt} ${d}`);
       assert.equal(pieces[fore.p].pivot?.length, 2);
-      // the upper arm, lengthened by copies of a few of its columns out to the elbow
+      // the upper arm, lengthened by copies of its last column, one a pixel further each,
+      // out to the elbow
       const ext = layers.filter((l) => l.p.endsWith(".social-flipext"));
       assert.ok(ext.length >= 1, `${bt} ${d}`);
+      assert.deepEqual(
+        ext.map((l) => l.x),
+        ext.map((_, i) => s * (i + 1)),
+        `${bt} ${d}`,
+      );
       // on it the back of the fist, turned three-quarters to the camera (the same as
       // facing it), mirrored facing right so it reaches forwards
       const fist = layers.find((l) => l.p.endsWith(".social-flipfist"))!;
@@ -242,7 +248,17 @@ test("social: from the side the middle finger's forearm stands up, its arm whole
       assert.ok(
         actions.flip_off.directions.down[1].layers.some((l) => l.p === fist.p),
       );
+      // the hand in front of the face: drawn after the head
+      const head = layers.findIndex((l) => l.p.endsWith(".social-head"));
+      assert.ok(layers.indexOf(fist) > head, `${bt} ${d}`);
     }
+    // the same place both ways, mirrored (LPC's left and right frames are mirrors)
+    const fore = (d: "left" | "right") =>
+      actions.flip_off.directions[d][1].layers.find((l) =>
+        l.p.endsWith(".social-flipfore"),
+      )!;
+    assert.equal(fore("left").x, -(fore("right").x ?? 0), bt);
+    assert.equal(fore("left").y ?? 0, fore("right").y ?? 0, bt);
   }
 });
 
