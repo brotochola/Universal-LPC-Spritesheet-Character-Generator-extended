@@ -414,7 +414,7 @@ So far, for the `male` and `female` body types:
   - `cower` (*Cowering*), `loopFrom` 3: the way down plays once: standing with the
     arms flung out (`spellcast_*_4`, event `cower`), crouching with the hands up by
     the head (`spellcast_*_5`'s arms on the jump's crouch, `jump_*_1`), landing on the
-    knees with the arms over the head; then the head sinks 3 px between the shoulders
+    knees with the arms over the head; then the head sinks 5 px between the shoulders
     (event `hold`) and the upper body trembles a pixel aside and back (90 ms), looped.
     Facing the camera and away from it, the gestures' kneeling legs (`hurt_2`, the
     seat of `sit_up_0` with the soles) under `spellcast_*_5`'s torso (facing the
@@ -426,11 +426,13 @@ So far, for the `male` and `female` body types:
     hair); kneeling, long hair below the neck is drawn 9 px higher, under the rest of
     it (from behind in the head layer, facing the camera the back hair), so it ends
     above the soles instead of running off the bottom of the cell. From the side,
-    the standing torso without its arm bent 12° forward with the head around the
-    back of its waist (6° in the crouch), over the gestures' side kneel, and
-    `spellcast_*_5`'s arm raised behind turned a quarter turn over the head; the far
+    the standing torso without its arm hunched by pixel shifts only (nothing is
+    turned but the arm, so every outline stays whole): the head 1 px forward in the
+    crouch and 2 px forward kneeling, sunk under the forearm, over the gestures' side
+    kneel, and `spellcast_*_5`'s arm raised behind turned a quarter turn over the
+    head; the far
     arm is hidden behind the head, front strands of long hair end 6 px below the chin
-    kneeling, long back hair hangs straight down from the bent head's nape;
+    kneeling, long back hair hangs straight down from the head's nape;
   - `hurt_walk` (*Wounded walk*): LPC's walk legs, slow and limping: the step onto
     the good leg held 170-240 ms, the one onto the hurt leg quick, the hurt leg's pose
     held a frame (stiff), the upper body sinking 2 px on it. From the side
@@ -1341,7 +1343,7 @@ and `FAR_FORWARD` how far it moves off the fist there and facing left, `HIP_ROWS
 standing hips under the walk's legs, `IDLE` the standing frames. The panic run's
 near arm follows `FLAIL` (degrees turned forward, from the side), its rise `BOUNCE`, its
 hair `TAIL_LIFT`. The cower's way down is `INTRO_T`, its arms turn `COWER_ARM`
-degrees (`SIDE_TILT`, `CROUCH_TILT`, `SIDE_ARM` from the side, `TURNED_ROOT` where a
+degrees (`SIDE_ARM` from the side, `CROUCH_LEAN` and `SIDE_HEAD` the head's step forward, `TURNED_ROOT` where a
 turned arm's root ends), the head sinks `COWER_DUCK` (`LANDING_DUCK` on the knees),
 long hair is moved by `HANG_LIFT`, `HAIR_LIFT` and `STRANDS`; `TREMBLE` is the held
 loop and `loopFrom` its first frame (the `hold` event, as in the gestures). The

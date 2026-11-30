@@ -281,6 +281,10 @@ test("carry_panic: cowering drops onto the knees, then trembles a pixel", () => 
       );
       for (const l of turnedArms)
         assert.ok(seq[hold].layers.indexOf(l) > last, `${bt} ${d}`);
+      // only quarter turns (exact): the hunch is pixel shifts, so the outlines stay whole
+      for (const f of seq)
+        for (const l of f.layers)
+          assert.equal(Math.abs(l.r ?? 0) % 90, 0, `${bt} ${d} ${l.p}`);
     }
   }
 });

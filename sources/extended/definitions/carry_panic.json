@@ -2325,39 +2325,34 @@
           "dir": "left",
           "frame": 0,
           "erase": [[33, 32, 44, 52]],
-          "whole": [[0, 44, 64, 64]],
-          "pivot": [37, 44]
+          "whole": [[0, 44, 64, 64]]
         },
         "idle_left_0.panic-head": {
           "kind": "head",
           "anim": "idle",
           "dir": "left",
-          "frame": 0,
-          "pivot": [37, 44]
+          "frame": 0
         },
         "idle_left_0.panic-headk": {
           "kind": "head",
           "anim": "idle",
           "dir": "left",
           "frame": 0,
-          "erase": [[0, 41, 64, 64]],
-          "pivot": [37, 44]
+          "erase": [[0, 41, 64, 64]]
         },
         "idle_left_0.panic-gear": {
           "kind": "gear",
           "anim": "idle",
           "dir": "left",
           "frame": 0,
-          "fill": 6,
-          "pivot": [37, 44]
+          "fill": 6
         },
         "idle_left_0.panic-gearback": {
           "kind": "gearback",
           "anim": "idle",
           "dir": "left",
           "frame": 0,
-          "fill": 6,
-          "pivot": [37, 44]
+          "fill": 6
         },
         "idle_left_0.panic-headback": {
           "kind": "headback",
@@ -2597,39 +2592,34 @@
           "dir": "right",
           "frame": 0,
           "erase": [[20, 32, 31, 52]],
-          "whole": [[0, 45, 64, 64]],
-          "pivot": [27, 45]
+          "whole": [[0, 45, 64, 64]]
         },
         "idle_right_0.panic-head": {
           "kind": "head",
           "anim": "idle",
           "dir": "right",
-          "frame": 0,
-          "pivot": [27, 45]
+          "frame": 0
         },
         "idle_right_0.panic-headk": {
           "kind": "head",
           "anim": "idle",
           "dir": "right",
           "frame": 0,
-          "erase": [[0, 41, 64, 64]],
-          "pivot": [27, 45]
+          "erase": [[0, 41, 64, 64]]
         },
         "idle_right_0.panic-gear": {
           "kind": "gear",
           "anim": "idle",
           "dir": "right",
           "frame": 0,
-          "fill": 6,
-          "pivot": [27, 45]
+          "fill": 6
         },
         "idle_right_0.panic-gearback": {
           "kind": "gearback",
           "anim": "idle",
           "dir": "right",
           "frame": 0,
-          "fill": 6,
-          "pivot": [27, 45]
+          "fill": 6
         },
         "idle_right_0.panic-headback": {
           "kind": "headback",
@@ -5992,7 +5982,7 @@
                 "layers": [
                   {
                     "p": "idle_up_0.panic-headback",
-                    "y": 8
+                    "y": 9
                   },
                   {
                     "p": "spellcast_up_5.panic-gearback",
@@ -6015,11 +6005,11 @@
                   },
                   {
                     "p": "idle_up_0.panic-hang",
-                    "y": 2
+                    "y": 3
                   },
                   {
                     "p": "idle_up_0.panic-crown",
-                    "y": 11
+                    "y": 12
                   },
                   {
                     "p": "spellcast_up_5.panic-leftarmtop",
@@ -6038,7 +6028,7 @@
                 "layers": [
                   {
                     "p": "idle_up_0.panic-headback",
-                    "y": 10
+                    "y": 12
                   },
                   {
                     "p": "spellcast_up_5.panic-gearback",
@@ -6061,11 +6051,11 @@
                   },
                   {
                     "p": "idle_up_0.panic-hang",
-                    "y": 4
+                    "y": 6
                   },
                   {
                     "p": "idle_up_0.panic-crown",
-                    "y": 13
+                    "y": 15
                   },
                   {
                     "p": "spellcast_up_5.panic-leftarmtop",
@@ -6086,7 +6076,7 @@
                   {
                     "p": "idle_up_0.panic-headback",
                     "x": 1,
-                    "y": 10
+                    "y": 12
                   },
                   {
                     "p": "spellcast_up_5.panic-gearback",
@@ -6113,12 +6103,12 @@
                   {
                     "p": "idle_up_0.panic-hang",
                     "x": 1,
-                    "y": 4
+                    "y": 6
                   },
                   {
                     "p": "idle_up_0.panic-crown",
                     "x": 1,
-                    "y": 13
+                    "y": 15
                   },
                   {
                     "p": "spellcast_up_5.panic-leftarmtop",
@@ -6139,7 +6129,7 @@
                 "layers": [
                   {
                     "p": "idle_up_0.panic-headback",
-                    "y": 10
+                    "y": 12
                   },
                   {
                     "p": "spellcast_up_5.panic-gearback",
@@ -6162,11 +6152,11 @@
                   },
                   {
                     "p": "idle_up_0.panic-hang",
-                    "y": 4
+                    "y": 6
                   },
                   {
                     "p": "idle_up_0.panic-crown",
-                    "y": 13
+                    "y": 15
                   },
                   {
                     "p": "spellcast_up_5.panic-leftarmtop",
@@ -6186,7 +6176,7 @@
                   {
                     "p": "idle_up_0.panic-headback",
                     "x": 1,
-                    "y": 10
+                    "y": 12
                   },
                   {
                     "p": "spellcast_up_5.panic-gearback",
@@ -6213,12 +6203,12 @@
                   {
                     "p": "idle_up_0.panic-hang",
                     "x": 1,
-                    "y": 4
+                    "y": 6
                   },
                   {
                     "p": "idle_up_0.panic-crown",
                     "x": 1,
-                    "y": 13
+                    "y": 15
                   },
                   {
                     "p": "spellcast_up_5.panic-leftarmtop",
@@ -6239,7 +6229,7 @@
                 "layers": [
                   {
                     "p": "idle_up_0.panic-headback",
-                    "y": 10
+                    "y": 12
                   },
                   {
                     "p": "spellcast_up_5.panic-gearback",
@@ -6262,11 +6252,11 @@
                   },
                   {
                     "p": "idle_up_0.panic-hang",
-                    "y": 4
+                    "y": 6
                   },
                   {
                     "p": "idle_up_0.panic-crown",
-                    "y": 13
+                    "y": 15
                   },
                   {
                     "p": "spellcast_up_5.panic-leftarmtop",
@@ -6286,7 +6276,7 @@
                   {
                     "p": "idle_up_0.panic-headback",
                     "x": 1,
-                    "y": 10
+                    "y": 12
                   },
                   {
                     "p": "spellcast_up_5.panic-gearback",
@@ -6313,12 +6303,12 @@
                   {
                     "p": "idle_up_0.panic-hang",
                     "x": 1,
-                    "y": 4
+                    "y": 6
                   },
                   {
                     "p": "idle_up_0.panic-crown",
                     "x": 1,
-                    "y": 13
+                    "y": 15
                   },
                   {
                     "p": "spellcast_up_5.panic-leftarmtop",
@@ -6368,13 +6358,12 @@
                 "layers": [
                   {
                     "p": "idle_left_0.panic-headback",
-                    "y": 4
+                    "y": 3
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
                     "x": 1,
-                    "y": 3,
-                    "r": -6
+                    "y": 3
                   },
                   {
                     "p": "jump_left_1.panic-crouch"
@@ -6382,23 +6371,20 @@
                   {
                     "p": "idle_left_0.panic-torso",
                     "x": 1,
-                    "y": 3,
-                    "r": -6
+                    "y": 3
                   },
                   {
                     "p": "idle_left_0.panic-gear",
                     "x": 1,
-                    "y": 3,
-                    "r": -6
+                    "y": 3
                   },
                   {
                     "p": "idle_left_0.panic-head",
-                    "x": 1,
-                    "y": 3,
-                    "r": -6
+                    "y": 3
                   },
                   {
                     "p": "spellcast_left_5.panic-rightarm",
+                    "x": 1,
                     "y": 3
                   }
                 ]
@@ -6408,13 +6394,12 @@
                 "layers": [
                   {
                     "p": "idle_left_0.panic-headback",
-                    "x": -4,
+                    "x": -2,
                     "y": 5
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "walk_left_2.panic-foot",
@@ -6438,23 +6423,19 @@
                   },
                   {
                     "p": "idle_left_0.panic-torso",
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-gear",
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-headk",
-                    "x": -1,
-                    "y": 7,
-                    "r": -12
+                    "x": -2,
+                    "y": 8
                   },
                   {
                     "p": "spellcast_left_5.panic-rightarmtop",
-                    "x": -2,
                     "y": 6,
                     "r": -90
                   }
@@ -6465,13 +6446,12 @@
                 "layers": [
                   {
                     "p": "idle_left_0.panic-headback",
-                    "x": -4,
-                    "y": 7
+                    "x": -2,
+                    "y": 8
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "walk_left_2.panic-foot",
@@ -6495,23 +6475,19 @@
                   },
                   {
                     "p": "idle_left_0.panic-torso",
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-gear",
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-headk",
-                    "x": -1,
-                    "y": 9,
-                    "r": -12
+                    "x": -2,
+                    "y": 11
                   },
                   {
                     "p": "spellcast_left_5.panic-rightarmtop",
-                    "x": -2,
                     "y": 6,
                     "r": -90
                   }
@@ -6523,14 +6499,13 @@
                 "layers": [
                   {
                     "p": "idle_left_0.panic-headback",
-                    "x": -3,
-                    "y": 7
+                    "x": -1,
+                    "y": 8
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
                     "x": 1,
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "walk_left_2.panic-foot",
@@ -6555,23 +6530,21 @@
                   {
                     "p": "idle_left_0.panic-torso",
                     "x": 1,
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-gear",
                     "x": 1,
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-headk",
-                    "y": 9,
-                    "r": -12
+                    "x": -1,
+                    "y": 11
                   },
                   {
                     "p": "spellcast_left_5.panic-rightarmtop",
-                    "x": -1,
+                    "x": 1,
                     "y": 6,
                     "r": -90
                   }
@@ -6582,13 +6555,12 @@
                 "layers": [
                   {
                     "p": "idle_left_0.panic-headback",
-                    "x": -4,
-                    "y": 7
+                    "x": -2,
+                    "y": 8
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "walk_left_2.panic-foot",
@@ -6612,23 +6584,19 @@
                   },
                   {
                     "p": "idle_left_0.panic-torso",
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-gear",
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-headk",
-                    "x": -1,
-                    "y": 9,
-                    "r": -12
+                    "x": -2,
+                    "y": 11
                   },
                   {
                     "p": "spellcast_left_5.panic-rightarmtop",
-                    "x": -2,
                     "y": 6,
                     "r": -90
                   }
@@ -6639,14 +6607,13 @@
                 "layers": [
                   {
                     "p": "idle_left_0.panic-headback",
-                    "x": -3,
-                    "y": 7
+                    "x": -1,
+                    "y": 8
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
                     "x": 1,
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "walk_left_2.panic-foot",
@@ -6671,23 +6638,21 @@
                   {
                     "p": "idle_left_0.panic-torso",
                     "x": 1,
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-gear",
                     "x": 1,
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-headk",
-                    "y": 9,
-                    "r": -12
+                    "x": -1,
+                    "y": 11
                   },
                   {
                     "p": "spellcast_left_5.panic-rightarmtop",
-                    "x": -1,
+                    "x": 1,
                     "y": 6,
                     "r": -90
                   }
@@ -6698,13 +6663,12 @@
                 "layers": [
                   {
                     "p": "idle_left_0.panic-headback",
-                    "x": -4,
-                    "y": 7
+                    "x": -2,
+                    "y": 8
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "walk_left_2.panic-foot",
@@ -6728,23 +6692,19 @@
                   },
                   {
                     "p": "idle_left_0.panic-torso",
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-gear",
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-headk",
-                    "x": -1,
-                    "y": 9,
-                    "r": -12
+                    "x": -2,
+                    "y": 11
                   },
                   {
                     "p": "spellcast_left_5.panic-rightarmtop",
-                    "x": -2,
                     "y": 6,
                     "r": -90
                   }
@@ -6755,14 +6715,13 @@
                 "layers": [
                   {
                     "p": "idle_left_0.panic-headback",
-                    "x": -3,
-                    "y": 7
+                    "x": -1,
+                    "y": 8
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
                     "x": 1,
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "walk_left_2.panic-foot",
@@ -6787,23 +6746,21 @@
                   {
                     "p": "idle_left_0.panic-torso",
                     "x": 1,
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-gear",
                     "x": 1,
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-headk",
-                    "y": 9,
-                    "r": -12
+                    "x": -1,
+                    "y": 11
                   },
                   {
                     "p": "spellcast_left_5.panic-rightarmtop",
-                    "x": -1,
+                    "x": 1,
                     "y": 6,
                     "r": -90
                   }
@@ -6881,12 +6838,11 @@
                 "t": 80,
                 "layers": [
                   {
-                    "p": "idle_down_0.panic-hairtail",
-                    "y": -1
+                    "p": "idle_down_0.panic-hairtail"
                   },
                   {
                     "p": "idle_down_0.panic-hairtop",
-                    "y": 8
+                    "y": 9
                   },
                   {
                     "p": "spellcast_down_5.panic-gearback",
@@ -6905,7 +6861,7 @@
                   },
                   {
                     "p": "idle_down_0.panic-head",
-                    "y": 8
+                    "y": 9
                   },
                   {
                     "p": "spellcast_down_5.panic-leftarmtop",
@@ -6924,11 +6880,11 @@
                 "layers": [
                   {
                     "p": "idle_down_0.panic-hairtail",
-                    "y": 1
+                    "y": 3
                   },
                   {
                     "p": "idle_down_0.panic-hairtop",
-                    "y": 10
+                    "y": 12
                   },
                   {
                     "p": "spellcast_down_5.panic-gearback",
@@ -6947,7 +6903,7 @@
                   },
                   {
                     "p": "idle_down_0.panic-head",
-                    "y": 10
+                    "y": 12
                   },
                   {
                     "p": "spellcast_down_5.panic-leftarmtop",
@@ -6968,12 +6924,12 @@
                   {
                     "p": "idle_down_0.panic-hairtail",
                     "x": 1,
-                    "y": 1
+                    "y": 3
                   },
                   {
                     "p": "idle_down_0.panic-hairtop",
                     "x": 1,
-                    "y": 10
+                    "y": 12
                   },
                   {
                     "p": "spellcast_down_5.panic-gearback",
@@ -6996,7 +6952,7 @@
                   {
                     "p": "idle_down_0.panic-head",
                     "x": 1,
-                    "y": 10
+                    "y": 12
                   },
                   {
                     "p": "spellcast_down_5.panic-leftarmtop",
@@ -7017,11 +6973,11 @@
                 "layers": [
                   {
                     "p": "idle_down_0.panic-hairtail",
-                    "y": 1
+                    "y": 3
                   },
                   {
                     "p": "idle_down_0.panic-hairtop",
-                    "y": 10
+                    "y": 12
                   },
                   {
                     "p": "spellcast_down_5.panic-gearback",
@@ -7040,7 +6996,7 @@
                   },
                   {
                     "p": "idle_down_0.panic-head",
-                    "y": 10
+                    "y": 12
                   },
                   {
                     "p": "spellcast_down_5.panic-leftarmtop",
@@ -7060,12 +7016,12 @@
                   {
                     "p": "idle_down_0.panic-hairtail",
                     "x": 1,
-                    "y": 1
+                    "y": 3
                   },
                   {
                     "p": "idle_down_0.panic-hairtop",
                     "x": 1,
-                    "y": 10
+                    "y": 12
                   },
                   {
                     "p": "spellcast_down_5.panic-gearback",
@@ -7088,7 +7044,7 @@
                   {
                     "p": "idle_down_0.panic-head",
                     "x": 1,
-                    "y": 10
+                    "y": 12
                   },
                   {
                     "p": "spellcast_down_5.panic-leftarmtop",
@@ -7109,11 +7065,11 @@
                 "layers": [
                   {
                     "p": "idle_down_0.panic-hairtail",
-                    "y": 1
+                    "y": 3
                   },
                   {
                     "p": "idle_down_0.panic-hairtop",
-                    "y": 10
+                    "y": 12
                   },
                   {
                     "p": "spellcast_down_5.panic-gearback",
@@ -7132,7 +7088,7 @@
                   },
                   {
                     "p": "idle_down_0.panic-head",
-                    "y": 10
+                    "y": 12
                   },
                   {
                     "p": "spellcast_down_5.panic-leftarmtop",
@@ -7152,12 +7108,12 @@
                   {
                     "p": "idle_down_0.panic-hairtail",
                     "x": 1,
-                    "y": 1
+                    "y": 3
                   },
                   {
                     "p": "idle_down_0.panic-hairtop",
                     "x": 1,
-                    "y": 10
+                    "y": 12
                   },
                   {
                     "p": "spellcast_down_5.panic-gearback",
@@ -7180,7 +7136,7 @@
                   {
                     "p": "idle_down_0.panic-head",
                     "x": 1,
-                    "y": 10
+                    "y": 12
                   },
                   {
                     "p": "spellcast_down_5.panic-leftarmtop",
@@ -7230,13 +7186,12 @@
                 "layers": [
                   {
                     "p": "idle_right_0.panic-headback",
-                    "y": 4
+                    "y": 3
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
                     "x": -1,
-                    "y": 3,
-                    "r": 6
+                    "y": 3
                   },
                   {
                     "p": "jump_right_1.panic-crouch"
@@ -7244,23 +7199,20 @@
                   {
                     "p": "idle_right_0.panic-torso",
                     "x": -1,
-                    "y": 3,
-                    "r": 6
+                    "y": 3
                   },
                   {
                     "p": "idle_right_0.panic-gear",
                     "x": -1,
-                    "y": 3,
-                    "r": 6
+                    "y": 3
                   },
                   {
                     "p": "idle_right_0.panic-head",
-                    "x": -1,
-                    "y": 3,
-                    "r": 6
+                    "y": 3
                   },
                   {
                     "p": "spellcast_right_5.panic-leftarm",
+                    "x": -1,
                     "y": 3
                   }
                 ]
@@ -7270,13 +7222,12 @@
                 "layers": [
                   {
                     "p": "idle_right_0.panic-headback",
-                    "x": 4,
+                    "x": 2,
                     "y": 5
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
-                    "y": 6,
-                    "r": 12
+                    "y": 6
                   },
                   {
                     "p": "walk_right_2.panic-foot",
@@ -7300,23 +7251,19 @@
                   },
                   {
                     "p": "idle_right_0.panic-torso",
-                    "y": 6,
-                    "r": 12
+                    "y": 6
                   },
                   {
                     "p": "idle_right_0.panic-gear",
-                    "y": 6,
-                    "r": 12
+                    "y": 6
                   },
                   {
                     "p": "idle_right_0.panic-headk",
-                    "x": 1,
-                    "y": 7,
-                    "r": 12
+                    "x": 2,
+                    "y": 8
                   },
                   {
                     "p": "spellcast_right_5.panic-leftarmtop",
-                    "x": 3,
                     "y": 6,
                     "r": 90
                   }
@@ -7327,13 +7274,12 @@
                 "layers": [
                   {
                     "p": "idle_right_0.panic-headback",
-                    "x": 4,
-                    "y": 7
+                    "x": 2,
+                    "y": 8
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
-                    "y": 6,
-                    "r": 12
+                    "y": 6
                   },
                   {
                     "p": "walk_right_2.panic-foot",
@@ -7357,23 +7303,19 @@
                   },
                   {
                     "p": "idle_right_0.panic-torso",
-                    "y": 6,
-                    "r": 12
+                    "y": 6
                   },
                   {
                     "p": "idle_right_0.panic-gear",
-                    "y": 6,
-                    "r": 12
+                    "y": 6
                   },
                   {
                     "p": "idle_right_0.panic-headk",
-                    "x": 1,
-                    "y": 9,
-                    "r": 12
+                    "x": 2,
+                    "y": 11
                   },
                   {
                     "p": "spellcast_right_5.panic-leftarmtop",
-                    "x": 3,
                     "y": 6,
                     "r": 90
                   }
@@ -7385,131 +7327,13 @@
                 "layers": [
                   {
                     "p": "idle_right_0.panic-headback",
-                    "x": 5,
-                    "y": 7
-                  },
-                  {
-                    "p": "idle_right_0.panic-gearback",
-                    "x": 1,
-                    "y": 6,
-                    "r": 12
-                  },
-                  {
-                    "p": "walk_right_2.panic-foot",
-                    "x": -12,
-                    "y": 1,
-                    "r": 180
-                  },
-                  {
-                    "p": "idle_right_0.panic-shin",
-                    "x": 2,
-                    "y": 12,
-                    "r": 90
-                  },
-                  {
-                    "p": "idle_right_0.panic-kneel",
-                    "y": 6
-                  },
-                  {
-                    "p": "idle_right_0.panic-thigh",
-                    "y": 6
-                  },
-                  {
-                    "p": "idle_right_0.panic-torso",
-                    "x": 1,
-                    "y": 6,
-                    "r": 12
-                  },
-                  {
-                    "p": "idle_right_0.panic-gear",
-                    "x": 1,
-                    "y": 6,
-                    "r": 12
-                  },
-                  {
-                    "p": "idle_right_0.panic-headk",
-                    "x": 2,
-                    "y": 9,
-                    "r": 12
-                  },
-                  {
-                    "p": "spellcast_right_5.panic-leftarmtop",
-                    "x": 4,
-                    "y": 6,
-                    "r": 90
-                  }
-                ]
-              },
-              {
-                "t": 90,
-                "layers": [
-                  {
-                    "p": "idle_right_0.panic-headback",
-                    "x": 4,
-                    "y": 7
-                  },
-                  {
-                    "p": "idle_right_0.panic-gearback",
-                    "y": 6,
-                    "r": 12
-                  },
-                  {
-                    "p": "walk_right_2.panic-foot",
-                    "x": -12,
-                    "y": 1,
-                    "r": 180
-                  },
-                  {
-                    "p": "idle_right_0.panic-shin",
-                    "x": 2,
-                    "y": 12,
-                    "r": 90
-                  },
-                  {
-                    "p": "idle_right_0.panic-kneel",
-                    "y": 6
-                  },
-                  {
-                    "p": "idle_right_0.panic-thigh",
-                    "y": 6
-                  },
-                  {
-                    "p": "idle_right_0.panic-torso",
-                    "y": 6,
-                    "r": 12
-                  },
-                  {
-                    "p": "idle_right_0.panic-gear",
-                    "y": 6,
-                    "r": 12
-                  },
-                  {
-                    "p": "idle_right_0.panic-headk",
-                    "x": 1,
-                    "y": 9,
-                    "r": 12
-                  },
-                  {
-                    "p": "spellcast_right_5.panic-leftarmtop",
                     "x": 3,
-                    "y": 6,
-                    "r": 90
-                  }
-                ]
-              },
-              {
-                "t": 90,
-                "layers": [
-                  {
-                    "p": "idle_right_0.panic-headback",
-                    "x": 5,
-                    "y": 7
+                    "y": 8
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
                     "x": 1,
-                    "y": 6,
-                    "r": 12
+                    "y": 6
                   },
                   {
                     "p": "walk_right_2.panic-foot",
@@ -7534,81 +7358,21 @@
                   {
                     "p": "idle_right_0.panic-torso",
                     "x": 1,
-                    "y": 6,
-                    "r": 12
+                    "y": 6
                   },
                   {
                     "p": "idle_right_0.panic-gear",
                     "x": 1,
-                    "y": 6,
-                    "r": 12
-                  },
-                  {
-                    "p": "idle_right_0.panic-headk",
-                    "x": 2,
-                    "y": 9,
-                    "r": 12
-                  },
-                  {
-                    "p": "spellcast_right_5.panic-leftarmtop",
-                    "x": 4,
-                    "y": 6,
-                    "r": 90
-                  }
-                ]
-              },
-              {
-                "t": 90,
-                "layers": [
-                  {
-                    "p": "idle_right_0.panic-headback",
-                    "x": 4,
-                    "y": 7
-                  },
-                  {
-                    "p": "idle_right_0.panic-gearback",
-                    "y": 6,
-                    "r": 12
-                  },
-                  {
-                    "p": "walk_right_2.panic-foot",
-                    "x": -12,
-                    "y": 1,
-                    "r": 180
-                  },
-                  {
-                    "p": "idle_right_0.panic-shin",
-                    "x": 2,
-                    "y": 12,
-                    "r": 90
-                  },
-                  {
-                    "p": "idle_right_0.panic-kneel",
                     "y": 6
                   },
                   {
-                    "p": "idle_right_0.panic-thigh",
-                    "y": 6
-                  },
-                  {
-                    "p": "idle_right_0.panic-torso",
-                    "y": 6,
-                    "r": 12
-                  },
-                  {
-                    "p": "idle_right_0.panic-gear",
-                    "y": 6,
-                    "r": 12
-                  },
-                  {
                     "p": "idle_right_0.panic-headk",
-                    "x": 1,
-                    "y": 9,
-                    "r": 12
-                  },
-                  {
-                    "p": "spellcast_right_5.panic-leftarmtop",
                     "x": 3,
+                    "y": 11
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarmtop",
+                    "x": 1,
                     "y": 6,
                     "r": 90
                   }
@@ -7619,14 +7383,65 @@
                 "layers": [
                   {
                     "p": "idle_right_0.panic-headback",
-                    "x": 5,
-                    "y": 7
+                    "x": 2,
+                    "y": 8
+                  },
+                  {
+                    "p": "idle_right_0.panic-gearback",
+                    "y": 6
+                  },
+                  {
+                    "p": "walk_right_2.panic-foot",
+                    "x": -12,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_right_0.panic-shin",
+                    "x": 2,
+                    "y": 12,
+                    "r": 90
+                  },
+                  {
+                    "p": "idle_right_0.panic-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-torso",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-gear",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-headk",
+                    "x": 2,
+                    "y": 11
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarmtop",
+                    "y": 6,
+                    "r": 90
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_right_0.panic-headback",
+                    "x": 3,
+                    "y": 8
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
                     "x": 1,
-                    "y": 6,
-                    "r": 12
+                    "y": 6
                   },
                   {
                     "p": "walk_right_2.panic-foot",
@@ -7651,24 +7466,129 @@
                   {
                     "p": "idle_right_0.panic-torso",
                     "x": 1,
-                    "y": 6,
-                    "r": 12
+                    "y": 6
                   },
                   {
                     "p": "idle_right_0.panic-gear",
                     "x": 1,
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-headk",
+                    "x": 3,
+                    "y": 11
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarmtop",
+                    "x": 1,
                     "y": 6,
-                    "r": 12
+                    "r": 90
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_right_0.panic-headback",
+                    "x": 2,
+                    "y": 8
+                  },
+                  {
+                    "p": "idle_right_0.panic-gearback",
+                    "y": 6
+                  },
+                  {
+                    "p": "walk_right_2.panic-foot",
+                    "x": -12,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_right_0.panic-shin",
+                    "x": 2,
+                    "y": 12,
+                    "r": 90
+                  },
+                  {
+                    "p": "idle_right_0.panic-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-torso",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-gear",
+                    "y": 6
                   },
                   {
                     "p": "idle_right_0.panic-headk",
                     "x": 2,
-                    "y": 9,
-                    "r": 12
+                    "y": 11
                   },
                   {
                     "p": "spellcast_right_5.panic-leftarmtop",
-                    "x": 4,
+                    "y": 6,
+                    "r": 90
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_right_0.panic-headback",
+                    "x": 3,
+                    "y": 8
+                  },
+                  {
+                    "p": "idle_right_0.panic-gearback",
+                    "x": 1,
+                    "y": 6
+                  },
+                  {
+                    "p": "walk_right_2.panic-foot",
+                    "x": -12,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_right_0.panic-shin",
+                    "x": 2,
+                    "y": 12,
+                    "r": 90
+                  },
+                  {
+                    "p": "idle_right_0.panic-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-torso",
+                    "x": 1,
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-gear",
+                    "x": 1,
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-headk",
+                    "x": 3,
+                    "y": 11
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarmtop",
+                    "x": 1,
                     "y": 6,
                     "r": 90
                   }
@@ -11085,39 +11005,34 @@
           "dir": "left",
           "frame": 0,
           "erase": [[35, 33, 44, 52]],
-          "whole": [[0, 46, 64, 64]],
-          "pivot": [37, 46]
+          "whole": [[0, 46, 64, 64]]
         },
         "idle_left_0.panic-head": {
           "kind": "head",
           "anim": "idle",
           "dir": "left",
-          "frame": 0,
-          "pivot": [37, 46]
+          "frame": 0
         },
         "idle_left_0.panic-headk": {
           "kind": "head",
           "anim": "idle",
           "dir": "left",
           "frame": 0,
-          "erase": [[0, 41, 64, 64]],
-          "pivot": [37, 46]
+          "erase": [[0, 41, 64, 64]]
         },
         "idle_left_0.panic-gear": {
           "kind": "gear",
           "anim": "idle",
           "dir": "left",
           "frame": 0,
-          "fill": 6,
-          "pivot": [37, 46]
+          "fill": 6
         },
         "idle_left_0.panic-gearback": {
           "kind": "gearback",
           "anim": "idle",
           "dir": "left",
           "frame": 0,
-          "fill": 6,
-          "pivot": [37, 46]
+          "fill": 6
         },
         "idle_left_0.panic-headback": {
           "kind": "headback",
@@ -11355,39 +11270,34 @@
           "dir": "right",
           "frame": 0,
           "erase": [[20, 33, 29, 52]],
-          "whole": [[0, 46, 64, 64]],
-          "pivot": [27, 46]
+          "whole": [[0, 46, 64, 64]]
         },
         "idle_right_0.panic-head": {
           "kind": "head",
           "anim": "idle",
           "dir": "right",
-          "frame": 0,
-          "pivot": [27, 46]
+          "frame": 0
         },
         "idle_right_0.panic-headk": {
           "kind": "head",
           "anim": "idle",
           "dir": "right",
           "frame": 0,
-          "erase": [[0, 41, 64, 64]],
-          "pivot": [27, 46]
+          "erase": [[0, 41, 64, 64]]
         },
         "idle_right_0.panic-gear": {
           "kind": "gear",
           "anim": "idle",
           "dir": "right",
           "frame": 0,
-          "fill": 6,
-          "pivot": [27, 46]
+          "fill": 6
         },
         "idle_right_0.panic-gearback": {
           "kind": "gearback",
           "anim": "idle",
           "dir": "right",
           "frame": 0,
-          "fill": 6,
-          "pivot": [27, 46]
+          "fill": 6
         },
         "idle_right_0.panic-headback": {
           "kind": "headback",
@@ -14765,7 +14675,7 @@
                 "layers": [
                   {
                     "p": "idle_up_0.panic-headback",
-                    "y": 7
+                    "y": 8
                   },
                   {
                     "p": "spellcast_up_5.panic-gearback",
@@ -14788,11 +14698,11 @@
                   },
                   {
                     "p": "idle_up_0.panic-hang",
-                    "y": 1
+                    "y": 2
                   },
                   {
                     "p": "idle_up_0.panic-crown",
-                    "y": 10
+                    "y": 11
                   },
                   {
                     "p": "spellcast_up_5.panic-leftarmtop",
@@ -14811,7 +14721,7 @@
                 "layers": [
                   {
                     "p": "idle_up_0.panic-headback",
-                    "y": 9
+                    "y": 11
                   },
                   {
                     "p": "spellcast_up_5.panic-gearback",
@@ -14834,11 +14744,11 @@
                   },
                   {
                     "p": "idle_up_0.panic-hang",
-                    "y": 3
+                    "y": 5
                   },
                   {
                     "p": "idle_up_0.panic-crown",
-                    "y": 12
+                    "y": 14
                   },
                   {
                     "p": "spellcast_up_5.panic-leftarmtop",
@@ -14859,7 +14769,7 @@
                   {
                     "p": "idle_up_0.panic-headback",
                     "x": 1,
-                    "y": 9
+                    "y": 11
                   },
                   {
                     "p": "spellcast_up_5.panic-gearback",
@@ -14886,12 +14796,12 @@
                   {
                     "p": "idle_up_0.panic-hang",
                     "x": 1,
-                    "y": 3
+                    "y": 5
                   },
                   {
                     "p": "idle_up_0.panic-crown",
                     "x": 1,
-                    "y": 12
+                    "y": 14
                   },
                   {
                     "p": "spellcast_up_5.panic-leftarmtop",
@@ -14912,7 +14822,7 @@
                 "layers": [
                   {
                     "p": "idle_up_0.panic-headback",
-                    "y": 9
+                    "y": 11
                   },
                   {
                     "p": "spellcast_up_5.panic-gearback",
@@ -14935,11 +14845,11 @@
                   },
                   {
                     "p": "idle_up_0.panic-hang",
-                    "y": 3
+                    "y": 5
                   },
                   {
                     "p": "idle_up_0.panic-crown",
-                    "y": 12
+                    "y": 14
                   },
                   {
                     "p": "spellcast_up_5.panic-leftarmtop",
@@ -14959,7 +14869,7 @@
                   {
                     "p": "idle_up_0.panic-headback",
                     "x": 1,
-                    "y": 9
+                    "y": 11
                   },
                   {
                     "p": "spellcast_up_5.panic-gearback",
@@ -14986,12 +14896,12 @@
                   {
                     "p": "idle_up_0.panic-hang",
                     "x": 1,
-                    "y": 3
+                    "y": 5
                   },
                   {
                     "p": "idle_up_0.panic-crown",
                     "x": 1,
-                    "y": 12
+                    "y": 14
                   },
                   {
                     "p": "spellcast_up_5.panic-leftarmtop",
@@ -15012,7 +14922,7 @@
                 "layers": [
                   {
                     "p": "idle_up_0.panic-headback",
-                    "y": 9
+                    "y": 11
                   },
                   {
                     "p": "spellcast_up_5.panic-gearback",
@@ -15035,11 +14945,11 @@
                   },
                   {
                     "p": "idle_up_0.panic-hang",
-                    "y": 3
+                    "y": 5
                   },
                   {
                     "p": "idle_up_0.panic-crown",
-                    "y": 12
+                    "y": 14
                   },
                   {
                     "p": "spellcast_up_5.panic-leftarmtop",
@@ -15059,7 +14969,7 @@
                   {
                     "p": "idle_up_0.panic-headback",
                     "x": 1,
-                    "y": 9
+                    "y": 11
                   },
                   {
                     "p": "spellcast_up_5.panic-gearback",
@@ -15086,12 +14996,12 @@
                   {
                     "p": "idle_up_0.panic-hang",
                     "x": 1,
-                    "y": 3
+                    "y": 5
                   },
                   {
                     "p": "idle_up_0.panic-crown",
                     "x": 1,
-                    "y": 12
+                    "y": 14
                   },
                   {
                     "p": "spellcast_up_5.panic-leftarmtop",
@@ -15141,14 +15051,12 @@
                 "layers": [
                   {
                     "p": "idle_left_0.panic-headback",
-                    "x": -1,
-                    "y": 4
+                    "y": 3
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
                     "x": 1,
-                    "y": 3,
-                    "r": -6
+                    "y": 3
                   },
                   {
                     "p": "jump_left_1.panic-crouch"
@@ -15156,23 +15064,20 @@
                   {
                     "p": "idle_left_0.panic-torso",
                     "x": 1,
-                    "y": 3,
-                    "r": -6
+                    "y": 3
                   },
                   {
                     "p": "idle_left_0.panic-gear",
                     "x": 1,
-                    "y": 3,
-                    "r": -6
+                    "y": 3
                   },
                   {
                     "p": "idle_left_0.panic-head",
-                    "x": 1,
-                    "y": 3,
-                    "r": -6
+                    "y": 3
                   },
                   {
                     "p": "spellcast_left_5.panic-rightarm",
+                    "x": 1,
                     "y": 3
                   }
                 ]
@@ -15182,13 +15087,12 @@
                 "layers": [
                   {
                     "p": "idle_left_0.panic-headback",
-                    "x": -4,
+                    "x": -2,
                     "y": 5
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "walk_left_2.panic-foot",
@@ -15212,24 +15116,20 @@
                   },
                   {
                     "p": "idle_left_0.panic-torso",
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-gear",
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-headk",
-                    "x": -1,
-                    "y": 7,
-                    "r": -12
+                    "x": -2,
+                    "y": 8
                   },
                   {
                     "p": "spellcast_left_5.panic-rightarmtop",
-                    "x": -3,
-                    "y": 7,
+                    "y": 6,
                     "r": -90
                   }
                 ]
@@ -15239,13 +15139,12 @@
                 "layers": [
                   {
                     "p": "idle_left_0.panic-headback",
-                    "x": -4,
-                    "y": 7
+                    "x": -2,
+                    "y": 8
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "walk_left_2.panic-foot",
@@ -15269,24 +15168,20 @@
                   },
                   {
                     "p": "idle_left_0.panic-torso",
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-gear",
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-headk",
-                    "x": -1,
-                    "y": 9,
-                    "r": -12
+                    "x": -2,
+                    "y": 11
                   },
                   {
                     "p": "spellcast_left_5.panic-rightarmtop",
-                    "x": -3,
-                    "y": 7,
+                    "y": 6,
                     "r": -90
                   }
                 ],
@@ -15297,14 +15192,13 @@
                 "layers": [
                   {
                     "p": "idle_left_0.panic-headback",
-                    "x": -3,
-                    "y": 7
+                    "x": -1,
+                    "y": 8
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
                     "x": 1,
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "walk_left_2.panic-foot",
@@ -15329,81 +15223,22 @@
                   {
                     "p": "idle_left_0.panic-torso",
                     "x": 1,
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-gear",
                     "x": 1,
-                    "y": 6,
-                    "r": -12
-                  },
-                  {
-                    "p": "idle_left_0.panic-headk",
-                    "y": 9,
-                    "r": -12
-                  },
-                  {
-                    "p": "spellcast_left_5.panic-rightarmtop",
-                    "x": -2,
-                    "y": 7,
-                    "r": -90
-                  }
-                ]
-              },
-              {
-                "t": 90,
-                "layers": [
-                  {
-                    "p": "idle_left_0.panic-headback",
-                    "x": -4,
-                    "y": 7
-                  },
-                  {
-                    "p": "idle_left_0.panic-gearback",
-                    "y": 6,
-                    "r": -12
-                  },
-                  {
-                    "p": "walk_left_2.panic-foot",
-                    "x": 11,
-                    "y": 1,
-                    "r": 180
-                  },
-                  {
-                    "p": "idle_left_0.panic-shin",
-                    "x": -2,
-                    "y": 12,
-                    "r": -90
-                  },
-                  {
-                    "p": "idle_left_0.panic-kneel",
                     "y": 6
-                  },
-                  {
-                    "p": "idle_left_0.panic-thigh",
-                    "y": 6
-                  },
-                  {
-                    "p": "idle_left_0.panic-torso",
-                    "y": 6,
-                    "r": -12
-                  },
-                  {
-                    "p": "idle_left_0.panic-gear",
-                    "y": 6,
-                    "r": -12
                   },
                   {
                     "p": "idle_left_0.panic-headk",
                     "x": -1,
-                    "y": 9,
-                    "r": -12
+                    "y": 11
                   },
                   {
                     "p": "spellcast_left_5.panic-rightarmtop",
-                    "x": -3,
-                    "y": 7,
+                    "x": 1,
+                    "y": 6,
                     "r": -90
                   }
                 ]
@@ -15413,14 +15248,12 @@
                 "layers": [
                   {
                     "p": "idle_left_0.panic-headback",
-                    "x": -3,
-                    "y": 7
+                    "x": -2,
+                    "y": 8
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
-                    "x": 1,
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "walk_left_2.panic-foot",
@@ -15444,25 +15277,20 @@
                   },
                   {
                     "p": "idle_left_0.panic-torso",
-                    "x": 1,
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-gear",
-                    "x": 1,
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-headk",
-                    "y": 9,
-                    "r": -12
+                    "x": -2,
+                    "y": 11
                   },
                   {
                     "p": "spellcast_left_5.panic-rightarmtop",
-                    "x": -2,
-                    "y": 7,
+                    "y": 6,
                     "r": -90
                   }
                 ]
@@ -15472,13 +15300,13 @@
                 "layers": [
                   {
                     "p": "idle_left_0.panic-headback",
-                    "x": -4,
-                    "y": 7
+                    "x": -1,
+                    "y": 8
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
-                    "y": 6,
-                    "r": -12
+                    "x": 1,
+                    "y": 6
                   },
                   {
                     "p": "walk_left_2.panic-foot",
@@ -15502,24 +15330,23 @@
                   },
                   {
                     "p": "idle_left_0.panic-torso",
-                    "y": 6,
-                    "r": -12
+                    "x": 1,
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-gear",
-                    "y": 6,
-                    "r": -12
+                    "x": 1,
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-headk",
                     "x": -1,
-                    "y": 9,
-                    "r": -12
+                    "y": 11
                   },
                   {
                     "p": "spellcast_left_5.panic-rightarmtop",
-                    "x": -3,
-                    "y": 7,
+                    "x": 1,
+                    "y": 6,
                     "r": -90
                   }
                 ]
@@ -15529,14 +15356,65 @@
                 "layers": [
                   {
                     "p": "idle_left_0.panic-headback",
-                    "x": -3,
-                    "y": 7
+                    "x": -2,
+                    "y": 8
+                  },
+                  {
+                    "p": "idle_left_0.panic-gearback",
+                    "y": 6
+                  },
+                  {
+                    "p": "walk_left_2.panic-foot",
+                    "x": 11,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_left_0.panic-shin",
+                    "x": -2,
+                    "y": 12,
+                    "r": -90
+                  },
+                  {
+                    "p": "idle_left_0.panic-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_left_0.panic-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_left_0.panic-torso",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_left_0.panic-gear",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_left_0.panic-headk",
+                    "x": -2,
+                    "y": 11
+                  },
+                  {
+                    "p": "spellcast_left_5.panic-rightarmtop",
+                    "y": 6,
+                    "r": -90
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_left_0.panic-headback",
+                    "x": -1,
+                    "y": 8
                   },
                   {
                     "p": "idle_left_0.panic-gearback",
                     "x": 1,
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "walk_left_2.panic-foot",
@@ -15561,24 +15439,22 @@
                   {
                     "p": "idle_left_0.panic-torso",
                     "x": 1,
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-gear",
                     "x": 1,
-                    "y": 6,
-                    "r": -12
+                    "y": 6
                   },
                   {
                     "p": "idle_left_0.panic-headk",
-                    "y": 9,
-                    "r": -12
+                    "x": -1,
+                    "y": 11
                   },
                   {
                     "p": "spellcast_left_5.panic-rightarmtop",
-                    "x": -2,
-                    "y": 7,
+                    "x": 1,
+                    "y": 6,
                     "r": -90
                   }
                 ]
@@ -15656,11 +15532,11 @@
                 "layers": [
                   {
                     "p": "idle_down_0.panic-hairtail",
-                    "y": -2
+                    "y": -1
                   },
                   {
                     "p": "idle_down_0.panic-hairtop",
-                    "y": 7
+                    "y": 8
                   },
                   {
                     "p": "spellcast_down_5.panic-gearback",
@@ -15679,7 +15555,7 @@
                   },
                   {
                     "p": "idle_down_0.panic-head",
-                    "y": 7
+                    "y": 8
                   },
                   {
                     "p": "spellcast_down_5.panic-leftarmtop",
@@ -15697,11 +15573,12 @@
                 "t": 90,
                 "layers": [
                   {
-                    "p": "idle_down_0.panic-hairtail"
+                    "p": "idle_down_0.panic-hairtail",
+                    "y": 2
                   },
                   {
                     "p": "idle_down_0.panic-hairtop",
-                    "y": 9
+                    "y": 11
                   },
                   {
                     "p": "spellcast_down_5.panic-gearback",
@@ -15720,7 +15597,7 @@
                   },
                   {
                     "p": "idle_down_0.panic-head",
-                    "y": 9
+                    "y": 11
                   },
                   {
                     "p": "spellcast_down_5.panic-leftarmtop",
@@ -15740,12 +15617,13 @@
                 "layers": [
                   {
                     "p": "idle_down_0.panic-hairtail",
-                    "x": 1
+                    "x": 1,
+                    "y": 2
                   },
                   {
                     "p": "idle_down_0.panic-hairtop",
                     "x": 1,
-                    "y": 9
+                    "y": 11
                   },
                   {
                     "p": "spellcast_down_5.panic-gearback",
@@ -15768,7 +15646,7 @@
                   {
                     "p": "idle_down_0.panic-head",
                     "x": 1,
-                    "y": 9
+                    "y": 11
                   },
                   {
                     "p": "spellcast_down_5.panic-leftarmtop",
@@ -15788,11 +15666,12 @@
                 "t": 90,
                 "layers": [
                   {
-                    "p": "idle_down_0.panic-hairtail"
+                    "p": "idle_down_0.panic-hairtail",
+                    "y": 2
                   },
                   {
                     "p": "idle_down_0.panic-hairtop",
-                    "y": 9
+                    "y": 11
                   },
                   {
                     "p": "spellcast_down_5.panic-gearback",
@@ -15811,7 +15690,7 @@
                   },
                   {
                     "p": "idle_down_0.panic-head",
-                    "y": 9
+                    "y": 11
                   },
                   {
                     "p": "spellcast_down_5.panic-leftarmtop",
@@ -15830,12 +15709,13 @@
                 "layers": [
                   {
                     "p": "idle_down_0.panic-hairtail",
-                    "x": 1
+                    "x": 1,
+                    "y": 2
                   },
                   {
                     "p": "idle_down_0.panic-hairtop",
                     "x": 1,
-                    "y": 9
+                    "y": 11
                   },
                   {
                     "p": "spellcast_down_5.panic-gearback",
@@ -15858,7 +15738,7 @@
                   {
                     "p": "idle_down_0.panic-head",
                     "x": 1,
-                    "y": 9
+                    "y": 11
                   },
                   {
                     "p": "spellcast_down_5.panic-leftarmtop",
@@ -15878,11 +15758,12 @@
                 "t": 90,
                 "layers": [
                   {
-                    "p": "idle_down_0.panic-hairtail"
+                    "p": "idle_down_0.panic-hairtail",
+                    "y": 2
                   },
                   {
                     "p": "idle_down_0.panic-hairtop",
-                    "y": 9
+                    "y": 11
                   },
                   {
                     "p": "spellcast_down_5.panic-gearback",
@@ -15901,7 +15782,7 @@
                   },
                   {
                     "p": "idle_down_0.panic-head",
-                    "y": 9
+                    "y": 11
                   },
                   {
                     "p": "spellcast_down_5.panic-leftarmtop",
@@ -15920,12 +15801,13 @@
                 "layers": [
                   {
                     "p": "idle_down_0.panic-hairtail",
-                    "x": 1
+                    "x": 1,
+                    "y": 2
                   },
                   {
                     "p": "idle_down_0.panic-hairtop",
                     "x": 1,
-                    "y": 9
+                    "y": 11
                   },
                   {
                     "p": "spellcast_down_5.panic-gearback",
@@ -15948,7 +15830,7 @@
                   {
                     "p": "idle_down_0.panic-head",
                     "x": 1,
-                    "y": 9
+                    "y": 11
                   },
                   {
                     "p": "spellcast_down_5.panic-leftarmtop",
@@ -15998,14 +15880,12 @@
                 "layers": [
                   {
                     "p": "idle_right_0.panic-headback",
-                    "x": 1,
-                    "y": 4
+                    "y": 3
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
                     "x": -1,
-                    "y": 3,
-                    "r": 6
+                    "y": 3
                   },
                   {
                     "p": "jump_right_1.panic-crouch"
@@ -16013,23 +15893,20 @@
                   {
                     "p": "idle_right_0.panic-torso",
                     "x": -1,
-                    "y": 3,
-                    "r": 6
+                    "y": 3
                   },
                   {
                     "p": "idle_right_0.panic-gear",
                     "x": -1,
-                    "y": 3,
-                    "r": 6
+                    "y": 3
                   },
                   {
                     "p": "idle_right_0.panic-head",
-                    "x": -1,
-                    "y": 3,
-                    "r": 6
+                    "y": 3
                   },
                   {
                     "p": "spellcast_right_5.panic-leftarm",
+                    "x": -1,
                     "y": 3
                   }
                 ]
@@ -16039,13 +15916,12 @@
                 "layers": [
                   {
                     "p": "idle_right_0.panic-headback",
-                    "x": 4,
+                    "x": 2,
                     "y": 5
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
-                    "y": 6,
-                    "r": 12
+                    "y": 6
                   },
                   {
                     "p": "walk_right_2.panic-foot",
@@ -16069,23 +15945,19 @@
                   },
                   {
                     "p": "idle_right_0.panic-torso",
-                    "y": 6,
-                    "r": 12
+                    "y": 6
                   },
                   {
                     "p": "idle_right_0.panic-gear",
-                    "y": 6,
-                    "r": 12
+                    "y": 6
                   },
                   {
                     "p": "idle_right_0.panic-headk",
-                    "x": 1,
-                    "y": 7,
-                    "r": 12
+                    "x": 2,
+                    "y": 8
                   },
                   {
                     "p": "spellcast_right_5.panic-leftarmtop",
-                    "x": 3,
                     "y": 6,
                     "r": 90
                   }
@@ -16096,13 +15968,12 @@
                 "layers": [
                   {
                     "p": "idle_right_0.panic-headback",
-                    "x": 4,
-                    "y": 7
+                    "x": 2,
+                    "y": 8
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
-                    "y": 6,
-                    "r": 12
+                    "y": 6
                   },
                   {
                     "p": "walk_right_2.panic-foot",
@@ -16126,23 +15997,19 @@
                   },
                   {
                     "p": "idle_right_0.panic-torso",
-                    "y": 6,
-                    "r": 12
+                    "y": 6
                   },
                   {
                     "p": "idle_right_0.panic-gear",
-                    "y": 6,
-                    "r": 12
+                    "y": 6
                   },
                   {
                     "p": "idle_right_0.panic-headk",
-                    "x": 1,
-                    "y": 9,
-                    "r": 12
+                    "x": 2,
+                    "y": 11
                   },
                   {
                     "p": "spellcast_right_5.panic-leftarmtop",
-                    "x": 3,
                     "y": 6,
                     "r": 90
                   }
@@ -16154,131 +16021,13 @@
                 "layers": [
                   {
                     "p": "idle_right_0.panic-headback",
-                    "x": 5,
-                    "y": 7
-                  },
-                  {
-                    "p": "idle_right_0.panic-gearback",
-                    "x": 1,
-                    "y": 6,
-                    "r": 12
-                  },
-                  {
-                    "p": "walk_right_2.panic-foot",
-                    "x": -10,
-                    "y": 1,
-                    "r": 180
-                  },
-                  {
-                    "p": "idle_right_0.panic-shin",
-                    "x": 2,
-                    "y": 12,
-                    "r": 90
-                  },
-                  {
-                    "p": "idle_right_0.panic-kneel",
-                    "y": 6
-                  },
-                  {
-                    "p": "idle_right_0.panic-thigh",
-                    "y": 6
-                  },
-                  {
-                    "p": "idle_right_0.panic-torso",
-                    "x": 1,
-                    "y": 6,
-                    "r": 12
-                  },
-                  {
-                    "p": "idle_right_0.panic-gear",
-                    "x": 1,
-                    "y": 6,
-                    "r": 12
-                  },
-                  {
-                    "p": "idle_right_0.panic-headk",
-                    "x": 2,
-                    "y": 9,
-                    "r": 12
-                  },
-                  {
-                    "p": "spellcast_right_5.panic-leftarmtop",
-                    "x": 4,
-                    "y": 6,
-                    "r": 90
-                  }
-                ]
-              },
-              {
-                "t": 90,
-                "layers": [
-                  {
-                    "p": "idle_right_0.panic-headback",
-                    "x": 4,
-                    "y": 7
-                  },
-                  {
-                    "p": "idle_right_0.panic-gearback",
-                    "y": 6,
-                    "r": 12
-                  },
-                  {
-                    "p": "walk_right_2.panic-foot",
-                    "x": -10,
-                    "y": 1,
-                    "r": 180
-                  },
-                  {
-                    "p": "idle_right_0.panic-shin",
-                    "x": 2,
-                    "y": 12,
-                    "r": 90
-                  },
-                  {
-                    "p": "idle_right_0.panic-kneel",
-                    "y": 6
-                  },
-                  {
-                    "p": "idle_right_0.panic-thigh",
-                    "y": 6
-                  },
-                  {
-                    "p": "idle_right_0.panic-torso",
-                    "y": 6,
-                    "r": 12
-                  },
-                  {
-                    "p": "idle_right_0.panic-gear",
-                    "y": 6,
-                    "r": 12
-                  },
-                  {
-                    "p": "idle_right_0.panic-headk",
-                    "x": 1,
-                    "y": 9,
-                    "r": 12
-                  },
-                  {
-                    "p": "spellcast_right_5.panic-leftarmtop",
                     "x": 3,
-                    "y": 6,
-                    "r": 90
-                  }
-                ]
-              },
-              {
-                "t": 90,
-                "layers": [
-                  {
-                    "p": "idle_right_0.panic-headback",
-                    "x": 5,
-                    "y": 7
+                    "y": 8
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
                     "x": 1,
-                    "y": 6,
-                    "r": 12
+                    "y": 6
                   },
                   {
                     "p": "walk_right_2.panic-foot",
@@ -16303,81 +16052,21 @@
                   {
                     "p": "idle_right_0.panic-torso",
                     "x": 1,
-                    "y": 6,
-                    "r": 12
+                    "y": 6
                   },
                   {
                     "p": "idle_right_0.panic-gear",
                     "x": 1,
-                    "y": 6,
-                    "r": 12
-                  },
-                  {
-                    "p": "idle_right_0.panic-headk",
-                    "x": 2,
-                    "y": 9,
-                    "r": 12
-                  },
-                  {
-                    "p": "spellcast_right_5.panic-leftarmtop",
-                    "x": 4,
-                    "y": 6,
-                    "r": 90
-                  }
-                ]
-              },
-              {
-                "t": 90,
-                "layers": [
-                  {
-                    "p": "idle_right_0.panic-headback",
-                    "x": 4,
-                    "y": 7
-                  },
-                  {
-                    "p": "idle_right_0.panic-gearback",
-                    "y": 6,
-                    "r": 12
-                  },
-                  {
-                    "p": "walk_right_2.panic-foot",
-                    "x": -10,
-                    "y": 1,
-                    "r": 180
-                  },
-                  {
-                    "p": "idle_right_0.panic-shin",
-                    "x": 2,
-                    "y": 12,
-                    "r": 90
-                  },
-                  {
-                    "p": "idle_right_0.panic-kneel",
                     "y": 6
                   },
                   {
-                    "p": "idle_right_0.panic-thigh",
-                    "y": 6
-                  },
-                  {
-                    "p": "idle_right_0.panic-torso",
-                    "y": 6,
-                    "r": 12
-                  },
-                  {
-                    "p": "idle_right_0.panic-gear",
-                    "y": 6,
-                    "r": 12
-                  },
-                  {
                     "p": "idle_right_0.panic-headk",
-                    "x": 1,
-                    "y": 9,
-                    "r": 12
-                  },
-                  {
-                    "p": "spellcast_right_5.panic-leftarmtop",
                     "x": 3,
+                    "y": 11
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarmtop",
+                    "x": 1,
                     "y": 6,
                     "r": 90
                   }
@@ -16388,14 +16077,65 @@
                 "layers": [
                   {
                     "p": "idle_right_0.panic-headback",
-                    "x": 5,
-                    "y": 7
+                    "x": 2,
+                    "y": 8
+                  },
+                  {
+                    "p": "idle_right_0.panic-gearback",
+                    "y": 6
+                  },
+                  {
+                    "p": "walk_right_2.panic-foot",
+                    "x": -10,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_right_0.panic-shin",
+                    "x": 2,
+                    "y": 12,
+                    "r": 90
+                  },
+                  {
+                    "p": "idle_right_0.panic-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-torso",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-gear",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-headk",
+                    "x": 2,
+                    "y": 11
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarmtop",
+                    "y": 6,
+                    "r": 90
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_right_0.panic-headback",
+                    "x": 3,
+                    "y": 8
                   },
                   {
                     "p": "idle_right_0.panic-gearback",
                     "x": 1,
-                    "y": 6,
-                    "r": 12
+                    "y": 6
                   },
                   {
                     "p": "walk_right_2.panic-foot",
@@ -16420,24 +16160,129 @@
                   {
                     "p": "idle_right_0.panic-torso",
                     "x": 1,
-                    "y": 6,
-                    "r": 12
+                    "y": 6
                   },
                   {
                     "p": "idle_right_0.panic-gear",
                     "x": 1,
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-headk",
+                    "x": 3,
+                    "y": 11
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarmtop",
+                    "x": 1,
                     "y": 6,
-                    "r": 12
+                    "r": 90
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_right_0.panic-headback",
+                    "x": 2,
+                    "y": 8
+                  },
+                  {
+                    "p": "idle_right_0.panic-gearback",
+                    "y": 6
+                  },
+                  {
+                    "p": "walk_right_2.panic-foot",
+                    "x": -10,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_right_0.panic-shin",
+                    "x": 2,
+                    "y": 12,
+                    "r": 90
+                  },
+                  {
+                    "p": "idle_right_0.panic-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-torso",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-gear",
+                    "y": 6
                   },
                   {
                     "p": "idle_right_0.panic-headk",
                     "x": 2,
-                    "y": 9,
-                    "r": 12
+                    "y": 11
                   },
                   {
                     "p": "spellcast_right_5.panic-leftarmtop",
-                    "x": 4,
+                    "y": 6,
+                    "r": 90
+                  }
+                ]
+              },
+              {
+                "t": 90,
+                "layers": [
+                  {
+                    "p": "idle_right_0.panic-headback",
+                    "x": 3,
+                    "y": 8
+                  },
+                  {
+                    "p": "idle_right_0.panic-gearback",
+                    "x": 1,
+                    "y": 6
+                  },
+                  {
+                    "p": "walk_right_2.panic-foot",
+                    "x": -10,
+                    "y": 1,
+                    "r": 180
+                  },
+                  {
+                    "p": "idle_right_0.panic-shin",
+                    "x": 2,
+                    "y": 12,
+                    "r": 90
+                  },
+                  {
+                    "p": "idle_right_0.panic-kneel",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-thigh",
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-torso",
+                    "x": 1,
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-gear",
+                    "x": 1,
+                    "y": 6
+                  },
+                  {
+                    "p": "idle_right_0.panic-headk",
+                    "x": 3,
+                    "y": 11
+                  },
+                  {
+                    "p": "spellcast_right_5.panic-leftarmtop",
+                    "x": 1,
                     "y": 6,
                     "r": 90
                   }

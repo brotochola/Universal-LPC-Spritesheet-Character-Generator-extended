@@ -490,17 +490,16 @@ class Prefixed:
 
 COWER_ARM = 90       # the raised arms turn a quarter turn in around the shoulders (exact, so
                      # their outlines stay whole): the forearms cross over the top of the head
-COWER_DUCK = 3       # the head sinks between the shoulders
+COWER_DUCK = 5       # the head sinks between the shoulders, under the crossed forearms
 FRONT_SINK = 2       # facing the camera the kneeling legs are foreshortened: the torso sinks
                      # this much more into their hips, hunched
-LANDING_DUCK = 1     # landing on the knees the head has only begun to sink
-# from the side: the standing torso bends forward around the back of its waist, the head with
-# it, and the near arm (spellcast 5's, raised behind) turns a quarter turn over the head; the
-# far arm is hidden behind the head
-SIDE_TILT = 12
-CROUCH_TILT = 6
+LANDING_DUCK = 2     # landing on the knees the head has only begun to sink
+# from the side: the standing torso, the head moved forward and down over the chest (nothing
+# turned: no smeared outlines), and the near arm (spellcast 5's, raised behind) turned a
+# quarter turn over the head; the far arm is hidden behind the head
 SIDE_ARM = 90
-SIDE_HEAD = 1        # ...the head a pixel further forward over the chest
+SIDE_HEAD = 2        # ...hunched: the head this much forward over the chest (nothing turned)
+CROUCH_LEAN = 1
 HAIR_LIFT = 3        # long back hair rests on the legs instead of crossing the ground
 HANG_LIFT = 9        # from behind, long hair below the neck (in the head layer) is drawn this
                      # much higher kneeling, so it ends above the soles with its own tip
@@ -600,32 +599,28 @@ def cower_front(a, d):
 
 
 def side_cower(a, d):
-    """From the side: the standing frame's torso (its arm taken out), bent forward around the
-    back of its waist with the head, and spellcast 5's near arm turned over the head."""
+    """From the side: the standing frame's torso (its arm taken out), hunched by moving the
+    head forward and down, and spellcast 5's near arm turned a quarter turn over the head."""
     bt = a.bt
     s = 1 if d == "right" else -1
     S, F, H, J = ("spellcast", d, 5), ("spellcast", d, 4), ("idle", d, 0), ("jump", d, 1)
     iw = waist(bt, *H)
     near = arm_of(bt, *H, "near")
-    # the torso bends around the back of its waist: the back stays on the hips (no gap opens
-    # there) and the belly comes down over the thighs
+    # the back of the waist: in the crouch the torso goes onto the jump's
     body = cell_mask(f"body/bodies/{bt}", *H) & ~guns.arm_mask(bt, *H)
     xs = np.where(body[iw - 1])[0]
     hip = [int(xs.min()) if s > 0 else int(xs.max()) + 1, iw]
     # the arm hangs at the back of the torso: without it the torso is whole (no fill: it would
     # smear the edge)
-    torso = a.cut("panic-torso", "body", *H, erase=[rect_of(near)], whole=[[0, iw, 64, 64]], pivot=hip)
-    head = a.cut("panic-head", "head", *H, pivot=hip)
+    torso = a.cut("panic-torso", "body", *H, erase=[rect_of(near)], whole=[[0, iw, 64, 64]])
+    head = a.cut("panic-head", "head", *H)
     # kneeling, hunched, long front strands would hang to the floor: they end below the chin
-    headk = a.cut("panic-headk", "head", *H, erase=[[0, chin(bt, *H) + STRANDS, 64, 64]], pivot=hip)
-    gear = a.cut("panic-gear", "gear", *H, fill=FILL, pivot=hip)
-    gearback = a.cut("panic-gearback", "gearback", *H, fill=FILL, pivot=hip)
+    headk = a.cut("panic-headk", "head", *H, erase=[[0, chin(bt, *H) + STRANDS, 64, 64]])
+    gear = a.cut("panic-gear", "gear", *H, fill=FILL)
+    gearback = a.cut("panic-gearback", "gearback", *H, fill=FILL)
     headback = a.cut("panic-headback", "headback", *H, fill=FILL)
-    nape = nape_of(bt, *H)
     # the near arms: spellcast 5's raised behind the back (turned over the head kneeling) and
     # spellcast 4's flung back, both pivoting at the shoulder
-    xl, xr = torso_cols(bt, *S, ARMPIT)
-    shoulder = [xl, 33] if s > 0 else [xr - 1, 33]
     arm = arm_piece(a, "panic", *S, "left" if s > 0 else "right")
     arm_up = arm_piece(a, "panic", *S, "left" if s > 0 else "right", whole_arm=True)
     arm_out = arm_piece(a, "panic", *F, "left" if s > 0 else "right", whole_arm=True)
@@ -639,28 +634,24 @@ def side_cower(a, d):
     cdx = (int(jxs.min()) if s > 0 else int(jxs.max()) + 1) - hip[0]
     cdy = guns.head_anchor(bt, *J)[1] - guns.head_anchor(bt, *H)[1]
 
-    def pose(x, u, tilt, duck, arm_layer, hd, lift):
-        hx = x + (SIDE_HEAD * s if tilt == SIDE_TILT * s else 0)
-        sx_, sy_ = turned(shoulder, hip, tilt)
-        ax, ay = round(sx_ - shoulder[0]), round(sy_ - shoulder[1])
-        # long back hair goes with the bent head's nape but hangs straight down
-        nx, ny = turned(nape, hip, tilt)
-        hbx, hby = round(nx - nape[0]), round(ny - nape[1]) - lift
+    def pose(x, u, lean, duck, arm_layer, hd, lift):
+        """Nothing turned but the arm's quarter turn (no smeared outlines): hunched by
+        moving the head `lean` px forward and `duck` px down."""
+        hx = x + lean * s
         a_name, a_r = arm_layer
-        return ([L(headback, hx + hbx, u + duck + hby), L(gearback, x, u, tilt)],
-                [L(torso, x, u, tilt), L(gear, x, u, tilt), L(hd, hx, u + duck, tilt),
-                 L(a_name, x + ax, u + ay, a_r)])
+        return ([L(headback, hx, u + duck - lift), L(gearback, x, u)],
+                [L(torso, x, u), L(gear, x, u), L(hd, hx, u + duck), L(a_name, x, u, a_r)])
 
     intro = []
     b, f = pose(0, 0, 0, 0, (arm_out, 0), head, 0)
     intro.append(b + stand + f)
-    b, f = pose(cdx, cdy, CROUCH_TILT * s, 0, (arm_up, 0), head, 0)
+    b, f = pose(cdx, cdy, CROUCH_LEAN, 0, (arm_up, 0), head, 0)
     intro.append(b + crouch + f)
-    b, f = pose(0, drop, SIDE_TILT * s, LANDING_DUCK, (arm, SIDE_ARM * s), headk, HAIR_LIFT)
+    b, f = pose(0, drop, SIDE_HEAD, LANDING_DUCK, (arm, SIDE_ARM * s), headk, HAIR_LIFT)
     intro.append(b + behind + legs + f)
 
     def held(x):
-        b, f = pose(x, drop, SIDE_TILT * s, COWER_DUCK, (arm, SIDE_ARM * s), headk, HAIR_LIFT)
+        b, f = pose(x, drop, SIDE_HEAD, COWER_DUCK, (arm, SIDE_ARM * s), headk, HAIR_LIFT)
         return b + behind + legs + f
 
     return intro, held
