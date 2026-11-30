@@ -50,102 +50,25 @@ import {
   type ScenarioResult,
   type SetupResult,
 } from "./viewer-bench-shared.ts";
+import {
+  importReader,
+  type PixiApplication,
+  type PixiContainer,
+  type PixiDisplay,
+  type PixiModule,
+  type PixiParticle,
+  type PixiParticleContainer,
+  type PixiTexture,
+  type PixiTextureSource,
+  type PlayingCharacter,
+  type ReaderCharacter,
+  type ReaderModule,
+  type ReaderSheet,
+} from "./viewer-bench-reader.ts";
 
 type Dir = ExtendedDirection;
 const CELL = 64;
 const STANDARD_HEIGHT = STANDARD_ROW_COUNT * CELL;
-
-// ---- the parts of Pixi and of the reader this page uses ---------------------
-
-type PixiSize = { width: number; height: number };
-/** A frame of a texture source: `orig` is its size, `trim` the part drawn when it is trimmed. */
-type PixiTexture = { orig: PixiSize; trim?: PixiSize | null };
-type PixiTextureSource = { scaleMode: string; style: { update(): void } };
-type PixiParticle = {
-  texture: PixiTexture;
-  x: number;
-  y: number;
-  alpha: number;
-  scaleX: number;
-  scaleY: number;
-};
-type PixiDisplay = {
-  x: number;
-  y: number;
-  destroy(options?: unknown): void;
-};
-type PixiContainer = PixiDisplay & {
-  addChild(...children: unknown[]): unknown;
-  removeChild(...children: unknown[]): unknown;
-};
-type PixiParticleContainer = PixiDisplay & {
-  particleChildren: PixiParticle[];
-  addParticle(...particles: PixiParticle[]): unknown;
-};
-type PixiSprite = PixiDisplay & { texture: PixiTexture };
-type PixiRenderer = {
-  render(container: unknown): void;
-  gl?: WebGL2RenderingContext;
-  texture: { initSource(source: PixiTextureSource): void };
-};
-type PixiApplication = {
-  init(options: Record<string, unknown>): Promise<void>;
-  renderer: PixiRenderer;
-  stage: PixiContainer;
-  canvas: HTMLCanvasElement;
-  ticker: { stop(): void };
-};
-type PixiModule = {
-  Application: new () => PixiApplication;
-  Container: new () => PixiContainer;
-  Particle: new (options: Record<string, unknown>) => PixiParticle;
-  ParticleContainer: new (
-    options?: Record<string, unknown>,
-  ) => PixiParticleContainer;
-  Rectangle: new (x: number, y: number, w: number, h: number) => object;
-  Sprite: new (texture?: PixiTexture) => PixiSprite;
-  Texture: {
-    new (options: Record<string, unknown>): PixiTexture;
-    from(source: unknown): PixiTexture & { source: PixiTextureSource };
-  };
-};
-
-type ReaderSheet = {
-  readonly doc: ExtendedDocument;
-  readonly maxLayers: number;
-  readonly source: PixiTextureSource;
-  frames(action: string, dir: Dir): ExtendedFrame[];
-  frameIndexAt(action: string, dir: Dir, ms: number): number;
-  clip?: (action: string, dir: Dir) => unknown;
-  layersFor?: (...actions: string[]) => number;
-};
-type ReaderCharacter = {
-  x: number;
-  y: number;
-  readonly particles: PixiParticle[];
-  show(frame: ExtendedFrame): void;
-  play?: (action: string, dir: Dir, ms?: number) => unknown;
-  update?: (deltaMs: number) => boolean;
-  time?: number;
-};
-type PlayingCharacter = ReaderCharacter & {
-  play(action: string, dir: Dir, ms?: number): unknown;
-  update(deltaMs: number): boolean;
-  time: number;
-};
-type ReaderModule = {
-  ExtendedSheet: new (doc: ExtendedDocument, image: ImageBitmap) => ReaderSheet;
-  ExtendedCharacter: new (
-    sheet: ReaderSheet,
-    container: PixiParticleContainer,
-    layers?: number,
-  ) => ReaderCharacter;
-  createLayerContainer(sheet?: ReaderSheet): PixiParticleContainer;
-  /** The .lpc loader (readers from before it have none). */
-  readLpc?: (
-    source: Blob | ArrayBuffer | string,
-  ) => Promise<{ doc: ExtendedDocument; png: Uint8Array }>;
-};
 
 /** A file: a Blob (file picker, or a blob: URL already fetched) or a URL. */
 export type FileSource = Blob | string;
@@ -227,58 +150,6 @@ function playing(): { bench: Bench; scene: Scene } {
 }
 
 // ---- loading -----------------------------------------------------------------
-
-async function importReader(
-  url: string,
-): Promise<{ reader: ReaderModule; pixi: PixiModule; pixiUrl: string }> {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-  const html = await response.text();
-  const open = html.indexOf('<script type="module" id="app">');
-  const end = html.indexOf("// ===== READER END =====");
-  if (open < 0 || end < open)
-    throw new Error(`${url}: no reader block (READER END marker)`);
-  const code = html.slice(html.indexOf(">", open) + 1, end);
-  const pixiUrl = /from\s+"([^"]*pixi[^"]*)"/.exec(code)?.[1];
-  if (!pixiUrl) throw new Error(`${url}: the reader imports no Pixi`);
-  const names = ["ExtendedSheet", "ExtendedCharacter", "createLayerContainer"];
-  if (/function readLpc\b/.test(code)) names.push("readLpc");
-  // A module script, not import(): Vite would wrap import() in its preload helper, a chunk
-  // shared with the generator. The script hands its classes over through a global.
-  const key = "__viewerBenchReader";
-  const blobUrl = URL.createObjectURL(
-    new Blob(
-      [
-        code,
-        `\nimport * as __pixi from ${JSON.stringify(pixiUrl)};\n`,
-        `globalThis.${key} = { reader: { ${names.join(", ")} }, pixi: __pixi };\n`,
-      ],
-      { type: "text/javascript" },
-    ),
-  );
-  try {
-    await new Promise<void>((resolve, reject) => {
-      const script = Object.assign(document.createElement("script"), {
-        type: "module",
-        src: blobUrl,
-      });
-      script.onload = () => resolve();
-      script.onerror = () =>
-        reject(new Error(`${url}: the reader did not load`));
-      document.head.appendChild(script);
-    });
-  } finally {
-    URL.revokeObjectURL(blobUrl);
-  }
-  const scope = globalThis as unknown as Record<
-    string,
-    { reader: ReaderModule; pixi: PixiModule } | undefined
-  >;
-  const loaded = scope[key];
-  delete scope[key];
-  if (!loaded) throw new Error(`${url}: the reader failed (see the console)`);
-  return { ...loaded, pixiUrl };
-}
 
 function rendererInfo(gl: WebGL2RenderingContext): RendererInfo {
   const debug = gl.getExtension("WEBGL_debug_renderer_info");
