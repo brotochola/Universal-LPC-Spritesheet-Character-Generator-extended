@@ -261,56 +261,12 @@ So far, for the `male` and `female` body types:
   into the pose: they have `loopFrom` 1 and 2 (the frame with the `hold` event),
   so a reader plays them once and then loops the held pose.
 
-- **Social** actions, no weapon, in the 4 directions
-  ([`social.json`](../../sources/extended/definitions/social.json), no baked rows):
-  the standing frame (`idle_*_0`) with arms of other frames swapped in, cut with
-  the arm masks and the pixels a sleeve can add around an arm (the union of the
-  sleeved shirts), so long sleeves come whole and leave nothing behind. The thumb
-  and the middle finger are **the character's own hand pixels**: a one-pixel
-  column of the hand that no sleeve covers (its top outline, the tip, and the
-  skin under it) moved up over the fist, so they take the skin colour, or the
-  glove, of any character; only their sides are a drawn outline
-  (`spritesheets/extended/social.png`, LPC's skin outline colour), computed from
-  the base body so it never covers the hand. See [Social](#social) below.
-  - `thumbs_up` (*Thumbs up*): the fist held out, the thumb rising 3 px over the
-    middle of its top, the tip at about shoulder height every way (y 25-31). From
-    the side LPC's archer after the release (`shoot_*_10`, the arm straight out at
-    shoulder height, as `point`), the raise is that arm turned down; facing the
-    camera the slash wind-up's fist by the face (`1h_slash_down_0`, the forearm
-    towards the viewer), 2 px out from the face (1 px for the narrower female
-    shoulder), in front of the head and the hair, the raise is the archer's fist
-    at the shoulder; from behind the slash's arm stretched out to the side
-    (`1h_slash_up_12`) with the thumb at the fist's **outer end**, so it reads as
-    a thumb seen from behind and not as a finger raised from the middle of the
-    fist; the raise is the same slash's fist lower (`1h_slash_up_1`), whose bigger
-    fist also gives the thumb its pixels.
-  - `flip_off` (*Middle finger*): the middle finger rises 6 px over the knuckles
-    (5 from behind) from the centre of the fist, with a notch in the knuckle line
-    a pixel either side of it, the folded fingers. Facing the camera the back of
-    the fist is turned to the viewer beside the face (in front of the hair): the
-    thumbs up's fist (`1h_slash_down_0`) with its rounded top erased, so the top
-    is flat and wide, a knuckle row with the finger from its middle; the finger's
-    skin comes from the front view's open hand (`spellcast_down_5`), the raise is
-    the thumbs up's. From behind the arm is raised out to the side
-    (`1h_slash_up_9`, the fist at shoulder height, tucked a pixel under the head's
-    edge), the raise is the same slash's fist lower (`1h_slash_up_1`). Seen
-    edge-on from the side a raised
-    finger reads as an index or a thumb, so the hand turns three-quarters to the
-    camera: the archer's arm bent at the elbow, the upper arm forwards at chest
-    height (lengthened by copies of one of its columns, so a sleeve shows no
-    seams), the forearm (5 columns) turned a quarter up in front of the chin
-    (exact, no turned pixels) and on it, at eye height in front of the face, the
-    same flat-topped fist as facing the camera, mirrored to reach forwards. The
-    hand is drawn over a cap's brim and the hair. The forearm moves forwards (and
-    down) as little as keeps the app's seam closer from gluing the hand to the
-    face or leaving a speck between it and the head, the body, the police cap or
-    long hair, and by the same amount both ways, so facing right is the mirror of
-    facing left; the raise is the thumbs up's.
-
-    Both gestures: the raise (event `raise`, 110 ms) plays once (`loopFrom` 1),
-    then the gesture is held (event `hold`) with two one-pixel jabs of the hand,
-    the digit and its outline together (towards the target for the side thumbs
-    up, up otherwise); the loop is 1.72 s.
+- **Social**, no weapon, in the 4 directions
+  ([`social.json`](../../sources/extended/definitions/social.json), no baked rows,
+  nothing drawn): the standing frame (`idle_*_0`) with arms of other frames
+  swapped in, cut with the arm masks and the pixels a sleeve can add around an
+  arm (the union of the sleeved shirts), so long sleeves come whole and leave
+  nothing behind. See [Social](#social) below.
   - `talk` (*Talking*): 8 frames, 1.92 s, each arm taken from a frame whose torso
     LPC draws like the standing one (spellcast 1-3, emote 0), with everything
     around it (its sleeve and where it meets the shirt): an open hand out to the
@@ -541,7 +497,7 @@ For male/female characters:
    direction (`up`, `left`, `down`, `right`), so engines that only read a grid
    can use them as is. Actions with `"bake": false` (every other one: the
    rifles, the handguns, every gun's aiming and melee actions, the falls, the
-   deaths, the looks, the phone, the gestures, the social ones, the melee, the
+   deaths, the looks, the phone, the gestures, talking, the melee, the
    bag and the panic actions, and the blast) get no rows, so the sheet does not
    grow 12 rows per weapon.
 2. **The extended export** (**Extended JSON**, **ZIP: PNG + extended JSON**,
@@ -1289,58 +1245,18 @@ so one name keeps one recipe.
 ### Social
 
 `python3 tools/extended/build_social.py` regenerates
-[`social.json`](../../sources/extended/definitions/social.json) and
-`spritesheets/extended/social.png` (the outlines). Cut pieces are named
-`<frame>.social-<part>` (`1h_slash_down_0.social-thumbarm`), so they never
-clash with another definition's pieces of the same frame; the outlines are
-`social_outline_<n>`, one image per shape, shared by both body types.
+[`social.json`](../../sources/extended/definitions/social.json); it draws
+nothing, so it has no props and no image. Cut pieces are named
+`<frame>.social-<part>` (`spellcast_down_3.social-outleft`), so they never
+clash with another definition's pieces of the same frame.
 
 - `sleeves()` is the union of the sleeved torso items (`SLEEVE_ITEMS`) in a
   frame and `overhang()` the pixels they add around an arm (at most 2 px out,
-  off the base body): `arm_piece` takes them with the arm and `armless` (the
-  torso without its arms) drops them, as one-row rects in `whole`.
-- `Author.finger` makes a digit over a fist: the drawn column is the middle of
-  the fist's top as the arm piece draws it; the column it takes its pixels from
-  is the nearest one (at most 2 px away, or in a bigger fist given as `source`)
-  with a top outline and enough skin under it that no sleeve covers, closest to
-  the skin's mid tone (a fist has dark lines between its fingers). The piece is
-  at least `DIGIT_MIN` (6) pixels tall, so the clean-up of small blobs keeps it:
-  a short digit goes a row further into the fist. `THUMB` and `FINGER` are the
-  rows the digits rise over the fist's top edge, the knuckles (3 and 5). The
-  outline is the ring around the digit (and, on a folded hand, along the cut)
-  wherever the arm draws nothing, closing the tip's side too where the seam
-  closer would otherwise bridge it to the head or long hair (`near_head`,
-  `clearance(hair=True)`). With `edge` the digit stands at that end of the fist's
-  top (the thumb from behind); `knuckles` notches the knuckle line a pixel
-  either side of it.
-- Thumbs up: `THUMB_RAISE` (how far the side arm is turned down on the raise),
-  `THUMB_DOWN` (facing the camera: the arm's rect, the hand above the arm mask's
-  rows, the fist), `THUMB_DOWN_SHIFT` (per body type: a 3 px gap to the
-  shoulder is one the seam closer fills only in its middle, leaving specks) and
-  `THUMB_DOWN_CAP` (the standing frame keeps its shoulder from that row up),
-  `THUMB_UP` and `THUMB_UP_SHIFT` (from behind), `THUMB_JAB`.
-- Middle finger: `knuckle_fist()` is the flat-topped back of the fist (facing
-  the camera and from the side): the thumbs up's fist with its top erased down
-  to `FIST_FOLD_ROW`, turned (mirrored) around `FLIP_FIST_PIVOT`;
-  `FLIP_DOWN_SHIFT` places it facing the camera. From behind `FLIP_UP`,
-  `FLIP_UP_SHIFT` and `FLIP_TOP` (the raised hand is taken whole from this row
-  to the arm mask's first row). From the side `FLIP_FORE` (the forearm's columns,
-  turned up) before `FLIP_FIST_COLS` (the fist's, left out), `FLIP_EXT_AT` (the
-  upper arm ends this far from the forearm, and its last column is repeated out
-  to the elbow), `FLIP_SIDE_PLACES` (where the forearm can go, in the order
-  tried; `flip_off` takes the first that `side_flip`'s test passes both ways).
-  The test keeps the forearm out of the seam closer's reach of the face
-  (`FLIP_CLEAR`'s head) and asks `specks()` (a stand-in for the closer: a 3 px
-  gap is filled only in its middle) about the head, the body, the police cap and
-  each long hair of `FLIP_HAIR` (which the digits' tips are outlined against
-  too), alone and together.
-  `finger_source()` (`FLIP_FINGER_SRC` / `FLIP_SIDE_HAND`) is where the finger's
-  skin comes from.
-- `GESTURE_T` is the timing of both gestures, and `loop_from()` gives them their
-  `loopFrom` (the `hold` frame); `TALK` lists the talking frames (an arm code for
-  each arm, the head nod, the duration), `TALK_SRC` the frame of each arm code
-  and `TALK_PAD` how far around its mask an arm is taken; `NO_SEAMS` lists the
-  actions with `seams: false`.
+  off the base body): `armless` (the torso without its arms) drops them, as
+  one-row rects in `whole`.
+- `TALK` lists the talking frames (an arm code for each arm, the head nod, the
+  duration), `TALK_SRC` the frame of each arm code and `TALK_PAD` how far around
+  its mask an arm is taken; `NO_SEAMS` lists the actions with `seams: false`.
 
 ### Melee
 
@@ -1581,14 +1497,6 @@ python3 tools/extended/build_police_cap.py
 - The looks cut long hair at the neck: a back-view head on a side walker
   (`walk_look_up` facing left or right) or a front-view head on one ends in a
   straight line at the shoulders, with the body's own long hair behind it.
-- The middle finger from the side bends the archer's arm with its forearm turned
-  up and the upper arm lengthened, and shows the back of the hand three-quarters
-  to the camera (seen edge-on, a raised middle finger cannot be told from an
-  index or a thumb); keeping the seam closer from leaving specks by long hair
-  holds the hand 8-9 px in front of the face, further than a drawn one
-  would be; the outline of the thumb and the finger is one dark colour,
-  LPC's for most skins, a shade off for the darkest ones. A hat with a wider brim
-  than the police cap can still come close to the side view's hand.
 - The blast's body facing the camera or away from it is LPC's `hurt_5`, foreshortened
   (about 35 px long): its flailing reads smaller than from the side, and a black cap over
   a black uniform (the police presets) reads as one dark shape there. From the side the
@@ -1601,9 +1509,8 @@ python3 tools/extended/build_police_cap.py
 ## Credits
 
 The weapon art (`spritesheets/extended/shotgun.png`, `m16.png`, `ak47.png`,
-`pistol.png`, `revolver.png`), the phone (`phone.png`), the outlines of the
-social actions' thumb and finger (`social.png`), the baton (`melee.png`) and the
-shopping bag (`carry_panic.png`) are credited in each definition's
+`pistol.png`, `revolver.png`), the phone (`phone.png`), the baton (`melee.png`)
+and the shopping bag (`carry_panic.png`) are credited in each definition's
 `props.credits` (CC-BY-SA 3.0 / GPL 3.0, brotochola). The app adds it
 to the credits list and downloads whenever the extended actions are rendered.
 Everything else in the extended region is cut from the selected LPC items, whose

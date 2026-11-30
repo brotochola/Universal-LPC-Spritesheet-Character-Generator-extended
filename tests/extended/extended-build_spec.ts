@@ -157,8 +157,6 @@ describe("extended actions", function () {
       "point",
       "hit_front",
       "hit_back",
-      "thumbs_up",
-      "flip_off",
       "talk",
       "guard",
       "jab",

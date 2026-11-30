@@ -55,10 +55,8 @@ keeps every item and animation of the generator and adds:
   for the head so a game can switch between them on any frame; and gestures for
   an urban or police game: *hands up*, *kneeling, hands up*, *radio*, *point /
   stop* and a short *hit from the front* / *from behind*, also built only from
-  LPC's own drawings; and social ones: a *thumbs up*, the *middle finger* (the
-  arm raised, the fingers folded but one) and *talking* with small hand gestures,
-  the thumb and the finger made of the character's own hand pixels with a drawn
-  outline; and hand-to-hand combat for brawls and arrests: a *guard*
+  LPC's own drawings; and *talking* with small hand gestures; and hand-to-hand
+  combat for brawls and arrests: a *guard*
   (fists up, bouncing), *jab*, *cross*, *kick*, *shove* and a police *baton
   strike* (a black nightstick, the only new drawing), each firing a `hit` event
   where the blow lands, the punches and the kick ending on the
