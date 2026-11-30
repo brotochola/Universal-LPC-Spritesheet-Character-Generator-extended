@@ -199,7 +199,7 @@ class Author:
         return name
 
     def finger(self, src, fist, silhouette, up, cut=None, source=None, dry=False, near_head=None,
-               edge=None):
+               edge=None, knuckles=False):
         """A digit standing `up` rows over a fist of frame `src` (fist: rect around the hand
         in that frame), one pixel wide, over the middle of the fist's top. It is a column of
         the hand itself: a top outline and the skin under it, moved so that the outline is
@@ -214,7 +214,8 @@ class Author:
         next to (cell mask); where the app's seam closer would bridge the tip to it (a body
         pixel 2 to 4 px away along the tip's row), the outline closes that side of the tip.
         `edge` (1 or -1): the digit stands at that end of the fist's top (a thumb, on the
-        outer side) instead of its middle.
+        outer side) instead of its middle. `knuckles`: notches in the fist's top edge a pixel
+        away from both sides of the digit: the folded fingers' knuckles either side.
         Returns (skin piece, its offset, outline prop, outline position): layers drawn after
         the arm, with the arm's offset."""
         drawn = silhouette & in_rects([fist])               # the fist as the arm piece draws it
@@ -276,6 +277,12 @@ class Author:
                 row = [near_head[tip, c + side * k] if 0 <= c + side * k < 64 else False for k in (1, 2, 3, 4)]
                 if not row[0] and any(row[1:]) and not drawn_all[tip, c + side]:
                     ring[tip, c + side] = True
+        if knuckles:
+            row = cut[3] if cut else ctop + 1
+            inside = drawn & ~dilate4(~drawn)
+            for x in (c - 2, c + 2):
+                if 0 <= x < 64 and inside[row, x]:
+                    ring[row, x] = True
         if dry:                          # where the digit draws (skin, outline), no piece
             return m, ring
         skin = self.cut(f"digit{sc}x{stop}h{rows}", "arms", *ssrc, rects=[],
@@ -408,6 +415,7 @@ THUMB_JAB = {"down": (0, -1), "up": (0, -1), "right": (1, 0), "left": (-1, 0)}
 THUMB_DOWN = dict(src=("1h_slash", "down", 0), rect=[13, 33, 23, 38], hand=[12, 26, 23, 33],
                   fist=[12, 26, 24, 37])
 THUMB_DOWN_SHIFT, THUMB_DOWN_CAP = (-2, 0), 38
+FIST_SRC = THUMB_DOWN["src"]
 THUMB_UP = dict(src=("1h_slash", "up", 12), raise_src=("1h_slash", "up", 1))
 THUMB_UP_SHIFT = (0, -1)     # a pixel higher, nearer the other views' height
 GESTURE_T = [110, 500, 120, 380, 120, 600]     # the raise, then held with two jabs
@@ -479,11 +487,14 @@ def thumbs_up(a):
 
 
 # ----------------------------------------------------------------------------- middle finger
-# The middle finger stands FINGER rows over the centre of the fist. Per direction:
-#   down   an arm raised with the open hand, fingers up (spellcast 5): the arm on the viewer's
-#          left (the right hand), up beside the head, in front of the head and the hair; the
-#          hand's top FLIP_FOLD rows erased (the fingers folded) and an outline drawn along the
-#          cut, the knuckle line. The raise is the arm out at shoulder height (spellcast 4);
+# The middle finger rises FINGER + 1 rows over the knuckles, from the centre of the fist,
+# with the folded fingers marked either side (`knuckles`). Per direction:
+#   down   the back of the fist to the camera, beside the face: the slash wind-up's fist
+#          (1h_slash down 0, as the thumbs up) with its rounded top erased down to
+#          FIST_FOLD_ROW and a knuckle line drawn across, so the top is flat and wide; in front
+#          of the head and the hair, FLIP_DOWN_SHIFT px out from the face. The finger's skin
+#          comes from the front view's open hand (a longer column than a fist has). The raise
+#          is the thumbs up's;
 #   up     the slash's arm raised out to the side (1h_slash up 9), the fist at shoulder height
 #          (its top above the arm mask's rows taken whole), tucked a pixel under the head's
 #          edge (FLIP_UP_SHIFT); the raise is the same slash's fist lower (1h_slash up 1);
@@ -494,51 +505,36 @@ def thumbs_up(a):
 #          finger a pixel clear of the face and of a cap's brim (FLIP_CLEAR, the police cap).
 #          The finger's skin comes from the front view's open hand (a longer column than a
 #          fist has). The raise is the thumbs up's.
-FLIP_ARM = {"down": "left"}
+FIST_FOLD_ROW = 30
+FLIP_DOWN_SHIFT = (-2, 0)
 FLIP_UP = dict(src=("1h_slash", "up", 9), raise_src=("1h_slash", "up", 1))
 FLIP_UP_SHIFT = (-1, 0)
 FLIP_TOP = 16          # a raised hand is above the arm mask's rows: taken whole from here
-FLIP_FOLD = 5
 FLIP_JAB = (0, -1)
 FLIP_FORE = 10         # the side view's forearm with the fist: the arm's last columns
 FLIP_EXT = 3           # columns of the arm repeated to lengthen the upper arm
+FLIP_FIST_PIVOT = [18, 34]   # the fist turns (mirrors) around this point of its frame
 FLIP_CLEAR = ["head/heads/human/{bt}", "hat/cloth/police_cap/adult/{anim}/black.png"]
 FLIP_HAIR = ["hair/xlong/adult/fg", "hair/xlong/adult/bg", "hair/ponytail/adult/fg", "hair/ponytail/adult/bg"]
 FLIP_FINGER_SRC = ("spellcast", "down", 5)
-FLIP_SIDE_HAND = {"right": "left", "left": "right"}   # which of its hands
+FLIP_SIDE_HAND = {"right": "left", "left": "right", "down": "left"}   # which of its hands
 
 
-def raised_hand(a, tag, src, side, fold=None, rows=None):
-    """The arm `side` of frame `src` with its raised hand (body pixels above the arm mask's
-    first row, in the arm's columns and three more on its outer side), optionally with its
-    top `fold` rows erased; with `rows`, only the top `rows` rows of the hand (no forearm).
-    Returns (arm or hand piece, its silhouette, hand rect, cut rect)."""
-    bt = a.bt
-    part = arm_of(bt, *src, side)
-    ar = rect_of(part, pad=1)
-    mask_top = guns.mask_reference(bt)["rows"][0]
-    body = body_cell(bt, *src)[..., 3] > 0
-    x0, x1 = (ar[0] - 3, ar[2]) if part[:, 1].mean() < 32 else (ar[0], ar[2] + 3)
-    hand = [max(0, x0), FLIP_TOP, min(64, x1), mask_top]
-    hys, hxs = np.where(body & in_rects([hand]))
-    if not len(hys):           # the hand is within the mask's rows
-        return arm_piece(a, tag, src, side) + (None, None)
-    hand = [int(hxs.min()), FLIP_TOP, int(hxs.max()) + 1, mask_top]
-    if rows:
-        hand[3] = int(hys.min()) + rows
-        _, hxs = np.where(body & in_rects([hand]))
-        hand[0], hand[2] = int(hxs.min()), int(hxs.max()) + 1
-    cut = None
-    if fold:
-        top = int(hys.min())
-        _, fxs = np.where(body & in_rects([[hand[0], top, hand[2], top + fold]]))
-        cut = [int(fxs.min()) - 1, FLIP_TOP, int(fxs.max()) + 2, top + fold]
-    if rows:
-        name = a.cut(tag, "arms", *src, rects=[], whole=[hand], **({"erase": [cut]} if cut else {}))
-        sil = body & in_rects([hand]) & ~in_rects([cut] if cut else [])
-        return name, sil, hand, cut
-    name, sil = arm_piece(a, tag, src, side, hand=hand, erase=[cut] if cut else None)
-    return name, sil, hand, cut
+def knuckle_fist(a):
+    """The back of the fist, flat-topped: the thumbs up's fist facing the camera without its
+    rounded top. Returns (piece, silhouette in its frame, the erased rect)."""
+    h = THUMB_DOWN
+    cut = [h["hand"][0] - 1, FLIP_TOP, h["hand"][2] + 1, FIST_FOLD_ROW]
+    fist, sil = arm_piece(a, "flipfist", h["src"], rect=h["rect"], hand=h["hand"], erase=[cut],
+                          pivot=FLIP_FIST_PIVOT)
+    return fist, sil, cut
+
+
+def finger_source(bt, d):
+    """Where a middle finger's skin comes from: the front view's open hand, fingers up."""
+    part = arm_of(bt, *FLIP_FINGER_SRC, FLIP_SIDE_HAND[d])
+    x0, x1 = int(part[:, 1].min()) - 4, int(part[:, 1].max()) + 1
+    return FLIP_FINGER_SRC, [max(0, x0), FLIP_TOP, x1, 33]
 
 
 def quarter(mask, pivot, r):
@@ -687,21 +683,19 @@ def flip_off(a):
             out[d] = held(*side_flip(a, d))
             continue
         if d == "down":
-            side = FLIP_ARM[d]
-            src, rsrc = ("spellcast", d, 5), ("spellcast", d, 4)
-            p = Pose(a, d, drop=[side])
-            arm, sil, hand, cut = raised_hand(a, "fliparm", src, side, FLIP_FOLD)
-            # the knuckle line is drawn a row over what is left of the hand
-            dig = a.finger(src, [cut[0], FLIP_TOP, cut[2], hand[3] + 4], sil, FINGER + 1, cut=cut,
-                           near_head=clearance(bt, "idle", d, 0))
-            up_arm, *_ = raised_hand(a, "flipraise", rsrc, side)
+            p = Pose(a, d, drop=["left"], cap=THUMB_DOWN_CAP)
+            fist, ksil, kcut = knuckle_fist(a)
+            up_arm, _ = arm_piece(a, "thumbraise", ("shoot", "down", 10), "left")
+            sx, sy = FLIP_DOWN_SHIFT
+            dig = a.finger(FIST_SRC, THUMB_DOWN["fist"], ksil, FINGER + 1, cut=kcut, source=finger_source(bt, d),
+                           knuckles=True, near_head=shift(clearance(bt, "idle", d, 0, hair=True), -sx, -sy))
 
             # in front of the face and the hair
-            def pose(k, p=p, arm=arm, dig=dig):
-                ax, ay = jx * k, jy * k
-                return p.layers(over=[L(arm, ax, ay)] + finger_layers(dig, ax, ay))
+            def pose(k, p=p, fist=fist, dig=dig, sx=sx, sy=sy):
+                ax, ay = jx * k + sx, jy * k + sy
+                return p.layers(over=[L(fist, ax, ay)] + finger_layers(dig, ax, ay))
 
-            first = p.layers(over=[L(up_arm)])
+            first = p.layers(arms=[L(up_arm)])
         else:
             # the arm raised out to the side, the fist at shoulder height
             p = Pose(a, d, drop=["right"])
