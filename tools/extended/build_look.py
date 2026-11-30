@@ -67,6 +67,10 @@ OVER_SHOULDER = {"down": ("left", -1, 1), "up": ("right", 1, 1),
 # side views: hair below the neck further forward than this from the body's own head
 # centre (x) hangs in front of the face (the front strands of long hair)
 FRONT_STRANDS = {"left": -4.5, "right": 4.5}
+# from behind (body facing up) with a side head: how far the head goes up running, and how
+# far the long hair hanging down the back moves towards the back of the head
+RUN_UP_LIFT = 2
+HANG_SHIFT = {"walk": 2, "run": 3, "idle": 2}
 
 
 def round_in(v):
@@ -127,6 +131,15 @@ def build(bt):
         dx, dy = dx + ex, dy + ey
         # the neck row in the cell: below both chins, the turned one and the body's own
         neck = max(head_anchor(anim, d, f)[1], head_anchor(anim, h, f)[1] + dy) + 1
+        hx = 0
+        if d == "up" and h in ("left", "right"):
+            # from behind, running hunches the shoulders up to the nape: a side head glued
+            # by its chin sinks into them, so it goes up (RUN_UP_LIFT), taking more of its
+            # own hair down to the same neck row (the back head's nape stays hidden); and
+            # the long hair hanging down the back goes towards the back of the turned head
+            # (HANG_SHIFT)
+            dy -= RUN_UP_LIFT if anim == "run" else 0
+            hx = HANG_SHIFT[anim] * (1 if h == "left" else -1)
         above = [[0, neck - dy, CELL, CELL]]   # in the head's frame
         below = [[0, 0, CELL, neck]]           # in the body's frame
         hang = f"hang-from{neck}"
@@ -139,12 +152,12 @@ def build(bt):
             hang_erase = below + [[0, neck, cut, CELL] if d == "left" else [cut, neck, CELL, CELL]]
         return [
             L(piece(anim, h, f, "headback", f"headback-to{neck - dy}", above), dx, dy),
-            L(piece(anim, d, f, "headback", f"hangback-from{neck}", below)),
+            L(piece(anim, d, f, "headback", f"hangback-from{neck}", below), hx),
             L(piece(anim, d, f, "gearback")),
             L(piece(anim, d, f, "body")),
             L(piece(anim, d, f, "gear")),
             L(piece(anim, h, f, "head", f"head-to{neck - dy}", above), dx, dy),
-            L(piece(anim, d, f, "head", hang, hang_erase)),
+            L(piece(anim, d, f, "head", hang, hang_erase), hx),
         ]
 
     actions = {}

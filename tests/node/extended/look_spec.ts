@@ -179,9 +179,20 @@ test("look: the body of the moving direction, the head of the target cut at the 
             for (const l of [headback, headLayer]) {
               assert.equal(dirOf(l), head, `${bt} ${anim} ${t} ${d}`);
             }
+            // from behind, the hair hanging down the back moves towards the back
+            // of a side head (left of a head facing right, right of one facing left)
+            const hx =
+              d === "up" && (head === "left" || head === "right")
+                ? (anim === "run" ? 3 : 2) * (head === "left" ? 1 : -1)
+                : 0;
             for (const l of frame.layers.slice(1, 5).concat(hang)) {
               assert.equal(dirOf(l), d, `${bt} ${anim} ${t} ${d} ${l.p}`);
-              assert.equal(l.x ?? 0, 0);
+              const hangs = l === hangback || l === hang;
+              assert.equal(
+                l.x ?? 0,
+                hangs ? hx : 0,
+                `${bt} ${anim} ${t} ${d} ${l.p}`,
+              );
               assert.equal(l.y ?? 0, 0);
             }
             // head and back hair move together; the head ends where the
@@ -246,6 +257,10 @@ test("look: the turned head follows the body's bob, frame by frame", () => {
     assert.deepEqual(headX("run_look_down", "left"), Array(8).fill(-2));
     // the runs bob together: only the back head is drawn a row higher
     assert.deepEqual(headY("run_look_up", "down"), Array(8).fill(1));
+    // from behind the runner hunches its shoulders: a side head goes 2 px up
+    // more (its lean, 1 px, goes too), so it does not sink into them
+    assert.deepEqual(headY("run_look_left", "up"), Array(8).fill(-3));
+    assert.deepEqual(headY("run_look_down", "up"), Array(8).fill(-2));
   }
 });
 
