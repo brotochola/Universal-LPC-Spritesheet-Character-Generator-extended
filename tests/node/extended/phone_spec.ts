@@ -185,14 +185,15 @@ test("phone: each pair differs only in the head, so a game can swap on any frame
         (l) => (l.y ?? 0) === aheadY("up") + 1,
       ),
     );
-    // from the side: face and hair tipped forward around the nape, the back hair not
+    // from the side: face and hair tipped forward around the nape, the back hair
+    // and the long hair below the chin not (turned, it would swing out behind)
     for (const [d, sign] of [
       ["right", 1],
       ["left", -1],
     ] as const) {
       for (const l of heads("phone_look_walk", d)) {
         const { kind, pivot } = pieces[l.p];
-        if (kind === "headback") {
+        if (kind === "headback" || l.p.endsWith(".phone-head-hang")) {
           assert.equal(l.r ?? 0, 0);
           continue;
         }

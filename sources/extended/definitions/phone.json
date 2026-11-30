@@ -170,7 +170,15 @@
           "anim": "spellcast",
           "dir": "left",
           "frame": 2,
-          "pivot": [38, 34]
+          "pivot": [38, 34],
+          "erase": [[0, 36, 64, 64]]
+        },
+        "spellcast_left_2.phone-head-hang": {
+          "kind": "head",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 2,
+          "erase": [[0, 0, 64, 36]]
         },
         "spellcast_down_2.phone-legs": {
           "kind": "body",
@@ -277,7 +285,15 @@
           "anim": "spellcast",
           "dir": "right",
           "frame": 2,
-          "pivot": [26, 34]
+          "pivot": [26, 34],
+          "erase": [[0, 36, 64, 64]]
+        },
+        "spellcast_right_2.phone-head-hang": {
+          "kind": "head",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 2,
+          "erase": [[0, 0, 64, 36]]
         },
         "spellcast_left_2.phone-head": {
           "kind": "head",
@@ -747,6 +763,9 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
+                    "p": "spellcast_left_2.phone-head-hang"
+                  },
+                  {
                     "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
@@ -778,6 +797,9 @@
                   },
                   {
                     "p": "spellcast_left_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_left_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_left_2.phone-head-tip",
@@ -815,6 +837,10 @@
                   },
                   {
                     "p": "spellcast_left_2.phone-hands",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_2.phone-head-hang",
                     "y": 1
                   },
                   {
@@ -854,6 +880,10 @@
                   },
                   {
                     "p": "spellcast_left_2.phone-hands",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_2.phone-head-hang",
                     "y": 1
                   },
                   {
@@ -896,6 +926,10 @@
                     "y": 1
                   },
                   {
+                    "p": "spellcast_left_2.phone-head-hang",
+                    "y": 1
+                  },
+                  {
                     "p": "spellcast_left_2.phone-head-tip",
                     "y": 1,
                     "r": -15
@@ -928,6 +962,9 @@
                   },
                   {
                     "p": "spellcast_left_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_left_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_left_2.phone-head-tip",
@@ -1200,6 +1237,9 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
+                    "p": "spellcast_right_2.phone-head-hang"
+                  },
+                  {
                     "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
@@ -1230,6 +1270,9 @@
                   },
                   {
                     "p": "spellcast_right_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_right_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_right_2.phone-head-tip",
@@ -1266,6 +1309,10 @@
                   },
                   {
                     "p": "spellcast_right_2.phone-hands",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_2.phone-head-hang",
                     "y": 1
                   },
                   {
@@ -1304,6 +1351,10 @@
                   },
                   {
                     "p": "spellcast_right_2.phone-hands",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_2.phone-head-hang",
                     "y": 1
                   },
                   {
@@ -1345,6 +1396,10 @@
                     "y": 1
                   },
                   {
+                    "p": "spellcast_right_2.phone-head-hang",
+                    "y": 1
+                  },
+                  {
                     "p": "spellcast_right_2.phone-head-tip",
                     "y": 1,
                     "r": 15
@@ -1376,6 +1431,9 @@
                   },
                   {
                     "p": "spellcast_right_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_right_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_right_2.phone-head-tip",
@@ -2476,6 +2534,9 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
+                    "p": "spellcast_left_2.phone-head-hang"
+                  },
+                  {
                     "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
@@ -2507,6 +2568,9 @@
                   },
                   {
                     "p": "spellcast_left_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_left_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_left_2.phone-head-tip",
@@ -2542,6 +2606,9 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
+                    "p": "spellcast_left_2.phone-head-hang"
+                  },
+                  {
                     "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
@@ -2573,6 +2640,9 @@
                   },
                   {
                     "p": "spellcast_left_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_left_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_left_2.phone-head-tip",
@@ -2608,6 +2678,9 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
+                    "p": "spellcast_left_2.phone-head-hang"
+                  },
+                  {
                     "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
@@ -2639,6 +2712,9 @@
                   },
                   {
                     "p": "spellcast_left_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_left_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_left_2.phone-head-tip",
@@ -2674,6 +2750,9 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
+                    "p": "spellcast_left_2.phone-head-hang"
+                  },
+                  {
                     "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
@@ -2705,6 +2784,9 @@
                   },
                   {
                     "p": "spellcast_left_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_left_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_left_2.phone-head-tip",
@@ -3039,6 +3121,9 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
+                    "p": "spellcast_right_2.phone-head-hang"
+                  },
+                  {
                     "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
@@ -3069,6 +3154,9 @@
                   },
                   {
                     "p": "spellcast_right_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_right_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_right_2.phone-head-tip",
@@ -3103,6 +3191,9 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
+                    "p": "spellcast_right_2.phone-head-hang"
+                  },
+                  {
                     "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
@@ -3133,6 +3224,9 @@
                   },
                   {
                     "p": "spellcast_right_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_right_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_right_2.phone-head-tip",
@@ -3167,6 +3261,9 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
+                    "p": "spellcast_right_2.phone-head-hang"
+                  },
+                  {
                     "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
@@ -3197,6 +3294,9 @@
                   },
                   {
                     "p": "spellcast_right_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_right_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_right_2.phone-head-tip",
@@ -3231,6 +3331,9 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
+                    "p": "spellcast_right_2.phone-head-hang"
+                  },
+                  {
                     "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
@@ -3261,6 +3364,9 @@
                   },
                   {
                     "p": "spellcast_right_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_right_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_right_2.phone-head-tip",
@@ -4353,7 +4459,15 @@
           "anim": "spellcast",
           "dir": "left",
           "frame": 2,
-          "pivot": [38, 34]
+          "pivot": [38, 34],
+          "erase": [[0, 36, 64, 64]]
+        },
+        "spellcast_left_2.phone-head-hang": {
+          "kind": "head",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 2,
+          "erase": [[0, 0, 64, 36]]
         },
         "spellcast_down_2.phone-legs": {
           "kind": "body",
@@ -4460,7 +4574,15 @@
           "anim": "spellcast",
           "dir": "right",
           "frame": 2,
-          "pivot": [26, 34]
+          "pivot": [26, 34],
+          "erase": [[0, 36, 64, 64]]
+        },
+        "spellcast_right_2.phone-head-hang": {
+          "kind": "head",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 2,
+          "erase": [[0, 0, 64, 36]]
         },
         "spellcast_left_2.phone-head": {
           "kind": "head",
@@ -4930,6 +5052,9 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
+                    "p": "spellcast_left_2.phone-head-hang"
+                  },
+                  {
                     "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
@@ -4961,6 +5086,9 @@
                   },
                   {
                     "p": "spellcast_left_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_left_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_left_2.phone-head-tip",
@@ -4998,6 +5126,10 @@
                   },
                   {
                     "p": "spellcast_left_2.phone-hands",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_2.phone-head-hang",
                     "y": 1
                   },
                   {
@@ -5037,6 +5169,10 @@
                   },
                   {
                     "p": "spellcast_left_2.phone-hands",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_2.phone-head-hang",
                     "y": 1
                   },
                   {
@@ -5079,6 +5215,10 @@
                     "y": 1
                   },
                   {
+                    "p": "spellcast_left_2.phone-head-hang",
+                    "y": 1
+                  },
+                  {
                     "p": "spellcast_left_2.phone-head-tip",
                     "y": 1,
                     "r": -15
@@ -5111,6 +5251,9 @@
                   },
                   {
                     "p": "spellcast_left_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_left_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_left_2.phone-head-tip",
@@ -5383,6 +5526,9 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
+                    "p": "spellcast_right_2.phone-head-hang"
+                  },
+                  {
                     "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
@@ -5413,6 +5559,9 @@
                   },
                   {
                     "p": "spellcast_right_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_right_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_right_2.phone-head-tip",
@@ -5449,6 +5598,10 @@
                   },
                   {
                     "p": "spellcast_right_2.phone-hands",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_2.phone-head-hang",
                     "y": 1
                   },
                   {
@@ -5487,6 +5640,10 @@
                   },
                   {
                     "p": "spellcast_right_2.phone-hands",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_2.phone-head-hang",
                     "y": 1
                   },
                   {
@@ -5528,6 +5685,10 @@
                     "y": 1
                   },
                   {
+                    "p": "spellcast_right_2.phone-head-hang",
+                    "y": 1
+                  },
+                  {
                     "p": "spellcast_right_2.phone-head-tip",
                     "y": 1,
                     "r": 15
@@ -5559,6 +5720,9 @@
                   },
                   {
                     "p": "spellcast_right_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_right_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_right_2.phone-head-tip",
@@ -6659,6 +6823,9 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
+                    "p": "spellcast_left_2.phone-head-hang"
+                  },
+                  {
                     "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
@@ -6690,6 +6857,9 @@
                   },
                   {
                     "p": "spellcast_left_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_left_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_left_2.phone-head-tip",
@@ -6725,6 +6895,9 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
+                    "p": "spellcast_left_2.phone-head-hang"
+                  },
+                  {
                     "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
@@ -6756,6 +6929,9 @@
                   },
                   {
                     "p": "spellcast_left_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_left_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_left_2.phone-head-tip",
@@ -6791,6 +6967,9 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
+                    "p": "spellcast_left_2.phone-head-hang"
+                  },
+                  {
                     "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
@@ -6822,6 +7001,9 @@
                   },
                   {
                     "p": "spellcast_left_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_left_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_left_2.phone-head-tip",
@@ -6857,6 +7039,9 @@
                     "p": "spellcast_left_2.phone-hands"
                   },
                   {
+                    "p": "spellcast_left_2.phone-head-hang"
+                  },
+                  {
                     "p": "spellcast_left_2.phone-head-tip",
                     "r": -12
                   }
@@ -6888,6 +7073,9 @@
                   },
                   {
                     "p": "spellcast_left_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_left_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_left_2.phone-head-tip",
@@ -7222,6 +7410,9 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
+                    "p": "spellcast_right_2.phone-head-hang"
+                  },
+                  {
                     "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
@@ -7252,6 +7443,9 @@
                   },
                   {
                     "p": "spellcast_right_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_right_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_right_2.phone-head-tip",
@@ -7286,6 +7480,9 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
+                    "p": "spellcast_right_2.phone-head-hang"
+                  },
+                  {
                     "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
@@ -7316,6 +7513,9 @@
                   },
                   {
                     "p": "spellcast_right_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_right_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_right_2.phone-head-tip",
@@ -7350,6 +7550,9 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
+                    "p": "spellcast_right_2.phone-head-hang"
+                  },
+                  {
                     "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
@@ -7380,6 +7583,9 @@
                   },
                   {
                     "p": "spellcast_right_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_right_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_right_2.phone-head-tip",
@@ -7414,6 +7620,9 @@
                     "p": "spellcast_right_2.phone-hands"
                   },
                   {
+                    "p": "spellcast_right_2.phone-head-hang"
+                  },
+                  {
                     "p": "spellcast_right_2.phone-head-tip",
                     "r": 12
                   }
@@ -7444,6 +7653,9 @@
                   },
                   {
                     "p": "spellcast_right_2.phone-hands"
+                  },
+                  {
+                    "p": "spellcast_right_2.phone-head-hang"
                   },
                   {
                     "p": "spellcast_right_2.phone-head-tip",

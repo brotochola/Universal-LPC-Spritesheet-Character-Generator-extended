@@ -1348,7 +1348,9 @@ head faces), each in the 4 directions `d` the character moves or faces, all
   so the turned head bobs with the body even though the side walks dip on
   frames 1 and 5 and the front and back walks on 3 and 7, and a side head
   taken from a running frame loses its 2 px forward lean on a front or back
-  runner (a front head on a side runner takes the body's lean). Half pixels
+  runner (a front head on a side runner takes the body's lean). From behind, a
+  runner hunches its shoulders up to the nape, so a side head on a back runner
+  goes `RUN_UP_LIFT` (2) px higher still, down to the same neck row. Half pixels
   round towards zero, so a side head on a front body sits where LPC draws it.
 - **Long hair stays on the body**: the head group and the back hair of `t` are
   cut at the neck row of the composed frame (`erase` below it, `head-to<row>`,
@@ -1359,8 +1361,10 @@ head faces), each in the 4 directions `d` the character moves or faces, all
   below the neck. Seen from the side, the strands hanging in front of the face
   (more than `FRONT_STRANDS`, 4.5 px, ahead of the body's own head centre) are
   dropped when the head turns (`hang-from<row>-back<column>`): with the face
-  turned away they would float in the air. The seam closer joins the 1-2 px
-  gaps at the neck.
+  turned away they would float in the air. From behind with a side head, the
+  hair hanging down the back moves `HANG_SHIFT` px (2, running 3) towards the
+  back of the turned head: left of a head looking right, right of one looking
+  left. The seam closer joins the 1-2 px gaps at the neck.
 - **`t == d`** is the plain animation, as its layer groups (`look-headback`,
   `look-gearback`, `look-body`, `look-gear`, `look-head`): weapons and tools are
   left out like in every cut piece.
@@ -1600,7 +1604,9 @@ the hands, the near hand drawn again over it; from behind, `Author.peek`
 searches the place next to the neck where about `UP_SHOW` screen pixels show
 over the bare head and shoulder and nothing sticks out under the shoulder. The
 head looks down as listed above (`TIP`, `NOD`, the eyes found from the neutral
-expression patch as in the falls). `IDLE` lists the standing frames (duration,
+expression patch as in the falls); from the side only the head above the chin
+tips (`head-tip`), the long hair below it hangs straight (`head-hang`), or it
+would swing out behind the back. `IDLE` lists the standing frames (duration,
 breath, screen page, nod). Piece names are `<frame>.phone-<kind>` (`hands`,
 `legs` and the usual kinds), so they never clash with the weapons' or the
 falls' pieces of the same frame.

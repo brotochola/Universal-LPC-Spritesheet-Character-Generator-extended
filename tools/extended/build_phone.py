@@ -326,9 +326,13 @@ class Author:
             s = 1 if d == "right" else -1
             # the tip is the look down: the whole head turned (split into face and
             # hair, the face part lacks the skin under a fringe that hangs forward)
-            head = self.piece("head", *S, pivot=neck, tag="head-tip")
+            # only above the chin: long hair below it (in front of the shoulder and down
+            # the back) keeps hanging straight, turned it would swing out behind the back
+            below = neck[1] + 2
+            head = self.piece("head", *S, pivot=neck, erase=[[0, below, 64, 64]], tag="head-tip")
+            hang = self.piece("head", *S, erase=[[0, 0, 64, below]], tag="head-hang")
             r = s * (TIP + NOD * nod)
-            heads = [guns.L(head, hx, hy, r)]
+            heads = [guns.L(hang, hx, hy), guns.L(head, hx, hy, r)]
             # the back hair hangs from the head but falls straight down: turned with it,
             # long hair would swing back at the bottom
             back = guns.L(headback, hx, hy)
