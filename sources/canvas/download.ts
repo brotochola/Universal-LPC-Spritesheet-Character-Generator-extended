@@ -1,6 +1,7 @@
 import type { Result, ResultAsync } from "neverthrow";
 import { canvasToBlob } from "./canvas-utils.ts";
-import { normalAndHeightMaps, type Rgba } from "./normal-map.ts";
+import type { Rgba } from "./normal-map.ts";
+import { cellMaps, gridCells } from "../extended/classic-sheet.ts";
 import { getCanvas, type CanvasNotInitialized } from "./renderer.ts";
 
 type GetCanvasBlobFn = () => ResultAsync<Blob, CanvasNotInitialized>;
@@ -76,8 +77,10 @@ export async function downloadNormalMaps(
   if (!ctx || !canvas.width || !canvas.height) return;
   // let the button show that it is working before the long computation
   await new Promise((resolve) => setTimeout(resolve, 0));
-  const { normal, height } = normalAndHeightMaps(
+  // the relief generator of the .lpc maps (extended/relief.ts), cell by cell
+  const { normal, height } = cellMaps(
     ctx.getImageData(0, 0, canvas.width, canvas.height),
+    gridCells(canvas.width, canvas.height),
   );
   for (const [suffix, img] of [
     ["n", normal],

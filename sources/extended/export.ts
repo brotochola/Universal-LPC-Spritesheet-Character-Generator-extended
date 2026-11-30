@@ -17,6 +17,18 @@ import {
   type ZipFolder,
 } from "../utils/zip-helpers.ts";
 import { exportStateAsJSON } from "../state/json.ts";
+import {
+  CLASSIC_HEIGHT,
+  CLASSIC_IMAGE,
+  CLASSIC_JSON,
+  CLASSIC_NORMAL,
+  cellMaps,
+  classicJson,
+  classicLayout,
+  layoutCells,
+  renderClassic,
+  type ClassicChoice,
+} from "./classic-sheet.ts";
 import { buildExtendedDocument } from "./document.ts";
 import type { ExtendedMaps } from "./format.ts";
 import { encodeLpc, LPC_EXTENSION } from "./lpc-file.ts";
@@ -210,6 +222,58 @@ export async function exportExtendedZip(
   downloadZipBlob(
     blob,
     `lpc-extended_${state.bodyType}_${zipExportTimestamp()}.zip`,
+  );
+}
+
+/** What "ZIP: Spritesheet + JSON + maps" bakes (the select next to it). */
+let classicChoice: ClassicChoice = "all";
+export const getClassicChoice = (): ClassicChoice => classicChoice;
+export function setClassicChoice(v: string): void {
+  if (v === "lpc" || v === "all") classicChoice = v;
+}
+
+/**
+ * "ZIP: Spritesheet + JSON + maps": every action (LPC's own, plus the extended ones with
+ * "all") drawn frame by frame into a plain sheet, its JSON, and its normal and relief maps
+ * made with the .lpc maps' generator, plus the credits.
+ */
+export async function exportClassicZip(
+  catalog: CatalogReader,
+  state: State,
+  choice: ClassicChoice = classicChoice,
+): Promise<void> {
+  const render = getExtendedRender();
+  const doc = render && buildExtendedDocument(render, EXTENDED_IMAGE_NAME);
+  const atlas = render?.region.atlas;
+  if (!doc || !atlas) return;
+  if (!guardZipExportEnvironment()) return;
+  const layout = classicLayout(doc, choice);
+  const canvas = document.createElement("canvas");
+  canvas.width = layout.width;
+  canvas.height = layout.height;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) return;
+  renderClassic(ctx, doc, atlas.canvas, layout);
+  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  // let the page breathe before the reliefs
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  const maps = cellMaps(pixels, layoutCells(layout));
+  const JSZip = (window as Window & { JSZip?: new () => ZipFolder }).JSZip!;
+  const zip = new JSZip();
+  zip.file(CLASSIC_IMAGE, pngBlob(await atlasPngBytes(canvas)));
+  zip.file(
+    CLASSIC_JSON,
+    JSON.stringify(classicJson(doc, layout, choice), null, 1),
+  );
+  zip.file(CLASSIC_NORMAL, pngBlob(await rgbaPngBytes(maps.normal)));
+  zip.file(CLASSIC_HEIGHT, pngBlob(await rgbaPngBytes(maps.height)));
+  const credits = creditsWithExtended(catalog, state);
+  zip.file("credits.txt", creditsToTxt(credits));
+  zip.file("credits.csv", creditsToCsv(credits));
+  const blob = await zip.generateAsync({ type: "blob" });
+  downloadZipBlob(
+    blob,
+    `lpc-spritesheet_${state.bodyType}_${choice}_${zipExportTimestamp()}.zip`,
   );
 }
 

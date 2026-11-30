@@ -775,6 +775,50 @@ serializer that keeps `Uint8Array`s as raw bytes;
 TypeScript port. The gzip is the browser's `CompressionStream`. Any other first
 bytes are refused ("Not a .lpc file"), as is a newer version.
 
+## Baked spritesheet (ZIP: Spritesheet + JSON + maps)
+
+The Download panel has two families: **Layered (small atlas)** (Extended JSON, ZIP: PNG +
+extended JSON, `.lpc`: every drawing once, frames rebuilt from layers) and **Baked (full
+spritesheet)**: **ZIP: Spritesheet + JSON + maps**
+([`classic-sheet.ts`](../../sources/extended/classic-sheet.ts)), for engines that only
+read a grid. The select next to it picks what is baked: **LPC + all extended actions**
+(the default: every action of the export) or **LPC only**. The ZIP holds:
+
+- `spritesheet.png`: one row per action and direction (up, left, down, right), in the
+  export's action order, every frame drawn from the atlas with its layers. Actions whose
+  frames leave the 64 px cell (falls, deaths, the blast, some gun views) get 128 px cells,
+  the 64 px cell sitting at (32, 48) inside them. Rows wrap into a new column at 8192 px,
+  so the sheet stays under a 16384 px texture (4032×8192 for the male character).
+- `spritesheet.json`, Phaser / Pixi-like:
+
+  ```jsonc
+  { "meta": { "format": "lpc-classic-sheet", "version": 1, "image": "spritesheet.png",
+              "size": { "w": …, "h": … }, "cell": 64, "baked": "all",
+              "camera": { "view": "lpc", "yIsHeight": true },
+              "maps": { "normal": "spritesheet_n.png", "height": "spritesheet_h.png",
+                        "heightScale": 16, "space": "card" } },
+    "frames": { "walk_down_1": { "frame": { "x": 64, "y": 0, "w": 64, "h": 64 },
+                                 "duration": 125, "events": […], "points": {…} } },
+    "animations": { "walk": { "label": "Walk", "source": "lpc", "loop": true,
+                              "loopFrom": 0, "cell": 64,
+                              "ground": { "down": [32, 62], … },
+                              "directions": { "down": { "x": 0, "y": 0,
+                                                        "frames": ["walk_down_0", …] } } } },
+    "credits": [ … ] }
+  ```
+
+  `ground` and `points` are in the row's cell (offset by (32, 48) in 128 px cells);
+  `meta.camera` means the same as in the layered export: Y above `ground` is height.
+- `spritesheet_n.png` and `spritesheet_h.png`: the lighting maps, made with the `.lpc`'s
+  relief generator ([`relief.ts`](../../sources/extended/relief.ts)) on each drawn frame
+  (identical frames once), with the same encodings (card-space normal, relief × 16, A =
+  the sheet's alpha), so lighting matches both families.
+- `credits.txt` and `credits.csv`.
+
+For the male character with everything baked: about 9.6 MB zipped (the normal map is
+most of it), about 30 s on a 4-core VM (the reliefs). **Normal + height maps** (next to
+**Spritesheet (PNG)**) now runs the same generator, cell by cell, on the spritesheet.
+
 ## Reference reader (Pixi v8)
 
 [`tools/extended-viewer/index.html`](../extended-viewer/index.html) (published next

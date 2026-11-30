@@ -24,8 +24,11 @@ import {
   downloadLpc,
   exportExtendedZip,
   isExtendedExportAvailable,
+  exportClassicZip,
+  getClassicChoice,
   openExtendedViewer,
   openLightViewer,
+  setClassicChoice,
   openViewerBench,
 } from "../extended/export.ts";
 import { debugLog } from "../utils/debug.ts";
@@ -67,6 +70,11 @@ export type DownloadModel = {
   openExtendedViewer(): Promise<void>;
   /** Opens the reader benchmark (baked vs layered crowds) in a new tab with the current character. */
   openViewerBench(): Promise<void>;
+  /** What the classic ZIP bakes: "lpc" or "all" (LPC + every extended action). */
+  readonly classicChoice: string;
+  setClassicChoice(value: string): void;
+  /** "ZIP: Spritesheet + JSON + maps" (spritesheet, JSON, normal and relief maps). */
+  exportClassicZip(): Promise<void>;
   /** Opens the lit 2.5D viewer (normal and relief maps, a light, shadows) in a new tab. */
   openLightViewer(): Promise<void>;
   downloadCreditsTxt(): void;
@@ -127,6 +135,9 @@ export const downloadModelFactory = {
         openExtendedViewer(`${state.bodyType} character`),
       openViewerBench: () => openViewerBench(`${state.bodyType} character`),
       openLightViewer: () => openLightViewer(`${state.bodyType} character`),
+      classicChoice: getClassicChoice(),
+      setClassicChoice,
+      exportClassicZip: () => exportClassicZip(catalog, state),
       downloadCreditsTxt() {
         const credits = creditsWithExtended(catalog, state);
         downloadFile(creditsToTxt(credits), "credits.txt", "text/plain");

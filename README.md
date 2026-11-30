@@ -76,7 +76,12 @@ keeps every item and animation of the generator and adds:
   opens them in a Pixi v8 `ParticleContainer` reader
   ([tools/extended-viewer/index.html](tools/extended-viewer/index.html)), and
   **Benchmark** times crowds of that character (1 to 2000, baked rows vs
-  layered pieces) in your browser, on your GPU, stage by stage. **Luz 2.5D**
+  layered pieces) in your browser, on your GPU, stage by stage. **ZIP: Spritesheet + JSON + maps** is the
+  baked family: every action (all of LPC's plus every extended one by default, or LPC
+  only) drawn frame by frame into `spritesheet.png`, with `spritesheet.json` (frames +
+  animations) and the same normal and relief maps as the `.lpc` (`_n`, `_h`); the
+  layered family (Extended JSON, the PNG + JSON ZIP, `.lpc`) keeps every drawing once.
+  **Normal + height maps** uses that same generator on the spritesheet. **Luz 2.5D**
   lights the character in 2.5D with its normal and relief maps (the ZIP and the
   `.lpc` carry them too): a WebGL2 page with a flashlight that follows the mouse.
   **Character file (.lpc)** puts that PNG, that JSON and the character's own

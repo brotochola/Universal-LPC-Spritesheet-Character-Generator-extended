@@ -1,4 +1,5 @@
 import m from "mithril";
+import { CLASSIC_CHOICES } from "../../extended/classic-sheet.ts";
 import type {
   ClipboardCommandResult,
   DownloadModel,
@@ -38,7 +39,7 @@ const DownloadContent: m.Component<{
           {
             id: "download-normal-maps",
             title:
-              "Normal map (_n.png) and height map (_h.png) of the spritesheet, for 2D lighting (from the colours and the silhouette, as brotochola's normal map generator)",
+              "Normal map (_n.png) and relief map (_h.png) of the spritesheet, for 2D lighting: the same generator and encodings as the .lpc maps (card-space normal, relief × 16), frame by frame",
             disabled: model.normalMapsRunning,
             onclick: async () => {
               await model.downloadNormalMaps();
@@ -47,6 +48,15 @@ const DownloadContent: m.Component<{
           },
           "Normal + height maps",
         ),
+        model.extendedAvailable
+          ? m(
+              "strong.is-size-7",
+              {
+                title: "Every drawing once in a small atlas, rebuilt by layers",
+              },
+              "Layered (small atlas):",
+            )
+          : null,
         model.extendedAvailable
           ? m(
               "button.button.is-small.is-primary.is-light",
@@ -102,6 +112,49 @@ const DownloadContent: m.Component<{
                 onclick: model.openViewerBench,
               },
               "Benchmark",
+            )
+          : null,
+        model.extendedAvailable
+          ? m(
+              "strong.is-size-7",
+              {
+                title:
+                  "Every action drawn frame by frame: no layers, larger files",
+              },
+              "Baked (full spritesheet):",
+            )
+          : null,
+        model.extendedAvailable
+          ? m(
+              "button.button.is-small.is-info",
+              {
+                id: "download-classic-zip",
+                title:
+                  "spritesheet.png (one row per action and direction; 128 px cells where frames leave the 64 px cell), spritesheet.json (frames + animations, durations, loops, events, points, ground, camera), spritesheet_n.png and spritesheet_h.png (the .lpc's normal and relief maps), credits",
+                onclick: model.exportClassicZip,
+              },
+              "ZIP: Spritesheet + JSON + maps",
+            )
+          : null,
+        model.extendedAvailable
+          ? m(
+              "div.select.is-small",
+              { title: "What the classic spritesheet ZIP bakes" },
+              m(
+                "select",
+                {
+                  id: "classic-sheet-choice",
+                  "aria-label": "Baked into the classic spritesheet",
+                  value: model.classicChoice,
+                  onchange: (event: Event) =>
+                    model.setClassicChoice(
+                      (event.target as HTMLSelectElement).value,
+                    ),
+                },
+                CLASSIC_CHOICES.map(({ value, label }) =>
+                  m("option", { value }, label),
+                ),
+              ),
             )
           : null,
         model.extendedAvailable
