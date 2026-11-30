@@ -309,8 +309,8 @@ So far, for the `male` and `female` body types:
   (the same recipe as any other pack that draws them unturned):
   - `guard` (*Guard*): the fighting stance, fists up in front of the chest
     (`1h_halfslash_*_1`, legs apart), bouncing a pixel (2 frames, 200 ms each,
-    `loop: true`): the upper body, arms and head sink, and the legs are in two
-    (`-thighs`, `-shins`) so the thighs sink with them and the knees bend. From the
+    `loop: true`): the upper body, arms, head, back hair and gear sink a pixel over
+    the still legs (`-thighs`, `-shins`), which do not bend. From the
     side the lead fist is drawn again over the head (`-leadfist`), so a strand of
     hair in front of the shoulder does not hide it;
   - `jab` (*Jab*): the lead hand out and back. From the side the guard with its

@@ -174,15 +174,16 @@ test("melee: the guard bounces, the punches and the kick end on it", () => {
     const { actions, pieces } = melee.bodyTypes[bt];
     for (const d of DIRS) {
       const guard = actions.guard.directions[d];
-      // the guard bounces: the second frame is the first a pixel lower but the shins
-      // (the thighs go down too: the knees bend)
+      // the guard bounces: the second frame is the first with the upper body, head,
+      // back hair and gear a pixel lower; the legs stay (no bending at the knees)
       assert.equal(guard.length, 2);
       const [rest, sink] = guard;
       rest.layers.forEach((l, i) => {
         const lower = sink.layers[i];
         assert.equal(lower.p, l.p);
         const dy = (lower.y ?? 0) - (l.y ?? 0);
-        assert.equal(dy, l.p.endsWith(".melee-shins") ? 0 : 1, `${d} ${l.p}`);
+        const legs = /\.melee-(shins|thighs)$/.test(l.p);
+        assert.equal(dy, legs ? 0 : 1, `${d} ${l.p}`);
       });
       assert.ok(rest.layers.every((l) => pieces[l.p].anim === "halfslash"));
       for (const id of FROM_GUARD) {

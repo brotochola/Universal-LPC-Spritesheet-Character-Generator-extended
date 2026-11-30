@@ -276,9 +276,9 @@ class Author:
 
 
 class Pose:
-    """A standard frame in pieces that move apart: the legs in two (the thighs go down with
-    the upper body when it sinks, the shins stay: the knees bend), the upper body (without
-    the arms in `erase`), head, back hair and gear."""
+    """A standard frame in pieces that move apart: the legs in two (`flex` can move the
+    thighs apart from the shins), the upper body (without the arms in `erase`), head, back
+    hair and gear."""
 
     def __init__(self, a, anim, d, f, erase=None, tag="upper"):
         bt = a.bt
@@ -351,7 +351,7 @@ class Guard:
 
     def layers(self, sink=0):
         top = [L(self.lead_fist, 0, sink)] if self.lead_fist else []
-        return self.pose.layers(0, sink, top=top, flex=sink)
+        return self.pose.layers(0, sink, top=top)
 
 
 def guard(a):
