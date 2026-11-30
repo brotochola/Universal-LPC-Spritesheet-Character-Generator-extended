@@ -10,7 +10,9 @@
  * - Per frame: the clock (`uTime`, one uniform) and `drawArraysInstanced(TRIANGLE_STRIP, 0, 4,
  *   characters × L)`, L the most layers a frame of the crowd's clips draws. Instance i is
  *   layer `i % L` of character `i / L`; per-character data comes in with
- *   `vertexAttribDivisor(L)`, or from a data texture (`instances: "texture"`).
+ *   `vertexAttribDivisor(L)`, or from a data texture (`instances: "texture"`); or, with
+ *   `instances: "pull"`, no instancing: `drawArrays(TRIANGLES, 0, 6 × characters × L)`
+ *   and the quad from `gl_VertexID / 6`.
  * - The vertex shader finds the frame (elapsed → loop / `loopFrom` / hold-last → LUT slot),
  *   fetches the layer and places its quad; a layer the frame does not have collapses to a
  *   point outside the view.

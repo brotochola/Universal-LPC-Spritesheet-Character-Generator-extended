@@ -853,7 +853,7 @@ depth test and no depth writes. They are right against every opaque layer.
 the renderer and compare the pixels: every action of the male character in every
 direction at 13 times, 4.4 million character pixels per mode, and a synthetic
 character with 30° and 12.5° turns, ×2 and ×0.5 scales, alpha and soft pieces,
-are identical in all four variants.
+are identical in all five variants.
 
 **Limits.** Two characters at the same ground y whose index differs by a
 multiple of 16 (12 layers: 4 index bits) can interleave their layers where they
