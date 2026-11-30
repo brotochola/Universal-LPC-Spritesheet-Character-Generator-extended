@@ -9,7 +9,9 @@ die_shot_gut        clutches the wound (spellcast 2: hands on the belly), double
                     (LPC's hurt), or tipping forward onto the face (the falls; facing
                     away from the camera, leaning to its left and ending as falling left).
 die_shot_knockback  hit hard: thrown backwards off the feet and lands on the back,
-                    sliding: fall_backward carried along an arc away from the shot.
+                    sliding: fall_backward carried along an arc away from the shot (facing
+                    the camera only a little way up the screen, so it still lies lower
+                    than it stood).
 die_shot_spin       hit in the shoulder: jerked a quarter turn round with the arms flung
                     out (spellcast 4 of the next direction clockwise) and back, half the
                     turning of a full spin, then drops (facing away from the camera,
@@ -236,6 +238,11 @@ CW = {"up": "right", "right": "down", "down": "left", "left": "up"}   # turning 
 SPIN_T = (80, 100)   # the spin: a quarter turn round, and back (ms)
 KNOCK_BACK = [0, 3, 8, 13, 16, 17]   # px carried away from the shot, per frame
 KNOCK_LIFT = [0, 2, 4, 2, 0, 0]      # px off the floor, per frame
+# facing the camera the shot carries the body away from it, up the screen: by this much of
+# KNOCK_BACK only. Lying on the back seen from the feet only reads as lying a few pixels lower
+# than standing; carried the full way up the screen its head ended higher than it stood,
+# a figure standing with its arms spread
+KNOCK_AWAY = 0.2
 FALL_JSON = os.path.join(ROOT, "sources", "extended", "definitions", "fall.json")
 
 
@@ -302,7 +309,7 @@ def shot_deaths(bt, pieces):
         steps = []
         for i, layers in enumerate(falls_frames("fall_backward", d, 0)):
             dx = round(bx * KNOCK_BACK[i])
-            dy = round(by * KNOCK_BACK[i] * DEPTH) - KNOCK_LIFT[i]
+            dy = round(by * KNOCK_BACK[i] * (KNOCK_AWAY if d == "down" else DEPTH)) - KNOCK_LIFT[i]
             moved = []
             for layer in layers:
                 layer = dict(layer)

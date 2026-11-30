@@ -3918,7 +3918,7 @@
                 "layers": [
                   {
                     "p": "hurt_1",
-                    "y": -4
+                    "y": -3
                   }
                 ],
                 "events": ["hit"]
@@ -3928,7 +3928,7 @@
                 "layers": [
                   {
                     "p": "jump_down_4",
-                    "y": -10
+                    "y": -6
                   }
                 ]
               },
@@ -3937,34 +3937,34 @@
                 "layers": [
                   {
                     "p": "spellcast_down_4.headback",
-                    "y": -7
+                    "y": -1
                   },
                   {
                     "p": "spellcast_down_4.face",
-                    "y": -7
+                    "y": -1
                   },
                   {
                     "p": "spellcast_down_4.hair",
-                    "y": -7,
+                    "y": -1,
                     "sy": 0.75
                   },
                   {
                     "p": "spellcast_down_4.upper",
-                    "y": -9
+                    "y": -3
                   },
                   {
                     "p": "idle_up_0.leftsole",
                     "x": -3,
-                    "y": -14
+                    "y": -8
                   },
                   {
                     "p": "idle_up_0.rightsole",
                     "x": 3,
-                    "y": -14
+                    "y": -8
                   },
                   {
                     "p": "spellcast_down_4.gear",
-                    "y": -9
+                    "y": -3
                   }
                 ]
               },
@@ -3973,34 +3973,34 @@
                 "layers": [
                   {
                     "p": "spellcast_down_4.headback",
-                    "y": -5
+                    "y": 3
                   },
                   {
                     "p": "spellcast_down_4.face",
-                    "y": -5
+                    "y": 3
                   },
                   {
                     "p": "spellcast_down_4.hair",
-                    "y": -5,
+                    "y": 3,
                     "sy": 0.75
                   },
                   {
                     "p": "spellcast_down_4.upper",
-                    "y": -7
+                    "y": 1
                   },
                   {
                     "p": "idle_up_0.leftsole",
                     "x": -3,
-                    "y": -12
+                    "y": -4
                   },
                   {
                     "p": "idle_up_0.rightsole",
                     "x": 3,
-                    "y": -12
+                    "y": -4
                   },
                   {
                     "p": "spellcast_down_4.gear",
-                    "y": -7
+                    "y": 1
                   }
                 ]
               },
@@ -4009,34 +4009,34 @@
                 "layers": [
                   {
                     "p": "spellcast_down_4.headback",
-                    "y": -5
+                    "y": 4
                   },
                   {
                     "p": "spellcast_down_4.face",
-                    "y": -5
+                    "y": 4
                   },
                   {
                     "p": "spellcast_down_4.hair",
-                    "y": -5,
+                    "y": 4,
                     "sy": 0.75
                   },
                   {
                     "p": "idle_up_0.leftsole",
                     "x": -3,
-                    "y": -12
+                    "y": -3
                   },
                   {
                     "p": "idle_up_0.rightsole",
                     "x": 3,
-                    "y": -12
+                    "y": -3
                   },
                   {
                     "p": "spellcast_down_4.upper",
-                    "y": -7
+                    "y": 2
                   },
                   {
                     "p": "spellcast_down_4.gear",
-                    "y": -7
+                    "y": 2
                   }
                 ],
                 "events": ["down"]
@@ -8255,7 +8255,7 @@
                 "layers": [
                   {
                     "p": "hurt_1",
-                    "y": -4
+                    "y": -3
                   }
                 ],
                 "events": ["hit"]
@@ -8265,7 +8265,7 @@
                 "layers": [
                   {
                     "p": "jump_down_4",
-                    "y": -10
+                    "y": -6
                   }
                 ]
               },
@@ -8274,34 +8274,34 @@
                 "layers": [
                   {
                     "p": "spellcast_down_4.headback",
-                    "y": -7
+                    "y": -1
                   },
                   {
                     "p": "spellcast_down_4.face",
-                    "y": -7
+                    "y": -1
                   },
                   {
                     "p": "spellcast_down_4.hair",
-                    "y": -7,
+                    "y": -1,
                     "sy": 0.75
                   },
                   {
                     "p": "spellcast_down_4.upper",
-                    "y": -9
+                    "y": -3
                   },
                   {
                     "p": "idle_up_0.leftsole",
                     "x": -3,
-                    "y": -14
+                    "y": -8
                   },
                   {
                     "p": "idle_up_0.rightsole",
                     "x": 3,
-                    "y": -14
+                    "y": -8
                   },
                   {
                     "p": "spellcast_down_4.gear",
-                    "y": -9
+                    "y": -3
                   }
                 ]
               },
@@ -8310,34 +8310,34 @@
                 "layers": [
                   {
                     "p": "spellcast_down_4.headback",
-                    "y": -5
+                    "y": 3
                   },
                   {
                     "p": "spellcast_down_4.face",
-                    "y": -5
+                    "y": 3
                   },
                   {
                     "p": "spellcast_down_4.hair",
-                    "y": -5,
+                    "y": 3,
                     "sy": 0.75
                   },
                   {
                     "p": "spellcast_down_4.upper",
-                    "y": -7
+                    "y": 1
                   },
                   {
                     "p": "idle_up_0.leftsole",
                     "x": -3,
-                    "y": -12
+                    "y": -4
                   },
                   {
                     "p": "idle_up_0.rightsole",
                     "x": 3,
-                    "y": -12
+                    "y": -4
                   },
                   {
                     "p": "spellcast_down_4.gear",
-                    "y": -7
+                    "y": 1
                   }
                 ]
               },
@@ -8346,34 +8346,34 @@
                 "layers": [
                   {
                     "p": "spellcast_down_4.headback",
-                    "y": -5
+                    "y": 4
                   },
                   {
                     "p": "spellcast_down_4.face",
-                    "y": -5
+                    "y": 4
                   },
                   {
                     "p": "spellcast_down_4.hair",
-                    "y": -5,
+                    "y": 4,
                     "sy": 0.75
                   },
                   {
                     "p": "idle_up_0.leftsole",
                     "x": -3,
-                    "y": -12
+                    "y": -3
                   },
                   {
                     "p": "idle_up_0.rightsole",
                     "x": 3,
-                    "y": -12
+                    "y": -3
                   },
                   {
                     "p": "spellcast_down_4.upper",
-                    "y": -7
+                    "y": 2
                   },
                   {
                     "p": "spellcast_down_4.gear",
-                    "y": -7
+                    "y": 2
                   }
                 ],
                 "events": ["down"]

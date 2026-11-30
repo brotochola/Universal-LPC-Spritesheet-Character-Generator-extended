@@ -167,12 +167,13 @@ So far, for the `male` and `female` body types:
     facing away from the camera leaning to its left first, so it ends lying as when
     falling left);
   - `die_shot_knockback`: hit hard, thrown off the feet: *fall backward* carried
-    up to 17 px away from the shot on a short arc, landing on the back;
+    up to 17 px away from the shot on a short arc, landing on the back (facing the
+    camera only 3 px up the screen: carried further, the body on its back, seen from
+    the feet, ended higher than it stood and read as standing with its arms spread);
   - `die_shot_spin`: hit in the shoulder, jerked a quarter turn round with the arms
     flung out (`spellcast_*_4` of the next direction clockwise seen from above) and
     back, then drops (LPC's `hurt` facing the camera, *fall forward* otherwise, from
-    its 55° frame;
-    facing away from the camera it ends lying as when falling left).
+    its 55° frame; facing away from the camera it ends lying as when falling left).
 - **Looking to one side** (`walk_look_<t>`, `run_look_<t>`, `idle_look_<t>`,
   no weapon): walking, running or standing in any of the 4 directions while the
   head turns towards `t`, a **screen** direction (`up` is towards the top of the
