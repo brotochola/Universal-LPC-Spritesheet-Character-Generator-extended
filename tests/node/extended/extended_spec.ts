@@ -950,13 +950,17 @@ for (const weapon of ["shotgun", "m16", "ak47"]) {
         }
         if (dir === "left" || dir === "right") {
           const s = dir === "right" ? 1 : -1;
-          // pulled back still pointing forward, then reversed: the stock leads
-          assert.equal(gunOf(1).sx ?? 1, s);
-          for (const i of [2, 3, 4]) assert.equal(gunOf(i).sx ?? 1, -s);
+          // LPC's spear thrust (pulled back, jab, lunge, back) with the gun
+          // turned round in both hands: the stock leads, far ahead on the hit
+          for (const i of [1, 2, 3, 4]) {
+            assert.equal(gunOf(i).sx ?? 1, -s);
+            const body = frames[i].layers.find((l) => l.p.endsWith(".body"))!;
+            assert.equal(btDef.pieces[body.p].anim, "thrust");
+          }
           const hit = frames[3].points!.hit;
           const ahead = (hit[0] - frames[3].points!.muzzle[0]) * s;
           assert.ok(ahead > 15, `${bt} ${dir}: the stock ahead`);
-          assert.ok(hit[1] < 37, `${bt} ${dir}: at the shoulder`);
+          assert.ok((hit[0] - 32) * s > 20, `${bt} ${dir}: a long jab`);
           for (const i of [1, 2, 3, 4]) {
             // the gun (and the shotgun's pump), then the fists over it
             const names = frames[i].layers.map((l) => l.p);

@@ -1482,8 +1482,6 @@ class Author:
 
     def butt_side(self, d, step):
         s = 1 if d == "right" else -1
-        if step.get("pose") == "aim":
-            return self.butt_aimed(d, step, s)
         anim, f = step["f"]
         T = (anim, d, f)
         F, B, fist, near = self.side_hands(T, step, s)
@@ -1507,28 +1505,6 @@ class Author:
         layers = [moved(l, k) for l in body] + guns + [L(fist, k), L(near, k)] + [moved(l, k) for l in head]
         hx, hy = head_anchor(self.bt, *T)
         points["pivot"] = (hx + head_width(self.bt, *T) / 2 + k, hy + 20)
-        return layers, points
-
-    def butt_aimed(self, d, step, s):
-        """The hit from the side: the aiming pose (`side_pose`: the eye over the gun, both
-        hands on it) with the gun reversed, the stock leading, everything `dx` forward."""
-        parts, G0, S = self.side_pose(d)
-        F = (G0[0] + SIDE_REACH * s, G0[1] + SIDE_LIFT)       # the far fist
-        a = step.get("a", 0); sx = -s
-        guns, G = self.side_gun(a, F, sx, BUTT_HOLD[self.w])
-        k = step.get("dx", 0) * s
-        layers = []
-        for role, l in parts:
-            if role != "gun":
-                layers.append(moved(l, k))
-            elif guns:
-                layers += [moved(g, k) for g in guns]; guns = []
-        gx, gy = self.spec["grip"]; mx, my = self.spec["muzzle"]
-        end = self.art_point(a, G, sx, BUTT_END[self.w])
-        mz = self.art_point(a, G, sx, (gx + mx, gy + my))
-        hx, hy = head_anchor(self.bt, *S)
-        points = {"muzzle": [mz[0] + k, mz[1]], "end": [end[0] + k, end[1]],
-                  "pivot": (hx + head_width(self.bt, *S) / 2 + k, hy + 20)}
         return layers, points
 
     def butt_down(self, step):
@@ -1782,12 +1758,11 @@ STRAFE = {
 # direction keep bits of their swinging arms (sleeve cuffs) at the hips. A game strafes
 # with `<w>_aim_walk` while the sprite moves across.
 STRAFE_ACTIONS = False
-# Rifle-butt strike (long guns), 6 steps: the aiming pose (None), the wind-up (the gun
-# pulled back to the hip, pointing forward, the torso back: `dx`), the in-between (the
-# stock low and forward, `a` degrees, a smear), the hit (from the side the aiming pose with
-# the gun reversed, `pose="aim"`: both hands on it at the shoulder, the stock leading, the
-# torso forward), the recoil, the aiming pose. `front` / `rear`: the fists (male, facing
-# right; `find_fist` adjusts them).
+# Rifle-butt strike (long guns), 6 steps: the aiming pose (None), then from the side LPC's
+# spear thrust with the gun turned round in both hands, the stock leading: pulled back
+# (the torso back: `dx`), the jab (a smear behind the stock), the hit (the lunge, the torso
+# forward), back, and the aiming pose. `front` / `rear`: the fists (male, facing right;
+# `find_fist` adjusts them); `a`: the gun's angle.
 BUTT_SCRIPT = [
     dict(t=120),
     dict(t=170),
@@ -1799,10 +1774,10 @@ BUTT_SCRIPT = [
 BUTT = {
     "right": [
         None,
-        dict(f=("shoot", 3), front=(48, 42), rear=(24, 39), turn="forward", dx=-1),
-        dict(f=("shoot", 4), front=(48, 35), rear=(27, 38), turn="back", a=30),
-        dict(pose="aim", dx=2),
-        dict(pose="aim"),
+        dict(f=("thrust", 3), front=(41, 41), rear=(26, 43), turn="back", dx=-1),
+        dict(f=("thrust", 4), front=(48, 43), rear=(36, 43), turn="back", a=0),
+        dict(f=("thrust", 5), front=(51, 43), rear=(38, 44), turn="back", a=0, dx=2),
+        dict(f=("thrust", 6), front=(48, 43), rear=(36, 43), turn="back", a=0),
         None,
     ],
     # towards the viewer: the clasped hands (`hands`); the stock end-on (`buttend`: where,

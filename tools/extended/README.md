@@ -96,15 +96,13 @@ So far, for the `male` and `female` body types:
     `<w>_aim_back` (*aim walk backwards*) is the same frames in reverse, for
     retreating. A 4-direction game strafes with `<w>_aim_walk` while the sprite moves
     across;
-  - `<w>_butt` (shotgun, M16, AK47, *butt strike*), 6 frames: the aiming pose; the
-    wind-up, the gun pulled back to the hip still pointing forward (the torso a
-    pixel back); the in-between, the gun turning, the stock low and forward, with a
-    2 px light smear behind it; the hit, the gun reversed and the stock leading at
-    the shoulder, both hands on it (from the side the aiming pose with the gun
-    turned round, the torso two pixels forward); a two-pixel recoil; the aiming
-    pose. From the side every frame comes from LPC's `shoot` row (frames 4, 3, 4,
-    4, 4, 4), so the legs do not change; the fists and the near hand are drawn
-    again over the gun. Towards the viewer LPC's thrust: the
+  - `<w>_butt` (shotgun, M16, AK47, *butt strike*), 6 frames: the aiming pose, then
+    LPC's spear thrust with the gun turned round in both hands, the stock leading: from
+    the side pulled back (`thrust_*_3`, the torso a pixel back), the jab (`_4`, a 2 px
+    light smear behind the stock), the hit (`_5`, the lunge, the torso two more pixels
+    forward, the stock some 25 px ahead of the body at the waist), back (`_6`), and the
+    aiming pose; the fists and the near arm are drawn again over the gun. Towards the
+    viewer LPC's thrust too: the
     gun seen from its butt in the clasped hands, its far end behind the head like
     LPC's spear, then the stock end-on at the middle of the chest (`<w>_buttend`, a
     light butt plate in its rim); away from the viewer it is in front of the body,
