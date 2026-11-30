@@ -357,7 +357,7 @@ So far, for the `male` and `female` body types:
     with it; in front of the body the fist (`-batonfist`) is drawn again over the
     grip, behind it the frame's own fist covers it. From the side LPC's `slash`
     played backwards (it swings up; backwards it comes down): ready low in front,
-    cocked back behind the head, a smear frame (a second, faint baton), the hit
+    cocked back behind the head, coming over (always in the fist, never a second baton), the hit
     angled 25° down at head height, the follow-through down. Away from the camera
     always in the right hand: raised over the right shoulder, the hit showing the
     elbow and the baton's end over the shoulder, following through in front of the
@@ -371,7 +371,7 @@ So far, for the `male` and `female` body types:
   fist, the sole, the baton's tip; cell pixels). The way in is quicker than the way
   back and the hit is held longest (jab 50 ms in, 100 out, 70 + 130 back; cross 50,
   100, 80 + 130; kick 80, 150, 90 + 140; shove 90 + 70, 120, 120 + 90 + 140; baton
-  from the side 100 + 120 + 40, 110, 100 + 180). The jab, the cross and the kick end
+  from the side 100 + 120 + 50, 110, 100 + 180). The jab, the cross and the kick end
   on exactly the guard's layers and start on their first move (no guard frame in
   front), so a game chains guard, jab, cross, kick and back to the guard without a
   held frame. None of them loops but the guard.
@@ -1311,7 +1311,7 @@ camera or away), the shove's step and palms (`SHOVE_STEP`, `SHOVE_GAP`,
 `PALM_RECTS`, `UP_HANDS`), and the baton's fist in every frame (`fist_near`: the
 arm-mask pixel nearest a hint, with an offset where the raised fist is above the
 mask's rows). `BATON_SIDE` and `BATON_UP` list the frames of the strike (frame, the
-fist hint, the baton's angle, behind the body or not, duration, hit, a smear);
+fist hint, the baton's angle, behind the body or not, duration, hit);
 `BATON_RAISED`, `BATON_RAISE_SHIFT` and `BATON_DOWN_FIST` place it facing the
 camera. The other timings are `BOUNCE`, `JAB_T`, `CROSS_T`, `KICK_T` and `SHOVE_T`.
 Cut pieces are named `<frame>.melee-<part>` and only the ones some frame draws are

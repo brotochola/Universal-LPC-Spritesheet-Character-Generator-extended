@@ -255,7 +255,8 @@ test("melee: how each blow is built", () => {
         const bats = f.layers
           .map((l, i) => (l.p === "baton" ? i : -1))
           .filter((i) => i >= 0);
-        assert.ok(bats.length >= 1 && bats.length <= 2);
+        // one baton, always in the fist (a second, faint one read as a throw)
+        assert.equal(bats.length, 1);
         for (const i of bats) assert.equal(f.layers[i].sx ?? 1, facing);
         const next = f.layers[bats.at(-1)! + 1];
         assert.ok(

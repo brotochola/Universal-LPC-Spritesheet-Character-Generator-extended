@@ -772,12 +772,12 @@ def shove(a):
 # From the side, LPC's slash frames with the baton in the swinging fist: (frame, a point the
 # fist is nearest (facing right), how far the real fist is from the arm mask's end (the mask
 # stops at row 33: a raised fist is above it), the baton's angle (degrees below forward),
-# drawn behind the body, ms, the hit, a faint second baton (a smear) at this angle).
+# drawn behind the body, ms, the hit). The baton never leaves the fist: one baton per frame.
 # LPC's slash swings up: played backwards, it comes down.
 BATON_SIDE = [
     (2, (41, 47), (0, 0), 40, False, 100, False, None),      # ready: held low in front
     (5, (50, 33), (0, -2), -110, True, 120, False, None),    # cocked back behind the head
-    (4, (52, 33), (0, -2), -55, False, 40, False, -100),     # coming over (a smear)
+    (4, (52, 33), (0, -2), -55, False, 50, False, None),     # coming over
     (4, (52, 33), (0, -2), 25, False, 110, True, None),      # the hit: angled down, head high
     (3, (50, 45), (0, 0), 60, False, 100, False, None),      # following through
     (2, (41, 47), (0, 0), 40, False, 180, False, None),
@@ -790,7 +790,6 @@ BATON_UP = [
     ("slash", 2, (40, 34), (0, 0), 100, 100, False),         # following through, down in front
     ("slash", 0, (43, 49), (0, 0), 95, 180, False),
 ]
-SMEAR_ALPHA = 0.45
 # facing the camera: overhead, then down the middle, foreshortened (the short baton)
 BATON_RAISED = ("spellcast", "down", 5)
 BATON_RAISED_RECT = [8, 22, 25, 40]
@@ -826,7 +825,7 @@ def baton_side(a, d):
     bt = a.bt
     s = 1 if d == "right" else -1
     seq = []
-    for f, near, off, ang, behind, t, hit, ghost in BATON_SIDE:
+    for f, near, off, ang, behind, t, hit, _ in BATON_SIDE:
         T = ("slash", d, f)
         pt = (near[0] if s > 0 else 63 - near[0], near[1])
         arm = nearest_part(parts(bt, *T), pt)
@@ -834,8 +833,6 @@ def baton_side(a, d):
         G = (fx + off[0] * s, fy + off[1])
         frame = a.frame(*T)
         bats = [baton_layer(a, "baton", G, ang, s)]
-        if ghost is not None:
-            bats.insert(0, baton_layer(a, "baton", G, ghost, s, SMEAR_ALPHA))
         if behind:
             layers = bats + [L(frame)]
         else:
