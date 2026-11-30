@@ -11,7 +11,8 @@ die_shot_gut        clutches the wound (spellcast 2: hands on the belly), double
 die_shot_knockback  hit hard: thrown backwards off the feet and lands on the back,
                     sliding: fall_backward carried along an arc away from the shot.
 die_shot_spin       hit in the shoulder: spun a full turn with the arms flung out
-                    (spellcast 4 of each direction), then drops.
+                    (spellcast 4 of each direction), then drops (facing away from the
+                    camera, ending lying as when falling left).
 
 die_blown   blown apart: the standing character (walk frame 0 of each direction)
             is cut into a dozen pieces (head, upper and lower arms, chest, hips,
@@ -317,7 +318,8 @@ def shot_deaths(bt, pieces):
         if d == "down":
             down = [(L(use(f"hurt_{i}")), 110) for i in (2, 3, 4, 5)]
         else:
-            down = [(layers, 110) for layers in falls_frames("fall_forward", d, 3 if d == "up" else 2)]
+            # facing away too, from fall_forward's 55° frame: it ends lying as falling left
+            down = [(layers, 110) for layers in falls_frames("fall_forward", d, 2)]
         spin[d] = timed([(stand, 80)] + turn + down)
     order = lambda frames: {d: frames[d] for d in DIRS}
     return {

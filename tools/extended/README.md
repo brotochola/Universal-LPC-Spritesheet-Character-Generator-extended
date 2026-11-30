@@ -170,7 +170,8 @@ So far, for the `male` and `female` body types:
     up to 17 px away from the shot on a short arc, landing on the back;
   - `die_shot_spin`: hit in the shoulder, spun a full turn with the arms flung
     out (`spellcast_*_4` of each direction, clockwise seen from above), then drops
-    (LPC's `hurt` facing the camera, *fall forward* otherwise).
+    (LPC's `hurt` facing the camera, *fall forward* otherwise, from its 55° frame;
+    facing away from the camera it ends lying as when falling left).
 - **Looking to one side** (`walk_look_<t>`, `run_look_<t>`, `idle_look_<t>`,
   no weapon): walking, running or standing in any of the 4 directions while the
   head turns towards `t`, a **screen** direction (`up` is towards the top of the
