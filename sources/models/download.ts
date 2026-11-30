@@ -25,6 +25,7 @@ import {
   exportExtendedZip,
   isExtendedExportAvailable,
   openExtendedViewer,
+  openLightViewer,
   openViewerBench,
 } from "../extended/export.ts";
 import { debugLog } from "../utils/debug.ts";
@@ -66,6 +67,8 @@ export type DownloadModel = {
   openExtendedViewer(): Promise<void>;
   /** Opens the reader benchmark (baked vs layered crowds) in a new tab with the current character. */
   openViewerBench(): Promise<void>;
+  /** Opens the lit 2.5D viewer (normal and relief maps, a light, shadows) in a new tab. */
+  openLightViewer(): Promise<void>;
   downloadCreditsTxt(): void;
   downloadCreditsCsv(): void;
   exportZipByAnimation(): Promise<void>;
@@ -123,6 +126,7 @@ export const downloadModelFactory = {
       openExtendedViewer: () =>
         openExtendedViewer(`${state.bodyType} character`),
       openViewerBench: () => openViewerBench(`${state.bodyType} character`),
+      openLightViewer: () => openLightViewer(`${state.bodyType} character`),
       downloadCreditsTxt() {
         const credits = creditsWithExtended(catalog, state);
         downloadFile(creditsToTxt(credits), "credits.txt", "text/plain");

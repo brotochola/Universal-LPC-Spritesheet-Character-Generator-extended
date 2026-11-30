@@ -41,6 +41,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(__file__))
 import build_guns as guns  # noqa: E402  (arm masks, the weapons' mask reference)
 import build_fall as fall  # noqa: E402  (frames, feet, keeping a turned frame on the ground)
+import pitch  # noqa: E402  (card pitch per frame)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SHEETS = os.path.join(ROOT, "spritesheets")
@@ -218,6 +219,9 @@ def blown(bt, pieces):
                 if suffix == "chest":
                     group = ([L(f"walk_{d}_0.blown-gearback", x, y, ang)] + group
                              + [L(f"walk_{d}_0.blown-gear", x, y, ang)])
+                # the floor point under the piece: below its centre, carried as it flies
+                for layer in group:
+                    layer["g"] = [round(cx + x), round(GROUND + depth)]
                 entries.append((depth, group))
             # standing: the order of the frame; flying and lying: the farther first
             if t > 1:
@@ -307,6 +311,8 @@ def shot_deaths(bt, pieces):
         # ---- knockback: the backward fall, carried away from the shot on an arc
         bx, by = BACKWARDS[d]
         steps = []
+        feet = list(fall.feet(fall.base(bt, "idle", d, 0)))
+        slide = []   # the floor point carried with the body (no lift)
         for i, layers in enumerate(falls_frames("fall_backward", d, 0)):
             dx = round(bx * KNOCK_BACK[i])
             dy = round(by * KNOCK_BACK[i] * (KNOCK_AWAY if d == "down" else DEPTH)) - KNOCK_LIFT[i]
@@ -317,7 +323,11 @@ def shot_deaths(bt, pieces):
                 if dy: layer["y"] = layer.get("y", 0) + dy
                 moved.append(layer)
             steps.append((moved, 80 if i == 0 else 90))
+            slide.append([feet[0] + dx, feet[1] + dy + KNOCK_LIFT[i]])
         knock[d] = timed(steps)
+        for fr, g in zip(knock[d], slide):
+            if g != feet:
+                fr["points"] = {"ground": g}
         # ---- spin: jerked a quarter turn round with the arms flung out and back, then down
         cur = CW[d]
         turn = [(L(frame("spellcast", cur, 4), x=1 if cur in ("left", "up") else -1), SPIN_T[0]),
@@ -357,6 +367,11 @@ def main():
                     {"id": "die_shot_spin", "label": "Shot, spins and drops", "bake": False}],
         "bodyTypes": {bt: build(bt) for bt in BODY_TYPES},
     }
+    # thrown back lies on its back as fall_backward does; blown apart, the pieces land
+    blown = [0, 0, 30, 60, 90, 90, 90, 90]
+    pitch.apply(doc["bodyTypes"], {("die_shot_knockback", "up"): [0, 0, 10, 20, 90, 90],
+                                   ("die_shot_knockback", "down"): [0, 15, 35, 90, 90, 90],
+                                   **{("die_blown", d): blown for d in ("up", "left", "down", "right")}})
     with open(OUT_JSON, "w") as fh:
         json.dump(doc, fh, indent=1)
         fh.write("\n")

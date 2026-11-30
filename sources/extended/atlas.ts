@@ -21,6 +21,12 @@ import {
 } from "./format.ts";
 import type { ExtendedGroup } from "./groups.ts";
 import { CLASSIC_ROWS, shelfPack } from "./layout.ts";
+import {
+  FrameReliefs,
+  packMaps,
+  pieceMaps,
+  type PieceMaps,
+} from "./piece-maps.ts";
 import { CELL, makeRgba, type Rgba } from "./pixels.ts";
 import { preRotateActions, type RotateFn } from "./prerotate.ts";
 
@@ -50,10 +56,17 @@ export type AtlasInput = {
    * Without it the layers keep their angle.
    */
   rotate?: { tag: string; fn: RotateFn };
+  /**
+   * Also make the lighting maps (piece-maps.ts): the relief of every source frame,
+   * cut like the pieces, packed with the same layout as the atlas.
+   */
+  maps?: boolean;
 };
 
 export type AtlasResult = {
   image: Rgba;
+  /** The lighting maps, same size and rects as `image` (when `input.maps`). */
+  maps?: PieceMaps;
   pieces: Record<string, ExportedPiece>;
   /** Every non-empty frame of the standard sheet (`walk_down_0`...) as its pieces, in draw order. */
   frames: Record<string, string[]>;
@@ -515,14 +528,44 @@ function expandFrameLayers(
   return { ...action, directions };
 }
 
+const SOURCE_NAME = /^(.+)_(up|left|down|right)_(\d+)$/;
+
+/** Top-left in the standard sheet of the frame a piece was cut from (its name's prefix). */
+function sourceCell(
+  name: string,
+  byName: ReadonlyMap<string, StandardFrame>,
+): [number, number] | null {
+  const prefix = name.split(".")[0].split("#")[0];
+  const frame = byName.get(prefix);
+  if (frame) return [frame.x, frame.y];
+  const m = SOURCE_NAME.exec(prefix);
+  const offset = m
+    ? (ANIMATION_OFFSETS as Record<string, number | undefined>)[m[1]]
+    : undefined;
+  if (!m || offset === undefined) return null;
+  const row =
+    m[1] === "hurt" || m[1] === "climb"
+      ? 0
+      : EXTENDED_DIRECTIONS.indexOf(m[2] as ExtendedDirection);
+  return [Number(m[3]) * CELL, offset + row * CELL];
+}
+
 export function buildAtlas(input: AtlasInput): AtlasResult {
   const images = new ImageSet();
   const pieces = new PieceSet();
+  /** Where each image's pixels were in the standard sheet (the first piece that drew it). */
+  const sources: ({ cell: [number, number]; at: Point } | null)[] = [];
+  const allFrames = standardFrames();
+  const byName = new Map(allFrames.map((f) => [f.name, f]));
 
   // 1. pieces cut for the extended actions keep their names
   if (input.regionImage) {
     for (const [name, p] of Object.entries(input.regionPieces)) {
       const image = images.add(cropRect(input.regionImage, p.rect));
+      if (sources.length === image) {
+        const cell = sourceCell(name, byName);
+        sources.push(cell && { cell, at: p.at });
+      }
       pieces.add(name, { image, at: p.at, pivot: p.pivot }, true);
     }
   }
@@ -535,7 +578,7 @@ export function buildAtlas(input: AtlasInput): AtlasResult {
   let whole = 0;
   const scratch = new Scratch();
   const drawnGroups = GROUP_PARTS.filter(([g]) => !isEmpty(input.groups[g]));
-  for (const frame of standardFrames()) {
+  for (const frame of allFrames) {
     const original = copyCell(
       input.standard,
       frame.x,
@@ -557,6 +600,8 @@ export function buildAtlas(input: AtlasInput): AtlasResult {
       const { bounds } = part;
       const at: Point = [bounds[0], bounds[1]];
       const image = images.addRegion(part.cell, bounds);
+      if (sources.length === image)
+        sources.push({ cell: [frame.x, frame.y], at });
       const base = part.label ? `${frame.name}.${part.label}` : frame.name;
       const def = {
         image,
@@ -568,6 +613,18 @@ export function buildAtlas(input: AtlasInput): AtlasResult {
     }
     frameLayers.set(frame.name, names);
     if (asPiece) framePieces[frame.name] = turning;
+  }
+
+  // the lighting maps of every image so far (the pre-turned ones turn theirs)
+  const maps: (PieceMaps | undefined)[] = [];
+  if (input.maps) {
+    const reliefs = new FrameReliefs(input.standard, CELL);
+    images.images.forEach((img, i) => {
+      const s = sources[i];
+      maps.push(
+        pieceMaps(img, s ? reliefs.source(s.cell[0], s.cell[1], s.at) : null),
+      );
+    });
   }
 
   // 3. actions: the extended ones (frame layers expanded into parts), then LPC's own
@@ -590,15 +647,23 @@ export function buildAtlas(input: AtlasInput): AtlasResult {
       (name) => {
         const def = pieces.defs[name];
         return def
-          ? { image: images.images[def.image], at: def.at, pivot: def.pivot }
+          ? {
+              image: images.images[def.image],
+              at: def.at,
+              pivot: def.pivot,
+              maps: maps[def.image],
+            }
           : null;
       },
-      (base, piece) =>
-        pieces.add(
+      (base, piece) => {
+        const image = images.add(piece.image);
+        if (input.maps && maps.length === image) maps.push(piece.maps);
+        return pieces.add(
           base,
-          { image: images.add(piece.image), at: piece.at, pivot: piece.pivot },
+          { image, at: piece.at, pivot: piece.pivot },
           true,
-        ),
+        );
+      },
       fn,
       tag,
     );
@@ -634,6 +699,16 @@ export function buildAtlas(input: AtlasInput): AtlasResult {
     }
   });
 
+  const mapsAtlas = input.maps
+    ? packMaps(
+        atlas,
+        maps.map((m, i) => {
+          const [x, y] = packed.rects[String(i)];
+          return { maps: m, x, y };
+        }),
+      )
+    : undefined;
+
   const exported: Record<string, ExportedPiece> = {};
   for (const [name, def] of Object.entries(pieces.defs)) {
     exported[name] = {
@@ -644,6 +719,7 @@ export function buildAtlas(input: AtlasInput): AtlasResult {
   }
   return {
     image: atlas,
+    ...(mapsAtlas && { maps: mapsAtlas }),
     pieces: exported,
     frames: Object.fromEntries(frameLayers),
     actions,

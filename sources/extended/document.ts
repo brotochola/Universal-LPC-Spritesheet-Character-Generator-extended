@@ -1,9 +1,12 @@
 // Builds the extended JSON that ships next to the atlas PNG of the extended export.
 
 import {
+  EXTENDED_DIRECTIONS,
   EXTENDED_FORMAT,
+  groundPoint,
   EXTENDED_FORMAT_VERSION,
   type ExtendedDocument,
+  type ExtendedMaps,
 } from "./format.ts";
 import { CELL } from "./pixels.ts";
 import type { ExtendedRenderState } from "./state.ts";
@@ -15,14 +18,25 @@ export const EXTENDED_GENERATOR =
 export function buildExtendedDocument(
   render: ExtendedRenderState,
   imageName: string,
+  /** The lighting maps that go with the atlas (their names and scale), when exported. */
+  maps?: ExtendedMaps,
 ): ExtendedDocument | null {
   const { region } = render;
   const atlas = region.atlas;
   if (!atlas) return null;
   const actions: ExtendedDocument["actions"] = {};
   for (const id of atlas.order) {
+    const action = atlas.actions[id];
+    // every action says where the floor is, per direction; frames override it only
+    // where the body slides along the floor inside the cell
     actions[id] = {
-      ...atlas.actions[id],
+      ...action,
+      ground: Object.fromEntries(
+        EXTENDED_DIRECTIONS.map((dir) => [
+          dir,
+          action.ground?.[dir] ?? groundPoint(region.bodyType, dir),
+        ]),
+      ),
       source: region.actions[id] ? "extended" : "lpc",
     };
   }
@@ -36,6 +50,7 @@ export function buildExtendedDocument(
       bodyType: region.bodyType,
       generator: EXTENDED_GENERATOR,
       rotation: region.rotation,
+      ...(maps && { maps }),
     },
     pieces: atlas.pieces,
     frames: Object.fromEntries(

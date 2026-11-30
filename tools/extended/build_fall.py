@@ -38,6 +38,7 @@ Requires Python 3 + Pillow + numpy (and `npx prettier`, used to format the JSON)
 import json, math, os, subprocess
 import numpy as np
 from PIL import Image
+import pitch  # card pitch per frame
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SHEETS = os.path.join(ROOT, "spritesheets")
@@ -316,6 +317,9 @@ def main():
                     {"id": "fall_backward", "label": "Fall backward", "bake": False}],
         "bodyTypes": {bt: build(bt) for bt in BODY_TYPES},
     }
+    # on the back, rebuilt from pieces (no turn to read the lean from)
+    pitch.apply(doc["bodyTypes"], {("fall_backward", "up"): [0, 0, 10, 20, 90, 90],
+                                   ("fall_backward", "down"): [0, 15, 35, 90, 90, 90]})
     with open(OUT_JSON, "w") as fh:
         json.dump(doc, fh, indent=1)
         fh.write("\n")

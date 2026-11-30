@@ -1,7 +1,8 @@
 // Downloads of the extended export: the JSON alone, a ZIP with its atlas PNG,
 // the JSON and the credits, or a single .lpc file with both and the editor
 // configuration; "View in Pixi", which opens the export in the reader; and
-// "Benchmark", which opens it with the spritesheet in the reader benchmark.
+// "Benchmark", which opens it with the spritesheet in the reader benchmark; and
+// "Luz 2.5D", which opens it with its lighting maps in the lit WebGL2 viewer.
 
 import { downloadFile } from "../canvas/download.ts";
 import { canvasToBlob } from "../canvas/canvas-utils.ts";
@@ -17,12 +18,25 @@ import {
 } from "../utils/zip-helpers.ts";
 import { exportStateAsJSON } from "../state/json.ts";
 import { buildExtendedDocument } from "./document.ts";
+import type { ExtendedMaps } from "./format.ts";
 import { encodeLpc, LPC_EXTENSION } from "./lpc-file.ts";
+import type { Rgba } from "./pixels.ts";
 import { encodeIndexedPng } from "./png.ts";
+import { RELIEF_SCALE } from "./relief.ts";
 import { extendedCredits, getExtendedRender } from "./state.ts";
 
 export const EXTENDED_IMAGE_NAME = "character-extended.png";
 export const EXTENDED_JSON_NAME = "character-extended.json";
+export const EXTENDED_NORMAL_NAME = "character-extended-normal.png";
+export const EXTENDED_HEIGHT_NAME = "character-extended-height.png";
+
+/** `meta.maps` of an export that ships the lighting maps. */
+export const EXTENDED_MAPS: ExtendedMaps = {
+  normal: EXTENDED_NORMAL_NAME,
+  height: EXTENDED_HEIGHT_NAME,
+  heightScale: RELIEF_SCALE,
+  space: "card",
+};
 
 export function isExtendedExportAvailable(bodyType: string): boolean {
   const render = getExtendedRender();
@@ -30,9 +44,15 @@ export function isExtendedExportAvailable(bodyType: string): boolean {
 }
 
 /** The extended JSON for the current render, or null when there is none. */
-export function currentExtendedJson(): string | null {
+export function currentExtendedJson(withMaps = false): string | null {
   const render = getExtendedRender();
-  const doc = render && buildExtendedDocument(render, EXTENDED_IMAGE_NAME);
+  const doc =
+    render &&
+    buildExtendedDocument(
+      render,
+      EXTENDED_IMAGE_NAME,
+      withMaps ? EXTENDED_MAPS : undefined,
+    );
   return doc ? JSON.stringify(doc, null, 1) : null;
 }
 
@@ -73,16 +93,59 @@ export async function atlasPngBytes(
   return new Uint8Array(await (await canvasToBlob(canvas)).arrayBuffer());
 }
 
-/** The PNG and the JSON of the extended export, shared by the ZIP and the viewer. */
-export async function extendedExportFiles(): Promise<{
+/** RGBA pixels as PNG bytes, unpremultiplied as they are (lighting maps). */
+async function rgbaPngBytes(img: Rgba): Promise<Uint8Array> {
+  const canvas = document.createElement("canvas");
+  canvas.width = img.width;
+  canvas.height = img.height;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("No 2D canvas");
+  ctx.putImageData(
+    new ImageData(new Uint8ClampedArray(img.data), img.width, img.height),
+    0,
+    0,
+  );
+  return new Uint8Array(await (await canvasToBlob(canvas)).arrayBuffer());
+}
+
+/** The lighting maps of the current render as PNG bytes (made on the first call). */
+async function mapsPngBytes(): Promise<{
+  normal: Uint8Array;
+  height: Uint8Array;
+} | null> {
+  const atlas = getExtendedRender()?.region.atlas;
+  if (!atlas) return null;
+  const maps = atlas.maps();
+  return {
+    normal: await rgbaPngBytes(maps.normal),
+    height: await rgbaPngBytes(maps.height),
+  };
+}
+
+const pngBlob = (bytes: Uint8Array): Blob =>
+  new Blob([bytes as BlobPart], { type: "image/png" });
+
+/**
+ * The PNG and the JSON of the extended export, shared by the ZIP and the viewers; with
+ * `withMaps`, also the lighting maps (and `meta.maps` in the JSON).
+ */
+export async function extendedExportFiles(withMaps = false): Promise<{
   png: Blob;
   json: string;
+  maps?: { normal: Blob; height: Blob };
 } | null> {
-  const json = currentExtendedJson();
+  const json = currentExtendedJson(withMaps);
   const atlas = getExtendedRender()?.region.atlas;
   if (!json || !atlas) return null;
-  const png = await atlasPngBytes(atlas.canvas);
-  return { png: new Blob([png as BlobPart], { type: "image/png" }), json };
+  const png = pngBlob(await atlasPngBytes(atlas.canvas));
+  if (!withMaps) return { png, json };
+  const maps = await mapsPngBytes();
+  if (!maps) return null;
+  return {
+    png,
+    json,
+    maps: { normal: pngBlob(maps.normal), height: pngBlob(maps.height) },
+  };
 }
 
 /**
@@ -95,9 +158,11 @@ export async function currentLpcFile(
   state: State,
 ): Promise<Uint8Array | null> {
   const render = getExtendedRender();
-  const doc = render && buildExtendedDocument(render, EXTENDED_IMAGE_NAME);
+  const doc =
+    render && buildExtendedDocument(render, EXTENDED_IMAGE_NAME, EXTENDED_MAPS);
   const atlas = render?.region.atlas;
-  if (!doc || !atlas) return null;
+  const maps = await mapsPngBytes();
+  if (!doc || !atlas || !maps) return null;
   const character = JSON.parse(exportStateAsJSON(catalog, state, [])) as Record<
     string,
     unknown
@@ -107,6 +172,7 @@ export async function currentLpcFile(
     doc: doc as unknown as Record<string, unknown>,
     png: await atlasPngBytes(atlas.canvas),
     character,
+    maps,
   });
 }
 
@@ -126,13 +192,17 @@ export async function exportExtendedZip(
   catalog: CatalogReader,
   state: State,
 ): Promise<void> {
-  const files = await extendedExportFiles();
+  const files = await extendedExportFiles(true);
   if (!files) return;
   if (!guardZipExportEnvironment()) return;
   const JSZip = (window as Window & { JSZip?: new () => ZipFolder }).JSZip!;
   const zip = new JSZip();
   zip.file(EXTENDED_IMAGE_NAME, files.png);
   zip.file(EXTENDED_JSON_NAME, files.json);
+  if (files.maps) {
+    zip.file(EXTENDED_NORMAL_NAME, files.maps.normal);
+    zip.file(EXTENDED_HEIGHT_NAME, files.maps.height);
+  }
   const credits = creditsWithExtended(catalog, state);
   zip.file("credits.txt", creditsToTxt(credits));
   zip.file("credits.csv", creditsToCsv(credits));
@@ -147,6 +217,8 @@ export async function exportExtendedZip(
 export const EXTENDED_VIEWER_URL = "extended-viewer.html";
 /** The reader benchmark page, published next to index.html (see vite/vite-plugin-viewer-bench.ts). */
 export const VIEWER_BENCH_URL = "viewer-bench.html";
+/** The lit viewer page, published next to index.html (see vite/vite-plugin-light-viewer.ts). */
+export const LIGHT_VIEWER_URL = "light-viewer.html";
 
 /** Blob URLs handed to each page, released when that page is opened again. */
 const tabObjectUrls = new Map<string, string[]>();
@@ -255,6 +327,41 @@ export async function openViewerBench(name: string): Promise<void> {
           { png: urls.png, json: urls.json, sheet: urls.sheet },
           baked,
         ),
+    };
+  });
+}
+
+/** Lit viewer URL that loads the given PNG, JSON and lighting maps. */
+export function lightViewerUrl(
+  name: string,
+  files: { png: string; json: string; normal: string; height: string },
+): string {
+  const query = new URLSearchParams({ name, ...files });
+  return `${LIGHT_VIEWER_URL}?${query.toString()}`;
+}
+
+/**
+ * "Luz 2.5D": opens the lit WebGL2 viewer in a new tab with the current character, its
+ * lighting maps included.
+ */
+export async function openLightViewer(name: string): Promise<void> {
+  await openWithFiles(LIGHT_VIEWER_URL, async () => {
+    const files = await extendedExportFiles(true);
+    if (!files?.maps) return null;
+    return {
+      files: {
+        png: files.png,
+        json: new Blob([files.json], { type: "application/json" }),
+        normal: files.maps.normal,
+        height: files.maps.height,
+      },
+      url: (urls) =>
+        lightViewerUrl(name, {
+          png: urls.png,
+          json: urls.json,
+          normal: urls.normal,
+          height: urls.height,
+        }),
     };
   });
 }

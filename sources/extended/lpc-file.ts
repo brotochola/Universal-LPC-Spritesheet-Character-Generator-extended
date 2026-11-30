@@ -24,6 +24,8 @@ export type LpcContents = {
   png: Uint8Array;
   /** The editor configuration that recreates the character, when known. */
   character?: Record<string, unknown>;
+  /** The lighting maps (`doc.meta.maps`), PNG bytes with the atlas's layout; optional. */
+  maps?: { normal: Uint8Array; height: Uint8Array };
 };
 
 /** A .lpc file for the given contents. */
@@ -34,6 +36,7 @@ export async function encodeLpc(contents: LpcContents): Promise<Uint8Array> {
     doc: contents.doc,
     png: contents.png,
     ...(contents.character ? { character: contents.character } : {}),
+    ...(contents.maps ? { maps: contents.maps } : {}),
   });
   const out = new Uint8Array(4 + packed.length);
   out.set(MAGIC);
@@ -70,5 +73,10 @@ export async function decodeLpc(
     doc: value.doc,
     png: value.png,
     ...(isRecord(value.character) ? { character: value.character } : {}),
+    ...(isRecord(value.maps) &&
+    value.maps.normal instanceof Uint8Array &&
+    value.maps.height instanceof Uint8Array
+      ? { maps: { normal: value.maps.normal, height: value.maps.height } }
+      : {}),
   };
 }

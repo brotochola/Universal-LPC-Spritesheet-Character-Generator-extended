@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- Lit 2.5D viewer ("Luz 2.5D"), published next to the app as light-viewer.html by
+     vite/vite-plugin-light-viewer.ts. Download → Luz 2.5D opens it with the current
+     character; on its own it takes a .lpc or the ZIP's PNG + JSON + maps. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Luz 2.5D</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #05060a;
+        color: #e6e8ec;
+        font:
+          13px/1.4 system-ui,
+          sans-serif;
+        overflow: hidden;
+      }
+      #view {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        image-rendering: pixelated;
+        cursor: crosshair;
+      }
+      #overlay {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        image-rendering: pixelated;
+      }
+      #panel {
+        position: fixed;
+        top: 8px;
+        right: 8px;
+        width: 250px;
+        max-height: calc(100% - 16px);
+        overflow: auto;
+        background: rgba(20, 24, 31, 0.88);
+        border: 1px solid #353d4a;
+        border-radius: 6px;
+        padding: 8px 10px;
+      }
+      #panel h1 {
+        font-size: 14px;
+        margin: 0 0 6px;
+      }
+      #panel label {
+        display: grid;
+        grid-template-columns: 82px 1fr 34px;
+        gap: 6px;
+        align-items: center;
+        margin: 3px 0;
+      }
+      #panel output {
+        color: #98a2b3;
+        text-align: right;
+      }
+      #panel select,
+      #panel input[type="file"] {
+        width: 100%;
+      }
+      .slot {
+        display: grid;
+        grid-template-columns: 1fr 70px;
+        gap: 4px;
+        margin: 3px 0;
+      }
+      #status {
+        color: #ffd166;
+        margin-top: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <canvas id="overlay"></canvas>
+    <div id="panel">
+      <h1>Luz 2.5D</h1>
+      <div id="slots"></div>
+      <div id="controls"></div>
+      <label
+        >File <input id="files" type="file" multiple accept=".lpc,.png,.json"
+      /></label>
+      <div id="status"></div>
+    </div>
+    <script type="module" src="/scripts/profile/light-viewer.ts"></script>
+  </body>
+</html>

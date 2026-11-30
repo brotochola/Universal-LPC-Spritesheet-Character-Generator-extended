@@ -244,7 +244,7 @@ type Program = {
   };
 };
 
-const UNITS = {
+export const UNITS = {
   atlas: 0,
   layers: 1,
   side: 2,
@@ -254,7 +254,7 @@ const UNITS = {
   anim: 6,
 };
 
-function compile(
+export function compile(
   gl: WebGL2RenderingContext,
   type: number,
   source: string,
@@ -435,7 +435,7 @@ export class GpuStage {
   }
 }
 
-function dataTexture(
+export function dataTexture(
   gl: WebGL2RenderingContext,
   unit: number,
   internal: number,
@@ -962,6 +962,17 @@ export class GpuCrowd {
     return this.translucentPlaying > 0 && this.count > 0;
   }
 
+  /** Binds the per-character textures (`instances: "texture"` or `"pull"`) to their units. */
+  bindInstances(): void {
+    const gl = this.character.stage.gl;
+    for (const [stream, t] of this.instanceTextures) {
+      gl.activeTexture(
+        gl.TEXTURE0 + (stream === "pos" ? UNITS.pos : UNITS.anim),
+      );
+      gl.bindTexture(gl.TEXTURE_2D, t);
+    }
+  }
+
   /** One pass of the crowd (`GpuStage.render` calls it). */
   draw(time: number, pass: number): void {
     if (this.count === 0) return;
@@ -970,12 +981,7 @@ export class GpuCrowd {
     const p = stage.program(this.variant);
     gl.useProgram(p.program);
     this.character.bind();
-    for (const [stream, t] of this.instanceTextures) {
-      gl.activeTexture(
-        gl.TEXTURE0 + (stream === "pos" ? UNITS.pos : UNITS.anim),
-      );
-      gl.bindTexture(gl.TEXTURE_2D, t);
-    }
+    this.bindInstances();
     stage.uniforms(p, time, this.layers, pass, this.character);
     gl.bindVertexArray(this.vao);
     if (this.divisor !== this.layers) {

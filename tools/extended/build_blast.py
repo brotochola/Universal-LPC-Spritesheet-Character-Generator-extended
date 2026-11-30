@@ -415,11 +415,14 @@ def build(bt):
         rest_shadow = centroid(fall.base(bt, fpiece["anim"], fpiece["dir"], fpiece["frame"]), fl,
                                fpiece["pivot"])
 
-        def frame(t, layers, k=1.0, events=None, rest=None):
+        def frame(t, layers, k=1.0, events=None, rest=None, lift=0):
             r = rest or rest_shadow
             shadow = [round(ground[0] + k * (r[0] - ground[0])), round(ground[1] + k * (r[1] - ground[1]))]
             fr = {"t": t, "layers": layers, "points": {"ground": ground, "shadow": shadow}}
             if events: fr["events"] = events
+            # the card leans back as the shadow moves out (k), and is drawn `lift` px up
+            if k > 0: fr["pitch"] = round(90 * min(1.0, k))
+            if lift > 0: fr["lift"] = lift
             return fr
 
         if d in ("left", "right"):
@@ -483,16 +486,16 @@ def side_actions(a, d, final, frame):
             layers = [L(n, 0, y, deg * s) for n in names]
         else:
             layers = jumped(f, deg, h, round(shift * k))
-        launch.append(frame(t, layers, k))
+        launch.append(frame(t, layers, k, lift=h))
     launch[0]["events"] = ["launch"]
-    fly = [frame(FLY_MS, jumped(f, deg, h, shift)) for f, deg, h in JUMP_FLY]
+    fly = [frame(FLY_MS, jumped(f, deg, h, shift), lift=h) for f, deg, h in JUMP_FLY]
     f, deg, h = JUMP_DROP
-    land = [frame(60, jumped(f, deg, h, shift))]
+    land = [frame(60, jumped(f, deg, h, shift), lift=h)]
     f, deg, h = JUMP_HIT
-    land.append(frame(80, jumped(f, deg, h, shift), events=["land"]))
+    land.append(frame(80, jumped(f, deg, h, shift), events=["land"], lift=h))
     # the bounce on fall_forward's twist onto the back (shoot up 2), then its last two frames
     twist = a.fall_last(d, 2)["layers"]
-    land.append(frame(80, [dict(l, y=l.get("y", 0) - 3) for l in twist]))
+    land.append(frame(80, [dict(l, y=l.get("y", 0) - 3) for l in twist], lift=3))
     land.append(frame(T_SETTLE, a.fall_last(d, 1)["layers"]))
     last = final
     last["points"] = {"ground": land[0]["points"]["ground"], "shadow": land[0]["points"]["shadow"]}
@@ -524,12 +527,12 @@ def front_actions(a, d, body, final, frame, rest_shadow):
         return body.place(at, base + wob + turn, False, swing,
                           {"hair": (0, HAIR_UP["front"] * hair)}, skip)
 
-    def at(t, layers, k=1.0, events=None, lying=0.0):
+    def at(t, layers, k=1.0, events=None, lying=0.0, lift=0):
         """A frame whose shadow is k of the way from the ground point to under the flying
         body, and from there `lying` of the way to under the last frame's body."""
         under = [flat[0] + lying * (rest_shadow[0] - flat[0]),
                  flat[1] + lying * (rest_shadow[1] - flat[1])]
-        return frame(t, layers, k, events, under)
+        return frame(t, layers, k, events, under, lift)
 
     launch = []
     legs_src = HANG_LEGS.get(d)
@@ -561,20 +564,20 @@ def front_actions(a, d, body, final, frame, rest_shadow):
                       + pose(h, 0, fly_pose("front", -1)[2], skip=("legl", "legr")))
         else:
             layers = pose(h, 0, fly_pose("front", -1)[2])
-        launch.append(at(t, layers, SHADOW_FRONT[i]))
+        launch.append(at(t, layers, SHADOW_FRONT[i], lift=h))
     launch[0]["events"] = ["launch"]
 
     fly = []
     for k in range(FLY_N):
         bob, wob, swing = fly_pose("front", k)
-        fly.append(at(FLY_MS, pose(LIFT - bob, wob, swing)))
+        fly.append(at(FLY_MS, pose(LIFT - bob, wob, swing), lift=LIFT - bob))
 
     land = []
     if d == "down":
         for t, h, wob, arms, legs, hair, ev in LAND_FRONT:
             arm = ARM_BASE["front"] if arms is None else arms
             swing = {"arml": arm, "armr": arm, "legl": legs, "legr": legs}
-            land.append(at(t, pose(h, wob, swing, hair=hair), events=[ev] if ev else None))
+            land.append(at(t, pose(h, wob, swing, hair=hair), events=[ev] if ev else None, lift=h))
         near = [dict(l, y=l.get("y", 0) - 1) for l in final["layers"]]
         land.append(at(T_SETTLE, near))
         last = final
@@ -586,10 +589,10 @@ def front_actions(a, d, body, final, frame, rest_shadow):
     # on it and ends as fall_forward up does (the left fall's last two frames)
     swing = {"arml": ARM_BASE["front"], "armr": ARM_BASE["front"], "legl": 0, "legr": 0}
     for t, h, turn in UP_DROP:
-        land.append(at(t, pose(h, 0, swing, turn=-turn), lying=turn / 90))
+        land.append(at(t, pose(h, 0, swing, turn=-turn), lying=turn / 90, lift=h))
     twist = a.fall_last(d, 2)["layers"]
     land.append(frame(80, [dict(l, y=l.get("y", 0) + 1) for l in twist], events=["land"]))
-    land.append(frame(80, [dict(l, y=l.get("y", 0) - 3) for l in twist]))
+    land.append(frame(80, [dict(l, y=l.get("y", 0) - 3) for l in twist], lift=3))
     land.append(frame(T_SETTLE, a.fall_last(d, 1)["layers"]))
     last = final
     last["points"] = land[-1]["points"]

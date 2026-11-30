@@ -106,6 +106,18 @@ const DownloadContent: m.Component<{
           : null,
         model.extendedAvailable
           ? m(
+              "button.button.is-small.is-primary.is-light",
+              {
+                id: "open-light-viewer",
+                title:
+                  "Light this character in 2.5D (new tab): normal and relief maps, a light that follows the mouse, cast shadows",
+                onclick: model.openLightViewer,
+              },
+              "Luz 2.5D",
+            )
+          : null,
+        model.extendedAvailable
+          ? m(
               "div.select.is-small",
               {
                 title:

@@ -76,7 +76,9 @@ keeps every item and animation of the generator and adds:
   opens them in a Pixi v8 `ParticleContainer` reader
   ([tools/extended-viewer/index.html](tools/extended-viewer/index.html)), and
   **Benchmark** times crowds of that character (1 to 2000, baked rows vs
-  layered pieces) in your browser, on your GPU, stage by stage.
+  layered pieces) in your browser, on your GPU, stage by stage. **Luz 2.5D**
+  lights the character in 2.5D with its normal and relief maps (the ZIP and the
+  `.lpc` carry them too): a WebGL2 page with a flashlight that follows the mouse.
   **Character file (.lpc)** puts that PNG, that JSON and the character's own
   configuration in one compact file: the reader plays it
   (`ExtendedCharacter.fromLpc`), and **Open .lpc** brings the character back

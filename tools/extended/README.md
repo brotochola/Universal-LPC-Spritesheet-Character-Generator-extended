@@ -665,6 +665,58 @@ scale mirrors. `a` is alpha. Omitted values are `0` / `1`.
 Every piece is a rectangle of the same PNG, so a whole crowd can be drawn with a
 single Pixi `ParticleContainer` (one `Particle` per layer).
 
+**Floor and card (for lighting and games).**
+
+- `ground` on an action, `{ up: [x, y], left: …, down: …, right: … }`: the cell point
+  the character stands on in each direction, the soles of the standing frame. The
+  export writes it on every action (`groundPoint()` in
+  [`format.ts`](../../sources/extended/format.ts): `[32, 62]` facing the camera or away,
+  `[34, 62]` facing left and `[30, 62]` facing right, `[35, 62]` / `[29, 62]` for the female body: measured on the base body);
+  it stays where the feet stood while the body is in the air or lying.
+- `points.ground` on a frame overrides it, only where the body slides along the floor
+  inside the cell: *Shot, thrown back* (`die_shot_knockback`) carries it with the body;
+  the blast writes it on every frame (the same point).
+- `g: [x, y]` on a layer: the floor point under that layer's piece, for pieces that fly
+  apart (`die_blown`). Readers that do not need it ignore it.
+- `pitch` on a frame (degrees, default 0): how far the character's card leans back
+  around its ground line. 0 stands, 90 lies on the floor (a body seen from above), in
+  between while it goes down. Height above the floor is `ground.y − pixel.y` (÷ B in
+  world px) only on a standing card; on a card at pitch p a pixel `up` px above the
+  ground row lies `up / (A·sin p + B·cos p)` along the card. Set by the generators
+  ([`pitch.py`](pitch.py)): turned falls lean as far as they are turned (`min(|r|, 90)`),
+  LPC's `hurt` collapse 0/15/35/60/80/90, the blast as its shadow moves out; the rest
+  stands.
+- `lift` on a frame (screen px, default 0): the card's ground line is drawn that far
+  above the ground point (the blast's body in the air).
+
+**Lighting maps.** The ZIP and the `.lpc` carry two more PNGs with exactly the size and
+rects of the atlas (`meta.maps`), so a piece's UVs read them too:
+
+```jsonc
+"maps": { "normal": "character-extended-normal.png",
+          "height": "character-extended-height.png", "heightScale": 16, "space": "card" }
+```
+
+- **normal**: RGB = the card-space normal, x along the sprite's width, y up the sprite,
+  z out of it towards the camera, each 0..255 = −1..+1; A = the atlas alpha.
+- **height**: the *relief*, not an altitude: how far the pixel bulges out of its card,
+  along the camera ray, in px × `heightScale` (16: 1/16 px steps up to 15.9 px; R = G =
+  B); A = the atlas alpha.
+
+They come from a port of the "relieve" mode of the user's *Luz 2.5D* scene
+([`relief.ts`](../../sources/extended/relief.ts)): every silhouette part is inflated by
+its thickness (distance to the edge, max-filtered: cylinders and domes), plus the
+painted detail, then shape from shading turns each normal towards the angle with the
+estimated painted light that explains its brightness. It runs on each **whole source
+frame** of the standard sheet and the pieces are cut from it with their own masks
+([`piece-maps.ts`](../../sources/extended/piece-maps.ts)), so a cut edge has no false
+bevel; pixels the frame does not show take the nearest one it does; props get their own
+relief. Pre-turned pieces turn their maps with them (nearest, then the vectors are
+turned and mirrored). A layer's own `r`, `sx`, `sy` and the frame's `pitch` are the
+reader's job. The maps are made only when exported (the atlas is built a second time
+with them); `.lpc` stores them as `maps: { normal, height }` PNG bytes, and readers
+without lighting ignore them.
+
 ## Turned layers (rotation methods)
 
 Most layers are drawn as cut, mirrored or turned by quarter turns, which are
@@ -916,6 +968,28 @@ The game keeps its own clock for events and points: `crowd.frameAt(g, now)` is
 the frame word the shader computes; `guards.packed.clips[clip]` has the frame
 end times, so `indexAt(clip.ends, clip.loop, clip.loopStart, now - start)` gives
 the frame of the JSON whose `events` and `points` apply.
+
+### Lit viewer (Luz 2.5D)
+
+**Download → Luz 2.5D** opens
+[`light-viewer.html`](../../scripts/profile/light-viewer.html) (published by
+[`vite/vite-plugin-light-viewer.ts`](../../vite/vite-plugin-light-viewer.ts)) with the
+current character and its maps; on its own it takes a `.lpc` or the ZIP's PNG, JSON and
+maps. A few copies, each with its action and direction, stand on a floor in the scene's
+world projection (`screen_x = X`, `screen_y = A·Y − B·Z`, A = 0.7364193217154872,
+B = 0.7516549042792687, Y south, Z up). The light's floor point follows the mouse; the
+wheel or Q / E turn its cone; sliders set its height, range, intensity, the ambient level
+and the aperture; **View** shows the lit scene, the world normals (R east, G north,
+B up), the height above the floor, or the light alone.
+
+The renderer ([`gpu-light.ts`](../../scripts/profile/gpu-light.ts)) is the GPU crowd
+renderer with one more table, `frameLight` (pitch, lift, ground point per layer row),
+and the two maps. Per pixel: the world point is on the frame's card (hinged on the
+ground row, raised `lift`, leaning `pitch`) plus the relief along the camera ray; the
+normal goes through the layer's `rotate(r)·scale(sx, sy)` (inverse transpose), then
+onto the card, which faces the camera from 28° up standing (the scene's `personaje`
+elevation) and the sky lying. Shading is the scene's: Lambert, a cone with a soft edge,
+`(1 − d/range)²`, Blinn-Phong specular, ambient colour.
 
 ### Blast knock-back in a game
 

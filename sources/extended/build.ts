@@ -14,6 +14,7 @@ import { ANIMATION_OFFSETS } from "../state/constants.ts";
 import {
   buildAtlas,
   STANDARD_SHEET_HEIGHT,
+  type AtlasInput,
   type AtlasResult,
 } from "./atlas.ts";
 import { drawExtendedFrame, type PieceSource } from "./draw.ts";
@@ -35,6 +36,7 @@ import {
   type HeadPart,
 } from "./groups.ts";
 import { layerMap, seamPatch, type BodyPiece } from "./seams.ts";
+import type { PieceMaps } from "./piece-maps.ts";
 import type { RotateFn } from "./prerotate.ts";
 import type { RotationMethod } from "./rotate.ts";
 import { APP_DEFAULT_ROTATION, ROTATORS } from "./rotators.ts";
@@ -189,8 +191,13 @@ export type ExtendedBaked = Record<
 >;
 
 /** The extended export: one image with every drawing once, and the actions over it. */
-export type ExtendedAtlas = Omit<AtlasResult, "image"> & {
+export type ExtendedAtlas = Omit<AtlasResult, "image" | "maps"> & {
   canvas: HTMLCanvasElement;
+  /**
+   * The lighting maps (normal, relief) with the atlas's layout, made on the first call
+   * (the atlas is built again with `maps`: the same layout, plus the reliefs).
+   */
+  maps: () => PieceMaps;
 };
 
 /** Result of {@link buildExtendedRegion}. Every `y` is relative to the region top. */
@@ -741,7 +748,7 @@ function exportAtlas(
   built: Pick<ExtendedRegion, "order" | "actions" | "pieces" | "sheetPieces">,
   rotate?: { tag: string; fn: RotateFn },
 ): ExtendedAtlas {
-  const { image, ...result } = buildAtlas({
+  const input: AtlasInput = {
     // only the standard rows: custom animations below them are not split
     standard: canvasToRgba(
       standard,
@@ -758,14 +765,20 @@ function exportAtlas(
       action: built.actions[id],
     })),
     rotate,
-  });
+  };
+  const { image, ...result } = buildAtlas(input);
+  let maps: PieceMaps | undefined;
   const canvas = newCanvas(image.width, image.height);
   context(canvas).putImageData(
     new ImageData(new Uint8ClampedArray(image.data), image.width, image.height),
     0,
     0,
   );
-  return { ...result, canvas };
+  return {
+    ...result,
+    canvas,
+    maps: () => (maps ??= buildAtlas({ ...input, maps: true }).maps!),
+  };
 }
 
 /** Frame durations of an action (all directions share the same timing). */

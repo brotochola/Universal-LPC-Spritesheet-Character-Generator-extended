@@ -70,6 +70,8 @@ export const MAX_FRAME_LAYERS = 255;
 export const MAX_LAYERS = 0xffffff;
 /** Origins are stored in 1/16 px. */
 export const ORIGIN_UNIT = 16;
+/** Where a frame without `points.ground` stands: the soles of LPC's standing frames. */
+export const DEFAULT_GROUND: readonly [number, number] = [32, 62];
 
 /** Bytes per character of each instance stream. */
 export const INSTANCE_BYTES = {
@@ -329,6 +331,11 @@ export type PackedCharacter = {
   clipIndex: Map<string, number>;
   /** 4 words per layer (RGBA32UI). */
   layers: Uint32Array;
+  /**
+   * 4 floats per layer (RGBA32F), its frame's card for lighting: pitch (degrees), lift (px),
+   * ground point x, y in the cell (`points.ground`, default `DEFAULT_GROUND`).
+   */
+  frameLight: Float32Array;
   /** 8 floats per GENERAL layer (2 RGBA32F texels). */
   side: Float32Array;
   /** 4 words per clip (RGBA32UI). */
@@ -379,6 +386,7 @@ export function packCharacter(
   const clips: PackedClip[] = [];
   const clipIndex = new Map<string, number>();
   const layerWords: number[] = [];
+  const frameLight: number[] = [];
   const sideFloats: number[] = [];
   const lut: number[] = [];
   const frameWords: number[] = [];
@@ -399,6 +407,9 @@ export function packCharacter(
       let clipMax = 0;
       let translucent = false;
       frames.forEach((frame, i) => {
+        const pitch = frame.pitch ?? 0;
+        const ground =
+          frame.points?.ground ?? def.ground?.[dir] ?? DEFAULT_GROUND;
         const first = layerWords.length / 4;
         let area = 0;
         for (const layer of frame.layers) {
@@ -409,6 +420,7 @@ export function packCharacter(
             partialAlpha(layer.p),
           );
           layerWords.push(...packed.words);
+          frameLight.push(pitch, frame.lift ?? 0, ground[0], ground[1]);
           if (packed.side) {
             sideFloats.push(...packed.side);
             generalLayers++;
@@ -474,6 +486,7 @@ export function packCharacter(
     clips,
     clipIndex,
     layers: Uint32Array.from(layerWords),
+    frameLight: Float32Array.from(frameLight),
     side: Float32Array.from(sideFloats),
     clipTable,
     lut: Uint32Array.from(lut),

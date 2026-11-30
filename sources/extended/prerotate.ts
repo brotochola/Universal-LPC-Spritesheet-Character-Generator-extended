@@ -10,11 +10,20 @@
 // drawing order does not change.
 
 import type { ExtendedAction, ExtendedLayer, Point } from "./format.ts";
+import { turnNormals, type PieceMaps } from "./piece-maps.ts";
 import { makeRgba, type Rgba } from "./pixels.ts";
 import { isQuarterTurn, rotateNearest, type Rotated } from "./rotate.ts";
 
-/** A piece as the atlas stores it: pixels, rest position in the cell, pivot. */
-export type RestingPiece = { image: Rgba; at: Point; pivot: Point };
+/**
+ * A piece as the atlas stores it: pixels, rest position in the cell, pivot, and its
+ * lighting maps when the atlas makes them (turned with the piece).
+ */
+export type RestingPiece = {
+  image: Rgba;
+  at: Point;
+  pivot: Point;
+  maps?: PieceMaps;
+};
 
 export type RotateFn = (src: Rgba, angle: number, pivot: Point) => Rotated;
 
@@ -49,6 +58,7 @@ function compose(group: readonly Turning[]): {
   image: Rgba;
   owner: Rgba;
   pivot: Point;
+  maps: PieceMaps | null;
 } {
   let x0 = Infinity;
   let y0 = Infinity;
@@ -62,6 +72,9 @@ function compose(group: readonly Turning[]): {
   }
   const image = makeRgba(x1 - x0, y1 - y0);
   const owner = makeRgba(x1 - x0, y1 - y0);
+  const maps = group.every((g) => g.piece.maps)
+    ? { normal: makeRgba(x1 - x0, y1 - y0), height: makeRgba(x1 - x0, y1 - y0) }
+    : null;
   group.forEach(({ piece }, k) => {
     const { image: src, at } = piece;
     for (let y = 0; y < src.height; y++) {
@@ -72,6 +85,10 @@ function compose(group: readonly Turning[]): {
         image.data.set(src.data.subarray(s, s + 4), d);
         owner.data[d] = k + 1; // the later layer is drawn on top
         owner.data[d + 3] = 255;
+        if (maps && piece.maps) {
+          maps.normal.data.set(piece.maps.normal.data.subarray(s, s + 4), d);
+          maps.height.data.set(piece.maps.height.data.subarray(s, s + 4), d);
+        }
       }
     }
   });
@@ -80,6 +97,7 @@ function compose(group: readonly Turning[]): {
     image,
     owner,
     pivot: [p.at[0] + p.pivot[0] - x0, p.at[1] + p.pivot[1] - y0],
+    maps,
   };
 }
 
@@ -109,21 +127,48 @@ function turnGroup(
     return who.image.data[(oy * who.image.width + ox) * 4];
   };
   const parts = group.map(() => makeRgba(out.width, out.height));
+  // the maps turn nearest-neighbour, in the owners' frame; then their vectors turn
+  let maps: { src: PieceMaps; out: PieceMaps } | null = null;
+  if (composed.maps) {
+    const n = mirror(composed.maps.normal, composed.pivot, mx, my).image;
+    const h = mirror(composed.maps.height, composed.pivot, mx, my).image;
+    maps = {
+      src: {
+        normal: rotateNearest(n, angle, owners.pivot).image,
+        height: rotateNearest(h, angle, owners.pivot).image,
+      },
+      out: {
+        normal: makeRgba(out.width, out.height),
+        height: makeRgba(out.width, out.height),
+      },
+    };
+  }
+  /** Offset into the turned owners (and maps) of the nearest pixel a layer covered. */
+  const covered = (x: number, y: number): Point | null => {
+    for (let r = 0; r <= 2; r++) {
+      for (let j = -r; j <= r; j++) {
+        for (let l = -r; l <= r; l++) if (ownerAt(x + l, y + j)) return [l, j];
+      }
+    }
+    return null;
+  };
   for (let y = 0; y < out.height; y++) {
     for (let x = 0; x < out.width; x++) {
       const i = (y * out.width + x) * 4;
       if (out.data[i + 3] === 0) continue;
       // smoothing can reach a pixel no layer covered: take the nearest owner
-      let k = ownerAt(x, y);
-      for (let r = 1; !k && r <= 2; r++) {
-        for (let j = -r; j <= r && !k; j++) {
-          for (let l = -r; l <= r && !k; l++) k = ownerAt(x + l, y + j);
-        }
-      }
-      if (!k) k = group.length;
+      const off = covered(x, y);
+      const [ox, oy] = off ?? [0, 0];
+      const k = off ? ownerAt(x + ox, y + oy) : group.length;
       parts[k - 1].data.set(out.data.subarray(i, i + 4), i);
+      if (maps && off) {
+        const s = ((y + oy + dy) * who.image.width + x + ox + dx) * 4;
+        maps.out.normal.data.set(maps.src.normal.data.subarray(s, s + 4), i);
+        maps.out.height.data.set(maps.src.height.data.subarray(s, s + 4), i);
+      }
     }
   }
+  if (maps) turnNormals(maps.out.normal, angle, mx, my);
   const pivotCell: Point = [
     group[0].piece.at[0] + group[0].piece.pivot[0],
     group[0].piece.at[1] + group[0].piece.pivot[1],
@@ -151,10 +196,21 @@ function turnGroup(
       image.data.set(img.data.subarray(s, s + w * 4), y * w * 4);
     }
     const pivot: Point = [turned.pivot[0] - bx0, turned.pivot[1] - by0];
+    const cut = (from: Rgba): Rgba => {
+      const c = makeRgba(w, h);
+      for (let y = 0; y < h; y++) {
+        const s = ((by0 + y) * from.width + bx0) * 4;
+        c.data.set(from.data.subarray(s, s + w * 4), y * w * 4);
+      }
+      return c;
+    };
     return {
       image,
       pivot,
       at: [pivotCell[0] - pivot[0], pivotCell[1] - pivot[1]],
+      ...(maps && {
+        maps: { normal: cut(maps.out.normal), height: cut(maps.out.height) },
+      }),
     };
   });
 }
