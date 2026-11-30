@@ -66,8 +66,14 @@ import {
 
 /** How a crowd feeds the shader. */
 export type GpuVariant = {
-  /** Per-character data as attributes (`vertexAttribDivisor(L)`) or texelFetch by `gl_InstanceID / L`. */
-  instances: "attrib" | "texture";
+  /**
+   * `attrib`: instanced quads, per-character data as attributes (`vertexAttribDivisor(L)`);
+   * `texture`: instanced quads, per-character data by texelFetch at `gl_InstanceID / L`;
+   * `pull`: no instancing, `drawArrays(TRIANGLES, 0, 6 × characters × L)`, the quad from
+   * `gl_VertexID / 6` and per-character data by texelFetch (vertex pulling). Only with
+   * `frame: "time"` and no `motion`.
+   */
+  instances: "attrib" | "texture" | "pull";
   /** `time`: the shader finds the frame from the clock; `cpu`: the CPU uploads each frame word. */
   frame: "time" | "cpu";
   /** Position = POS + VEL × elapsed: nothing to upload while a character walks straight. */
@@ -79,6 +85,7 @@ export const GPU_VARIANTS = {
   "gpu-tex": { instances: "texture", frame: "time", motion: false },
   "gpu-cpuframe": { instances: "attrib", frame: "cpu", motion: false },
   "gpu-motion": { instances: "attrib", frame: "time", motion: true },
+  "gpu-pull": { instances: "pull", frame: "time", motion: false },
 } as const satisfies Record<string, GpuVariant>;
 
 const VERTEX = /* glsl */ `
@@ -119,8 +126,17 @@ flat out float vAlpha;
 ivec2 at(uint i) { return ivec2(int(i & ${TABLE_WIDTH - 1}u), int(i >> ${Math.log2(TABLE_WIDTH)}u)); }
 
 void main() {
+#if VERTEX_PULL
+  int quad = gl_VertexID / 6;
+  int vertex = gl_VertexID - quad * 6;
+  int id = vertex < 3 ? vertex : vertex - 2; // triangles 0 1 2 and 1 2 3
+  int c = quad / uL;
+  int k = quad - c * uL;
+#else
+  int id = gl_VertexID;
   int c = gl_InstanceID / uL;
   int k = gl_InstanceID - c * uL;
+#endif
 #if INSTANCE_TEX
   vec2 pos = texelFetch(uPosTex, at(uint(c)), 0).xy;
   uvec2 anim = texelFetch(uAnimTex, at(uint(c)), 0).xy;
@@ -150,7 +166,7 @@ void main() {
     return;
   }
   vec2 size = vec2(float(L.y & 0xfffu), float((L.y >> 12) & 0xfffu));
-  vec2 corner = vec2(float(gl_VertexID & 1), float(gl_VertexID >> 1));
+  vec2 corner = vec2(float(id & 1), float(id >> 1));
   vec2 v;
   if ((L.w & 0x100u) == 0u) {
     // quarter turns and ±1 scales: an integer origin and edge directions
@@ -307,7 +323,8 @@ export class GpuStage {
     if (p) return p;
     const gl = this.gl;
     const defines =
-      `#version 300 es\n#define INSTANCE_TEX ${variant.instances === "texture" ? 1 : 0}\n` +
+      `#version 300 es\n#define INSTANCE_TEX ${variant.instances === "attrib" ? 0 : 1}\n` +
+      `#define VERTEX_PULL ${variant.instances === "pull" ? 1 : 0}\n` +
       `#define CPU_FRAME ${variant.frame === "cpu" ? 1 : 0}\n#define MOTION ${variant.motion ? 1 : 0}\n`;
     const program = gl.createProgram();
     gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, defines + VERTEX));
@@ -656,7 +673,14 @@ export class GpuCrowd {
     const gl = character.stage.gl;
     const rows = Math.ceil(capacity / TABLE_WIDTH);
     // texture instances read whole rows: keep the arrays a whole number of rows long
-    const n = variant.instances === "texture" ? rows * TABLE_WIDTH : capacity;
+    const n = variant.instances === "attrib" ? capacity : rows * TABLE_WIDTH;
+    if (
+      variant.instances === "pull" &&
+      (variant.motion || variant.frame === "cpu")
+    )
+      throw new Error(
+        "Vertex pulling reads the frame from the clock, without motion",
+      );
     this.pos = new Float32Array(n * 2);
     this.anim = new Uint32Array(n * 2);
     this.vel = variant.motion ? new Float32Array(n * 2) : null;
@@ -939,7 +963,10 @@ export class GpuCrowd {
       for (const loc of [0, 1, 2, 3]) gl.vertexAttribDivisor(loc, this.layers);
       this.divisor = this.layers;
     }
-    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.count * this.layers);
+    if (this.variant.instances === "pull")
+      gl.drawArrays(gl.TRIANGLES, 0, 6 * this.count * this.layers);
+    else
+      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.count * this.layers);
     gl.bindVertexArray(null);
   }
 

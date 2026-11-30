@@ -299,8 +299,9 @@
               instanced call, the vertex shader finding each character's frame
               from the clock (<b>gpu-cpuframe</b>: the CPU finds it and uploads
               4 bytes per character; <b>gpu-tex</b>: per-character data read
-              from textures; <b>gpu-motion</b>: walking computed on the GPU).
-              They draw with nearest filtering whatever the Filter.
+              from textures; <b>gpu-pull</b>: the same without instancing, 6
+              vertices per quad; <b>gpu-motion</b>: walking computed on the
+              GPU). They draw with nearest filtering whatever the Filter.
             </li>
             <li>
               <b>upload/frame</b> is the bytes the CPU sends the GPU per frame

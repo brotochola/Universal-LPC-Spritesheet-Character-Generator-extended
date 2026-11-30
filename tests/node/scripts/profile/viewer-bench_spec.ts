@@ -276,7 +276,15 @@ test("parseArgs: short defaults, run lengths, and checked values", () => {
     [opts.counts, opts.modes, opts.warmup, opts.frames, opts.gpu, opts.filter],
     [
       [1, 10, 100, 500, 1000, 2000],
-      ["baked", "baked-trim", "layered", "gpu", "gpu-cpuframe", "gpu-motion"],
+      [
+        "baked",
+        "baked-trim",
+        "layered",
+        "gpu",
+        "gpu-pull",
+        "gpu-cpuframe",
+        "gpu-motion",
+      ],
       60,
       300,
       "auto",
@@ -536,6 +544,7 @@ test("GPU modes, movement and the upload column", () => {
     "gpu-tex",
     "gpu-cpuframe",
     "gpu-motion",
+    "gpu-pull",
   ]);
   assert.deepEqual(movesOf("still"), [false]);
   assert.deepEqual(movesOf("moving"), [true]);

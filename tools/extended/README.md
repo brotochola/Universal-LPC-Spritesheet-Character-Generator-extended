@@ -824,7 +824,10 @@ characters that changed and uploads the changed ranges with `bufferSubData`
 `drawArraysInstanced(TRIANGLE_STRIP, 0, 4, characters × L)`, L being the most
 layers a frame of the crowd's clips draws (12 for the default actions). Instance
 `i` is layer `i % L` of character `i / L`; per-character records come in with
-`vertexAttribDivisor(L)` (`gpu-tex`: from textures by `gl_InstanceID / L`). The
+`vertexAttribDivisor(L)` (`gpu-tex`: from textures by `gl_InstanceID / L`;
+`gpu-pull` draws `6 × characters × L` vertices without instancing and finds the
+quad from `gl_VertexID / 6`, because some GPUs, and SwiftShader, run tiny
+instances badly). The
 vertex shader takes `elapsed = time - start`, applies the clip's loop or
 `loopFrom` or holds the last frame (the reader's `ExtendedClip.indexAt` rule, in
 integers), reads the frame word from the LUT, fetches its layer `i % L` and
@@ -983,10 +986,12 @@ mode:
   (`texelFetch` by `gl_InstanceID / L`) instead of instanced attributes;
   `gpu-cpuframe`: the CPU finds each character's frame and uploads it (4 bytes
   per character per frame); `gpu-motion`: `gpu` with the walking computed in the
-  shader from a velocity.
+  shader from a velocity; `gpu-pull`: no instancing, one `drawArrays` of 6
+  vertices per quad, the quad found from `gl_VertexID` and the per-character
+  data read from textures (vertex pulling).
 
-The defaults are `baked`, `baked-trim`, `layered`, `gpu`, `gpu-cpuframe` and
-`gpu-motion`. **Movement** "walking" (`--move moving`, or `both` for each
+The defaults are `baked`, `baked-trim`, `layered`, `gpu`, `gpu-pull`,
+`gpu-cpuframe` and `gpu-motion`. **Movement** "walking" (`--move moving`, or `both` for each
 scenario still and walking) makes every character walk the way it faces at
 30-70 px/s and wrap around the screen, in every mode: positions change every
 frame, which is where position uploads show. Before its crowd,

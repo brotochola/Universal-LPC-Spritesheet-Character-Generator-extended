@@ -28,6 +28,8 @@
  *   (4 bytes per character per frame); the shader only looks up the layers.
  * - `gpu-motion`: `gpu` with the position computed in the shader from a velocity, so a
  *   walking crowd uploads nothing until a character wraps or restarts.
+ * - `gpu-pull`: `gpu-tex` without instancing: one `drawArrays` of 6 vertices per quad,
+ *   the quad from `gl_VertexID` (vertex pulling).
  */
 export const BENCH_MODES = [
   "baked",
@@ -40,6 +42,7 @@ export const BENCH_MODES = [
   "gpu-tex",
   "gpu-cpuframe",
   "gpu-motion",
+  "gpu-pull",
 ] as const;
 export type BenchMode = (typeof BENCH_MODES)[number];
 /** The modes that draw the standard spritesheet (they need one). */
@@ -81,6 +84,7 @@ export const MODE_LABELS: Readonly<Record<BenchMode, string>> = {
   "gpu-tex": "gpu-tex",
   "gpu-cpuframe": "gpu-cpuframe",
   "gpu-motion": "gpu-motion",
+  "gpu-pull": "gpu-pull",
 };
 
 export const DEFAULT_MODES: readonly BenchMode[] = [
@@ -88,6 +92,7 @@ export const DEFAULT_MODES: readonly BenchMode[] = [
   "baked-trim",
   "layered",
   "gpu",
+  "gpu-pull",
   "gpu-cpuframe",
   "gpu-motion",
 ];
