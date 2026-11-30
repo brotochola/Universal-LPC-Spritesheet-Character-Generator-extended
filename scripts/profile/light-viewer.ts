@@ -41,7 +41,11 @@ const DEFAULT_SLOTS: Slot[] = [
   { action: "blast_fly", dir: "right" },
 ];
 
-const light: LightParams = { ...DEFAULT_LIGHT };
+const light: LightParams = {
+  ...DEFAULT_LIGHT,
+  color: [...DEFAULT_LIGHT.color],
+  ambient: [...DEFAULT_LIGHT.ambient],
+};
 let loaded: {
   character: LitCharacter;
   crowd: GpuCrowd;
@@ -123,6 +127,44 @@ function slider(
   $("controls").append(row);
 }
 
+const hex = (c: readonly number[]): string =>
+  "#" +
+  c
+    .map((v) =>
+      Math.round(v * 255)
+        .toString(16)
+        .padStart(2, "0"),
+    )
+    .join("");
+
+/** A colour picker that writes into `target` (0..1 RGB). */
+function colour(label: string, target: [number, number, number]): void {
+  const row = document.createElement("label");
+  const input = document.createElement("input");
+  input.type = "color";
+  input.value = hex(target);
+  input.oninput = () => {
+    for (let k = 0; k < 3; k++)
+      target[k] = parseInt(input.value.slice(1 + 2 * k, 3 + 2 * k), 16) / 255;
+  };
+  row.append(label, input);
+  $("controls").append(row);
+}
+
+function toggle(
+  label: string,
+  get: () => boolean,
+  set: (v: boolean) => void,
+): void {
+  const row = document.createElement("label");
+  const input = document.createElement("input");
+  input.type = "checkbox";
+  input.checked = get();
+  input.onchange = () => set(input.checked);
+  row.append(label, input);
+  $("controls").append(row);
+}
+
 function controls(): void {
   slider(
     "Height",
@@ -163,6 +205,50 @@ function controls(): void {
     1,
     () => Math.round((light.half * 180) / Math.PI),
     (v) => (light.half = (v * Math.PI) / 180),
+  );
+  slider(
+    "Edge",
+    0,
+    1,
+    0.05,
+    () => light.coneSoft,
+    (v) => (light.coneSoft = v),
+  );
+  slider(
+    "Specular",
+    0,
+    2,
+    0.05,
+    () => light.spec,
+    (v) => (light.spec = v),
+  );
+  slider(
+    "Shininess",
+    1,
+    200,
+    1,
+    () => light.shininess,
+    (v) => (light.shininess = v),
+  );
+  slider(
+    "Soft shadow",
+    0,
+    4,
+    0.25,
+    () => light.soft,
+    (v) => (light.soft = v),
+  );
+  colour("Colour", light.color);
+  colour("Ambient col.", light.ambient);
+  toggle(
+    "Floor shadows",
+    () => light.floorShadows,
+    (v) => (light.floorShadows = v),
+  );
+  toggle(
+    "Body shadows",
+    () => light.spriteShadows,
+    (v) => (light.spriteShadows = v),
   );
   const row = document.createElement("label");
   const view = document.createElement("select");

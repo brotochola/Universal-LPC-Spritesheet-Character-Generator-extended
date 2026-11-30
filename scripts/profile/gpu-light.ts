@@ -30,7 +30,11 @@ import {
   dataTexture,
 } from "./gpu-crowd.ts";
 
-const LIT_UNITS = { light: 7, normal: 8, height: 9 };
+const LIT_UNITS = { light: 7, normal: 8, height: 9, hf: 10, hc: 11 };
+/** Highest point a character can reach (world px), where shadow rays stop looking. */
+const HF_MAX = 120;
+/** Floor rows kept above and below the view in the heightfield (lying bodies, tall shadows). */
+const HF_MARGIN = 48;
 
 export type LightParams = {
   /** Light position: floor X, Y and height Z (world px). */
@@ -51,6 +55,13 @@ export type LightParams = {
   shininess: number;
   /** 0 lit, 1 normals (world: R east, G north, B up), 2 height, 3 light only. */
   view: number;
+  /** Shadows cast on the floor, and on the characters (marching towards the light). */
+  floorShadows: boolean;
+  spriteShadows: boolean;
+  /** Penumbra of the floor shadows (world px, 0 = hard). */
+  soft: number;
+  /** Ray bias (world px). */
+  eps: number;
 };
 
 export const DEFAULT_LIGHT: LightParams = {
@@ -68,6 +79,10 @@ export const DEFAULT_LIGHT: LightParams = {
   spec: 0.35,
   shininess: 40,
   view: 0,
+  floorShadows: true,
+  spriteShadows: true,
+  soft: 1,
+  eps: 1.2,
 };
 
 const HEAD = /* glsl */ `#version 300 es
@@ -152,6 +167,43 @@ uniform vec2 uLd, uCone;
 uniform float uRange, uInt, uSpec, uShin;
 uniform vec3 uLC, uAmb;
 uniform int uView;
+uniform sampler2D uHF, uHC;
+uniform vec2 uHFo, uHFs;
+uniform float uHFmax, uEps, uSoft;
+uniform int uShadows; // 1 floor, 2 characters
+float decZ(vec4 t) { return (t.r * 65280.0 + t.g * 255.0) / 32.0; }
+float decId(vec4 t) { return t.b * 65280.0 + t.a * 255.0 - 1.0; }
+// does the 3D point P see the light? walk the floor heightfield towards it (a character
+// does not shadow itself: its own texels are skipped)
+bool shadowed(vec3 P, float selfId) {
+  vec2 L2 = uLight.xy - P.xy;
+  float d2 = length(L2);
+  if (d2 < 1e-3) return false;
+  vec2 u = L2 / d2;
+  float dz = (uLight.z - P.z) / d2;
+  float sMax = d2;
+  if (dz > 0.0) sMax = min(d2, (uHFmax - P.z) / dz + 1.0);
+  float s = 1.5;
+  vec2 o = P.xy - uHFo;
+  for (int it = 0; it < 700; it++) {
+    if (s >= sMax) break;
+    vec2 q = o + u * s;
+    if (q.x < 0.0 || q.y < 0.0 || q.x >= uHFs.x || q.y >= uHFs.y) break;
+    float zr = P.z + dz * s + uEps;
+    ivec2 qi = ivec2(q), ci = qi >> 3;
+    if (decZ(texelFetch(uHC, ci, 0)) <= zr) { // the whole 8x8 block is under the ray
+      vec2 cb = vec2(ci * 8);
+      float bx = u.x > 0.0 ? (cb.x + 8.0 - q.x) / u.x : (u.x < 0.0 ? (q.x - cb.x) / -u.x : 1e9);
+      float by = u.y > 0.0 ? (cb.y + 8.0 - q.y) / u.y : (u.y < 0.0 ? (q.y - cb.y) / -u.y : 1e9);
+      s += max(0.5, min(bx, by) + 0.05);
+      continue;
+    }
+    vec4 t = texelFetch(uHF, qi, 0);
+    if (decZ(t) > zr && abs(decId(t) - selfId) > 0.5) return true;
+    s += 1.25;
+  }
+  return false;
+}
 float cone(vec2 P2) {
   vec2 L = uLight.xy - P2;
   float d2 = length(L);
@@ -159,11 +211,13 @@ float cone(vec2 P2) {
   float cosA = d2 > 1e-4 ? -dot(L, uLd) / d2 : 1.0;
   return smoothstep(uCone.x, uCone.y, cosA) * pow(1.0 - d2 / uRange, 2.0) * uInt;
 }
-vec3 shade(vec3 albedo, vec3 P, vec3 n) {
+vec3 shade(vec3 albedo, vec3 P, vec3 n, float selfId) {
   vec3 L = uLight - P;
   vec3 Ln = L / max(length(L), 1e-6);
   float k = cone(P.xy);
   float ndl = max(0.0, dot(n, Ln));
+  // biased 2.5 px out of the surface along the normal, as the scene does
+  if ((uShadows & 2) != 0 && k > 0.0 && ndl > 0.0 && shadowed(P + n * 2.5, selfId)) k = 0.0;
   vec3 H = normalize(Ln + VIEW);
   float spec = ndl > 0.0 ? pow(max(0.0, dot(n, H)), uShin) * uSpec * k : 0.0;
   return albedo * (uAmb + uLC * ndl * k) + spec * uLC;
@@ -185,6 +239,7 @@ flat out vec2 vPos;
 flat out vec4 vLight;
 flat out vec4 vM;
 flat out float vAlpha;
+flat out float vId;
 void main() {
   int c = gl_InstanceID / uL;
   int k = gl_InstanceID - c * uL;
@@ -205,6 +260,7 @@ void main() {
   vLight = y.light;
   vM = vec4(y.u, y.w);
   vAlpha = float(y.L.y >> 24) / 255.0;
+  vId = float(c);
 }
 `;
 
@@ -222,6 +278,7 @@ flat in vec2 vPos;
 flat in vec4 vLight;
 flat in vec4 vM;
 flat in float vAlpha;
+flat in float vId;
 out vec4 o;
 void main() {
   vec4 c = texture(uAtlas, vUV); // premultiplied
@@ -235,7 +292,7 @@ void main() {
   else if (uView == 2) {
     float h = clamp(P.z / 64.0, 0.0, 1.0);
     rgb = vec3(0.16 + 0.84 * h, 0.31 + 0.69 * h * h, 1.0 - 0.75 * h) * c.a;
-  } else rgb = shade(uView == 3 ? vec3(0.67) * c.a : c.rgb, P, n);
+  } else rgb = shade(uView == 3 ? vec3(0.67) * c.a : c.rgb, P, n, vId);
   o = uPass == 0u ? vec4(rgb, c.a) : vec4(rgb, c.a) * vAlpha;
 }
 `;
@@ -263,9 +320,150 @@ void main() {
   if (uView == 3) g = vec3(0.67);
   vec3 L = uLight - P;
   float lit = max(0.0, L.z / length(L)) * cone(P.xy);
+  if (lit > 0.0 && (uShadows & 1) != 0) {
+    float vis = 0.0;
+    if (uSoft > 0.0) { // penumbra: four shifted tests
+      for (int q = 0; q < 4; q++) {
+        vec2 off = vec2(q == 0 ? 1.0 : q == 1 ? -1.0 : 0.0, q == 2 ? 1.0 : q == 3 ? -1.0 : 0.0) * uSoft;
+        vis += shadowed(P + vec3(off, 0.0), -2.0) ? 0.0 : 0.25;
+      }
+    } else vis = shadowed(P, -2.0) ? 0.0 : 1.0;
+    lit *= vis;
+  }
   o = vec4(g * (uAmb + uLC * lit), 1.0);
 }
 `;
+
+/**
+ * The floor heightfield, one texel per floor px (X, Y), RGBA8: the highest Z over it in
+ * 1/32 px (RG) and the character index + 1 (BA). Every opaque texel of every layer is a
+ * line from its point on the card + relief (front) to the mirrored point behind the card
+ * (card − relief): the volume of a standing card. Lying cards are flat on the floor.
+ */
+const HF_VS =
+  HEAD +
+  FIND +
+  CARD +
+  /* glsl */ `
+uniform sampler2D uAtlas, uHeight;
+uniform float uReliefScale;
+uniform vec2 uHFo, uHFs;
+out float vZ;
+flat out float vId;
+void main() {
+  int c = gl_InstanceID / uL;
+  int k = gl_InstanceID - c * uL;
+  Layer y = findLayer(c, k);
+  int t = gl_VertexID >> 1, e = gl_VertexID & 1;
+  int w = int(y.size.x);
+  int i = w > 0 ? t % w : 0, j = w > 0 ? t / w : 0;
+  ivec2 tc = ivec2(int(y.L.x & 0xffffu) + i, int(y.L.x >> 16) + j);
+  if (!y.ok || j >= int(y.size.y) || texelFetch(uAtlas, tc, 0).a < 0.5) {
+    gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+    return;
+  }
+  float relief = max(texelFetch(uHeight, tc, 0).r * 255.0 / uReliefScale, 0.75);
+  vec2 cell = y.o + y.u * (float(i) + 0.5) + y.w * (float(j) + 0.5);
+  vec3 P = cardPoint(y.light, y.pos, cell, e == 1 ? relief : -relief);
+  P.y += e == 1 ? 0.75 : -0.75; // cover the floor rows between card rows
+  vZ = P.z;
+  vId = float(c);
+  vec2 q = (P.xy - uHFo) / uHFs * 2.0 - 1.0;
+  gl_Position = vec4(q, 0.0, 1.0);
+}
+`;
+
+const HF_FS =
+  HEAD +
+  /* glsl */ `
+in float vZ;
+flat in float vId;
+out vec4 o;
+void main() {
+  float Z = clamp(vZ, 0.0, 2047.0);
+  if (Z < 0.5) discard; // flat on the floor: hides nothing
+  gl_FragDepth = 1.0 - Z / 2048.0;
+  float zq = floor(Z * 32.0 + 0.5), id = vId + 1.0;
+  o = vec4(floor(zq / 256.0), mod(zq, 256.0), floor(id / 256.0), mod(id, 256.0)) / 255.0;
+}
+`;
+
+/** The highest texel of each 8x8 block of the heightfield. */
+const COARSE_FS =
+  HEAD +
+  /* glsl */ `
+uniform sampler2D uHF;
+uniform vec2 uHFs;
+out vec4 o;
+void main() {
+  ivec2 c = ivec2(gl_FragCoord.xy);
+  float m = 0.0;
+  for (int dy = 0; dy < 8; dy++) for (int dx = 0; dx < 8; dx++) {
+    ivec2 p = c * 8 + ivec2(dx, dy);
+    if (p.x >= int(uHFs.x) || p.y >= int(uHFs.y)) continue;
+    vec4 t = texelFetch(uHF, p, 0);
+    m = max(m, (t.r * 65280.0 + t.g * 255.0) / 32.0);
+  }
+  float zq = clamp(floor(m * 32.0 + 1.0), 0.0, 65535.0);
+  o = vec4(floor(zq / 256.0), mod(zq, 256.0), 0.0, 0.0) / 255.0;
+}
+`;
+
+type Target = {
+  fb: WebGLFramebuffer;
+  tex: WebGLTexture;
+  rb: WebGLRenderbuffer | null;
+  w: number;
+  h: number;
+};
+
+function target(
+  gl: WebGL2RenderingContext,
+  w: number,
+  h: number,
+  depth: boolean,
+): Target {
+  const tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, w, h);
+  for (const [p, v] of [
+    [gl.TEXTURE_MIN_FILTER, gl.NEAREST],
+    [gl.TEXTURE_MAG_FILTER, gl.NEAREST],
+    [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],
+    [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
+  ])
+    gl.texParameteri(gl.TEXTURE_2D, p, v);
+  const fb = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+  gl.framebufferTexture2D(
+    gl.FRAMEBUFFER,
+    gl.COLOR_ATTACHMENT0,
+    gl.TEXTURE_2D,
+    tex,
+    0,
+  );
+  let rb: WebGLRenderbuffer | null = null;
+  if (depth) {
+    rb = gl.createRenderbuffer();
+    gl.bindRenderbuffer(gl.RENDERBUFFER, rb);
+    gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h);
+    gl.framebufferRenderbuffer(
+      gl.FRAMEBUFFER,
+      gl.DEPTH_ATTACHMENT,
+      gl.RENDERBUFFER,
+      rb,
+    );
+  }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  return { fb, tex, rb, w, h };
+}
+
+function freeTarget(gl: WebGL2RenderingContext, t: Target | null): void {
+  if (!t) return;
+  gl.deleteFramebuffer(t.fb);
+  gl.deleteTexture(t.tex);
+  if (t.rb) gl.deleteRenderbuffer(t.rb);
+}
 
 type Prog = {
   program: WebGLProgram;
@@ -319,6 +517,8 @@ function imageTexture(
 export class LitCharacter {
   readonly base: GpuCharacter;
   readonly reliefScale: number;
+  /** Texels of the largest piece: vertices per layer in the heightfield pass (× 2). */
+  readonly maxPieceArea: number;
   private textures: WebGLTexture[];
 
   constructor(
@@ -329,6 +529,10 @@ export class LitCharacter {
   ) {
     this.base = new GpuCharacter(stage, doc, image);
     this.reliefScale = doc.meta.maps?.heightScale ?? 16;
+    this.maxPieceArea = Math.max(
+      1,
+      ...Object.values(doc.pieces).map((p) => p.rect[2] * p.rect[3]),
+    );
     const gl = stage.gl;
     const light = this.base.packed.frameLight;
     this.textures = [
@@ -365,14 +569,106 @@ export class LitRenderer {
   elevation = (28 * Math.PI) / 180;
   private sprite: Prog;
   private ground: Prog;
+  private hf: Prog;
+  private coarse: Prog;
   private vao: WebGLVertexArrayObject;
+  private hfTarget: Target | null = null;
+  private hcTarget: Target | null = null;
 
   constructor(stage: GpuStage) {
     this.stage = stage;
     const gl = stage.gl;
     this.sprite = link(gl, SPRITE_VS, SPRITE_FS);
     this.ground = link(gl, GROUND_VS, GROUND_FS);
+    this.hf = link(gl, HF_VS, HF_FS);
+    this.coarse = link(gl, GROUND_VS, COARSE_FS);
     this.vao = gl.createVertexArray();
+  }
+
+  /** The heightfield's floor rectangle: origin (X, Y) and size, from the view. */
+  private hfRect(): { x: number; y: number; w: number; h: number } {
+    const v = this.view;
+    const A = PROJECTION_A;
+    return {
+      x: Math.floor(v.x),
+      y: Math.floor(v.y / A) - HF_MARGIN,
+      w: Math.ceil(v.w),
+      h: Math.ceil(v.h / A) + 2 * HF_MARGIN,
+    };
+  }
+
+  /** Builds the floor heightfield and its 8x8 maxima from the crowd at `time`. */
+  private buildHeightfield(
+    time: number,
+    character: LitCharacter,
+    crowd: GpuCrowd,
+  ): void {
+    const gl = this.stage.gl;
+    const r = this.hfRect();
+    if (!this.hfTarget || this.hfTarget.w !== r.w || this.hfTarget.h !== r.h) {
+      freeTarget(gl, this.hfTarget);
+      freeTarget(gl, this.hcTarget);
+      this.hfTarget = target(gl, r.w, r.h, true);
+      this.hcTarget = target(gl, (r.w >> 3) + 1, (r.h >> 3) + 1, false);
+    }
+    const hf = this.hfTarget;
+    const hc = this.hcTarget!;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, hf.fb);
+    gl.viewport(0, 0, hf.w, hf.h);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clearDepth(1);
+    gl.depthMask(true);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LESS);
+    gl.disable(gl.BLEND);
+    const p = this.hf;
+    gl.useProgram(p.program);
+    this.tableUniforms(p, time, character, crowd);
+    gl.uniform2f(p.u("uHFo"), r.x, r.y);
+    gl.uniform2f(p.u("uHFs"), r.w, r.h);
+    gl.drawArraysInstanced(
+      gl.LINES,
+      0,
+      2 * character.maxPieceArea,
+      crowd.count * crowd.layers,
+    );
+    gl.disable(gl.DEPTH_TEST);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, hc.fb);
+    gl.viewport(0, 0, hc.w, hc.h);
+    gl.useProgram(this.coarse.program);
+    gl.activeTexture(gl.TEXTURE0 + LIT_UNITS.hf);
+    gl.bindTexture(gl.TEXTURE_2D, hf.tex);
+    gl.uniform1i(this.coarse.u("uHF"), LIT_UNITS.hf);
+    gl.uniform2f(this.coarse.u("uHFs"), r.w, r.h);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  /** The tables, the clock and the maps, for the programs that place layers. */
+  private tableUniforms(
+    p: Prog,
+    time: number,
+    character: LitCharacter,
+    crowd: GpuCrowd,
+  ): void {
+    const gl = this.stage.gl;
+    for (const [name, unit] of [
+      ["uLayers", UNITS.layers],
+      ["uSide", UNITS.side],
+      ["uClips", UNITS.clips],
+      ["uLut", UNITS.lut],
+      ["uPosTex", UNITS.pos],
+      ["uAnimTex", UNITS.anim],
+      ["uAtlas", UNITS.atlas],
+      ["uFrameLight", LIT_UNITS.light],
+      ["uNormal", LIT_UNITS.normal],
+      ["uHeight", LIT_UNITS.height],
+    ] as const)
+      gl.uniform1i(p.u(name), unit);
+    gl.uniform1ui(p.u("uTime"), time);
+    gl.uniform1i(p.u("uL"), crowd.layers);
+    gl.uniform1f(p.u("uElev"), this.elevation);
+    gl.uniform1f(p.u("uReliefScale"), character.reliefScale);
   }
 
   setView(x: number, y: number, w: number, h: number): void {
@@ -401,6 +697,19 @@ export class LitRenderer {
       L.ambient[2] * L.ambientLevel,
     );
     gl.uniform1i(p.u("uView"), L.view);
+    const r = this.hfRect();
+    gl.uniform1i(p.u("uHF"), LIT_UNITS.hf);
+    gl.uniform1i(p.u("uHC"), LIT_UNITS.hc);
+    gl.uniform2f(p.u("uHFo"), r.x, r.y);
+    gl.uniform2f(p.u("uHFs"), r.w, r.h);
+    gl.uniform1f(p.u("uHFmax"), HF_MAX);
+    gl.uniform1f(p.u("uEps"), L.eps);
+    gl.uniform1f(p.u("uSoft"), L.soft);
+    gl.uniform1i(
+      p.u("uShadows"),
+      (L.floorShadows && this.hfTarget ? 1 : 0) |
+        (L.spriteShadows && this.hfTarget ? 2 : 0),
+    );
   }
 
   render(
@@ -411,6 +720,18 @@ export class LitRenderer {
   ): void {
     const gl = this.stage.gl;
     const time = Math.floor(timeMs) >>> 0;
+    gl.bindVertexArray(this.vao);
+    character.bind();
+    crowd.bindInstances();
+    const shadows =
+      crowd.count > 0 && (light.floorShadows || light.spriteShadows);
+    if (shadows) this.buildHeightfield(time, character, crowd);
+    gl.activeTexture(gl.TEXTURE0 + LIT_UNITS.hf);
+    gl.bindTexture(gl.TEXTURE_2D, shadows ? this.hfTarget!.tex : null);
+    gl.activeTexture(gl.TEXTURE0 + LIT_UNITS.hc);
+    gl.bindTexture(gl.TEXTURE_2D, shadows ? this.hcTarget!.tex : null);
+    const lit = { ...light, floorShadows: shadows && light.floorShadows };
+    lit.spriteShadows = shadows && light.spriteShadows;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
     gl.clearDepth(1);
@@ -422,7 +743,7 @@ export class LitRenderer {
     gl.disable(gl.DEPTH_TEST);
     gl.disable(gl.BLEND);
     gl.useProgram(this.ground.program);
-    this.lightUniforms(this.ground, light);
+    this.lightUniforms(this.ground, lit);
     gl.uniform4f(
       this.ground.u("uScreen"),
       this.view.x,
@@ -436,22 +757,8 @@ export class LitRenderer {
     // the characters: opaque, then translucent
     const p = this.sprite;
     gl.useProgram(p.program);
-    character.bind();
-    crowd.bindInstances();
-    for (const [name, unit] of [
-      ["uLayers", UNITS.layers],
-      ["uSide", UNITS.side],
-      ["uClips", UNITS.clips],
-      ["uLut", UNITS.lut],
-      ["uPosTex", UNITS.pos],
-      ["uAnimTex", UNITS.anim],
-      ["uAtlas", UNITS.atlas],
-      ["uFrameLight", LIT_UNITS.light],
-      ["uNormal", LIT_UNITS.normal],
-      ["uHeight", LIT_UNITS.height],
-    ] as const)
-      gl.uniform1i(p.u(name), unit);
-    this.lightUniforms(p, light);
+    this.tableUniforms(p, time, character, crowd);
+    this.lightUniforms(p, lit);
     const v = this.view;
     gl.uniform4f(
       p.u("uCamera"),
@@ -475,10 +782,6 @@ export class LitRenderer {
       1 / character.base.width,
       1 / character.base.height,
     );
-    gl.uniform1ui(p.u("uTime"), time);
-    gl.uniform1i(p.u("uL"), crowd.layers);
-    gl.uniform1f(p.u("uElev"), this.elevation);
-    gl.uniform1f(p.u("uReliefScale"), character.reliefScale);
     gl.enable(gl.DEPTH_TEST);
     gl.depthFunc(gl.LEQUAL);
     const n = crowd.count * crowd.layers;

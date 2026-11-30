@@ -978,8 +978,9 @@ current character and its maps; on its own it takes a `.lpc` or the ZIP's PNG, J
 maps. A few copies, each with its action and direction, stand on a floor in the scene's
 world projection (`screen_x = X`, `screen_y = A·Y − B·Z`, A = 0.7364193217154872,
 B = 0.7516549042792687, Y south, Z up). The light's floor point follows the mouse; the
-wheel or Q / E turn its cone; sliders set its height, range, intensity, the ambient level
-and the aperture; **View** shows the lit scene, the world normals (R east, G north,
+wheel or Q / E turn its cone; sliders set its height, range, intensity, the ambient level,
+the aperture and its soft edge, specular and shininess, the shadows' soft edge; pickers
+set the light and ambient colours; checkboxes turn the floor and body shadows on; **View** shows the lit scene, the world normals (R east, G north,
 B up), the height above the floor, or the light alone.
 
 The renderer ([`gpu-light.ts`](../../scripts/profile/gpu-light.ts)) is the GPU crowd
@@ -990,6 +991,15 @@ normal goes through the layer's `rotate(r)·scale(sx, sy)` (inverse transpose), 
 onto the card, which faces the camera from 28° up standing (the scene's `personaje`
 elevation) and the sky lying. Shading is the scene's: Lambert, a cone with a soft edge,
 `(1 − d/range)²`, Blinn-Phong specular, ambient colour.
+
+**Shadows** (the scene's GPU engine). Every frame the characters are drawn into a floor
+heightfield, one texel per floor px (X, Y), RGBA8: the highest Z in 1/32 px and the
+character index. Each opaque texel of each layer is a line from its point on the card
+plus the relief to the mirrored point behind the card (a standing card gets its back
+half); a lying card (pitch 90) lies at Z ≈ relief, so it casts a low, flat shadow. An 8x8
+maxima grid lets rays skip empty floor. The floor marches each pixel towards the light
+(4 shifted rays for a soft edge); a character pixel marches from 2.5 px out along its
+normal and skips its own character's texels (a card does not shadow itself).
 
 ### Blast knock-back in a game
 
