@@ -3,6 +3,7 @@ import { test } from "node:test";
 
 import {
   benchPageUrl,
+  checkLines,
   findCharacters,
   gcFromTrace,
   parseArgs,
@@ -24,15 +25,24 @@ import {
   STANDARD_ROWS,
   STANDARD_ROW_COUNT,
   bakedRows,
+  bytes,
   charactersFromQuery,
   fpsEstimate,
+  gpuStaticNotes,
   isBaked,
+  isGpu,
+  markdownTables,
+  modeLabel,
+  movesOf,
   opaqueBounds,
   resolveGpuMethod,
   resultHeadings,
   resultUnits,
   summarize,
+  uploadBytes,
   type BenchMode,
+  type BenchResults,
+  type GpuStaticInfo,
   type FrameStats,
   type Stats,
 } from "../../../../scripts/profile/viewer-bench-shared.ts";
@@ -518,4 +528,186 @@ test("runnerMarkdown: no trimming line without a scenario that trimmed", () => {
     runner: { memFrames: 0 },
   } as unknown as ViewerBenchFile;
   assert.doesNotMatch(runnerMarkdown(file), /Trimming/);
+});
+
+test("GPU modes, movement and the upload column", () => {
+  assert.deepEqual(BENCH_MODES.filter(isGpu), [
+    "gpu",
+    "gpu-tex",
+    "gpu-cpuframe",
+    "gpu-motion",
+  ]);
+  assert.deepEqual(movesOf("still"), [false]);
+  assert.deepEqual(movesOf("moving"), [true]);
+  assert.deepEqual(movesOf("both"), [false, true]);
+  assert.equal(
+    modeLabel({ mode: "gpu-motion", move: true }),
+    "gpu-motion · moving",
+  );
+  assert.equal(modeLabel({ mode: "baked" }), "baked");
+  assert.equal(bytes(18), "18 B");
+  assert.equal(bytes(2048), "2.0 KB");
+  assert.equal(bytes(3 * 1048576), "3.00 MB");
+  assert.equal(bytes(NaN), "–");
+  assert.equal(
+    uploadBytes({
+      drawCalls: 1,
+      bufferUploads: 1,
+      bufferBytes: 800,
+      textureUploads: 1,
+      textureBytes: 16,
+    }),
+    816,
+  );
+  assert.equal(
+    uploadBytes({
+      drawCalls: 1,
+      bufferUploads: 0,
+      bufferBytes: 5,
+      textureUploads: 0,
+    }),
+    5,
+  );
+  const opts = parseArgs([
+    "node",
+    "bench",
+    "--data",
+    "/d",
+    "--move",
+    "both",
+    "--check",
+    "--counts",
+    "1000,50000",
+  ]);
+  assert.deepEqual(
+    [opts.movement, opts.check, opts.counts],
+    ["both", true, [1000, 50000]],
+  );
+  assert.deepEqual(
+    [parseArgs(["node", "bench", "--data", "/d"]).movement],
+    ["still"],
+  );
+  assert.throws(
+    () => parseArgs(["node", "bench", "--data", "/d", "--move", "fly"]),
+    /fly is not one of/,
+  );
+});
+
+const GPU_INFO: GpuStaticInfo = {
+  name: "male",
+  bytes: {
+    atlas: 2940288,
+    layers: 196608,
+    side: 16,
+    clips: 6208,
+    lut: 65536,
+    total: 3208656,
+  },
+  stats: {
+    clips: 388,
+    frames: 2476,
+    layers: 12043,
+    generalLayers: 0,
+    translucentLayers: 89,
+    lutSlots: 16007,
+    maxLayers: 12,
+  },
+  layersPerCharacter: 12,
+  instanceBytes: 16,
+  timings: { scanMs: 5, packMs: 20, uploadMs: 4 },
+};
+
+test("markdownTables: moving rows after still ones, upload column, the GPU static upload once", () => {
+  const gpu = (mode: BenchMode, move: boolean): RunnerScenario => ({
+    ...scenario(mode, 10),
+    move,
+    gl: {
+      frames: 30,
+      drawCalls: 1,
+      bufferUploads: 1.5,
+      bufferBytes: move ? 80 : 18,
+      textureUploads: 0,
+      textureBytes: 0,
+      uniformCalls: 1,
+    },
+    setup: {
+      ...scenario(mode, 10).setup,
+      gpu: [{ ...GPU_INFO, instanceBytes: mode === "gpu-motion" ? 24 : 16 }],
+    },
+  });
+  const results = {
+    canvas: [1280, 720],
+    options: { frames: 300, warmup: 60, actions: ["walk"], filter: "nearest" },
+    load: {
+      renderer: { renderer: "WebGL", webglVersion: null, timerQuery: true },
+      crossOriginIsolated: false,
+      characters: [],
+    },
+    scenarios: [
+      gpu("gpu-motion", true),
+      gpu("gpu", true),
+      gpu("gpu", false),
+      { ...scenario("layered", 10), move: true },
+    ],
+  } as unknown as BenchResults;
+  const md = markdownTables(results);
+  const rows = md
+    .split("\n")
+    .filter((l) => /^\| (gpu|layered)/.test(l))
+    .map((l) =>
+      l
+        .split("|")
+        .slice(1, 6)
+        .map((c) => c.trim())
+        .join(" | "),
+    );
+  assert.deepEqual(rows, [
+    "gpu | 10 | 100 (60) | 1 | 18 B",
+    "layered · moving | 10 | 100 (60) | 3 | 2.0 KB",
+    "gpu · moving | 10 | 100 (60) | 1 | 80 B",
+    "gpu-motion · moving | 10 | 100 (60) | 1 | 80 B",
+  ]);
+  const notes = md.split("\n").filter((l) => l.startsWith("GPU static upload"));
+  assert.equal(notes.length, 1);
+  assert.match(
+    notes[0],
+    /male \(once per character file\): 3\.06 MB = atlas 2\.80 MB \+ layer table 192\.0 KB \(12043 layers, 16 B each\)/,
+  );
+  assert.match(
+    notes[0],
+    /L = 12; per-character record: gpu 16 B, gpu-motion 24 B\./,
+  );
+  assert.deepEqual(gpuStaticNotes([scenario("baked", 1)]), []);
+});
+
+test("checkLines: one line per character and GPU mode", () => {
+  const result = {
+    renderer: "SwiftShader",
+    clips: 388,
+    times: [0, 100],
+    pixels: 1000,
+    drawn: 400,
+    mismatched: 0,
+    maxChannelDiff: 0,
+    worst: [],
+  };
+  assert.deepEqual(checkLines([{ name: "male", mode: "gpu", result }]), [
+    "Pixel check, male, gpu vs layered (Pixi): 388 clips × 2 times (0, 100 ms), 400 character pixels of 1000 compared: all identical.",
+  ]);
+  const [bad] = checkLines([
+    {
+      name: "male",
+      mode: "gpu-tex",
+      result: {
+        ...result,
+        mismatched: 3,
+        maxChannelDiff: 40,
+        worst: [{ clip: "walk/up", time: 100, pixels: 3 }],
+      },
+    },
+  ]);
+  assert.match(
+    bad,
+    /3 differ \(max channel difference 40; walk\/up at 100 ms: 3\)\.$/,
+  );
 });

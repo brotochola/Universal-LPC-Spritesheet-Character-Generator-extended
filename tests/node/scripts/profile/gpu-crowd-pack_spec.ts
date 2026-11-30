@@ -46,7 +46,10 @@ const pieces: Doc["pieces"] = {
   smear: { rect: [40, 40, 9, 9], at: [5, 5], pivot: [0, 0] },
 };
 
-const frame = (t: number, ...layers: ExtendedFrame["layers"]): ExtendedFrame => ({
+const frame = (
+  t: number,
+  ...layers: ExtendedFrame["layers"]
+): ExtendedFrame => ({
   t,
   layers,
 });
@@ -187,7 +190,9 @@ test("packLayer: any other angle or scale goes to the side table, Pixi's arithme
     assert.ok(packed.side);
     const want = pixiCorners(layer);
     const [x, y] = layerCorner(packed.words, packed.side, 1, 1);
-    assert.ok(Math.abs(x - want[3][0]) < 1e-9 && Math.abs(y - want[3][1]) < 1e-9);
+    assert.ok(
+      Math.abs(x - want[3][0]) < 1e-9 && Math.abs(y - want[3][1]) < 1e-9,
+    );
   }
 });
 
@@ -197,7 +202,10 @@ test("packLayer: alpha as Pixi stores it, translucent flag, missing pieces draw 
   assert.ok(smear.words[3] & LAYER_TRANSLUCENT);
   const soft = packLayer({ pieces }, { p: "body" }, 0, true);
   assert.ok(soft.words[3] & LAYER_TRANSLUCENT);
-  assert.equal(packLayer({ pieces }, { p: "body" }, 0).words[3] & LAYER_TRANSLUCENT, 0);
+  assert.equal(
+    packLayer({ pieces }, { p: "body" }, 0).words[3] & LAYER_TRANSLUCENT,
+    0,
+  );
   const missing = packLayer({ pieces }, { p: "nope" }, 0);
   assert.deepEqual(missing.words, [0, 0, 0, 0]);
   assert.equal(missing.area, 0);
@@ -226,10 +234,7 @@ test("packCharacter: layer rows, frame words, clip table and LUT agree with inde
   assert.ok(kneel.translucent);
   const ci = packed.clipIndex.get("kneel/left")!;
   assert.equal(packed.clipTable[ci * 4], kneel.lutBase);
-  assert.equal(
-    packed.clipTable[ci * 4 + 1],
-    5 | CLIP_LOOP | CLIP_TRANSLUCENT,
-  );
+  assert.equal(packed.clipTable[ci * 4 + 1], 5 | CLIP_LOOP | CLIP_TRANSLUCENT);
   assert.equal(packed.clipTable[ci * 4 + 2], 515);
   assert.equal(packed.clipTable[ci * 4 + 3], 115);
   const shoot = packed.clips[packed.clipIndex.get("shoot/up")!];
@@ -277,8 +282,14 @@ test("lutFrame: playback rate, start in the future, clock wrap", () => {
   const packed = packCharacter(doc);
   const walk = packed.clipIndex.get("walk/up")!;
   const c = packed.clips[walk];
-  assert.equal(lutFrame(packed, walk, 120, 2), packed.frameWords[c.frameBase + 2]);
-  assert.equal(lutFrame(packed, walk, 120, 0.5), packed.frameWords[c.frameBase]);
+  assert.equal(
+    lutFrame(packed, walk, 120, 2),
+    packed.frameWords[c.frameBase + 2],
+  );
+  assert.equal(
+    lutFrame(packed, walk, 120, 0.5),
+    packed.frameWords[c.frameBase],
+  );
   assert.equal(elapsedMs(5, 10), 0);
   assert.equal(elapsedMs(5, 0xfffffff0), 21); // the clock wrapped after the start
   assert.equal(elapsedMs(1000, 400), 600);
