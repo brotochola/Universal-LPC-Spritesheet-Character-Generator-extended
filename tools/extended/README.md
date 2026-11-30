@@ -328,8 +328,11 @@ So far, for the `male` and `female` body types:
     backs of the waists matched, without halfslash's pulled-back far arm: the
     guard's lead fist stays up, pulled back to the chin, and the guard's back hair is
     kept (halfslash's flies back with a lunge these legs do not make); the fist stays
-    2 px inside the cell. Facing the camera and away from it, the jab's construction
-    with the right hand (no mirrored torso);
+    2 px inside the cell. Facing the camera, the jab's construction with the right
+    hand (no mirrored torso). Away from the camera the punching arm stays in sight in
+    every frame: the guard's own right arm raised 3 px half way and 2 px on the way
+    back, and out `slash_up_4`'s raised right arm on the guard's shoulder, the fist
+    beside the head;
   - `kick` (*Kick*): a front kick. From the side, a push kick with the lead leg: the
     guard without its front leg stands on the rear leg (`-support`); the kicking leg
     is the standing frame's straight leg seen from the front (`idle_down_0`, from the

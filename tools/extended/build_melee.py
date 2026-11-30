@@ -539,8 +539,38 @@ def cross_side(a, d):
                   (g.layers(), CROSS_T[3])])
 
 
+CROSS_UP_ARM = ("slash", "up", 4)            # the right arm raised, its fist beside the head
+CROSS_UP_RECT = [40, 26, 56, 43]
+
+
+def cross_up(a):
+    """Away from the camera the punching arm stays in sight in every frame: half way and
+    on the way back the guard's own right arm, raised 3 and 2 px; out, slash up 4's raised
+    right arm (the fist beside the head, clear of it), put on the guard's shoulder (the
+    heads matched), the shoulders leaning in a pixel."""
+    bt = a.bt
+    g = a.guards["up"]
+    G = g.G
+    A = max(g.ps[:2], key=lambda q: q[:, 1].mean())
+    p = Pose(a, *G, erase=[rect_of(A)], tag="upper-noright")
+    arm = a.cut("rightarm", "arms", *G, rects=[rect_of(A)])
+    raised = a.hand("crossraised", *CROSS_UP_ARM, CROSS_UP_RECT)
+    gx, gy, _, _ = head_box(bt, *G)
+    tx, ty, _, _ = head_box(bt, *CROSS_UP_ARM)
+    ox, oy = gx - tx, gy - ty
+    m = cell_mask(f"body/bodies/{bt}", *CROSS_UP_ARM)
+    r = CROSS_UP_RECT
+    sub = m[r[1]:r[3], r[0]:r[2]]
+    ys, xs = np.where(sub)
+    fist = (xs[ys <= ys.min() + 3].mean() + r[0] + ox + 1, ys.min() + r[1] + oy + 1)
+    half = p.layers(0, 0, front=[L(arm, 0, -3)])
+    out_ = p.layers(1, -1, front=[L(raised, ox + 1, oy - 1)])
+    back = p.layers(0, 0, front=[L(arm, 0, -2)])
+    return timed([(half, CROSS_T[0]), (out_, CROSS_T[1], fist), (back, CROSS_T[2]), (g.layers(), CROSS_T[3])])
+
+
 def cross(a):
-    return {"up": punch_up(a, "right", CROSS_T), "left": cross_side(a, "left"),
+    return {"up": cross_up(a), "left": cross_side(a, "left"),
             "down": punch_down(a, "right", CROSS_T), "right": cross_side(a, "right")}
 
 

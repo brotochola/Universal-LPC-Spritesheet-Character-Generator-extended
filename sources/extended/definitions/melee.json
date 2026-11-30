@@ -402,20 +402,20 @@
           "erase": [[27, 32, 50, 46]],
           "fill": 6
         },
-        "spellcast_up_5.melee-raisedright": {
-          "kind": "arms",
-          "anim": "spellcast",
-          "dir": "up",
-          "frame": 5,
-          "rects": [[46, 21, 57, 33]],
-          "whole": [[46, 21, 57, 33]]
-        },
         "1h_halfslash_up_1.melee-rightarm": {
           "kind": "arms",
           "anim": "halfslash",
           "dir": "up",
           "frame": 1,
           "rects": [[27, 32, 50, 46]]
+        },
+        "slash_up_4.melee-crossraised": {
+          "kind": "arms",
+          "anim": "slash",
+          "dir": "up",
+          "frame": 4,
+          "rects": [[40, 26, 56, 43]],
+          "whole": [[40, 26, 56, 33]]
         },
         "1h_halfslash_left_1.melee-leadarm": {
           "kind": "arms",
@@ -843,6 +843,14 @@
           "dir": "up",
           "frame": 0,
           "pivot": [32, 62]
+        },
+        "spellcast_up_5.melee-raisedright": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "rects": [[46, 21, 57, 33]],
+          "whole": [[46, 21, 57, 33]]
         },
         "1h_halfslash_left_3.melee-upper-nofar": {
           "kind": "upper",
@@ -1957,11 +1965,6 @@
                 "t": 50,
                 "layers": [
                   {
-                    "p": "spellcast_up_5.melee-raisedright",
-                    "x": -6,
-                    "y": 1
-                  },
-                  {
                     "p": "1h_halfslash_up_1.melee-headback"
                   },
                   {
@@ -1981,7 +1984,7 @@
                   },
                   {
                     "p": "1h_halfslash_up_1.melee-rightarm",
-                    "y": -2
+                    "y": -3
                   },
                   {
                     "p": "1h_halfslash_up_1.melee-head"
@@ -1991,11 +1994,6 @@
               {
                 "t": 100,
                 "layers": [
-                  {
-                    "p": "spellcast_up_5.melee-raisedright",
-                    "x": -6,
-                    "y": -10
-                  },
                   {
                     "p": "1h_halfslash_up_1.melee-headback",
                     "x": 1,
@@ -2023,6 +2021,11 @@
                     "y": -1
                   },
                   {
+                    "p": "slash_up_4.melee-crossraised",
+                    "x": -1,
+                    "y": -2
+                  },
+                  {
                     "p": "1h_halfslash_up_1.melee-head",
                     "x": 1,
                     "y": -1
@@ -2030,17 +2033,12 @@
                 ],
                 "events": ["hit"],
                 "points": {
-                  "hit": [46, 16]
+                  "hit": [49, 28]
                 }
               },
               {
                 "t": 80,
                 "layers": [
-                  {
-                    "p": "spellcast_up_5.melee-raisedright",
-                    "x": -6,
-                    "y": 6
-                  },
                   {
                     "p": "1h_halfslash_up_1.melee-headback"
                   },
@@ -2058,6 +2056,10 @@
                   },
                   {
                     "p": "1h_halfslash_up_1.melee-gear"
+                  },
+                  {
+                    "p": "1h_halfslash_up_1.melee-rightarm",
+                    "y": -2
                   },
                   {
                     "p": "1h_halfslash_up_1.melee-head"
@@ -4293,20 +4295,20 @@
           "erase": [[27, 32, 50, 46]],
           "fill": 6
         },
-        "spellcast_up_5.melee-raisedright": {
-          "kind": "arms",
-          "anim": "spellcast",
-          "dir": "up",
-          "frame": 5,
-          "rects": [[46, 21, 57, 33]],
-          "whole": [[46, 21, 57, 33]]
-        },
         "1h_halfslash_up_1.melee-rightarm": {
           "kind": "arms",
           "anim": "halfslash",
           "dir": "up",
           "frame": 1,
           "rects": [[27, 32, 50, 46]]
+        },
+        "slash_up_4.melee-crossraised": {
+          "kind": "arms",
+          "anim": "slash",
+          "dir": "up",
+          "frame": 4,
+          "rects": [[40, 26, 56, 43]],
+          "whole": [[40, 26, 56, 33]]
         },
         "1h_halfslash_left_1.melee-leadarm": {
           "kind": "arms",
@@ -4734,6 +4736,14 @@
           "dir": "up",
           "frame": 0,
           "pivot": [32, 62]
+        },
+        "spellcast_up_5.melee-raisedright": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "rects": [[46, 21, 57, 33]],
+          "whole": [[46, 21, 57, 33]]
         },
         "1h_halfslash_left_3.melee-upper-nofar": {
           "kind": "upper",
@@ -5848,10 +5858,6 @@
                 "t": 50,
                 "layers": [
                   {
-                    "p": "spellcast_up_5.melee-raisedright",
-                    "x": -4
-                  },
-                  {
                     "p": "1h_halfslash_up_1.melee-headback"
                   },
                   {
@@ -5871,7 +5877,7 @@
                   },
                   {
                     "p": "1h_halfslash_up_1.melee-rightarm",
-                    "y": -2
+                    "y": -3
                   },
                   {
                     "p": "1h_halfslash_up_1.melee-head"
@@ -5881,11 +5887,6 @@
               {
                 "t": 100,
                 "layers": [
-                  {
-                    "p": "spellcast_up_5.melee-raisedright",
-                    "x": -4,
-                    "y": -11
-                  },
                   {
                     "p": "1h_halfslash_up_1.melee-headback",
                     "x": 1,
@@ -5913,6 +5914,11 @@
                     "y": -1
                   },
                   {
+                    "p": "slash_up_4.melee-crossraised",
+                    "x": -1,
+                    "y": -2
+                  },
+                  {
                     "p": "1h_halfslash_up_1.melee-head",
                     "x": 1,
                     "y": -1
@@ -5920,17 +5926,12 @@
                 ],
                 "events": ["hit"],
                 "points": {
-                  "hit": [46, 16]
+                  "hit": [49, 28]
                 }
               },
               {
                 "t": 80,
                 "layers": [
-                  {
-                    "p": "spellcast_up_5.melee-raisedright",
-                    "x": -4,
-                    "y": 5
-                  },
                   {
                     "p": "1h_halfslash_up_1.melee-headback"
                   },
@@ -5948,6 +5949,10 @@
                   },
                   {
                     "p": "1h_halfslash_up_1.melee-gear"
+                  },
+                  {
+                    "p": "1h_halfslash_up_1.melee-rightarm",
+                    "y": -2
                   },
                   {
                     "p": "1h_halfslash_up_1.melee-head"
