@@ -361,11 +361,7 @@ So far, for the `male` and `female` body types:
     angled 25° down at head height, the follow-through down. Away from the camera
     always in the right hand: raised over the right shoulder, the hit showing the
     elbow and the baton's end over the shoulder, following through in front of the
-    body. Facing the camera on the standing frame: raised overhead (`spellcast_down_5`'s
-    raised arm moved in by the head, the foreshortened baton cocked behind the head),
-    the hit with the fist in front of the middle of the chest and the foreshortened
-    baton coming at the viewer, then the fist lower and the whole baton down the
-    middle. Any character can use it: the police presets need no weapon item.
+    body. Facing the camera both arms and shoulders show in every frame: raised (the standing frame's right arm swapped for `spellcast_down_5`'s raised arm, on its own shoulder, the foreshortened baton cocked behind the head), then the standing frame's own arm brought down, the body a pixel towards the viewer and the foreshortened baton coming at the viewer from the fist, then the whole baton swung down and in. Any character can use it: the police presets need no weapon item.
 
   Every blow fires `hit` on one frame and gives `points.hit`, where it lands (the
   fist, the sole, the baton's tip; cell pixels). The way in is quicker than the way
@@ -1312,7 +1308,7 @@ camera or away), the shove's step and palms (`SHOVE_STEP`, `SHOVE_GAP`,
 arm-mask pixel nearest a hint, with an offset where the raised fist is above the
 mask's rows). `BATON_SIDE` and `BATON_UP` list the frames of the strike (frame, the
 fist hint, the baton's angle, behind the body or not, duration, hit);
-`BATON_RAISED`, `BATON_RAISE_SHIFT` and `BATON_DOWN_FIST` place it facing the
+`BATON_RAISED` and `BATON_RAISED_RECT` place it facing the
 camera. The other timings are `BOUNCE`, `JAB_T`, `CROSS_T`, `KICK_T` and `SHOVE_T`.
 Cut pieces are named `<frame>.melee-<part>` and only the ones some frame draws are
 kept; whole frames reuse the recipe another definition gave them, or have none of

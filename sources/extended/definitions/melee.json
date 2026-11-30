@@ -3772,8 +3772,8 @@
                 "layers": [
                   {
                     "p": "baton_short",
-                    "x": 14,
-                    "y": 23,
+                    "x": 9,
+                    "y": 22,
                     "r": -30
                   },
                   {
@@ -3795,9 +3795,7 @@
                     "p": "idle_down_0.melee-gear"
                   },
                   {
-                    "p": "spellcast_down_5.melee-batonraised",
-                    "x": 5,
-                    "y": 1
+                    "p": "spellcast_down_5.melee-batonraised"
                   },
                   {
                     "p": "idle_down_0.melee-head"
@@ -3808,87 +3806,39 @@
                 "t": 120,
                 "layers": [
                   {
-                    "p": "idle_down_0.melee-headback",
-                    "y": 1
-                  },
-                  {
-                    "p": "idle_down_0.melee-gearback",
-                    "y": 1
-                  },
-                  {
-                    "p": "idle_down_0.melee-shins"
-                  },
-                  {
-                    "p": "idle_down_0.melee-thighs"
-                  },
-                  {
-                    "p": "idle_down_0.melee-upper-noright",
-                    "y": 1
-                  },
-                  {
-                    "p": "idle_down_0.melee-gear",
-                    "y": 1
-                  },
-                  {
-                    "p": "idle_down_0.melee-head",
+                    "p": "idle_down_0",
                     "y": 1
                   },
                   {
                     "p": "baton_short",
-                    "x": 28,
-                    "y": 34,
-                    "r": 90
+                    "x": 17,
+                    "y": 47,
+                    "r": 45
                   },
                   {
                     "p": "idle_down_0.melee-batonfist",
-                    "x": 11,
-                    "y": -12
+                    "y": 1
                   }
                 ],
                 "events": ["hit"],
                 "points": {
-                  "hit": [30, 41]
+                  "hit": [23, 53]
                 }
               },
               {
                 "t": 110,
                 "layers": [
                   {
-                    "p": "idle_down_0.melee-headback",
-                    "y": 1
-                  },
-                  {
-                    "p": "idle_down_0.melee-gearback",
-                    "y": 1
-                  },
-                  {
-                    "p": "idle_down_0.melee-shins"
-                  },
-                  {
-                    "p": "idle_down_0.melee-thighs"
-                  },
-                  {
-                    "p": "idle_down_0.melee-upper-noright",
-                    "y": 1
-                  },
-                  {
-                    "p": "idle_down_0.melee-gear",
-                    "y": 1
-                  },
-                  {
-                    "p": "idle_down_0.melee-head",
-                    "y": 1
+                    "p": "idle_down_0"
                   },
                   {
                     "p": "baton",
-                    "x": 28,
-                    "y": 41,
-                    "r": 92
+                    "x": 16,
+                    "y": 46,
+                    "r": 75
                   },
                   {
-                    "p": "idle_down_0.melee-batonfist",
-                    "x": 12,
-                    "y": -5
+                    "p": "idle_down_0.melee-batonfist"
                   }
                 ]
               },
@@ -7712,8 +7662,8 @@
                 "layers": [
                   {
                     "p": "baton_short",
-                    "x": 16,
-                    "y": 25,
+                    "x": 11,
+                    "y": 24,
                     "r": -30
                   },
                   {
@@ -7735,9 +7685,7 @@
                     "p": "idle_down_0.melee-gear"
                   },
                   {
-                    "p": "spellcast_down_5.melee-batonraised",
-                    "x": 5,
-                    "y": 1
+                    "p": "spellcast_down_5.melee-batonraised"
                   },
                   {
                     "p": "idle_down_0.melee-head"
@@ -7748,87 +7696,39 @@
                 "t": 120,
                 "layers": [
                   {
-                    "p": "idle_down_0.melee-headback",
-                    "y": 1
-                  },
-                  {
-                    "p": "idle_down_0.melee-gearback",
-                    "y": 1
-                  },
-                  {
-                    "p": "idle_down_0.melee-shins"
-                  },
-                  {
-                    "p": "idle_down_0.melee-thighs"
-                  },
-                  {
-                    "p": "idle_down_0.melee-upper-noright",
-                    "y": 1
-                  },
-                  {
-                    "p": "idle_down_0.melee-gear",
-                    "y": 1
-                  },
-                  {
-                    "p": "idle_down_0.melee-head",
+                    "p": "idle_down_0",
                     "y": 1
                   },
                   {
                     "p": "baton_short",
-                    "x": 28,
-                    "y": 34,
-                    "r": 90
+                    "x": 19,
+                    "y": 47,
+                    "r": 45
                   },
                   {
                     "p": "idle_down_0.melee-batonfist",
-                    "x": 9,
-                    "y": -12
+                    "y": 1
                   }
                 ],
                 "events": ["hit"],
                 "points": {
-                  "hit": [30, 41]
+                  "hit": [25, 53]
                 }
               },
               {
                 "t": 110,
                 "layers": [
                   {
-                    "p": "idle_down_0.melee-headback",
-                    "y": 1
-                  },
-                  {
-                    "p": "idle_down_0.melee-gearback",
-                    "y": 1
-                  },
-                  {
-                    "p": "idle_down_0.melee-shins"
-                  },
-                  {
-                    "p": "idle_down_0.melee-thighs"
-                  },
-                  {
-                    "p": "idle_down_0.melee-upper-noright",
-                    "y": 1
-                  },
-                  {
-                    "p": "idle_down_0.melee-gear",
-                    "y": 1
-                  },
-                  {
-                    "p": "idle_down_0.melee-head",
-                    "y": 1
+                    "p": "idle_down_0"
                   },
                   {
                     "p": "baton",
-                    "x": 28,
-                    "y": 41,
-                    "r": 92
+                    "x": 18,
+                    "y": 46,
+                    "r": 75
                   },
                   {
-                    "p": "idle_down_0.melee-batonfist",
-                    "x": 10,
-                    "y": -5
+                    "p": "idle_down_0.melee-batonfist"
                   }
                 ]
               },

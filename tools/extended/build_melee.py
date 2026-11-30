@@ -790,11 +790,9 @@ BATON_UP = [
     ("slash", 2, (40, 34), (0, 0), 100, 100, False),         # following through, down in front
     ("slash", 0, (43, 49), (0, 0), 95, 180, False),
 ]
-# facing the camera: overhead, then down the middle, foreshortened (the short baton)
+# facing the camera: raised beside the head, then brought down, the baton coming at the viewer
 BATON_RAISED = ("spellcast", "down", 5)
 BATON_RAISED_RECT = [8, 22, 25, 40]
-BATON_RAISE_SHIFT = (5, 1)
-BATON_DOWN_FIST = [(30, 36), (31, 43)]     # the hit, the follow through
 
 
 def fist_near(part, point):
@@ -858,11 +856,13 @@ def baton_up(a):
 
 
 def baton_down(a):
-    """Facing the camera, on the standing frame: ready, the baton hanging from the right
-    hand (the viewer's left); raised overhead (spellcast down 5's raised arm, moved in by
-    the head), the short baton cocked behind the head; the hit, the fist in front of the
-    middle of the chest and the short baton pointing at the viewer below it; following
-    through, the fist lower and the whole baton hanging down the middle."""
+    """Facing the camera, both arms and shoulders drawn in every frame: ready, the
+    standing frame with the baton hanging from the right hand (the viewer's left);
+    raised, the standing frame's right arm swapped for spellcast down 5's raised arm, on
+    its own shoulder (the same body), the short baton cocked behind the head; the hit,
+    the standing frame a pixel towards the viewer with the arm brought down and the short
+    baton coming at the viewer from the fist; following through, the whole baton swung
+    down and in."""
     bt = a.bt
     d = "down"
     S = (STAND[0], d, STAND[1])
@@ -877,16 +877,15 @@ def baton_down(a):
     r = BATON_RAISED_RECT
     sub = m[r[1]:r[3], r[0]:r[2]]
     ys, xs = np.where(sub)
-    hx, hy = xs[ys <= ys.min() + 3].mean() + r[0], ys.min() + r[1] + 2
-    sx_, sy_ = BATON_RAISE_SHIFT
-    rg = (int(round(hx)) + sx_, int(round(hy)) + sy_)
-    ready = [L(stand), baton_layer(a, "baton", (fx, fy), 95), L(fist)]
-    up = p.layers(0, 0, behind=[baton_layer(a, "baton_short", rg, -30)], front=[L(raised, sx_, sy_)])
-    (h1x, h1y), (h2x, h2y) = BATON_DOWN_FIST
-    hit = p.layers(0, 1, top=[baton_layer(a, "baton_short", (h1x, h1y), 90), L(fist, h1x - fx, h1y - fy)])
-    follow = p.layers(0, 1, top=[baton_layer(a, "baton", (h2x, h2y), 92), L(fist, h2x - fx, h2y - fy)])
-    tip = baton_tip(a, "baton_short", (h1x, h1y), 90)
-    return timed([(ready, 100), (up, 110), (hit, 120, tip), (follow, 110), (ready, 180)])
+    rg = (int(round(xs[ys <= ys.min() + 3].mean() + r[0])), int(ys.min() + r[1] + 2))
+
+    def held(dy, prop, ang):
+        return [L(stand, 0, dy), baton_layer(a, prop, (fx, fy + dy), ang), L(fist, 0, dy)]
+
+    up = p.layers(0, 0, behind=[baton_layer(a, "baton_short", rg, -30)], front=[L(raised)])
+    tip = baton_tip(a, "baton_short", (fx, fy + 1), 45)
+    return timed([(held(0, "baton", 95), 100), (up, 110), (held(1, "baton_short", 45), 120, tip),
+                  (held(0, "baton", 75), 110), (held(0, "baton", 95), 180)])
 
 
 def baton(a):
