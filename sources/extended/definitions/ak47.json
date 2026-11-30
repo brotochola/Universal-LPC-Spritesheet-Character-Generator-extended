@@ -7152,7 +7152,7 @@
                   {
                     "p": "ak47_back",
                     "x": 37,
-                    "y": 7
+                    "y": 8
                   },
                   {
                     "p": "shoot_up_6.headback",
@@ -7164,7 +7164,8 @@
                   },
                   {
                     "p": "spellcast_up_2.elbow",
-                    "x": 2
+                    "x": 2,
+                    "y": 1
                   },
                   {
                     "p": "shoot_up_6.aim-legs"
@@ -7178,7 +7179,8 @@
                     "y": 1
                   },
                   {
-                    "p": "shoot_up_6.aim-arms"
+                    "p": "shoot_up_6.aim-arms",
+                    "y": 1
                   },
                   {
                     "p": "walk_up_0.hairfill-shoot6",
@@ -7191,7 +7193,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [40, 7]
+                  "muzzle": [40, 8]
                 }
               }
             ],
@@ -7277,12 +7279,13 @@
                     "y": 1
                   },
                   {
-                    "p": "shoot_left_4.aim-far"
+                    "p": "shoot_left_4.aim-far",
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.aim-near",
                     "x": -8,
-                    "y": -2
+                    "y": -1
                   },
                   {
                     "p": "walk_left_0.aim-head",
@@ -7292,20 +7295,21 @@
                   {
                     "p": "ak47",
                     "x": 4,
-                    "y": 29,
+                    "y": 30,
                     "sx": -1
                   },
                   {
-                    "p": "shoot_left_4.gunfist"
+                    "p": "shoot_left_4.gunfist",
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.aim-nearhand",
                     "x": -8,
-                    "y": -2
+                    "y": -1
                   }
                 ],
                 "points": {
-                  "muzzle": [8, 31]
+                  "muzzle": [8, 32]
                 }
               }
             ],
@@ -7367,12 +7371,13 @@
                     "y": 1
                   },
                   {
-                    "p": "shoot_down_6.aim-arms"
+                    "p": "shoot_down_6.aim-arms",
+                    "y": 1
                   },
                   {
                     "p": "ak47_aim",
                     "x": 21,
-                    "y": 34
+                    "y": 35
                   },
                   {
                     "p": "shoot_down_6.head",
@@ -7380,7 +7385,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [30, 44]
+                  "muzzle": [30, 45]
                 }
               }
             ],
@@ -7465,12 +7470,13 @@
                     "y": 1
                   },
                   {
-                    "p": "shoot_right_4.aim-far"
+                    "p": "shoot_right_4.aim-far",
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.aim-near",
                     "x": 8,
-                    "y": -2
+                    "y": -1
                   },
                   {
                     "p": "walk_right_0.aim-head",
@@ -7480,19 +7486,20 @@
                   {
                     "p": "ak47",
                     "x": 28,
-                    "y": 29
+                    "y": 30
                   },
                   {
-                    "p": "shoot_right_4.gunfist"
+                    "p": "shoot_right_4.gunfist",
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.aim-nearhand",
                     "x": 8,
-                    "y": -2
+                    "y": -1
                   }
                 ],
                 "points": {
-                  "muzzle": [55, 31]
+                  "muzzle": [55, 32]
                 }
               }
             ]
@@ -18909,7 +18916,7 @@
                   {
                     "p": "ak47_back",
                     "x": 37,
-                    "y": 7
+                    "y": 8
                   },
                   {
                     "p": "shoot_up_6.headback",
@@ -18920,7 +18927,8 @@
                     "y": 1
                   },
                   {
-                    "p": "spellcast_up_2.elbow"
+                    "p": "spellcast_up_2.elbow",
+                    "y": 1
                   },
                   {
                     "p": "shoot_up_6.aim-legs"
@@ -18934,7 +18942,8 @@
                     "y": 1
                   },
                   {
-                    "p": "shoot_up_6.aim-arms"
+                    "p": "shoot_up_6.aim-arms",
+                    "y": 1
                   },
                   {
                     "p": "walk_up_0.hairfill-shoot6",
@@ -18947,7 +18956,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [40, 7]
+                  "muzzle": [40, 8]
                 }
               }
             ],
@@ -19033,12 +19042,13 @@
                     "y": 1
                   },
                   {
-                    "p": "shoot_left_4.aim-far"
+                    "p": "shoot_left_4.aim-far",
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.aim-near",
                     "x": -8,
-                    "y": -2
+                    "y": -1
                   },
                   {
                     "p": "walk_left_0.aim-head",
@@ -19048,20 +19058,21 @@
                   {
                     "p": "ak47",
                     "x": 4,
-                    "y": 29,
+                    "y": 30,
                     "sx": -1
                   },
                   {
-                    "p": "shoot_left_4.gunfist"
+                    "p": "shoot_left_4.gunfist",
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_4.aim-nearhand",
                     "x": -8,
-                    "y": -2
+                    "y": -1
                   }
                 ],
                 "points": {
-                  "muzzle": [8, 31]
+                  "muzzle": [8, 32]
                 }
               }
             ],
@@ -19123,12 +19134,13 @@
                     "y": 1
                   },
                   {
-                    "p": "shoot_down_6.aim-arms"
+                    "p": "shoot_down_6.aim-arms",
+                    "y": 1
                   },
                   {
                     "p": "ak47_aim",
                     "x": 21,
-                    "y": 34
+                    "y": 35
                   },
                   {
                     "p": "shoot_down_6.head",
@@ -19136,7 +19148,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [30, 44]
+                  "muzzle": [30, 45]
                 }
               }
             ],
@@ -19221,12 +19233,13 @@
                     "y": 1
                   },
                   {
-                    "p": "shoot_right_4.aim-far"
+                    "p": "shoot_right_4.aim-far",
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.aim-near",
                     "x": 8,
-                    "y": -2
+                    "y": -1
                   },
                   {
                     "p": "walk_right_0.aim-head",
@@ -19236,19 +19249,20 @@
                   {
                     "p": "ak47",
                     "x": 28,
-                    "y": 29
+                    "y": 30
                   },
                   {
-                    "p": "shoot_right_4.gunfist"
+                    "p": "shoot_right_4.gunfist",
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_4.aim-nearhand",
                     "x": 8,
-                    "y": -2
+                    "y": -1
                   }
                 ],
                 "points": {
-                  "muzzle": [55, 31]
+                  "muzzle": [55, 32]
                 }
               }
             ]

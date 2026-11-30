@@ -769,9 +769,8 @@ function walkLegs(layers: ExtendedLayer[]): string {
 /** The walk's legs under an aiming upper body (with the hips band from the side). */
 const WALK_LEGS = /^walk_\w+_\d\.(lower|aim-hips)$/;
 
-/** Pieces that stay put while aiming breathes: legs, arms and hands. */
-const STEADY =
-  /\.(aim-legs|aim-arms|aim-far|aim-near|aim-nearhand|gunfist|neararm|gunarm|elbow|gunhand)$/;
+/** Pieces that stay put while aiming breathes: the legs. */
+const STEADY = /\.aim-legs$/;
 
 for (const weapon of ["shotgun", "m16", "ak47", "pistol", "revolver"]) {
   test(`${weapon}: aiming, standing and walking, the upper body one rigid block`, () => {
@@ -782,8 +781,9 @@ for (const weapon of ["shotgun", "m16", "ak47", "pistol", "revolver"]) {
       assert.equal(act("aim").label.endsWith(" aim"), true);
       for (const a of AIM_ACTIONS) assert.equal(act(a).loop, true);
       for (const dir of EXTENDED_DIRECTIONS) {
-        // standing: the shot's first frame, breathing: the torso and the head a
-        // pixel lower, the legs, the arms, the hands and the gun steady
+        // standing: the shot's first frame, breathing: the whole upper body (the
+        // arms, the hands and the gun with the torso and the head) a pixel lower,
+        // the legs steady
         const [rest, breath] = act("aim").directions[dir];
         const shot = act("shoot").directions[dir][0];
         assert.equal(act("aim").directions[dir].length, 2);
@@ -791,7 +791,7 @@ for (const weapon of ["shotgun", "m16", "ak47", "pistol", "revolver"]) {
         rest.layers.forEach((l, i) => {
           const b = breath.layers[i];
           assert.equal(b.p, l.p);
-          const steady = isProp(l.p) || STEADY.test(l.p);
+          const steady = STEADY.test(l.p);
           assert.equal(
             (b.y ?? 0) - (l.y ?? 0),
             steady ? 0 : 1,
@@ -802,7 +802,10 @@ for (const weapon of ["shotgun", "m16", "ak47", "pistol", "revolver"]) {
           rest.layers.filter((l) => l.p.endsWith(".aim-legs")).length,
           1,
         );
-        assert.deepEqual(breath.points!.muzzle, rest.points!.muzzle);
+        assert.deepEqual(breath.points!.muzzle, [
+          rest.points!.muzzle[0],
+          rest.points!.muzzle[1] + 1,
+        ]);
         assert.ok(
           rest.layers.some((l) => isProp(l.p)),
           `${bt} ${dir}: a gun`,

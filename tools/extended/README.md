@@ -78,9 +78,10 @@ So far, for the `male` and `female` body types:
   - `<w>_aim` (*Pistol aim*...): standing in the shot's held pose (its first frame,
     pixel for pixel, so a game goes from aiming to shooting without a pop), with no
     recoil, flash or casing, breathing: the pose is cut into legs, torso and arms
-    (raised hands included, with a pixel around them) and the torso and the head
-    sink a pixel and come back, while the legs, the arms, the hands and the gun stay
-    (2 frames, 650 ms each, `loop: true`; the muzzle point does not move);
+    (raised hands included, with a pixel around them) and the whole upper body (the
+    torso, the head, the arms, the hands and the gun, one rigid block) sinks a pixel
+    and comes back while the legs stay (2 frames, 650 ms each, `loop: true`; the
+    muzzle point moves with it);
   - `<w>_aim_walk` (*aim walk*): that upper body as one rigid block over LPC's walk
     legs (frames 1-8 at 100 ms, like `<w>_walk`), the arms and the gun with it, so
     the hands never leave the gun and the head never bobs; its waist is set on the
@@ -1455,8 +1456,8 @@ Aiming (`Author.held`, `Author.aim`, `Author.aim_walk`) uses the shot's pose cut
 into legs, torso and arms (`Author.split_pose`, `AIM_CUT`): `.aim-legs`, `.aim-torso`
 and `.aim-arms`, the arms taken with a pixel around them and, above the rows of the arm
 mask, from the bare arms (`bare_arms`, `raised_arms`), so unmoved they rebuild the
-shot's first frame exactly. The roles in `held` say what the breath moves (`BREATHES`:
-the back hair and gear, the torso, the head). `.aim-hips` is the hip band under the
+shot's first frame exactly. The roles in `held` say what the breath leaves (`STILL`:
+the legs). `.aim-hips` is the hip band under the
 side walk legs (`HIPS_FRAME`, `HIPS_BAND`). `AIM_SCRIPT` is the breathing,
 `AIM_WALK_MS` the walk timing. From the side the long guns' pose is `Author.side_pose`
 (`SHOOT["right"]`: the frame, the head's frame, where the fists are, how far the near

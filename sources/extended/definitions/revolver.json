@@ -4732,7 +4732,7 @@
                   {
                     "p": "revolver_back",
                     "x": 42,
-                    "y": 24
+                    "y": 25
                   },
                   {
                     "p": "shoot_up_10.headback",
@@ -4760,6 +4760,7 @@
                   },
                   {
                     "p": "shoot_up_10.aim-arms",
+                    "y": 1,
                     "sx": -1
                   },
                   {
@@ -4770,7 +4771,8 @@
                   },
                   {
                     "p": "shoot_up_6.gunarm",
-                    "x": 2
+                    "x": 2,
+                    "y": 1
                   },
                   {
                     "p": "shoot_up_10.head",
@@ -4779,7 +4781,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [44, 24]
+                  "muzzle": [44, 25]
                 }
               }
             ],
@@ -4845,7 +4847,8 @@
                     "y": 1
                   },
                   {
-                    "p": "shoot_left_10.aim-arms"
+                    "p": "shoot_left_10.aim-arms",
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_10.head",
@@ -4854,15 +4857,16 @@
                   {
                     "p": "revolver",
                     "x": 14,
-                    "y": 31,
+                    "y": 32,
                     "sx": -1
                   },
                   {
-                    "p": "shoot_left_10.gunhand"
+                    "p": "shoot_left_10.gunhand",
+                    "y": 1
                   }
                 ],
                 "points": {
-                  "muzzle": [4, 33]
+                  "muzzle": [4, 34]
                 }
               }
             ],
@@ -4924,7 +4928,8 @@
                     "y": 1
                   },
                   {
-                    "p": "shoot_down_10.aim-arms"
+                    "p": "shoot_down_10.aim-arms",
+                    "y": 1
                   },
                   {
                     "p": "shoot_down_10.head",
@@ -4933,11 +4938,11 @@
                   {
                     "p": "revolver_front",
                     "x": 17,
-                    "y": 33
+                    "y": 34
                   }
                 ],
                 "points": {
-                  "muzzle": [20, 35]
+                  "muzzle": [20, 36]
                 }
               }
             ],
@@ -5002,7 +5007,8 @@
                     "y": 1
                   },
                   {
-                    "p": "shoot_right_10.aim-arms"
+                    "p": "shoot_right_10.aim-arms",
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_10.head",
@@ -5011,14 +5017,15 @@
                   {
                     "p": "revolver",
                     "x": 46,
-                    "y": 31
+                    "y": 32
                   },
                   {
-                    "p": "shoot_right_10.gunhand"
+                    "p": "shoot_right_10.gunhand",
+                    "y": 1
                   }
                 ],
                 "points": {
-                  "muzzle": [59, 33]
+                  "muzzle": [59, 34]
                 }
               }
             ]
@@ -13309,7 +13316,7 @@
                   {
                     "p": "revolver_back",
                     "x": 42,
-                    "y": 24
+                    "y": 25
                   },
                   {
                     "p": "shoot_up_10.headback",
@@ -13337,6 +13344,7 @@
                   },
                   {
                     "p": "shoot_up_10.aim-arms",
+                    "y": 1,
                     "sx": -1
                   },
                   {
@@ -13347,7 +13355,8 @@
                   },
                   {
                     "p": "shoot_up_6.gunarm",
-                    "x": 2
+                    "x": 2,
+                    "y": 1
                   },
                   {
                     "p": "shoot_up_10.head",
@@ -13356,7 +13365,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [44, 24]
+                  "muzzle": [44, 25]
                 }
               }
             ],
@@ -13422,7 +13431,8 @@
                     "y": 1
                   },
                   {
-                    "p": "shoot_left_10.aim-arms"
+                    "p": "shoot_left_10.aim-arms",
+                    "y": 1
                   },
                   {
                     "p": "shoot_left_10.head",
@@ -13431,15 +13441,16 @@
                   {
                     "p": "revolver",
                     "x": 14,
-                    "y": 31,
+                    "y": 32,
                     "sx": -1
                   },
                   {
-                    "p": "shoot_left_10.gunhand"
+                    "p": "shoot_left_10.gunhand",
+                    "y": 1
                   }
                 ],
                 "points": {
-                  "muzzle": [4, 33]
+                  "muzzle": [4, 34]
                 }
               }
             ],
@@ -13501,7 +13512,8 @@
                     "y": 1
                   },
                   {
-                    "p": "shoot_down_10.aim-arms"
+                    "p": "shoot_down_10.aim-arms",
+                    "y": 1
                   },
                   {
                     "p": "shoot_down_10.head",
@@ -13510,11 +13522,11 @@
                   {
                     "p": "revolver_front",
                     "x": 17,
-                    "y": 33
+                    "y": 34
                   }
                 ],
                 "points": {
-                  "muzzle": [20, 35]
+                  "muzzle": [20, 36]
                 }
               }
             ],
@@ -13579,7 +13591,8 @@
                     "y": 1
                   },
                   {
-                    "p": "shoot_right_10.aim-arms"
+                    "p": "shoot_right_10.aim-arms",
+                    "y": 1
                   },
                   {
                     "p": "shoot_right_10.head",
@@ -13588,14 +13601,15 @@
                   {
                     "p": "revolver",
                     "x": 46,
-                    "y": 31
+                    "y": 32
                   },
                   {
-                    "p": "shoot_right_10.gunhand"
+                    "p": "shoot_right_10.gunhand",
+                    "y": 1
                   }
                 ],
                 "points": {
-                  "muzzle": [59, 33]
+                  "muzzle": [59, 34]
                 }
               }
             ]

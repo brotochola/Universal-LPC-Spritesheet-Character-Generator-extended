@@ -1269,8 +1269,9 @@ class Author:
         return P, [G[0] + mz[0] * sx, G[1] + mz[1] - 1], S, False
 
     def aim(self):
-        """Standing, aiming: the held pose, breathing (`AIM_SCRIPT`): the torso and the head
-        a pixel lower and back; the legs, the arms, the hands and the gun stay."""
+        """Standing, aiming: the held pose, breathing (`AIM_SCRIPT`): the whole upper body
+        (torso, head, arms, hands and gun, one rigid block) a pixel lower and back; the legs
+        stay."""
         out = {}
         for d in DIRS:
             parts, muzzle, _, _ = self.held(d)
@@ -1278,8 +1279,8 @@ class Author:
             for st in AIM_SCRIPT:
                 b = st["breath"]
                 seq.append({"t": st["t"],
-                            "layers": [moved(l, 0, b) if role in BREATHES else l for role, l in parts],
-                            "points": {"muzzle": list(muzzle)}})
+                            "layers": [l if role in STILL else moved(l, 0, b) for role, l in parts],
+                            "points": {"muzzle": [muzzle[0], muzzle[1] + b]}})
             out[d] = seq
         return {"label": f"{self.spec['label']} aim", "loop": True, "directions": out}
 
@@ -1716,7 +1717,7 @@ AIM_SCRIPT = [
 ]
 AIM_WALK_MS = 100      # like `<w>_walk`, so a game can switch between them on any frame
 AIM_CUT = 31           # aiming poses are cut at the waist, this many rows under the head's top
-BREATHES = ("back", "torso", "head")  # what the breath moves; the arms, the hands and the gun stay
+STILL = ("legs",)      # what the breath leaves; the rest (arms, hands and gun too) moves as one
 UP_ARM_INSET = 2       # the borrowed gun arm (away from the viewer) overlaps the shoulder this much
 UP_ELBOW_OUT = 1       # the borrowed left elbow (rifles, away from the viewer) sticks out this much
 HIPS_FRAME = 5         # walking from the side, the hips of this walk frame (the near hand behind them)...
