@@ -10,9 +10,10 @@ die_shot_gut        clutches the wound (spellcast 2: hands on the belly), double
                     away from the camera, leaning to its left and ending as falling left).
 die_shot_knockback  hit hard: thrown backwards off the feet and lands on the back,
                     sliding: fall_backward carried along an arc away from the shot.
-die_shot_spin       hit in the shoulder: spun a full turn with the arms flung out
-                    (spellcast 4 of each direction), then drops (facing away from the
-                    camera, ending lying as when falling left).
+die_shot_spin       hit in the shoulder: jerked a quarter turn round with the arms flung
+                    out (spellcast 4 of the next direction clockwise) and back, half the
+                    turning of a full spin, then drops (facing away from the camera,
+                    ending lying as when falling left).
 
 die_blown   blown apart: the standing character (walk frame 0 of each direction)
             is cut into a dozen pieces (head, upper and lower arms, chest, hips,
@@ -232,6 +233,7 @@ def blown(bt, pieces):
 
 
 CW = {"up": "right", "right": "down", "down": "left", "left": "up"}   # turning seen from above
+SPIN_T = (80, 100)   # the spin: a quarter turn round, and back (ms)
 KNOCK_BACK = [0, 3, 8, 13, 16, 17]   # px carried away from the shot, per frame
 KNOCK_LIFT = [0, 2, 4, 2, 0, 0]      # px off the floor, per frame
 FALL_JSON = os.path.join(ROOT, "sources", "extended", "definitions", "fall.json")
@@ -309,12 +311,10 @@ def shot_deaths(bt, pieces):
                 moved.append(layer)
             steps.append((moved, 80 if i == 0 else 90))
         knock[d] = timed(steps)
-        # ---- spin: a full turn with the arms flung out, then down
-        turn, cur = [], d
-        for _ in range(3):
-            cur = CW[cur]
-            turn.append((L(frame("spellcast", cur, 4), x=1 if cur in ("left", "up") else -1), 70))
-        turn.append((L(frame("spellcast", d, 4)), 90))
+        # ---- spin: jerked a quarter turn round with the arms flung out and back, then down
+        cur = CW[d]
+        turn = [(L(frame("spellcast", cur, 4), x=1 if cur in ("left", "up") else -1), SPIN_T[0]),
+                (L(frame("spellcast", d, 4)), SPIN_T[1])]
         if d == "down":
             down = [(L(use(f"hurt_{i}")), 110) for i in (2, 3, 4, 5)]
         else:

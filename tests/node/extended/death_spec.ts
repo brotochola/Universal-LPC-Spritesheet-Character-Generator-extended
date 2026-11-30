@@ -83,15 +83,14 @@ test("gunshot deaths: hit, then down, made of frames the sheet has", () => {
     const knocked = actions.die_shot_knockback.directions.right;
     const xs = knocked[knocked.length - 1].layers.map((l: Layer) => l.x ?? 0);
     assert.ok(Math.max(...xs) <= -15);
-    // the spin faces the 4 ways before dropping
+    // the spin: a quarter turn round (clockwise seen from above) and back before dropping
     const spun = actions.die_shot_spin.directions.down
-      .slice(1, 5)
+      .slice(1, 3)
       .map((f: Frame) => f.layers[0].p);
-    assert.deepEqual(spun, [
-      "spellcast_left_4",
-      "spellcast_up_4",
-      "spellcast_right_4",
-      "spellcast_down_4",
-    ]);
+    assert.deepEqual(spun, ["spellcast_left_4", "spellcast_down_4"]);
+    assert.equal(
+      actions.die_shot_spin.directions.down[3].layers[0].p,
+      "hurt_2",
+    );
   }
 });
