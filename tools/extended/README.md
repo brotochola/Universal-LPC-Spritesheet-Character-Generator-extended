@@ -162,16 +162,13 @@ So far, for the `male` and `female` body types:
     only scaled layer in the falls).
 
   No new art and no baked rows: they only exist in the JSON.
-- **Blown apart** (`die_blown`), in the 4 directions: the standing character
-  (`walk_*_0`) is cut into a dozen pieces at build time (head with its back
-  hair, upper arms and forearms found with the arm masks, chest with the gear,
-  hips, thighs, shins and feet). A jolt splits them a pixel apart, then they fly
-  away from the blast (backwards from the way the character faces), tumbling,
-  each on its own arc, and land scattered on the floor; the head goes farthest.
-  No explosion, no particles, no blood: the character's own pixels, moved and
-  turned (with the rotation method picked in the app). Its definition sets
-  `"seams": false`, so the gaps between the flying pieces are not closed. Events:
-  `blast` on the jolt, `down` on the last frame.
+- **Blown apart** is not an action: the game throws the pieces itself (a
+  particle system). The export carries them in `parts.blown` (see *The exported
+  JSON*): the standing character (`walk_*_0`) cut into a dozen pieces at build
+  time, in the 4 directions (head with its back hair, upper arms and forearms
+  found with the arm masks, chest with the gear, hips, thighs, shins and feet),
+  each piece with its own centre as pivot, in the atlas and in the lighting maps
+  like any other piece.
 - **Shot deaths**, in the 4 directions, made of drawings the sheet already has
   (whole frames and the falls' own compositions). Events: `hit` on the second
   frame, `down` on the last:
@@ -180,10 +177,9 @@ So far, for the `male` and `female` body types:
     (LPC's `hurt`), or tipping forward onto the face (the end of *fall forward*;
     facing away from the camera leaning to its left first, so it ends lying as when
     falling left);
-  - `die_shot_knockback`: hit hard, thrown off the feet: *fall backward* carried
-    up to 17 px away from the shot on a short arc, landing on the back (facing the
-    camera only 3 px up the screen: carried further, the body on its back, seen from
-    the feet, ended higher than it stood and read as standing with its arms spread);
+  - `die_shot_knockback`: hit hard, thrown off the feet onto the back: *fall
+    backward*, in place (the feet stay at the action's `ground` point). The game
+    carries the character away from the shot (see *Shot, thrown back in a game*);
   - `die_shot_spin`: hit in the shoulder, jerked a quarter turn round with the arms
     flung out (`spellcast_*_4` of the next direction clockwise seen from above) and
     back, then drops (LPC's `hurt` facing the camera, *fall forward* otherwise, from
@@ -638,9 +634,28 @@ Two things keep transparent pixels from showing between pieces:
       }
     }
   },
+  // loose pieces no action plays, for a particle system (optional; see below)
+  "parts": {
+    "blown": {
+      "down": { "rupperarm": ["walk_down_0.blown-rupperarm"],
+                "chest": ["walk_down_0.blown-gearback", "walk_down_0.blown-chest",
+                          "walk_down_0.blown-gear"],
+                "head": ["walk_down_0.blown-headback", "walk_down_0.blown-head"] }
+    }
+  },
   "credits": [ … ]
 }
 ```
+
+**Loose parts.** `parts.<set>.<direction>` lists fragments by name, each the pieces
+drawn together, in draw order; the fragments are listed in draw order too. Drawn
+where they rest (`at`, no transform) they are the frame they were cut from. `blown`
+is the standing character (`walk_<dir>_0`) cut into 11 fragments (`head`, `chest`,
+`hips`, `lupperarm`/`rupperarm`, `lforearm`/`rforearm`, `lthigh`/`rthigh`,
+`lshin`/`rshin`; 9 from the side, where the far arm is hidden) for a game to blow
+apart with its own particle system: turn each around its `pivot` (the fragment's
+centre) and move it. A piece the character has no pixels for is left out (no gear
+without a backpack).
 
 LPC's own animations use the app preview's frame cycles at 8 FPS (`walk` plays
 frames 1-8, `idle` holds frame 0 twice as long...); `hurt` and `climb` have one
@@ -673,11 +688,8 @@ single Pixi `ParticleContainer` (one `Particle` per layer).
   [`format.ts`](../../sources/extended/format.ts): `[32, 62]` facing the camera or away,
   `[34, 62]` facing left and `[30, 62]` facing right, `[35, 62]` / `[29, 62]` for the female body: measured on the base body);
   it stays where the feet stood while the body is in the air or lying.
-- `points.ground` on a frame overrides it, only where the body slides along the floor
-  inside the cell: *Shot, thrown back* (`die_shot_knockback`) carries it with the body;
-  the blast writes it on every frame (the same point).
-- `g: [x, y]` on a layer: the floor point under that layer's piece, for pieces that fly
-  apart (`die_blown`). Readers that do not need it ignore it.
+- `points.ground` on a frame overrides it: the blast writes it on every frame (the
+  same point). No action moves its body along the floor inside the cell.
 - `pitch` on a frame (degrees, default 0): how far the character's card leans back
   around its ground line. 0 stands, 90 lies on the floor (a body seen from above), in
   between while it goes down. Height above the floor is `ground.y − pixel.y` (÷ B in
@@ -1001,6 +1013,16 @@ maxima grid lets rays skip empty floor. The floor marches each pixel towards the
 (4 shifted rays for a soft edge); a character pixel marches from 2.5 px out along its
 normal and skips its own character's texels (a card does not shadow itself).
 
+### Shot, thrown back in a game
+
+`die_shot_knockback` falls in place: its feet stay at the action's `ground` point.
+The game carries the character away from the shot, the way opposite to the one it
+faces (facing right it goes left), by these distances from where it stood, at the
+start of each frame: 0, 3, 8, 13, 16, 17 px along the floor (17 px in all; facing
+the camera or away from it about 0.7 of that on screen, 12 px, the floor seen at an
+angle), and lifts it 0, 2, 4, 2, 0, 0 screen px off the floor, a short hop over
+frames 1-3. The last frame (held) moves no more.
+
 ### Blast knock-back in a game
 
 The three blast actions draw a body thrown up, flying and landing **where it is**:
@@ -1269,10 +1291,11 @@ it so it rests on the ground.
 
 `python3 tools/extended/build_death.py` regenerates
 [`death.json`](../../sources/extended/definitions/death.json): where the
-standing body is cut (`ELBOW`, `CHEST`, `CROTCH`, `KNEE`), where each piece
-lands (`SCATTER`), how far it turns (`TURN`) and how high it flies (`LIFT`).
-Piece names start with `blown-` so they never clash with the same frame's
-pieces in other definitions.
+standing body is cut (`ELBOW`, `CHEST`, `CROTCH`, `KNEE`) into the `parts.blown`
+fragments, and the shot deaths. `KNOCK_BACK` and `KNOCK_LIFT` are not drawn: they
+are how far the game carries *Shot, thrown back* (*Shot, thrown back in a game*
+gives the same numbers). Piece names start with `blown-` so they never clash with
+the same frame's pieces in other definitions.
 
 ### Looks
 

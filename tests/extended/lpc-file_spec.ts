@@ -66,6 +66,7 @@ function fakeRender(canvas: HTMLCanvasElement): ExtendedRenderState {
       baked: {},
       pieces: {},
       sheetPieces: {},
+      parts: {},
       credits: [],
     },
     offsetY: 64,

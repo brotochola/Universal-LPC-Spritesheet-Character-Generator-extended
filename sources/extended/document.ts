@@ -27,8 +27,8 @@ export function buildExtendedDocument(
   const actions: ExtendedDocument["actions"] = {};
   for (const id of atlas.order) {
     const action = atlas.actions[id];
-    // every action says where the floor is, per direction; frames override it only
-    // where the body slides along the floor inside the cell
+    // every action says where the floor is, per direction (a frame's `points.ground`
+    // overrides it)
     actions[id] = {
       ...action,
       ground: Object.fromEntries(
@@ -60,6 +60,7 @@ export function buildExtendedDocument(
       ]),
     ),
     actions,
+    ...(Object.keys(region.parts).length > 0 && { parts: region.parts }),
     credits: region.credits,
   };
 }

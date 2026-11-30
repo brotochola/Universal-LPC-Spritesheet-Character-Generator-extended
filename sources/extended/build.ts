@@ -25,6 +25,7 @@ import {
   type ExtendedAction,
   type ExtendedDefinition,
   type ExtendedDirection,
+  type ExtendedParts,
   type MaskReference,
   type Point,
   type RectXYWH,
@@ -223,6 +224,8 @@ export type ExtendedRegion = {
   pieces: Record<string, ExportedPiece>;
   /** Pieces that are frames of the standard sheet (absolute rects, nothing copied). */
   sheetPieces: Record<string, ExportedPiece>;
+  /** Loose pieces no action plays (see `ExtendedParts`), only the non-empty ones. */
+  parts: Record<string, ExtendedParts>;
   credits: CreditEntry[];
 };
 
@@ -402,6 +405,26 @@ function pruneAction(
   return { ...action, directions };
 }
 
+/** Loose piece sets without the pieces that came out empty (and empty fragments). */
+function pruneParts(
+  sets: Record<string, ExtendedParts>,
+  known: ReadonlySet<string>,
+): Record<string, ExtendedParts> {
+  const out: Record<string, ExtendedParts> = {};
+  for (const [set, byDir] of Object.entries(sets)) {
+    const dirs = {} as ExtendedParts;
+    for (const d of EXTENDED_DIRECTIONS) {
+      dirs[d] = {};
+      for (const [name, pieces] of Object.entries(byDir[d])) {
+        const kept = pieces.filter((p) => known.has(p));
+        if (kept.length) dirs[d][name] = kept;
+      }
+    }
+    out[set] = dirs;
+  }
+  return out;
+}
+
 /** Pack the built pieces in a canvas of `width`. */
 function packPieces(
   built: ReadonlyMap<string, BuiltPiece>,
@@ -538,6 +561,7 @@ export async function buildExtendedRegion(
   const apart = new Set<string>();
   const order: string[] = [];
   const actions: Record<string, ExtendedAction> = {};
+  const parts: Record<string, ExtendedParts> = {};
   const credits: CreditEntry[] = [];
 
   for (const def of defs) {
@@ -627,6 +651,7 @@ export async function buildExtendedRegion(
       if (seams === false) apart.add(id);
       actions[id] = pruneAction(action, known);
     }
+    Object.assign(parts, pruneParts(bt.parts ?? {}, known));
     credits.push(...def.props.credits);
   }
 
@@ -735,6 +760,7 @@ export async function buildExtendedRegion(
     baked,
     pieces,
     sheetPieces,
+    parts,
     credits,
   };
 }

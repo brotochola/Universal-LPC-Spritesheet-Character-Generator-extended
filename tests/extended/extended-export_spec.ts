@@ -58,6 +58,7 @@ function fakeRender(): ExtendedRenderState {
       baked: {},
       pieces: {},
       sheetPieces: {},
+      parts: {},
       credits: [],
     },
     offsetY: 64,

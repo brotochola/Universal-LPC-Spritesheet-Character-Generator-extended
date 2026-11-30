@@ -45,8 +45,8 @@ keeps every item and animation of the generator and adds:
   block over LPC's walk legs, so the head does not bob), and a melee strike: a
   rifle-butt jab with the long guns, a pistol-whip with the handguns; plus *fall forward* and *fall backward* in the 4 directions, made only
   of frames already in the sheet, rotated, mirrored and composed (no new pixels),
-  and *blown apart*: the character cut into a dozen pieces that fly apart and
-  land scattered (no explosion, particles or blood); and three gunshot deaths:
+  and the character cut into a dozen pieces (`parts.blown` in the export) for a
+  game to blow apart with its own particle system; and three gunshot deaths:
   *shot in the gut* (clutches the wound and goes down), *shot, thrown back* and
   *shot, spins and drops*; *walk*, *run* and *idle* while looking to one
   side (the head of another direction glued at the neck, frame by frame; behind

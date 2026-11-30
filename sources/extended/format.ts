@@ -44,11 +44,6 @@ export type ExtendedLayer = {
   sy?: number;
   /** Alpha 0..1 (default 1). */
   a?: number;
-  /**
-   * The floor point under this layer's piece (cell coordinates), for pieces that leave
-   * the body (blown apart); without it the frame's `points.ground` applies.
-   */
-  g?: Point;
 };
 
 export type ExtendedFrame = {
@@ -57,8 +52,8 @@ export type ExtendedFrame = {
   layers: ExtendedLayer[];
   /**
    * Named points in cell coordinates (e.g. `muzzle`), for game logic. `ground`, when
-   * present, overrides the action's `ground` for this frame: the body slides along the
-   * floor inside the cell (a knock-back).
+   * present, overrides the action's `ground` for this frame (the blast writes it on
+   * every frame, the same point).
    */
   points?: Record<string, Point>;
   /** Named events fired when the frame starts (e.g. `fire`). */
@@ -196,8 +191,18 @@ export type MaskReference = {
   rows: [number, number];
 };
 
+/**
+ * Pieces no action plays, for the game to move itself (a particle system): per
+ * direction, the fragments by name (`head`, `lforearm`...), each the pieces drawn
+ * together, in draw order. Drawn where they rest (no transform) the fragments, in
+ * their order, are the frame they were cut from.
+ */
+export type ExtendedParts = Record<ExtendedDirection, Record<string, string[]>>;
+
 export type ExtendedBodyTypeDefinition = {
   pieces: Record<string, PieceRecipe>;
+  /** Sets of loose pieces by name (`blown`: the character blown apart). */
+  parts?: Record<string, ExtendedParts>;
   actions: Record<string, ExtendedAction>;
 };
 
@@ -281,5 +286,11 @@ export type ExtendedDocument = {
   frames: Record<string, ExtendedLayer[]>;
   /** Every action, frame by frame: the extended ones first, then LPC's own. */
   actions: Record<string, ExportedAction>;
+  /**
+   * Loose pieces no action plays, by set (`blown`: the standing character cut into a
+   * dozen fragments, for a particle system); see `ExtendedParts`. Their pieces are in
+   * `pieces` (and in the lighting maps) like any other.
+   */
+  parts?: Record<string, ExtendedParts>;
   credits: CreditEntry[];
 };
