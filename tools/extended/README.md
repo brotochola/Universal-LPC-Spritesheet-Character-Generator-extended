@@ -163,7 +163,9 @@ So far, for the `male` and `female` body types:
   frame, `down` on the last:
   - `die_shot_gut`: clutches the wound (`spellcast_*_2`, hands on the belly),
     doubles over and goes down: on the knees then face down towards the camera
-    (LPC's `hurt`), or tipping forward onto the face (the end of *fall forward*);
+    (LPC's `hurt`), or tipping forward onto the face (the end of *fall forward*;
+    facing away from the camera leaning to its left first, so it ends lying as when
+    falling left);
   - `die_shot_knockback`: hit hard, thrown off the feet: *fall backward* carried
     up to 17 px away from the shot on a short arc, landing on the back;
   - `die_shot_spin`: hit in the shoulder, spun a full turn with the arms flung

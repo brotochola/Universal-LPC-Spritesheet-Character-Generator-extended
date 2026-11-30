@@ -6,7 +6,8 @@ Shot deaths, made of drawings the sheet already has (whole frames and the falls'
 compositions), moved, turned and mirrored:
 die_shot_gut        clutches the wound (spellcast 2: hands on the belly), doubles over
                     and goes down: on the knees then face down towards the camera
-                    (LPC's hurt), or tipping forward onto the face (the falls).
+                    (LPC's hurt), or tipping forward onto the face (the falls; facing
+                    away from the camera, leaning to its left and ending as falling left).
 die_shot_knockback  hit hard: thrown backwards off the feet and lands on the back,
                     sliding: fall_backward carried along an arc away from the shot.
 die_shot_spin       hit in the shoulder: spun a full turn with the arms flung out
@@ -285,8 +286,10 @@ def shot_deaths(bt, pieces):
             gut[d] = timed([(stand, 80), (clutch, 160), (L(clutch["p"], y=1), 120)]
                            + [(L(use(f"hurt_{i}")), 120) for i in (2, 3, 4, 5)])
         elif d == "up":
-            gut[d] = timed([(stand, 80), (clutch, 160), (L(clutch["p"], y=1), 120)]
-                           + [(layers, 110) for layers in falls_frames("fall_forward", d, 3)])
+            # from behind it leans to its left and goes down as fall_forward does facing away:
+            # onto the ground as when falling left
+            gut[d] = timed([(stand, 80), (clutch, 160), (tipped("spellcast", d, 2, -15), 120)]
+                           + [(layers, 110) for layers in falls_frames("fall_forward", d, 2)])
         else:
             sign = 1 if d == "right" else -1
             gut[d] = timed([(stand, 80), (clutch, 160), (tipped("spellcast", d, 2, 15 * sign), 120)]
