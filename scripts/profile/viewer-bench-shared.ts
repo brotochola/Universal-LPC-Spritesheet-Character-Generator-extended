@@ -19,6 +19,15 @@
  *   (`sheet.layersFor(action)`) instead of the sheet's widest frame.
  * - `layered-show`: the reader through its original per-frame calls,
  *   `show(sheet.frames(action, dir)[sheet.frameIndexAt(action, dir, ms)])`.
+ * - `gpu`: the raw WebGL2 crowd renderer (`gpu-crowd.ts`, its own canvas): static tables
+ *   uploaded once, 16 bytes per character written only when it changes, one instanced draw;
+ *   the vertex shader finds each character's frame from the clock.
+ * - `gpu-tex`: the same, per-character data fetched from data textures by
+ *   `gl_InstanceID / L` instead of attributes with `vertexAttribDivisor(L)`.
+ * - `gpu-cpuframe`: the CPU computes each character's frame and uploads its frame word
+ *   (4 bytes per character per frame); the shader only looks up the layers.
+ * - `gpu-motion`: `gpu` with the position computed in the shader from a velocity, so a
+ *   walking crowd uploads nothing until a character wraps or restarts.
  */
 export const BENCH_MODES = [
   "baked",
@@ -27,6 +36,10 @@ export const BENCH_MODES = [
   "layered",
   "layered-fit",
   "layered-show",
+  "gpu",
+  "gpu-tex",
+  "gpu-cpuframe",
+  "gpu-motion",
 ] as const;
 export type BenchMode = (typeof BENCH_MODES)[number];
 /** The modes that draw the standard spritesheet (they need one). */
@@ -34,6 +47,26 @@ export type BakedMode = Extract<BenchMode, `baked${string}`>;
 
 export function isBaked(mode: BenchMode): mode is BakedMode {
   return mode.startsWith("baked");
+}
+
+/** The modes of the WebGL2 crowd renderer (`gpu-crowd.ts`). */
+export type GpuMode = Extract<BenchMode, `gpu${string}`>;
+
+export function isGpu(mode: BenchMode): mode is GpuMode {
+  return mode.startsWith("gpu");
+}
+
+/**
+ * Whether the crowd walks: `moving` gives every character a velocity along the direction it
+ * faces (30-70 px/s, from the seed) and wraps it around the screen, in every mode, so
+ * positions change every frame; `both` runs each scenario still and moving.
+ */
+export const MOVEMENTS = ["still", "moving", "both"] as const;
+export type Movement = (typeof MOVEMENTS)[number];
+
+/** The `move` flags a movement choice runs. */
+export function movesOf(movement: Movement): boolean[] {
+  return movement === "both" ? [false, true] : [movement === "moving"];
 }
 
 /** How the page and the tables name each mode (the URL and `--modes` take the ids). */
@@ -44,14 +77,23 @@ export const MODE_LABELS: Readonly<Record<BenchMode, string>> = {
   layered: "layered",
   "layered-fit": "layered-fit",
   "layered-show": "layered-show",
+  gpu: "gpu",
+  "gpu-tex": "gpu-tex",
+  "gpu-cpuframe": "gpu-cpuframe",
+  "gpu-motion": "gpu-motion",
 };
 
 export const DEFAULT_MODES: readonly BenchMode[] = [
   "baked",
   "baked-trim",
   "layered",
+  "gpu",
+  "gpu-cpuframe",
+  "gpu-motion",
 ];
 export const DEFAULT_COUNTS = [1, 10, 100, 500, 1000, 2000] as const;
+/** Counts the page offers unchecked, and the runner takes with `--counts`. */
+export const EXTRA_COUNTS = [5000, 10000, 20000, 50000] as const;
 
 /** LPC's walk plus two shotgun actions: all three have baked rows in the standard sheet. */
 export const DEFAULT_ACTIONS = [
@@ -328,6 +370,37 @@ export type ScenarioOptions = {
   gpu: GpuMethod;
   warmup: number;
   frames: number;
+  /** The crowd walks (see `MOVEMENTS`). */
+  move: boolean;
+};
+
+/** What a GPU mode uploaded once per character file, and its per-character records. */
+export type GpuStaticInfo = {
+  name: string;
+  /** Bytes as uploaded: the atlas (RGBA8) and the tables (rows padded to 2048 texels). */
+  bytes: {
+    atlas: number;
+    layers: number;
+    side: number;
+    clips: number;
+    lut: number;
+    total: number;
+  };
+  stats: {
+    clips: number;
+    frames: number;
+    layers: number;
+    generalLayers: number;
+    translucentLayers: number;
+    lutSlots: number;
+    maxLayers: number;
+  };
+  /** Instances per character (L): the most layers a frame of the scenario's clips draws. */
+  layersPerCharacter: number;
+  /** Bytes of instance data per character, all streams. */
+  instanceBytes: number;
+  /** In ms: reading the atlas pixels, packing the tables, uploading them. */
+  timings: { scanMs: number; packMs: number; uploadMs: number };
 };
 
 export type SetupResult = {
@@ -343,6 +416,8 @@ export type SetupResult = {
    * earlier scenario on the page already trimmed them.
    */
   trimmedCells: number;
+  /** GPU modes: the static data per character file (built and uploaded once per page). */
+  gpu?: GpuStaticInfo[] | null;
   /** In ms. */
   timings: {
     /**
@@ -393,12 +468,34 @@ export type FrameStats = {
   aborted: boolean;
 };
 
+/**
+ * WebGL calls per frame on the context the mode draws with (Pixi's, or the GPU crowd's own),
+ * means over the counted frames (`frames`; older results counted one).
+ */
 export type GlCounters = {
+  frames?: number;
   drawCalls: number;
   bufferUploads: number;
   bufferBytes: number;
   textureUploads: number;
+  /** Bytes of `texImage2D` / `texSubImage2D` from arrays (images count their pixels). */
+  textureBytes?: number;
+  /** `uniform*` calls. */
+  uniformCalls?: number;
 };
+
+/** CPU-to-GPU bytes per frame: buffer and texture uploads (uniforms not counted). */
+export function uploadBytes(gl: GlCounters): number {
+  return gl.bufferBytes + (gl.textureBytes ?? 0);
+}
+
+/** Bytes as B / KB / MB. */
+export function bytes(n: number): string {
+  if (!Number.isFinite(n)) return "–";
+  if (n < 1024) return `${n.toFixed(0)} B`;
+  if (n < 1048576) return `${(n / 1024).toFixed(1)} KB`;
+  return `${(n / 1048576).toFixed(2)} MB`;
+}
 
 export type HeapResult = {
   /** `performance.memory.usedJSHeapSize` after creating the crowd, bytes. */
@@ -413,6 +510,8 @@ export type HeapResult = {
 export type ScenarioResult = {
   mode: BenchMode;
   count: number;
+  /** The crowd walked (older results: still). */
+  move?: boolean;
   filter: Filter;
   gpuMethod: ResolvedGpuMethod;
   setup: SetupResult;
@@ -441,6 +540,7 @@ export type BenchResults = {
     seed: number;
     filter: Filter;
     gpu: GpuMethod;
+    movement?: Movement;
   };
   load: LoadResult;
   scenarios: ScenarioResult[];
@@ -505,13 +605,19 @@ export function gpuHeading(scenarios: ScenarioResult[]): string {
   return "GPU";
 }
 
-/** Scenarios by character count, then mode. */
+/** Scenarios by character count, then still before moving, then mode. */
 export function sortedScenarios(scenarios: ScenarioResult[]): ScenarioResult[] {
   return [...scenarios].sort(
     (a, b) =>
       a.count - b.count ||
+      Number(a.move ?? false) - Number(b.move ?? false) ||
       BENCH_MODES.indexOf(a.mode) - BENCH_MODES.indexOf(b.mode),
   );
+}
+
+/** The mode as the table names it: ` · moving` when the crowd walked. */
+export function modeLabel(s: Pick<ScenarioResult, "mode" | "move">): string {
+  return `${MODE_LABELS[s.mode]}${s.move ? " · moving" : ""}`;
 }
 
 /** One row of the results table (the page shows the same cells). */
@@ -522,10 +628,11 @@ export function resultCells(s: ScenarioResult): string[] {
       : `${s.setup.particles} (${s.setup.visibleParticles})`;
   const t = s.setup.timings;
   return [
-    MODE_LABELS[s.mode],
+    modeLabel(s),
     String(s.count),
     particles,
-    String(s.gl.drawCalls),
+    String(Math.round(s.gl.drawCalls * 100) / 100),
+    bytes(uploadBytes(s.gl)),
     px(s.fillPerCharacter),
     triple(s.timed.update),
     triple(s.timed.render),
@@ -547,6 +654,7 @@ export function resultHeadings(scenarios: ScenarioResult[]): string[] {
     "chars",
     "particles (visible)",
     "draws",
+    "upload/frame",
     "fill px/char",
     "update",
     "render",
@@ -566,6 +674,7 @@ export function resultUnits(): string[] {
     "",
     "",
     "",
+    "CPU to GPU",
     "mean",
     times,
     times,
@@ -593,6 +702,30 @@ export function trimNote(scenarios: ScenarioResult[]): string | null {
   );
 }
 
+/**
+ * What the GPU modes uploaded once per character file (the same for every GPU scenario of a
+ * page; the first one that has it), or nothing without a GPU scenario.
+ */
+export function gpuStaticNotes(scenarios: ScenarioResult[]): string[] {
+  const infos = scenarios.find((s) => s.setup.gpu?.length)?.setup.gpu ?? [];
+  const per = scenarios
+    .filter((s) => s.setup.gpu?.length)
+    .map((s) => `${MODE_LABELS[s.mode]} ${s.setup.gpu![0].instanceBytes} B`);
+  return infos.map((g) => {
+    const b = g.bytes;
+    const st = g.stats;
+    return (
+      `GPU static upload, ${g.name} (once per character file): ${bytes(b.total)} = atlas ${bytes(b.atlas)} + ` +
+      `layer table ${bytes(b.layers)} (${st.layers} layers, 16 B each) + side table ${bytes(b.side)} ` +
+      `(${st.generalLayers} general layers) + clip table ${bytes(b.clips)} (${st.clips} clips) + ` +
+      `frame LUT ${bytes(b.lut)} (${st.lutSlots} slots); ${st.translucentLayers} translucent layers; ` +
+      `packed in ${ms(g.timings.scanMs + g.timings.packMs)} ms, uploaded in ${ms(g.timings.uploadMs)} ms. ` +
+      `Instances per character L = ${g.layersPerCharacter}; per-character record: ` +
+      `${[...new Set(per)].join(", ")}.`
+    );
+  });
+}
+
 /** The results as Markdown: what the page copies and the runner prints. */
 export function markdownTables(results: BenchResults): string {
   const r = results.load.renderer;
@@ -606,6 +739,8 @@ export function markdownTables(results: BenchResults): string {
       `timer ${results.load.crossOriginIsolated ? "fine (cross-origin isolated)" : "coarse (~0.1 ms)"}`,
     "",
     "fill = pixels of the quads drawn per character per frame (mean over the timed frames: what the GPU rasterizes and blends).",
+    "upload/frame = bytes of `bufferData` / `bufferSubData` / `texSubImage2D` per frame (mean over counted frames), on the context the mode draws with; draws likewise. " +
+      "· moving = every character walks the way it faces and wraps around the screen (positions change every frame).",
     "Times in ms per frame, median / p95 / max. update = our JS (animation + particle writes);",
     "render = `renderer.render()` CPU time; " +
       methods.map((m) => GPU_LABELS[m]).join("; ") +
@@ -635,6 +770,8 @@ export function markdownTables(results: BenchResults): string {
   ];
   const trim = trimNote(scenarios);
   if (trim) lines.push("", trim);
+  const gpu = gpuStaticNotes(scenarios);
+  if (gpu.length) lines.push("", ...gpu);
   const substitutes = Object.entries(
     Object.assign({}, ...scenarios.map((s) => s.setup.bakedSubstitutes)),
   );

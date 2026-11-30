@@ -17,6 +17,12 @@
  *   node scripts/profile/viewer-bench.ts --data <dir> --counts 1,100,1000 --modes baked-trim,layered
  *   node scripts/profile/viewer-bench.ts --data <dir> --reader old-viewer.html --out tmp/before.json
  *   node scripts/profile/viewer-bench.ts --data <dir> --headed --channel chrome
+ *   node scripts/profile/viewer-bench.ts --data <dir> --counts 1000,10000 --modes gpu,gpu-motion --move both
+ *   node scripts/profile/viewer-bench.ts --data <dir> --check
+ *
+ * `--move moving` (or `both`) makes the crowd walk in every mode. `--check` runs no
+ * scenario: it draws every action in every direction of each character with the Pixi reader
+ * and with each GPU mode at several times, compares the pixels, and exits 1 if one differs.
  *
  * `--data` is a folder with, per character, `<name>.json` and `<name>.png` (Download → ZIP:
  * PNG + extended JSON) or `<name>.lpc`, and the spritesheet (Download → Spritesheet) as
@@ -54,10 +60,13 @@ import {
   DEFAULT_MODES,
   FILTERS,
   GPU_METHODS,
-  MODE_LABELS,
+  MOVEMENTS,
   RUN_LENGTHS,
+  isGpu,
   list,
   markdownTables,
+  modeLabel,
+  movesOf,
   mb,
   ms,
   px,
@@ -66,7 +75,9 @@ import {
   type BenchResults,
   type Filter,
   type GpuMethod,
+  type GpuMode,
   type LoadResult,
+  type Movement,
   type RunLength,
   type ScenarioResult,
 } from "./viewer-bench-shared.ts";
@@ -99,6 +110,8 @@ type Opts = {
   headed: boolean;
   channel: string | null;
   executablePath: string | null;
+  movement: Movement;
+  check: boolean;
 };
 
 export type MemoryResult = {
@@ -174,7 +187,7 @@ function oneOf<T extends string>(
   return value as T;
 }
 
-const USAGE = `Usage: node scripts/profile/viewer-bench.ts --data <dir> [--characters a,b] [--counts ${DEFAULT_COUNTS.join(",")}] [--modes ${BENCH_MODES.join(",")}] [--actions ${DEFAULT_ACTIONS.join(",")}] [--length quick|standard|long] [--warmup 60] [--frames 300] [--mem-frames 300] [--filter nearest|linear] [--gpu ${GPU_METHODS.join("|")}] [--seed 1] [--reader <viewer.html>] [--url <origin>] [--out <path>] [--headed] [--channel chrome] [--executable-path <chromium>]\n`;
+const USAGE = `Usage: node scripts/profile/viewer-bench.ts --data <dir> [--characters a,b] [--counts ${DEFAULT_COUNTS.join(",")}] [--modes ${BENCH_MODES.join(",")}] [--actions ${DEFAULT_ACTIONS.join(",")}] [--length quick|standard|long] [--warmup 60] [--frames 300] [--mem-frames 300] [--filter nearest|linear] [--gpu ${GPU_METHODS.join("|")}] [--seed 1] [--move still|moving|both] [--check] [--reader <viewer.html>] [--url <origin>] [--out <path>] [--headed] [--channel chrome] [--executable-path <chromium>]\n`;
 
 export function parseArgs(argv: string[]): Opts {
   const args = argv.slice(2);
@@ -194,6 +207,8 @@ export function parseArgs(argv: string[]): Opts {
     gpu: "auto",
     seed: 1,
     readerPath: null,
+    movement: "still",
+    check: false,
     url: null,
     outPath: path.join(REPO_ROOT, "tmp", "viewer-bench.json"),
     headed: false,
@@ -233,6 +248,8 @@ export function parseArgs(argv: string[]): Opts {
     else if (a === "--url") opts.url = value().replace(/\/?$/, "/");
     else if (a === "--out") opts.outPath = path.resolve(REPO_ROOT, value());
     else if (a === "--headed") opts.headed = true;
+    else if (a === "--move") opts.movement = oneOf(a, value(), MOVEMENTS);
+    else if (a === "--check") opts.check = true;
     else if (a === "--channel") opts.channel = value();
     else if (a === "--executable-path")
       opts.executablePath = path.resolve(value());
@@ -488,6 +505,7 @@ async function runScenario(
   opts: Opts,
   mode: BenchMode,
   count: number,
+  move: boolean,
 ): Promise<{ load: LoadResult; result: RunnerScenario }> {
   const page = await context.newPage();
   const errors: string[] = [];
@@ -512,6 +530,7 @@ async function runScenario(
         gpu: opts.gpu,
         warmup: opts.warmup,
         frames: opts.frames,
+        move,
       },
     );
     const heapAfterSetupGcBytes = await collectedHeap(cdp);
@@ -562,11 +581,77 @@ export function runnerMarkdown(file: ViewerBenchFile): string {
     for (const s of rows) {
       if (!s.memory || !s.memoryUpdate) continue;
       lines.push(
-        `| ${MODE_LABELS[s.mode]} | ${s.count} | ${mb(s.heapAfterSetupGcBytes)} | ${s.memory.kbPer1000Frames.toFixed(0)} (${s.memoryUpdate.kbPer1000Frames.toFixed(0)}) | ${s.memory.minorGc}/${s.memory.majorGc} (${ms(s.memory.gcMs)}) |`,
+        `| ${modeLabel(s)} | ${s.count} | ${mb(s.heapAfterSetupGcBytes)} | ${s.memory.kbPer1000Frames.toFixed(0)} (${s.memoryUpdate.kbPer1000Frames.toFixed(0)}) | ${s.memory.minorGc}/${s.memory.majorGc} (${ms(s.memory.gcMs)}) |`,
       );
     }
   }
   return `${lines.join("\n")}\n`;
+}
+
+/** One line per character and GPU mode of `viewerBench.checkGpu()`. */
+export function checkLines(
+  results: {
+    name: string;
+    mode: string;
+    result: {
+      renderer: string;
+      clips: number;
+      times: number[];
+      pixels: number;
+      drawn: number;
+      mismatched: number;
+      maxChannelDiff: number;
+      worst: { clip: string; time: number; pixels: number }[];
+    };
+  }[],
+): string[] {
+  return results.map(({ name, mode, result: r }) => {
+    const worst = r.worst
+      .slice(0, 5)
+      .map((w) => `${w.clip} at ${w.time} ms: ${w.pixels}`)
+      .join(", ");
+    return (
+      `Pixel check, ${name}, ${mode} vs layered (Pixi): ${r.clips} clips × ${r.times.length} times ` +
+      `(${r.times.join(", ")} ms), ${r.drawn} character pixels of ${r.pixels} compared: ` +
+      (r.mismatched === 0
+        ? "all identical."
+        : `${r.mismatched} differ (max channel difference ${r.maxChannelDiff}; ${worst}).`)
+    );
+  });
+}
+
+/** `--check`: the pixel check of every GPU mode against the reader, on every character. */
+async function runCheck(
+  context: BrowserContext,
+  pageUrl: string,
+  opts: Opts,
+): Promise<boolean> {
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  try {
+    await page.goto(pageUrl, { waitUntil: "load", timeout: 120000 });
+    await page.waitForFunction(() => window.viewerBench !== undefined);
+    await page.evaluate(() => window.viewerBench!.ready);
+    const modes: GpuMode[] = opts.modes.filter(isGpu);
+    if (modes.length === 0) modes.push("gpu");
+    const results = await page.evaluate(
+      (m) => window.viewerBench!.checkGpu({ modes: m }),
+      modes,
+    );
+    if (errors.length) throw new Error(`Page errors: ${errors.join("; ")}`);
+    const lines = checkLines(results);
+    process.stdout.write(
+      `Renderer: ${results[0]?.result.renderer ?? "?"}\n${lines.join("\n")}\n`,
+    );
+    mkdirSync(path.dirname(opts.outPath), { recursive: true });
+    const out = opts.outPath.replace(/\.json$/, "") + "-check.json";
+    writeFileSync(out, JSON.stringify(results, null, 2), "utf8");
+    process.stderr.write(`Wrote ${path.relative(REPO_ROOT, out)}\n`);
+    return results.some((r) => r.result.mismatched > 0);
+  } finally {
+    await page.close();
+  }
 }
 
 function hardwareGpuArgs(): string[] {
@@ -612,26 +697,33 @@ async function main(): Promise<void> {
     });
     await serveInputs(context, base, opts);
 
+    if (opts.check) {
+      const failed = await runCheck(context, pageUrl, opts);
+      process.exitCode = failed ? 1 : 0;
+      return;
+    }
     let load: LoadResult | null = null;
     const scenarios: RunnerScenario[] = [];
     for (const count of opts.counts) {
-      for (const mode of opts.modes) {
-        process.stderr.write(`${mode} × ${count}… `);
-        const ran = await runScenario(
-          browser,
-          context,
-          pageUrl,
-          opts,
-          mode,
-          count,
-        );
-        load ??= ran.load;
-        scenarios.push(ran.result);
-        const t = ran.result.timed;
-        process.stderr.write(
-          `frame ${ms(t.frame.median)} ms (update ${ms(t.update.median)}, render ${ms(t.render.median)}, gpu ${ms((t.gpuTime ?? t.gpuWait).median)}), fill ${px(ran.result.fillPerCharacter)} px/char\n`,
-        );
-      }
+      for (const move of movesOf(opts.movement))
+        for (const mode of opts.modes) {
+          process.stderr.write(`${mode}${move ? " moving" : ""} × ${count}… `);
+          const ran = await runScenario(
+            browser,
+            context,
+            pageUrl,
+            opts,
+            mode,
+            count,
+            move,
+          );
+          load ??= ran.load;
+          scenarios.push(ran.result);
+          const t = ran.result.timed;
+          process.stderr.write(
+            `frame ${ms(t.frame.median)} ms (update ${ms(t.update.median)}, render ${ms(t.render.median)}, gpu ${ms((t.gpuTime ?? t.gpuWait).median)}), fill ${px(ran.result.fillPerCharacter)} px/char\n`,
+          );
+        }
     }
     if (!load) throw new Error("No scenario ran");
     const probe = await context.newPage();
@@ -652,6 +744,7 @@ async function main(): Promise<void> {
         seed: opts.seed,
         filter: opts.filter,
         gpu: opts.gpu,
+        movement: opts.movement,
       },
       load,
       scenarios,

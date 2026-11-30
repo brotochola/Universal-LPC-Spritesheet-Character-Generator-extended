@@ -176,8 +176,8 @@
     <header>
       <strong>LPC Pixi reader benchmark</strong>
       <span
-        >Baked vs layered crowds of your character, in this browser, on this
-        GPU.</span
+        >Baked vs layered vs WebGL2 crowds of your character, in this browser,
+        on this GPU.</span
       >
       <a href="./">Generator</a>
       <a href="./extended-viewer.html">Viewer</a>
@@ -246,6 +246,14 @@
             </select></label
           >
           <label
+            >Movement
+            <select id="movement">
+              <option value="still">still</option>
+              <option value="moving">walking</option>
+              <option value="both">both</option>
+            </select></label
+          >
+          <label
             >Seed
             <input id="seed" type="number" min="1" value="1" style="width: 5em"
           /></label>
@@ -285,6 +293,23 @@
               sub-rectangle of the same sheet, at its offset in the cell);
               <b>layered</b> draws the extended JSON, one particle per layer
               (<code>ExtendedCharacter.play()</code> / <code>update()</code>).
+              The <b>gpu</b> modes skip Pixi: a raw WebGL2 renderer on a canvas
+              of its own uploads the atlas and the frame tables once, keeps 16
+              bytes per character on the GPU, and draws the whole crowd in one
+              instanced call, the vertex shader finding each character's frame
+              from the clock (<b>gpu-cpuframe</b>: the CPU finds it and uploads
+              4 bytes per character; <b>gpu-tex</b>: per-character data read
+              from textures; <b>gpu-motion</b>: walking computed on the GPU).
+              They draw with nearest filtering whatever the Filter.
+            </li>
+            <li>
+              <b>upload/frame</b> is the bytes the CPU sends the GPU per frame
+              (buffer and texture uploads on the context the mode draws with,
+              mean over 30 frames), next to <b>draws</b>, the draw calls per
+              frame. The GPU modes' one-time upload (atlas and tables) is listed
+              under the table. <b>Movement</b> "walking" makes every character
+              walk the way it faces and wrap around the screen, in every mode,
+              so positions change every frame.
             </li>
             <li>
               <b>fill</b> is the pixels of the quads drawn per character per

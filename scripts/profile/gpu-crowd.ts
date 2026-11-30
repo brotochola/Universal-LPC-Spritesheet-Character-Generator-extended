@@ -842,30 +842,49 @@ export class GpuCrowd {
       }
       const texture = this.instanceTextures.get(stream);
       if (texture) {
-        // whole rows of the instance texture
+        // the run's part of each row it covers; whole rows in one call
         gl.activeTexture(
           gl.TEXTURE0 + (stream === "pos" ? UNITS.pos : UNITS.anim),
         );
         gl.bindTexture(gl.TEXTURE_2D, texture);
-        for (const [a, b] of runs) {
-          if (b <= a) continue;
-          const r0 = Math.floor(a / TABLE_WIDTH);
-          const r1 = Math.ceil(b / TABLE_WIDTH);
-          const w = TABLE_WIDTH;
+        const W = TABLE_WIDTH;
+        const upload = (
+          x: number,
+          y: number,
+          w: number,
+          h: number,
+          from: number,
+        ): void => {
           gl.texSubImage2D(
             gl.TEXTURE_2D,
             0,
-            0,
-            r0,
+            x,
+            y,
             w,
-            r1 - r0,
+            h,
             stream === "pos" ? gl.RG : gl.RG_INTEGER,
             stream === "pos" ? gl.FLOAT : gl.UNSIGNED_INT,
             data,
-            r0 * TABLE_WIDTH * per,
+            from * per,
           );
           this.uploads.calls++;
-          this.uploads.bytes += w * (r1 - r0) * per * 4;
+          this.uploads.bytes += w * h * per * 4;
+        };
+        for (const [a, b] of runs) {
+          let i = a;
+          while (i < b) {
+            const row = Math.floor(i / W);
+            const x = i - row * W;
+            if (x === 0 && b - i >= W) {
+              const rows = Math.floor((b - i) / W);
+              upload(0, row, W, rows, i);
+              i += rows * W;
+            } else {
+              const end = Math.min(b, (row + 1) * W);
+              upload(x, row, end - i, 1, i);
+              i = end;
+            }
+          }
         }
       } else {
         gl.bindBuffer(gl.ARRAY_BUFFER, this.buffers.get(stream)!);

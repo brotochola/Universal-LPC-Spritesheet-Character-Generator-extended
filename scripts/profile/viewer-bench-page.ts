@@ -32,6 +32,7 @@ import {
   FRAME_DT_MS,
   fpsEstimate,
   isBaked,
+  isGpu,
   opaqueBounds,
   resolveGpuMethod,
   summarize,
@@ -42,6 +43,8 @@ import {
   type FrameOptions,
   type FrameStats,
   type GlCounters,
+  type GpuMode,
+  type GpuStaticInfo,
   type HeapResult,
   type LoadResult,
   type RendererInfo,
@@ -65,6 +68,13 @@ import {
   type ReaderModule,
   type ReaderSheet,
 } from "./viewer-bench-reader.ts";
+import { GPU_VARIANTS, GpuCharacter, GpuCrowd, GpuStage } from "./gpu-crowd.ts";
+import { frameCount } from "./gpu-crowd-pack.ts";
+import {
+  DEFAULT_COMPARE_TIMES,
+  compareWithPixi,
+  type CompareResult,
+} from "./gpu-crowd-compare.ts";
 
 type Dir = ExtendedDirection;
 const CELL = 64;
@@ -101,6 +111,10 @@ type CharacterType = {
   bounds: Map<number, Bounds>;
   /** Textures of those bounds, by `row * 1000 + col`. */
   trimmed: Map<number, PixiTexture>;
+  /** The decoded atlas, for the GPU crowd. */
+  atlas: ImageBitmap;
+  /** Its tables on the GPU crowd's canvas, built by the first GPU scenario. */
+  gpu: GpuCharacter | null;
 };
 
 /** The cells `[col, row]` a baked animation shows, and the action it plays (or a stand-in). */
@@ -119,10 +133,18 @@ type BakedClip = {
 type Scene = {
   driver: string;
   update(dt: number): void;
+  /** Draws the frame (Pixi's `renderer.render`, or the GPU crowd's draw). */
+  render(): void;
+  /** The context it draws with: what countGl and the GPU timer watch. */
+  gl: WebGL2RenderingContext;
   particles(): PixiParticle[];
   /** Area of the quads the next render draws, in pixels (no allocation). */
   fill(): number;
   holders: PixiDisplay[];
+  /** GPU scenes: instances and the quads they draw now (Pixi scenes count particles). */
+  instances?: () => { total: number; visible: number };
+  gpu?: GpuStaticInfo[];
+  dispose?: () => void;
 };
 
 type Bench = {
@@ -133,6 +155,10 @@ type Bench = {
   started: Omit<LoadResult, "characters">;
   types: CharacterType[];
   scene: Scene | null;
+  /** Where the canvases go. */
+  parent: HTMLElement;
+  /** The GPU crowd's own canvas, made by the first GPU scenario. */
+  gpuStage: GpuStage | null;
 };
 
 let bench: Bench | null = null;
@@ -258,6 +284,8 @@ async function loadCharacter(
     sheet,
     baked,
     sheetImage,
+    atlas,
+    gpu: null,
     cells: new Map(),
     bounds: new Map(),
     trimmed: new Map(),
@@ -318,7 +346,17 @@ async function start(
     crossOriginIsolated: globalThis.crossOriginIsolated === true,
     heap: await probeHeap(),
   };
-  bench = { pixi, reader, app, gl, started, types: [], scene: null };
+  bench = {
+    pixi,
+    reader,
+    app,
+    gl,
+    started,
+    types: [],
+    scene: null,
+    parent,
+    gpuStage: null,
+  };
   app.renderer.render(app.stage);
   return info();
 }
@@ -610,6 +648,66 @@ function placements(opts: ScenarioOptions, types: number): Placement[] {
   return out;
 }
 
+/** The crowd wraps one cell beyond each edge of the canvas. */
+const WRAP = {
+  x: -CELL,
+  y: -CELL,
+  w: CANVAS_WIDTH + CELL,
+  h: CANVAS_HEIGHT + CELL,
+};
+
+const HEADING: Record<Dir, [number, number]> = {
+  up: [0, -1],
+  left: [-1, 0],
+  down: [0, 1],
+  right: [1, 0],
+};
+
+function wrapAround(v: number, lo: number, span: number): number {
+  return v - Math.floor((v - lo) / span) * span;
+}
+
+/**
+ * A walking crowd (`move`): each character goes the way it faces at 30-70 px/s (from the
+ * seed, the same in every mode) and wraps around the screen. Positions are the top-left of
+ * the cell, as `Placement.x`/`y`.
+ */
+class Motion {
+  readonly x: Float64Array;
+  readonly y: Float64Array;
+  /** px/ms */
+  readonly vx: Float64Array;
+  readonly vy: Float64Array;
+
+  constructor(crowd: Placement[], seed: number) {
+    const rnd = random((seed ^ 0x5bd1e995) >>> 0);
+    const n = crowd.length;
+    this.x = Float64Array.from(crowd, (p) => p.x);
+    this.y = Float64Array.from(crowd, (p) => p.y);
+    this.vx = new Float64Array(n);
+    this.vy = new Float64Array(n);
+    crowd.forEach((p, i) => {
+      const speed = (30 + rnd() * 40) / 1000;
+      this.vx[i] = HEADING[p.dir][0] * speed;
+      this.vy[i] = HEADING[p.dir][1] * speed;
+    });
+  }
+
+  step(dt: number): void {
+    const { x, y, vx, vy } = this;
+    for (let i = 0; i < x.length; i++) {
+      let px = x[i] + vx[i] * dt;
+      let py = y[i] + vy[i] * dt;
+      if (px < WRAP.x || px >= WRAP.x + WRAP.w)
+        px = wrapAround(px, WRAP.x, WRAP.w);
+      if (py < WRAP.y || py >= WRAP.y + WRAP.h)
+        py = wrapAround(py, WRAP.y, WRAP.h);
+      x[i] = px;
+      y[i] = py;
+    }
+  }
+}
+
 function clipDuration(frames: ExtendedFrame[]): number {
   return frames.reduce((s, f) => s + f.t, 0);
 }
@@ -630,8 +728,9 @@ function layeredScene(
   crowd: Placement[],
   forceShow: boolean,
   fitPools: boolean,
+  motion: Motion | null,
 ): Scene {
-  const { reader, app, types } = ready();
+  const { reader, app, types, gl } = ready();
   const containers = types.map((t) => {
     const c = reader.createLayerContainer(t.sheet);
     app.stage.addChild(c);
@@ -676,6 +775,16 @@ function layeredScene(
 
   const pool =
     fitPools && types[0]?.sheet.layersFor ? ", pool = layersFor(action)" : "";
+  const render = (): void => app.renderer.render(app.stage);
+  /** Moves the characters (the reader redraws a character whose x or y changed). */
+  const walk = (dt: number): void => {
+    if (!motion) return;
+    motion.step(dt);
+    for (let i = 0; i < n; i++) {
+      chars[i].x = motion.x[i];
+      chars[i].y = motion.y[i];
+    }
+  };
   const canPlay = !forceShow && typeof chars[0]?.play === "function";
   if (canPlay) {
     const crowdPlaying = chars as PlayingCharacter[];
@@ -686,7 +795,10 @@ function layeredScene(
       holders: containers,
       particles,
       fill,
+      render,
+      gl,
       update(dt) {
+        walk(dt);
         for (let i = 0; i < n; i++) {
           const c = crowdPlaying[i];
           c.update(dt);
@@ -697,6 +809,7 @@ function layeredScene(
     };
   }
   const show = (dt: number): void => {
+    walk(dt);
     for (let i = 0; i < n; i++) {
       let t = times[i] + dt;
       if (t >= limits[i]) t -= limits[i];
@@ -715,6 +828,8 @@ function layeredScene(
     holders: containers,
     particles,
     fill,
+    render,
+    gl,
     update: show,
   };
 }
@@ -737,8 +852,9 @@ function bakedScene(
   actions: string[],
   mode: BakedMode,
   substitutes: Record<string, string>,
+  motion: Motion | null,
 ): BakedBuild {
-  const { pixi, app, types } = ready();
+  const { pixi, app, types, gl } = ready();
   const sprites = mode === "baked-sprite";
   const trim = mode === "baked-trim";
   const n = crowd.length;
@@ -788,7 +904,7 @@ function bakedScene(
   const texturesMs = performance.now() - t;
 
   t = performance.now();
-  const targets: { texture: PixiTexture }[] = [];
+  const targets: { texture: PixiTexture; x: number; y: number }[] = [];
   const particleList: PixiParticle[] = [];
   const holders = types.map((type) => {
     const holder = sprites
@@ -852,7 +968,16 @@ function bakedScene(
         for (const target of targets) area += quadArea(target.texture);
         return area;
       },
+      render: () => app.renderer.render(app.stage),
+      gl,
       update(dt) {
+        if (motion) {
+          motion.step(dt);
+          for (let i = 0; i < n; i++) {
+            targets[i].x = motion.x[i];
+            targets[i].y = motion.y[i];
+          }
+        }
         for (let i = 0; i < n; i++) {
           let time = times[i] + dt;
           if (time >= limits[i]) time -= limits[i];
@@ -865,6 +990,193 @@ function bakedScene(
           }
         }
       },
+    },
+  };
+}
+
+// ---- the WebGL2 crowd -----------------------------------------------------------
+
+/** The GPU crowd's canvas, next to Pixi's, made once. */
+function gpuStage(b: Bench): GpuStage {
+  if (!b.gpuStage) {
+    const canvas = document.createElement("canvas");
+    canvas.width = CANVAS_WIDTH;
+    canvas.height = CANVAS_HEIGHT;
+    canvas.style.display = "none";
+    b.parent.appendChild(canvas);
+    b.gpuStage = new GpuStage(canvas);
+  }
+  return b.gpuStage;
+}
+
+/** Shows the canvas the scenario draws on. */
+function showCanvas(b: Bench, gpu: boolean): void {
+  b.app.canvas.style.display = gpu ? "none" : "";
+  if (b.gpuStage)
+    (b.gpuStage.canvas as HTMLCanvasElement).style.display = gpu ? "" : "none";
+}
+
+function gpuStatic(type: CharacterType, crowd: GpuCrowd): GpuStaticInfo {
+  const g = crowd.character;
+  const { emptyLayers: _empty, ...stats } = g.packed.stats;
+  return {
+    name: type.info.name,
+    bytes: g.uploaded,
+    stats,
+    layersPerCharacter: crowd.layers,
+    instanceBytes: crowd.bytesPerCharacter(),
+    timings: g.timings,
+  };
+}
+
+/**
+ * The crowd drawn by `gpu-crowd.ts`: one GpuCrowd per character file, the clock in integer
+ * ms. Like the Pixi scenes, a one-shot action starts again when it ends: the CPU finds those
+ * characters (one compare each per frame) and rewrites their 8-byte ANIM record. Walking:
+ * `gpu-motion` keeps a velocity on the GPU and only rewrites a character's POS when it wraps
+ * (or restarts, which moves its start time); the other variants move the crowd on the CPU
+ * (`Motion`) and upload every POS each frame.
+ */
+function gpuScene(
+  crowd: Placement[],
+  actions: string[],
+  mode: GpuMode,
+  motion: Motion | null,
+): Scene {
+  const b = ready();
+  const stage = gpuStage(b);
+  const variant = GPU_VARIANTS[mode];
+  const n = crowd.length;
+  const sizes = b.types.map((_, t) => crowd.filter((p) => p.type === t).length);
+  const crowds = b.types.map((type, t) => {
+    type.gpu ??= new GpuCharacter(stage, type.doc, type.atlas);
+    const c = new GpuCrowd(type.gpu, Math.max(1, sizes[t]), variant);
+    const g = type.gpu;
+    c.fitLayers(
+      actions.flatMap((id) =>
+        DIRECTIONS.filter((d) => g.packed.clipIndex.has(`${id}/${d}`)).map(
+          (d) => g.clip(id, d),
+        ),
+      ),
+    );
+    return c;
+  });
+  const owner = new Int32Array(n);
+  const slot = new Int32Array(n);
+  const clipOf = new Int32Array(n);
+  const duration = new Float64Array(n);
+  const oneShot = new Uint8Array(n);
+  /** Start times, ms, not wrapped (the ANIM record keeps them modulo 2^32). */
+  const start = new Float64Array(n);
+  /** The next time a character needs the CPU: its one-shot ends, or it wraps (gpu-motion). */
+  const next = new Float64Array(n);
+  const onGpu = motion !== null && variant.motion;
+  /** gpu-motion: position at the start time, px; velocity, px/ms. */
+  const ax = new Float64Array(n);
+  const ay = new Float64Array(n);
+  let time = 0;
+
+  const nextEvent = (i: number): number => {
+    let t = oneShot[i] ? start[i] + duration[i] : Infinity;
+    if (onGpu) {
+      const vx = motion.vx[i];
+      const vy = motion.vy[i];
+      // when x or y leaves the wrap area (one of them is 0)
+      if (vx > 0) t = Math.min(t, start[i] + (WRAP.x + WRAP.w - ax[i]) / vx);
+      if (vx < 0) t = Math.min(t, start[i] + (WRAP.x - ax[i]) / vx);
+      if (vy > 0) t = Math.min(t, start[i] + (WRAP.y + WRAP.h - ay[i]) / vy);
+      if (vy < 0) t = Math.min(t, start[i] + (WRAP.y - ay[i]) / vy);
+    }
+    return t;
+  };
+
+  for (let i = 0; i < n; i++) {
+    const p = crowd[i];
+    const c = crowds[p.type];
+    const g = c.character;
+    const clip = g.clip(p.action, p.dir);
+    const info = g.packed.clips[clip];
+    owner[i] = p.type;
+    clipOf[i] = clip;
+    duration[i] = info.duration;
+    oneShot[i] = info.loop ? 0 : 1;
+    start[i] = -Math.round(p.phase * info.duration);
+    ax[i] = p.x;
+    ay[i] = p.y;
+    if (onGpu) {
+      // the position at the start time, so that it is at (x, y) at time 0
+      ax[i] = p.x + motion.vx[i] * start[i];
+      ay[i] = p.y + motion.vy[i] * start[i];
+    }
+    slot[i] = c.add(ax[i], ay[i], p.action, p.dir, start[i]);
+    if (onGpu) c.setVelocity(slot[i], motion.vx[i] * 1000, motion.vy[i] * 1000);
+    next[i] = nextEvent(i);
+  }
+
+  /** A one-shot ended or a walker left the screen: rewrite its records. */
+  const handle = (i: number): void => {
+    const c = crowds[owner[i]];
+    const k = slot[i];
+    if (oneShot[i] && time >= start[i] + duration[i]) {
+      const d = Math.floor((time - start[i]) / duration[i]) * duration[i];
+      start[i] += d;
+      if (onGpu) {
+        ax[i] += motion.vx[i] * d;
+        ay[i] += motion.vy[i] * d;
+      }
+      c.play(k, clipOf[i], start[i]);
+    }
+    if (onGpu) {
+      const x = ax[i] + motion.vx[i] * (time - start[i]);
+      const y = ay[i] + motion.vy[i] * (time - start[i]);
+      ax[i] += wrapAround(x, WRAP.x, WRAP.w) - x;
+      ay[i] += wrapAround(y, WRAP.y, WRAP.h) - y;
+    }
+    if (onGpu) c.set(k, ax[i], ay[i]);
+    next[i] = nextEvent(i);
+  };
+
+  return {
+    driver: `WebGL2 ${variant.instances}/${variant.frame}${variant.motion ? "/motion" : ""}`,
+    holders: [],
+    gl: stage.gl,
+    particles: () => [],
+    instances() {
+      let total = 0;
+      let visible = 0;
+      for (const c of crowds) {
+        total += c.count * c.layers;
+        for (let k = 0; k < c.count; k++)
+          visible += Math.min(c.layers, frameCount(c.frameAt(k, time)));
+      }
+      return { total, visible };
+    },
+    gpu: b.types.map((type, t) => gpuStatic(type, crowds[t])),
+    update(dt) {
+      time += dt;
+      for (let i = 0; i < n; i++) if (time >= next[i]) handle(i);
+      if (motion && !variant.motion) {
+        motion.step(dt);
+        for (let i = 0; i < n; i++) {
+          const pos = crowds[owner[i]].pos;
+          pos[slot[i] * 2] = motion.x[i];
+          pos[slot[i] * 2 + 1] = motion.y[i];
+        }
+        for (const c of crowds) c.touchAll("pos");
+      }
+      if (variant.frame === "cpu") for (const c of crowds) c.updateFrames(time);
+    },
+    render() {
+      for (const c of crowds) c.flush();
+      stage.render(time, crowds);
+    },
+    fill() {
+      let area = 0;
+      for (const c of crowds) area += c.fill(time);
+      return area;
+    },
+    dispose() {
+      for (const c of crowds) c.dispose();
     },
   };
 }
@@ -896,6 +1208,7 @@ function setup(opts: ScenarioOptions): SetupResult {
   setFilter(opts.filter);
   const actions = commonActions(opts.actions);
   const crowd = placements({ ...opts, actions }, b.types.length);
+  const motion = opts.move ? new Motion(crowd, opts.seed) : null;
   const substitutes: Record<string, string> = {};
   let scene: Scene;
   let trimMs = 0;
@@ -903,35 +1216,47 @@ function setup(opts: ScenarioOptions): SetupResult {
   let bakedTexturesMs = 0;
   let createMs: number;
   if (isBaked(opts.mode)) {
-    const built = bakedScene(crowd, actions, opts.mode, substitutes);
+    const built = bakedScene(crowd, actions, opts.mode, substitutes, motion);
     scene = built.scene;
     trimMs = built.trimMs;
     trimmedCells = built.trimmedCells;
     bakedTexturesMs = built.texturesMs;
     createMs = built.createMs;
+  } else if (isGpu(opts.mode)) {
+    const t = performance.now();
+    scene = gpuScene(crowd, actions, opts.mode, motion);
+    createMs = performance.now() - t;
   } else {
     const t = performance.now();
     scene = layeredScene(
       crowd,
       opts.mode === "layered-show",
       opts.mode === "layered-fit",
+      motion,
     );
     createMs = performance.now() - t;
   }
   b.scene = scene;
+  showCanvas(b, isGpu(opts.mode));
   const t = performance.now();
   scene.update(0);
-  b.app.renderer.render(b.app.stage);
-  syncGpu(b.gl, "readpixels");
+  scene.render();
+  syncGpu(scene.gl, "readpixels");
   const firstFrameMs = performance.now() - t;
   const particles = scene.particles();
+  const instances = scene.instances?.();
   return {
     driver: scene.driver,
-    particles: opts.mode === "baked-sprite" ? 0 : particles.length,
-    visibleParticles: visible(particles),
-    containers: scene.holders.length,
+    particles: instances
+      ? instances.total
+      : opts.mode === "baked-sprite"
+        ? 0
+        : particles.length,
+    visibleParticles: instances ? instances.visible : visible(particles),
+    containers: instances ? (scene.gpu?.length ?? 0) : scene.holders.length,
     bakedSubstitutes: substitutes,
     trimmedCells,
+    gpu: scene.gpu ?? null,
     timings: { trimMs, bakedTexturesMs, createMs, firstFrameMs },
   };
 }
@@ -945,7 +1270,9 @@ function teardown(): void {
     b.app.stage.removeChild(holder);
     holder.destroy({ children: true });
   }
+  scene.dispose?.();
   b.scene = null;
+  showCanvas(b, false);
   b.app.renderer.render(b.app.stage);
 }
 
@@ -1021,8 +1348,8 @@ class GpuTimer {
 }
 
 function frames(count: number, opts: FrameOptions): Promise<FrameStats> {
-  const { bench: b, scene } = playing();
-  const { app, gl } = b;
+  const { scene } = playing();
+  const gl = scene.gl;
   const keep = opts.collect ? count : 0;
   const update = new Float64Array(keep);
   const render = new Float64Array(keep);
@@ -1068,7 +1395,7 @@ function frames(count: number, opts: FrameOptions): Promise<FrameStats> {
         if (opts.render) {
           if (timer) timer.begin();
           try {
-            app.renderer.render(app.stage);
+            scene.render();
           } finally {
             if (timer) timer.end(i);
           }
@@ -1116,16 +1443,75 @@ function byteLength(data: unknown, elements?: unknown): number {
     : data.byteLength;
 }
 
-/** One frame with WebGL draw calls and uploads counted. */
+/** Bytes of one texel of a `format` / `type` pair (0 for the ones this page does not upload). */
+function texelBytes(
+  gl: WebGL2RenderingContext,
+  format: unknown,
+  type: unknown,
+): number {
+  const components =
+    {
+      [gl.RED]: 1,
+      [gl.RED_INTEGER]: 1,
+      [gl.RG]: 2,
+      [gl.RG_INTEGER]: 2,
+      [gl.RGB]: 3,
+      [gl.RGBA]: 4,
+      [gl.RGBA_INTEGER]: 4,
+    }[Number(format)] ?? 0;
+  const size =
+    {
+      [gl.UNSIGNED_BYTE]: 1,
+      [gl.UNSIGNED_SHORT]: 2,
+      [gl.HALF_FLOAT]: 2,
+      [gl.FLOAT]: 4,
+      [gl.UNSIGNED_INT]: 4,
+      [gl.INT]: 4,
+    }[Number(type)] ?? 0;
+  return components * size;
+}
+
+/** Bytes a `texImage2D` / `texSubImage2D` call sends (an image source: its pixels, RGBA8). */
+function textureCallBytes(
+  gl: WebGL2RenderingContext,
+  name: string,
+  a: unknown[],
+): number {
+  const sub = name === "texSubImage2D";
+  // (target, level, [x, y,] internal?, w, h, ...) with an array, or (…, format, type, source)
+  const last = a[a.length - 1];
+  const source = typeof last === "number" ? a[a.length - 2] : last;
+  if (!ArrayBuffer.isView(source) && source && typeof source === "object") {
+    const image = source as { width?: number; height?: number };
+    return (image.width ?? 0) * (image.height ?? 0) * 4;
+  }
+  if (!ArrayBuffer.isView(source)) return 0;
+  const [w, h, format, type] = sub
+    ? [a[4], a[5], a[6], a[7]]
+    : [a[3], a[4], a[6], a[7]];
+  return Number(w) * Number(h) * texelBytes(gl, format, type);
+}
+
+/** Frames counted by `countGl`: WebGL calls per frame are their mean. */
+const COUNT_FRAMES = 30;
+
+/**
+ * `COUNT_FRAMES` frames in a row (update + render, no timing) with the WebGL calls of the
+ * context the scene draws with counted: draws, buffer and texture uploads and their bytes,
+ * uniforms. Per frame, mean over the frames.
+ */
 function countGl(): GlCounters {
-  const { bench: b, scene } = playing();
-  const { app, gl } = b;
-  const counters: GlCounters = {
+  const { scene } = playing();
+  const gl = scene.gl;
+  const counters = {
+    frames: COUNT_FRAMES,
     drawCalls: 0,
     bufferUploads: 0,
     bufferBytes: 0,
     textureUploads: 0,
-  };
+    textureBytes: 0,
+    uniformCalls: 0,
+  } satisfies GlCounters;
   const target = gl as unknown as Record<
     string,
     (...args: unknown[]) => unknown
@@ -1156,15 +1542,34 @@ function countGl(): GlCounters {
     counters.bufferBytes += byteLength(a[2], a[4]);
   });
   for (const name of ["texImage2D", "texSubImage2D"])
-    wrap(name, () => counters.textureUploads++);
+    wrap(name, (a) => {
+      counters.textureUploads++;
+      counters.textureBytes += textureCallBytes(gl, name, a);
+    });
+  for (const name of Object.getOwnPropertyNames(
+    Object.getPrototypeOf(gl) as object,
+  ))
+    if (/^uniform(Matrix)?[1-4]/.test(name))
+      wrap(name, () => counters.uniformCalls++);
   try {
-    scene.update(FRAME_DT_MS);
-    app.renderer.render(app.stage);
+    for (let i = 0; i < COUNT_FRAMES; i++) {
+      scene.update(FRAME_DT_MS);
+      scene.render();
+    }
     syncGpu(gl, "readpixels");
   } finally {
     for (const undo of restore) undo();
   }
-  return counters;
+  const mean = (v: number): number => v / COUNT_FRAMES;
+  return {
+    frames: COUNT_FRAMES,
+    drawCalls: mean(counters.drawCalls),
+    bufferUploads: mean(counters.bufferUploads),
+    bufferBytes: mean(counters.bufferBytes),
+    textureUploads: mean(counters.textureUploads),
+    textureBytes: mean(counters.textureBytes),
+    uniformCalls: mean(counters.uniformCalls),
+  };
 }
 
 /** `performance.memory.usedJSHeapSize` (Chromium; precise on desktop, where tabs are site-isolated). */
@@ -1223,6 +1628,7 @@ async function runScenario(
   return {
     mode: opts.mode,
     count: opts.count,
+    move: opts.move,
     filter: opts.filter,
     gpuMethod: gpu,
     setup: setupResult,
@@ -1233,6 +1639,31 @@ async function runScenario(
     fpsEstimate: fpsEstimate(timed),
     fillPerCharacter: timed.fillPx / opts.count,
   };
+}
+
+/**
+ * Pixel check of the GPU crowd against this reader for every loaded character: every action
+ * in every direction at `times`, drawn both ways and compared (`gpu-crowd-compare.ts`).
+ */
+async function checkGpu(
+  options: { times?: number[]; modes?: GpuMode[] } = {},
+): Promise<{ name: string; mode: GpuMode; result: CompareResult }[]> {
+  const b = ready();
+  if (b.scene) teardown();
+  const out: { name: string; mode: GpuMode; result: CompareResult }[] = [];
+  for (const type of b.types)
+    for (const mode of options.modes ?? ["gpu"]) {
+      const result = await compareWithPixi({
+        pixi: b.pixi,
+        reader: b.reader,
+        doc: type.doc,
+        image: type.atlas,
+        times: options.times ?? DEFAULT_COMPARE_TIMES,
+        variant: GPU_VARIANTS[mode],
+      });
+      out.push({ name: type.info.name, mode, result });
+    }
+  return out;
 }
 
 /** Ends the frames under way at the next frame (they return what they have) until resume(). */
@@ -1261,6 +1692,7 @@ export const viewerBench = {
   countGl,
   teardown,
   runScenario,
+  checkGpu,
   stop,
   resume,
   stopped,

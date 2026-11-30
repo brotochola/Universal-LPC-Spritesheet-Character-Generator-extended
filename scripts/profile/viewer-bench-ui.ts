@@ -19,15 +19,19 @@ import {
   DEFAULT_ACTIONS,
   DEFAULT_COUNTS,
   DEFAULT_MODES,
+  EXTRA_COUNTS,
   FILTERS,
   GPU_LABELS,
   GPU_METHODS,
   MODE_LABELS,
+  MOVEMENTS,
   RUN_LENGTHS,
   charactersFromQuery,
+  gpuStaticNotes,
   isBaked,
   list,
   markdownTables,
+  movesOf,
   ms,
   rendererName,
   resultCells,
@@ -40,12 +44,10 @@ import {
   type Filter,
   type GpuMethod,
   type LoadResult,
+  type Movement,
   type RunLength,
   type ScenarioResult,
 } from "./viewer-bench-shared.ts";
-
-/** Counts offered besides the defaults (off unless the URL asks for them). */
-const EXTRA_COUNTS = [5000];
 
 const $ = <T extends HTMLElement>(id: string): T => {
   const el = document.getElementById(id);
@@ -157,6 +159,9 @@ function fillSelects(): void {
   const gpu = query.get("gpu");
   if (gpu && (GPU_METHODS as readonly string[]).includes(gpu))
     $<HTMLSelectElement>("gpu").value = gpu;
+  const move = query.get("move");
+  if (move && (MOVEMENTS as readonly string[]).includes(move))
+    $<HTMLSelectElement>("movement").value = move;
   const seed = Number.parseInt(query.get("seed") ?? "", 10);
   if (seed > 0) $<HTMLInputElement>("seed").value = String(seed);
 }
@@ -169,6 +174,8 @@ export type RunOptions = {
   filter: Filter;
   gpu: GpuMethod;
   seed: number;
+  /** Still, walking, or each scenario both ways (default still). */
+  movement?: Movement;
 };
 
 function options(): RunOptions {
@@ -179,6 +186,7 @@ function options(): RunOptions {
     length: $<HTMLSelectElement>("length").value as RunLength,
     filter: $<HTMLSelectElement>("filter").value as Filter,
     gpu: $<HTMLSelectElement>("gpu").value as GpuMethod,
+    movement: $<HTMLSelectElement>("movement").value as Movement,
     seed: Math.max(
       1,
       Number.parseInt($<HTMLInputElement>("seed").value, 10) || 1,
@@ -189,7 +197,8 @@ function options(): RunOptions {
 function updateEstimate(): void {
   const o = options();
   const { warmup, frames } = RUN_LENGTHS[o.length];
-  const scenarios = o.counts.length * o.modes.length;
+  const scenarios =
+    o.counts.length * o.modes.length * movesOf(o.movement ?? "still").length;
   const seconds = (scenarios * (warmup + frames)) / 60;
   $("estimate").textContent = scenarios
     ? `${scenarios} scenarios × ${warmup + frames} frames: about ${Math.ceil(seconds)} s at 60 Hz, longer when a frame takes more than 16 ms.`
@@ -342,6 +351,11 @@ function showResults(): void {
     li.textContent = trim;
     costs.appendChild(li);
   }
+  for (const note of gpuStaticNotes(scenarios)) {
+    const li = document.createElement("li");
+    li.textContent = note;
+    costs.appendChild(li);
+  }
   const substitutes = Object.entries(
     Object.assign({}, ...scenarios.map((s) => s.setup.bakedSubstitutes)),
   );
@@ -395,6 +409,7 @@ async function run(o: RunOptions = options()): Promise<BenchResults> {
       seed: o.seed,
       filter: o.filter,
       gpu: o.gpu,
+      movement: o.movement ?? "still",
     },
     load,
     scenarios: [],
@@ -403,29 +418,32 @@ async function run(o: RunOptions = options()): Promise<BenchResults> {
   running = true;
   engine.resume();
   updateStart();
-  const total = o.counts.length * modes.length;
+  const moves = movesOf(o.movement ?? "still");
+  const total = o.counts.length * moves.length * modes.length;
   const skipped =
     modes.length < o.modes.length ? " (baked skipped: no spritesheet)" : "";
   try {
     for (const count of o.counts) {
-      for (const mode of modes) {
-        if (engine.stopped()) break;
-        setStatus(
-          `${mode} × ${count} (${results.scenarios.length + 1}/${total})…${document.hidden ? " The tab is hidden: it waits until it is visible." : ""}`,
-        );
-        const result: ScenarioResult = await engine.runScenario({
-          mode,
-          count,
-          actions: o.actions,
-          seed: o.seed,
-          filter: o.filter,
-          gpu: o.gpu,
-          warmup,
-          frames,
-        });
-        results.scenarios.push(result);
-        showResults();
-      }
+      for (const move of moves)
+        for (const mode of modes) {
+          if (engine.stopped()) break;
+          setStatus(
+            `${mode}${move ? " moving" : ""} × ${count} (${results.scenarios.length + 1}/${total})…${document.hidden ? " The tab is hidden: it waits until it is visible." : ""}`,
+          );
+          const result: ScenarioResult = await engine.runScenario({
+            mode,
+            count,
+            actions: o.actions,
+            seed: o.seed,
+            filter: o.filter,
+            gpu: o.gpu,
+            warmup,
+            frames,
+            move,
+          });
+          results.scenarios.push(result);
+          showResults();
+        }
     }
     setStatus(
       engine.stopped()
@@ -450,6 +468,7 @@ async function boot(): Promise<LoadResult> {
   for (const id of ["counts", "modes", "actions"])
     $(id).addEventListener("change", updateEstimate);
   $("length").addEventListener("change", updateEstimate);
+  $("movement").addEventListener("change", updateEstimate);
   $("start").addEventListener("click", () => {
     run().catch(fail);
   });

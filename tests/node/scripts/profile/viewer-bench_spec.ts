@@ -266,7 +266,7 @@ test("parseArgs: short defaults, run lengths, and checked values", () => {
     [opts.counts, opts.modes, opts.warmup, opts.frames, opts.gpu, opts.filter],
     [
       [1, 10, 100, 500, 1000, 2000],
-      ["baked", "baked-trim", "layered"],
+      ["baked", "baked-trim", "layered", "gpu", "gpu-cpuframe", "gpu-motion"],
       60,
       300,
       "auto",
@@ -482,17 +482,17 @@ test("runnerMarkdown: rows by count then mode, renderer, setup costs and substit
   ]);
   assert.match(
     md,
-    /\| baked \| 10 \| 100 \(60\) \| 3 \| 4096 \| 0\.50 \/ 1\.00 \/ 1\.50 \| 1\.00 \/ 2\.00 \/ 3\.00 \| 8\.50 \/ 17\.0 \/ 25\.5 \| 10\.0 \/ 20\.0 \/ 30\.0 \| 50 \(100\) \| 6\.0 \(\+0\.5\) \| 3\.00 \/ 30\.0 \|/,
+    /\| baked \| 10 \| 100 \(60\) \| 3 \| 2\.0 KB \| 4096 \| 0\.50 \/ 1\.00 \/ 1\.50 \| 1\.00 \/ 2\.00 \/ 3\.00 \| 8\.50 \/ 17\.0 \/ 25\.5 \| 10\.0 \/ 20\.0 \/ 30\.0 \| 50 \(100\) \| 6\.0 \(\+0\.5\) \| 3\.00 \/ 30\.0 \|/,
   );
   // fill rounded; create includes the trimming
   assert.match(
     md,
-    /\| baked \(trimmed\) \| 10 \| 100 \(60\) \| 3 \| 1352 \| .* \| 7\.00 \/ 30\.0 \|/,
+    /\| baked \(trimmed\) \| 10 \| 100 \(60\) \| 3 \| 2\.0 KB \| 1352 \| .* \| 7\.00 \/ 30\.0 \|/,
   );
-  assert.match(md, /\| layered \| 1 \| 10 \(6\) \| 3 \| 1820 \|/);
+  assert.match(md, /\| layered \| 1 \| 10 \(6\) \| 3 \| 2\.0 KB \| 1820 \|/);
   assert.match(
     md,
-    /\| mode \| chars \| particles \(visible\) \| draws \| fill px\/char \| update \| render \| GPU wait \|/,
+    /\| mode \| chars \| particles \(visible\) \| draws \| upload\/frame \| fill px\/char \| update \| render \| GPU wait \|/,
   );
   assert.match(md, /fill = pixels of the quads drawn per character per frame/);
   assert.match(md, /GPU upload 12\.0 ms, pre-resolve every action 9\.00 ms/);
