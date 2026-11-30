@@ -8682,28 +8682,28 @@
                 "t": 150,
                 "layers": [
                   {
-                    "p": "shoot_down_10.headback"
+                    "p": "shoot_down_11.headback"
                   },
                   {
-                    "p": "shoot_down_10.gearback"
+                    "p": "shoot_down_11.gearback"
                   },
                   {
-                    "p": "shoot_down_10.body"
+                    "p": "shoot_down_11.body"
                   },
                   {
-                    "p": "shoot_down_10.gear"
+                    "p": "shoot_down_11.gear"
                   },
                   {
-                    "p": "shoot_down_10.head"
+                    "p": "shoot_down_11.head"
                   },
                   {
-                    "p": "revolver_front",
-                    "x": 18,
-                    "y": 33
+                    "p": "revolver_edgerim",
+                    "x": 23,
+                    "y": 46
                   }
                 ],
                 "points": {
-                  "muzzle": [21, 35]
+                  "muzzle": [25, 53]
                 }
               }
             ],
@@ -17368,28 +17368,28 @@
                 "t": 150,
                 "layers": [
                   {
-                    "p": "shoot_down_10.headback"
+                    "p": "shoot_down_11.headback"
                   },
                   {
-                    "p": "shoot_down_10.gearback"
+                    "p": "shoot_down_11.gearback"
                   },
                   {
-                    "p": "shoot_down_10.body"
+                    "p": "shoot_down_11.body"
                   },
                   {
-                    "p": "shoot_down_10.gear"
+                    "p": "shoot_down_11.gear"
                   },
                   {
-                    "p": "shoot_down_10.head"
+                    "p": "shoot_down_11.head"
                   },
                   {
-                    "p": "revolver_front",
-                    "x": 18,
-                    "y": 33
+                    "p": "revolver_edgerim",
+                    "x": 23,
+                    "y": 46
                   }
                 ],
                 "points": {
-                  "muzzle": [21, 35]
+                  "muzzle": [25, 53]
                 }
               }
             ],

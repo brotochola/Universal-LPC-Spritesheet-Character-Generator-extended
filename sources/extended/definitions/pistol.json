@@ -8796,28 +8796,28 @@
                 "t": 150,
                 "layers": [
                   {
-                    "p": "shoot_down_10.headback"
+                    "p": "shoot_down_11.headback"
                   },
                   {
-                    "p": "shoot_down_10.gearback"
+                    "p": "shoot_down_11.gearback"
                   },
                   {
-                    "p": "shoot_down_10.body"
+                    "p": "shoot_down_11.body"
                   },
                   {
-                    "p": "shoot_down_10.gear"
+                    "p": "shoot_down_11.gear"
                   },
                   {
-                    "p": "shoot_down_10.head"
+                    "p": "shoot_down_11.head"
                   },
                   {
-                    "p": "pistol_front",
-                    "x": 19,
-                    "y": 33
+                    "p": "pistol_edgerim",
+                    "x": 23,
+                    "y": 46
                   }
                 ],
                 "points": {
-                  "muzzle": [21, 36]
+                  "muzzle": [24, 52]
                 }
               }
             ],
@@ -17604,28 +17604,28 @@
                 "t": 150,
                 "layers": [
                   {
-                    "p": "shoot_down_10.headback"
+                    "p": "shoot_down_11.headback"
                   },
                   {
-                    "p": "shoot_down_10.gearback"
+                    "p": "shoot_down_11.gearback"
                   },
                   {
-                    "p": "shoot_down_10.body"
+                    "p": "shoot_down_11.body"
                   },
                   {
-                    "p": "shoot_down_10.gear"
+                    "p": "shoot_down_11.gear"
                   },
                   {
-                    "p": "shoot_down_10.head"
+                    "p": "shoot_down_11.head"
                   },
                   {
-                    "p": "pistol_front",
-                    "x": 19,
-                    "y": 33
+                    "p": "pistol_edgerim",
+                    "x": 23,
+                    "y": 46
                   }
                 ],
                 "points": {
-                  "muzzle": [21, 36]
+                  "muzzle": [24, 52]
                 }
               }
             ],

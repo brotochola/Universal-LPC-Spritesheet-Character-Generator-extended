@@ -1837,7 +1837,7 @@ WHIP = {
         dict(f=("shoot", 7), hint=(22, 30), view="side", a=-90),
         dict(f=("shoot", 10), arm=("spellcast", 2), hint=(28, 42), view="side", a=45),
         dict(f=("shoot", 11), hint=(25, 44), view="edge"),
-        dict(f=("shoot", 10), hint=(21, 38), view="front"),
+        dict(f=("shoot", 11), hint=(25, 44), view="edge"),     # it ends pointing down
     ],
 }
 SMEAR_RGBA = (236, 240, 244, 200)   # the 1 px smear of a swing

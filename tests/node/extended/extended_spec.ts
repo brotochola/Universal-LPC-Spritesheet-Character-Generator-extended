@@ -1053,6 +1053,13 @@ for (const weapon of ["pistol", "revolver"]) {
           assert.ok(names.includes("spellcast_down_2.gunarm"));
           const x = frames[2].points!.hit[0];
           assert.ok(x >= 24 && x <= 38, `${bt}: the fist on the chest`);
+          // and it ends with the gun hanging, pointing down
+          const last = frames[4].layers.find((l) => props[l.p])!;
+          assert.equal(
+            last.p,
+            `${weapon}_edgerim`,
+            `${bt}: ends pointing down`,
+          );
         }
       }
     }

@@ -117,7 +117,8 @@ So far, for the `male` and `female` body types:
     hit), then down in front of the body; towards the viewer from the aiming pose,
     the archer's hand raised by the head (`shoot_down_7`), then the hit across the
     chest (the right arm of `spellcast_down_2`, its fist at the middle of the
-    chest, on the aiming pose's body). The revolver swings a drawing of its own
+    chest, on the aiming pose's body), then the arm down at the side with the gun
+    hanging, pointing down, to the end. The revolver swings a drawing of its own
     with a bulging cylinder and a dark grip (`whipside`, `<w>_wd<a>`).
 
   The strikes have `loop: false` and an event `hit` on the strike (the fourth frame
