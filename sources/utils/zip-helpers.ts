@@ -36,7 +36,24 @@ export type ZipFolder = {
   root?: string;
   folder: (name: string) => ZipFolder;
   file: (name: string, data: Blob | string) => void;
-  generateAsync: (options: { type: "blob" }) => Promise<Blob>;
+  generateAsync: (options: ZipGenerateOptions) => Promise<Blob>;
+};
+
+/** JSZip's generate options as used here. */
+export type ZipGenerateOptions = {
+  type: "blob";
+  compression?: "STORE" | "DEFLATE";
+  compressionOptions?: { level: number };
+};
+
+/**
+ * Deflate every entry (JSZip stores them uncompressed by default). The JSON and
+ * text files shrink about tenfold; PNGs gain little but cost little.
+ */
+export const ZIP_BLOB_OPTIONS: ZipGenerateOptions = {
+  type: "blob",
+  compression: "DEFLATE",
+  compressionOptions: { level: 6 },
 };
 
 type RectLike = {
@@ -595,14 +612,14 @@ type WindowWithProfileSnapshot = Window & {
   >;
 };
 
-/** Runs the `generateZip` profiler phase, `generateAsync({ type: "blob" })`, and `logReport()`. */
+/** Runs the `generateZip` profiler phase, `generateAsync(ZIP_BLOB_OPTIONS)`, and `logReport()`. */
 export async function zipGenerateBlobWithProfiler(
   profiler: ZipExportProfiler,
   zip: ZipFolder,
 ): Promise<Blob> {
   let zipBlob: Blob | undefined;
   await profiler.phase("generateZip", async () => {
-    zipBlob = await zip.generateAsync({ type: "blob" });
+    zipBlob = await zip.generateAsync(ZIP_BLOB_OPTIONS);
   });
   profiler.logReport();
   if (

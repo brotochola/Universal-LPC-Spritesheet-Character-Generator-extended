@@ -17,6 +17,7 @@ import {
   type ZipFolder,
 } from "../utils/zip-helpers.ts";
 import { exportStateAsJSON } from "../state/json.ts";
+import { ZIP_BLOB_OPTIONS } from "../utils/zip-helpers.ts";
 import {
   CLASSIC_HEIGHT,
   CLASSIC_IMAGE,
@@ -218,7 +219,7 @@ export async function exportExtendedZip(
   const credits = creditsWithExtended(catalog, state);
   zip.file("credits.txt", creditsToTxt(credits));
   zip.file("credits.csv", creditsToCsv(credits));
-  const blob = await zip.generateAsync({ type: "blob" });
+  const blob = await zip.generateAsync(ZIP_BLOB_OPTIONS);
   downloadZipBlob(
     blob,
     `lpc-extended_${state.bodyType}_${zipExportTimestamp()}.zip`,
@@ -270,7 +271,7 @@ export async function exportClassicZip(
   const credits = creditsWithExtended(catalog, state);
   zip.file("credits.txt", creditsToTxt(credits));
   zip.file("credits.csv", creditsToCsv(credits));
-  const blob = await zip.generateAsync({ type: "blob" });
+  const blob = await zip.generateAsync(ZIP_BLOB_OPTIONS);
   downloadZipBlob(
     blob,
     `lpc-spritesheet_${state.bodyType}_${choice}_${zipExportTimestamp()}.zip`,
