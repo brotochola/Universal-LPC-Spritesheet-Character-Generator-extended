@@ -782,6 +782,106 @@ character that only plays some actions can take what they need:
 `new ExtendedCharacter(sheet, layer, sheet.layersFor("walk", "run"))` (a walker
 draws 3 to 5 layers). Frames with more layers than the pool lose the last ones.
 
+### GPU crowd renderer (WebGL2)
+
+[`scripts/profile/gpu-crowd.ts`](../../scripts/profile/gpu-crowd.ts) draws many
+instances of the **same** character file (one `.lpc`, or one PNG + JSON export),
+each in its own action, direction and time, with raw WebGL2 and one instanced
+draw call per file. The benchmark's `gpu` modes run it; the data side
+([`gpu-crowd-pack.ts`](../../scripts/profile/gpu-crowd-pack.ts)) is plain
+TypeScript with a Node spec.
+
+**Static data, uploaded once per file.** The atlas is an RGBA8 texture (NEAREST,
+no mipmaps, premultiplied on upload as Pixi does). The JSON becomes four data
+textures, 2048 texels wide, read with `texelFetch`:
+
+| Table | Format | Per | Content |
+| --- | --- | --- | --- |
+| layers | RGBA32UI | layer of a frame of a clip (16 B) | `x` atlas x, y (u16 each); `y` w, h (u12 each), alpha (u8, `(a·255)\|0`); `z` the origin, where the piece's top-left lands in the cell with rotation and pivot baked in (s16 each, 1/16 px); `w` the quad's edge directions `U = M·(1,0)`, `V = M·(0,1)` for `M = rotate(r)·scale(sx, sy)` as 2-bit codes, a GENERAL flag, a TRANSLUCENT flag and the side-table row |
+| side | RGBA32F | GENERAL layer (32 B) | pivot position in the cell, pivot, `r` (radians), `sx`, `sy`: any angle or scale, placed with Pixi's own arithmetic |
+| clips | RGBA32UI | action × direction (16 B) | first LUT slot; slot length `q` (ms), loop flag; duration; loop start (end of frame `loopFrom - 1`) |
+| LUT | R32UI | `q` ms of a clip (4 B) | the frame shown then, as a frame word: first layer row (24 bits) and layer count (8 bits); one more slot holds the last frame for `t >= duration` |
+
+Every layer the generator writes is turned by quarter turns and mirrored by ±1
+scales (other angles are pre-turned pieces), so its quad is `origin + U·cx·w +
+V·cy·h` with integer numbers: exact. Anything else goes to the side table. `q` is
+the GCD of a clip's frame durations, so every frame boundary is a slot boundary
+and the frame lookup is one fetch, no search. A layer whose piece the JSON lacks
+has a 0x0 quad. For the male character of the table below (97 actions, 388 clips,
+2476 frames, 12043 layers, atlas 912x806): atlas 2.80 MB, layers 192 KB (16 B
+each), side 16 B (none), clips 6.1 KB, LUT 64 KB (16007 slots): 3.06 MB in all,
+packed in about 30 ms.
+
+**Per character, written only when it changes.** `POS` (8 B: x, y as f32, the
+top-left of the 64x64 cell, like `ExtendedCharacter.x`/`y`) and `ANIM` (8 B:
+start time in ms as u32, which wraps safely; clip index u16; playback rate f16):
+16 bytes. `gpu-motion` adds `VEL` (8 B: vx, vy in px/s), `gpu-cpuframe` adds
+`FRAME` (4 B: the frame word). `GpuCrowd` keeps them in typed arrays, marks the
+characters that changed and uploads the changed ranges with `bufferSubData`
+(near indices merged, one span when they are many).
+
+**Per frame.** One uniform, the clock (`uTime`, integer ms), and
+`drawArraysInstanced(TRIANGLE_STRIP, 0, 4, characters × L)`, L being the most
+layers a frame of the crowd's clips draws (12 for the default actions). Instance
+`i` is layer `i % L` of character `i / L`; per-character records come in with
+`vertexAttribDivisor(L)` (`gpu-tex`: from textures by `gl_InstanceID / L`). The
+vertex shader takes `elapsed = time - start`, applies the clip's loop or
+`loopFrom` or holds the last frame (the reader's `ExtendedClip.indexAt` rule, in
+integers), reads the frame word from the LUT, fetches its layer `i % L` and
+places the quad; a layer the frame does not have collapses to a point outside
+the view. Bytes per frame: `gpu`, nothing but the uniform while nothing
+changes (a one-shot that ends or a new action is one 8-byte record); walking
+moved by the CPU, 8 B per character; `gpu-motion`, nothing until a character
+wraps or restarts; `gpu-cpuframe`, 4 B per character.
+
+**Depth and alpha.** No sorting: a 24-bit depth key per quad, from the ground y
+(the cell's y, 15 bits over the view: lower on screen is nearer), then the
+character index modulo 2^(8 - layer bits) (later is nearer, as Pixi draws in
+order), then the layer index (later is nearer), with `LEQUAL`. The first pass
+draws every opaque layer with depth writes and discards texels with alpha < 0.5.
+Layers with `a` < 1 and pieces with soft alpha (the smears, alpha 200; 89 layers
+of the male character, 2 of them `a` 0.45) are TRANSLUCENT: the first pass skips
+them and a second pass, drawn only while some character plays a clip that has
+one, blends them (premultiplied, `ONE, ONE_MINUS_SRC_ALPHA`, as Pixi) with the
+depth test and no depth writes. They are right against every opaque layer.
+
+**Correct.** `npm run bench:viewer -- --data <dir> --check` and
+`tests/profile/gpu-crowd_spec.ts` draw clips in a grid with the reader and with
+the renderer and compare the pixels: every action of the male character in every
+direction at 13 times, 4.4 million character pixels per mode, and a synthetic
+character with 30° and 12.5° turns, ×2 and ×0.5 scales, alpha and soft pieces,
+are identical in all four variants.
+
+**Limits.** Two characters at the same ground y whose index differs by a
+multiple of 16 (12 layers: 4 index bits) can interleave their layers where they
+overlap; at different ground y the lower one is in front, where Pixi draws the
+later one in front. Translucent layers of different characters that overlap
+blend in instance order, not by depth. The clock is integer ms (frame durations
+are rounded to ms, as the generator writes them). Filtering is nearest only (the
+alpha test needs it). At most 255 layers per frame, 16M layers and 65535 clips
+per file, pieces up to 4095 px, 24 days of elapsed time per action.
+
+In a game, with one `.lpc` file:
+
+```ts
+const stage = new GpuStage(canvas); // a WebGL2 canvas
+const { doc, png } = await readLpc(file); // the reader's .lpc loader
+const image = await createImageBitmap(new Blob([png], { type: "image/png" }));
+const guards = new GpuCharacter(stage, doc, image); // atlas + tables, once
+const crowd = new GpuCrowd(guards, 5000); // room for 5000
+const g = crowd.add(100, 200, "walk", "down", now); // its index
+// on a game event: one 8-byte record
+crowd.play(g, guards.clip("shotgun_shoot", "left"), now);
+// every frame: the changed records, then one uniform and one draw call
+crowd.flush();
+stage.render(now, [crowd]);
+```
+
+The game keeps its own clock for events and points: `crowd.frameAt(g, now)` is
+the frame word the shader computes; `guards.packed.clips[clip]` has the frame
+end times, so `indexAt(clip.ends, clip.loop, clip.loopStart, now - start)` gives
+the frame of the JSON whose `events` and `points` apply.
+
 ### Blast knock-back in a game
 
 The three blast actions draw a body thrown up, flying and landing **where it is**:
@@ -864,7 +964,8 @@ JSON**) or a `.lpc`, plus the spritesheet for the baked crowds.
 
 Press **Start**. Every scenario animates the same crowd (actions, directions
 and phases from the seed) on a 1280x720 canvas at resolution 1, for each count
-(1, 10, 100, 500, 1000, 2000; 5000 on request) in each mode:
+(1, 10, 100, 500, 1000, 2000; 5000, 10000, 20000 and 50000 on request) in each
+mode:
 
 - `baked`: one Particle per character showing a 64x64 cell of the spritesheet;
   `baked-trim` ("baked (trimmed)"): the same cells trimmed to their opaque
@@ -875,9 +976,20 @@ and phases from the seed) on a 1280x720 canvas at resolution 1, for each count
   setup);
 - `layered`: this reader, `play()` then `update(dt)`; `layered-fit`: the same
   with each character's pool sized to its action (`sheet.layersFor(action)`);
-  `layered-show`: the per-frame calls, `show(frames[frameIndexAt(...)])`.
+  `layered-show`: the per-frame calls, `show(frames[frameIndexAt(...)])`;
+- `gpu`: the [WebGL2 crowd renderer](#gpu-crowd-renderer-webgl2), no Pixi, on a
+  canvas of its own: the vertex shader finds each character's frame from the
+  clock; `gpu-tex`: the same with the per-character data read from textures
+  (`texelFetch` by `gl_InstanceID / L`) instead of instanced attributes;
+  `gpu-cpuframe`: the CPU finds each character's frame and uploads it (4 bytes
+  per character per frame); `gpu-motion`: `gpu` with the walking computed in the
+  shader from a velocity.
 
-The defaults are `baked`, `baked-trim` and `layered`. Before its crowd,
+The defaults are `baked`, `baked-trim`, `layered`, `gpu`, `gpu-cpuframe` and
+`gpu-motion`. **Movement** "walking" (`--move moving`, or `both` for each
+scenario still and walking) makes every character walk the way it faces at
+30-70 px/s and wrap around the screen, in every mode: positions change every
+frame, which is where position uploads show. Before its crowd,
 `baked-trim` reads the rows of the sheet that every frame of the scenario's
 actions sits on, once, and finds each frame's opaque bounds (listed under the
 table, and counted in **create**); its first frame is pixel-identical to
@@ -892,6 +1004,12 @@ results (JSON)** and **Copy table (Markdown)** take the results away.
 
 Reading the table (ms per frame, median / p95 / max):
 
+- **upload/frame**: the bytes the CPU sends the GPU per frame (`bufferData`,
+  `bufferSubData`, `texSubImage2D`), on the context the mode draws with (Pixi's,
+  or the GPU renderer's own), mean over 30 frames counted after the timed ones;
+  **draws** likewise. The JSON has them, the call counts and `uniformCalls` under
+  `gl`. The GPU modes' one-time upload (atlas and tables) is listed under the
+  table, once.
 - **fill px/char**: the pixels of the quads drawn per character per frame (mean
   over the timed frames), transparent ones included: what the GPU rasterizes
   and blends. A baked cell is 4096; trimmed frames and layered pieces only cover
@@ -925,7 +1043,15 @@ npm run bench:viewer -- --data <dir>
 npm run bench:viewer -- --data <dir> --counts 1,100,1000,5000 --modes baked-trim,layered,layered-fit
 npm run bench:viewer -- --data <dir> --length quick --mem-frames 0 --filter linear
 npm run bench:viewer -- --data <dir> --reader old-index.html --out tmp/before.json
+npm run bench:viewer -- --data <dir> --counts 1000,10000,50000 --modes gpu,gpu-cpuframe,gpu-motion --move both
+npm run bench:viewer -- --data <dir> --check
 ```
+
+`--check` runs no scenario: it draws every action in every direction of each
+character with the Pixi reader and with each GPU mode of `--modes` (default
+`gpu`) at 13 times (frame boundaries, loops, `loopFrom` restarts, held last
+frames), compares every pixel, prints one line per mode and exits 1 when a pixel
+differs (`tmp/viewer-bench-check.json`).
 
 `<dir>` holds the exports: `<name>.json` + `<name>.png` (or `<name>.lpc`) and
 `<name>.sheet.png`, or the files as the generator names them

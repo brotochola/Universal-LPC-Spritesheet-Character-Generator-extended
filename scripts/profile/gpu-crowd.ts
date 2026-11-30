@@ -37,7 +37,7 @@
  * stage.render(now, [crowd]); // uTime + one draw call
  * ```
  *
- * @see tools/extended/README.md#gpu-crowd-renderer
+ * @see tools/extended/README.md#gpu-crowd-renderer-webgl2
  */
 
 import type {
