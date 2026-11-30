@@ -259,9 +259,8 @@ def main():
                     {"id": "die_shot_spin", "label": "Shot, spins and drops", "bake": False}],
         "bodyTypes": {bt: build(bt) for bt in BODY_TYPES},
     }
-    # thrown back lies on its back as fall_backward does
-    pitch.apply(doc["bodyTypes"], {("die_shot_knockback", "up"): [0, 0, 10, 20, 90, 90],
-                                   ("die_shot_knockback", "down"): [0, 15, 35, 90, 90, 90]})
+    # thrown back lies on its back as fall_backward does (pitch read from its turns)
+    pitch.apply(doc["bodyTypes"])
     with open(OUT_JSON, "w") as fh:
         json.dump(doc, fh, indent=1)
         fh.write("\n")

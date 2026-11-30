@@ -148,18 +148,16 @@ So far, for the `male` and `female` body types:
     twists down through the left fall's back views (`shoot_up_2`, `shoot_up_11`,
     `thrust_up_5`, mirrored), ending in the same pose as falling left;
   - backward, `right`/`left`: tips over backwards with the arms flying up
-    (`spellcast_*_4`, `_5`) and stays on the ground like that, face up; `up`:
-    drops sitting and ends on the back, rebuilt from **pieces** (body, head,
-    back hair, backpack) of front-facing frames turned 180°; `down`: jolted
-    (`hurt_1`), loses the floor with the arms flying out (`jump_down_4`), then
-    lies on the back seen from the feet, modelled on a PixelLab render: the
-    arms-spread torso of `spellcast_down_4` cut at the hips and lowered onto
-    the soles (the shoes of a back view, spread apart); the legs are hidden by
-    the foreshortening and the backpack is under the body. The head is thrown
-    back: drawn behind the body and a little lower (the chin hides behind the
-    chest), the eyes moved up (`face` piece with `shift`) and the hair and hat
-    squashed from the top of the head (`hair` piece drawn with `sy` 0.75, the
-    only scaled layer in the falls).
+    (`spellcast_*_4`, `_5`) and stays on the ground like that, face up. `down`
+    and `up` end lying sideways on the back too, as the side falls do: a body
+    lying along the screen's vertical (feet towards or away from the camera)
+    does not match the projection, while in a sideways lying pose the image
+    height is the height above the floor. They fall over their right shoulder:
+    `down` is jolted (`hurt_1`), flings the arms out leaning 30° to screen left
+    (`spellcast_down_4`), then ends as falling right does (the head to the
+    left); `up` bends the knees (`jump_up_1`), flings the arms out leaning 30° to
+    screen right (`spellcast_up_4`), then ends as falling left does (the head to
+    the right).
 
   No new art and no baked rows: they only exist in the JSON.
 - **Blown apart** is not an action: the game throws the pieces itself (a

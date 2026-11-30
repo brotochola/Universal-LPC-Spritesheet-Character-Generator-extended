@@ -19,17 +19,17 @@ fall_forward
          11, thrust up 5, mirrored), ending in that fall's pose.
 
 fall_backward
-  up     facing north, falls towards the camera and ends face up: knees bend
-         (jump up 1), drops sitting (sit up 2, 0), then on the back, rebuilt
-         from pieces turned 180 degrees (sit down 0 / jump down 4 bodies with the
-         tilted heads of hurt 4 / hurt 2).
   right  tips over backwards around the feet with the arms flying up (spellcast
   left   right 4, 5) and stays like that on the ground, face up.
-  down   facing the camera: jolted (hurt 1), loses the floor with the arms flying
-         out (jump down 4), then lies on the back seen from the feet: arms spread
-         (spellcast down 4 torso cut at the hips and lowered), the head a little
-         lower on the shoulders, the soles towards the camera (back-view shoes,
-         spread apart).
+  down   facing the camera: jolted (hurt 1), the arms flung out (spellcast down 4)
+         leaning to its right (screen left) 30 degrees, then falling right's last
+         frames: it lies sideways on its back, the head to the left.
+  up     facing away: the knees bend (jump up 1), the arms flung out (spellcast up 4)
+         leaning to its right (screen right), then falling left's last frames: it
+         lies sideways on its back, the head to the right. Lying poses are always
+         sideways: a body lying along the screen's vertical does not match the
+         projection (in a sideways pose the image height is the height above the
+         floor).
 
 Writes sources/extended/definitions/fall.json. Run from the repo root:
     python3 tools/extended/build_fall.py
@@ -102,23 +102,17 @@ def ground_offset(mask, pivot, deg):
     return -int(math.ceil(lowest)) if lowest > 0 else 0
 
 
-# turning a front-facing frame 180 degrees around this point puts its head at
-# the bottom of the cell, resting on the ground line
-BACK_PIVOT = (32, 39)
 # the ground line: where the feet of a standing frame end
 GROUND = 62
 # falling forward facing away from the camera: after leaning left (idle up 0 turned 25°),
 # these back views, mirrored as when falling left, (anim, frame, degrees, bounce)
 UP_LANDING = [("shoot", 2, -55, 0), ("shoot", 2, -80, 0), ("shoot", 11, -90, -1),
               ("thrust", 5, -90, 0)]
-# lying on the back seen from the feet: the torso is cut at the hips and lowered onto the
-# soles (the shoes of a back view, below SOLES); the head sinks NECK more on the shoulders
-HIPS, SOLES, LYING_DROP, NECK = 50, 54, 5, 2
-SPREAD = 3        # each sole moves this far out
-# the head thrown back on the floor, seen from the feet: the eyes (and brows) move up
-# EYES_UP rows, the hair (with hats) is squashed to HAIR_SY of its height keeping the top
-# of the head, and the head goes behind the body (the chin hides behind the chest)
-EYES_UP, BROWS, HAIR_SY = 3, 2, 0.75
+# falling backwards facing the camera or away from it: how far the arms-flung frame leans
+# towards the side it falls to (degrees)
+SIDE_LEAN = 30
+# the eye band's brows: rows above the neutral expression patch (other tools move the eyes)
+BROWS = 2
 
 
 def eye_band(bt, anim, d, f):
@@ -148,12 +142,6 @@ def head_anchor(bt, anim, d, f):
     a = img[r * 64:(r + 1) * 64, f * 64:(f + 1) * 64, 3] > 0
     ys, xs = np.where(a)
     return ((xs.min() + xs.max() + 1) / 2, int(ys.max()))
-
-
-def ground_drop(mask):
-    """Pixels to move a figure down so its lowest pixel touches the ground line."""
-    ys, _ = np.where(mask)
-    return max(0, 61 - int(ys.max()))
 
 
 def L(p, x=0, y=0, r=0, sx=1, sy=1):
@@ -224,81 +212,24 @@ def build(bt):
     assert forward["up"][-1]["layers"] == forward["left"][-1]["layers"]
 
     # ---- fall_backward ---------------------------------------------------------------
-    def turned(anim, d, f, head_from_hurt, head_dy=0):
-        """A front-facing frame rebuilt from its pieces, every piece turned 180
-        degrees around the same point so the head lands at the bottom, with the
-        tilted head (and back hair) of a hurt frame glued to this body's neck.
-        `head_dy`: extra screen offset for that head, by eye (negative = up)."""
-        layers = []
-        for kind in ("headback", "gearback", "body", "gear", "head"):
-            x = y = 0
-            if kind in ("head", "headback"):
-                hf = head_from_hurt
-                name = f"hurt_{hf}.{kind}"
-                pieces[name] = {"kind": kind, "anim": "hurt", "dir": "down", "frame": hf,
-                                "pivot": list(BACK_PIVOT)}
-                (bx, bb), (hx, hb) = head_anchor(bt, anim, d, f), head_anchor(bt, "hurt", "down", hf)
-                # upright offset from the hurt head to this body's neck; turned 180 degrees it flips sign
-                x, y = -int(round(bx - hx)), -(bb - hb) + head_dy
-            else:
-                name = f"{anim}_{d}_{f}.{kind}"
-                pieces[name] = {"kind": kind, "anim": anim, "dir": d, "frame": f, "pivot": list(BACK_PIVOT)}
-            layers.append(L(name, x=x, y=y, r=180))
-        return layers
-
-    sit_drop = ground_drop(base(bt, "sit", "up", 2))
-    backward["up"] = timed([L(frame("idle", "up", 0)), L(frame("jump", "up", 1)),
-                            L(frame("sit", "up", 2), y=sit_drop), L(frame("sit", "up", 0)),
-                            turned("sit", "down", 0, 4, head_dy=-2), turned("jump", "down", 4, 2)])
     # right / left: tip over backwards with the arms flying up, and stay like that
     falling = [("idle", 0, 0, 0), ("idle", 0, 20, 0), ("spellcast", 4, 45, 0),
                ("spellcast", 5, 70, 0), ("spellcast", 5, 90, -1), ("spellcast", 5, 90, 0)]
     for d, sign in (("right", -1), ("left", 1)):
         backward[d] = timed(tipping([(a, f, deg * sign, b) for a, f, deg, b in falling], d))
 
-    # down: facing the camera, falls backwards and ends on the back seen from the
-    # feet (modelled on a PixelLab render): jolted (hurt 1), loses the floor with the
-    # arms flying out (jump down 4), then lies with the arms spread (spellcast down 4
-    # torso, cut at the hips and lowered), the head a little lower on the shoulders
-    # (the neck seen end-on), and the soles towards the camera (the shoes of a back
-    # view) right under the hips: the legs are hidden by the foreshortening. The
-    # backpack is under the body and not drawn.
-    def on_back(drop):
-        """The lying composition, `drop` pixels of the way down (LYING_DROP = landed)."""
-        upper = "spellcast_down_4.upper"
-        # in front of the head: without the neck the head hid
-        pieces[upper] = {"kind": "upper", "anim": "spellcast", "dir": "down", "frame": 4, "cut": HIPS,
-                         "dropUnderHead": True}
-        # each sole on its own, spread apart like the feet of someone on the back
-        soles = []
-        for side, keep in (("left", [[0, 0, 64, SOLES], [32, SOLES, 64, 64]]),
-                           ("right", [[0, 0, 64, SOLES], [0, SOLES, 32, 64]])):
-            name = f"idle_up_0.{side}sole"
-            pieces[name] = {"kind": "body", "anim": "idle", "dir": "up", "frame": 0, "whole": keep}
-            soles.append((name, -SPREAD if side == "left" else SPREAD))
-        layers = []
-        for kind in ("headback", "gear"):
-            pieces[f"spellcast_down_4.{kind}"] = {"kind": kind, "anim": "spellcast", "dir": "down", "frame": 4}
-        # the head thrown back: the face with the eyes moved up, the hair squashed from
-        # the top of the head; both behind the body
-        pieces["spellcast_down_4.face"] = {"kind": "face", "anim": "spellcast", "dir": "down", "frame": 4,
-                                           "shift": {"rect": eye_band(bt, "spellcast", "down", 4), "dy": -EYES_UP}}
-        pieces["spellcast_down_4.hair"] = {"kind": "hair", "anim": "spellcast", "dir": "down", "frame": 4,
-                                           "pivot": head_top(bt, "spellcast", "down", 4)}
-        landed = drop >= LYING_DROP
-        # back hair stays spread behind the body
-        layers.append(L("spellcast_down_4.headback", y=drop + NECK))
-        layers.append(L("spellcast_down_4.face", y=drop + NECK))
-        layers.append(L("spellcast_down_4.hair", y=drop + NECK, sy=HAIR_SY))
-        sole_y = 0 if landed else drop - LYING_DROP
-        if landed: layers += [L(n, x=x) for n, x in soles]
-        layers.append(L(upper, y=drop))
-        if not landed: layers += [L(n, x=x, y=sole_y) for n, x in soles]
-        layers.append(L("spellcast_down_4.gear", y=drop))
-        return layers
-    backward["down"] = timed([L(frame("idle", "down", 0)), L(frame("hurt", "down", 1, (32, 32))),
-                              L(frame("jump", "down", 4)), on_back(LYING_DROP - 3),
-                              on_back(LYING_DROP - 1), on_back(LYING_DROP)])
+    # down / up: lying sideways on the back as falling from the side does (a body lying along
+    # the screen's vertical does not match the projection), over its right shoulder: facing the
+    # camera that is screen left, so it ends as falling right (the head to the left); facing
+    # away, screen right, as falling left. Jolted (hurt 1) or the knees bending (jump up 1),
+    # the arms flung out leaning that way (spellcast 4 turned SIDE_LEAN), then the side fall's
+    # last three frames.
+    for d, side, sign, jolt in (("down", "right", -1, L(frame("hurt", "down", 1, (32, 32)))),
+                                ("up", "left", 1, L(frame("jump", "up", 1)))):
+        seq = [L(frame("idle", d, 0)), jolt] + tipping([("spellcast", 4, SIDE_LEAN * sign, 0)], d)
+        seq += tipping([(a, f, deg * sign, b) for a, f, deg, b in falling[3:]], side)
+        backward[d] = timed(seq)
+        assert backward[d][-1]["layers"] == backward[side][-1]["layers"]
 
     order = lambda frames: {d: frames[d] for d in DIRS}
     return {"pieces": pieces, "actions": {
@@ -317,9 +248,7 @@ def main():
                     {"id": "fall_backward", "label": "Fall backward", "bake": False}],
         "bodyTypes": {bt: build(bt) for bt in BODY_TYPES},
     }
-    # on the back, rebuilt from pieces (no turn to read the lean from)
-    pitch.apply(doc["bodyTypes"], {("fall_backward", "up"): [0, 0, 10, 20, 90, 90],
-                                   ("fall_backward", "down"): [0, 15, 35, 90, 90, 90]})
+    pitch.apply(doc["bodyTypes"])
     with open(OUT_JSON, "w") as fh:
         json.dump(doc, fh, indent=1)
         fh.write("\n")

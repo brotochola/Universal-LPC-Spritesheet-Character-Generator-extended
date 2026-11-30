@@ -1114,7 +1114,7 @@ test("fall definition: existing frames and pieces of them, no new art", () => {
     { id: "fall_forward", label: "Fall forward", bake: false },
     { id: "fall_backward", label: "Fall backward", bake: false },
   ]);
-  for (const [bt, btDef] of Object.entries(def.bodyTypes)) {
+  for (const btDef of Object.values(def.bodyTypes)) {
     for (const recipe of Object.values(btDef.pieces)) {
       assert.ok(
         [
@@ -1143,15 +1143,9 @@ test("fall definition: existing frames and pieces of them, no new art", () => {
         for (const frame of frames) {
           for (const layer of frame.layers) {
             assert.ok(btDef.pieces[layer.p], layer.p);
-            // nothing is stretched: only moves, rotations and flips; the one
-            // exception is the hair of a head thrown back, squashed vertically
+            // nothing is stretched: only moves, rotations and flips
             assert.ok([undefined, 1, -1].includes(layer.sx), "sx");
-            const squashed = btDef.pieces[layer.p].kind === "hair";
-            assert.ok(
-              [undefined, 1, -1].includes(layer.sy) ||
-                (squashed && layer.sy! > 0 && layer.sy! < 1),
-              `sy ${layer.p}`,
-            );
+            assert.ok([undefined, 1, -1].includes(layer.sy), `sy ${layer.p}`);
           }
         }
       }
@@ -1183,24 +1177,16 @@ test("fall definition: existing frames and pieces of them, no new art", () => {
       assert.equal(frames[3].layers[0].p, frames[5].layers[0].p, dir);
       assert.equal(Math.abs(frames[5].layers[0].r ?? 0), 90, dir);
     }
-    // backward, south: ends on the back seen from the feet: the arms-spread torso
-    // lowered onto the soles, spread apart, and the head a little lower still
-    const south = backward.directions.down;
-    const at = (i: number, p: string) =>
-      south[i].layers.find((l) => l.p === p) ?? assert.fail(`${bt} ${p}`);
-    const torso = at(5, "spellcast_down_4.upper");
-    assert.ok(torso.y! > 0, `${bt} torso lowered`);
-    // the head thrown back: lower on the shoulders, behind the body, the hair
-    // squashed and the eyes moved up
-    const face = at(5, "spellcast_down_4.face");
-    assert.ok(face.y! > torso.y!, `${bt} neck`);
-    assert.ok(south[5].layers.indexOf(face) < south[5].layers.indexOf(torso));
-    assert.ok(at(5, "spellcast_down_4.hair").sy! < 1, `${bt} hair squashed`);
-    assert.ok(btDef.pieces["spellcast_down_4.face"].shift!.dy < 0);
-    assert.equal(btDef.pieces["spellcast_down_4.upper"].dropUnderHead, true);
-    assert.ok(at(5, "idle_up_0.leftsole").x! < 0);
-    assert.ok(at(5, "idle_up_0.rightsole").x! > 0);
-    assert.ok(torso.y! > at(3, "spellcast_down_4.upper").y!, `${bt} falling`);
+    // backward, facing the camera or away: lying sideways on the back, as falling
+    // right (the head to the left) or left; never along the screen's vertical
+    assert.deepEqual(
+      backward.directions.down[5].layers,
+      backward.directions.right[5].layers,
+    );
+    assert.deepEqual(
+      backward.directions.up[5].layers,
+      backward.directions.left[5].layers,
+    );
   }
 });
 
