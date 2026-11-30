@@ -198,7 +198,8 @@ class Author:
         self.props[name] = (img, (0, 0))
         return name
 
-    def finger(self, src, fist, silhouette, up, cut=None, source=None, dry=False, near_head=None):
+    def finger(self, src, fist, silhouette, up, cut=None, source=None, dry=False, near_head=None,
+               edge=None):
         """A digit standing `up` rows over a fist of frame `src` (fist: rect around the hand
         in that frame), one pixel wide, over the middle of the fist's top. It is a column of
         the hand itself: a top outline and the skin under it, moved so that the outline is
@@ -212,6 +213,8 @@ class Author:
         sleeves leave too little of this one bare. `near_head`: the head the digit is drawn
         next to (cell mask); where the app's seam closer would bridge the tip to it (a body
         pixel 2 to 4 px away along the tip's row), the outline closes that side of the tip.
+        `edge` (1 or -1): the digit stands at that end of the fist's top (a thumb, on the
+        outer side) instead of its middle.
         Returns (skin piece, its offset, outline prop, outline position): layers drawn after
         the arm, with the arm's offset."""
         drawn = silhouette & in_rects([fist])               # the fist as the arm piece draws it
@@ -222,7 +225,11 @@ class Author:
         ys, xs = np.where(drawn)
         top = int(ys.min())
         tx = xs[ys == top]
-        c = int(tx.min() + tx.max()) // 2
+        if edge is None:
+            c = int(tx.min() + tx.max()) // 2
+        else:                            # the outer end of the fist's top (within a row of it)
+            ex = xs[ys <= top + 1]
+            c = int(ex.max() if edge > 0 else ex.min())
         ctop = int(np.where(drawn[:, c])[0].min())
         # the outline colour of the base body is LPC's darkest skin shade
         dark = (np.abs(body[..., :3].astype(int) - OUTLINE).sum(-1) < 8) & opaque
@@ -393,17 +400,16 @@ class Archer:
 #               face, in front of the head and hair, the shoulder of the standing frame kept
 #               from row THUMB_DOWN_CAP; the raise is the archer's fist at the shoulder (shoot
 #               down 10, as `point`).
-#   up          the slash's arm raised out to the side (1h_slash up 9), the fist at shoulder
-#               height, its top above the arm mask's rows taken whole; the raise is the same
-#               slash's fist lower (1h_slash up 1).
-# The thumb stands THUMB rows over the middle of the fist's top.
+#   up          the slash's arm stretched out to the side (1h_slash up 12), the thumb up at the
+#               fist's outer end; the raise is the same slash's fist lower (1h_slash up 1).
+# The thumb stands THUMB rows over the middle of the fist's top (from behind, its outer end).
 THUMB_RAISE = 50
 THUMB_JAB = {"down": (0, -1), "up": (0, -1), "right": (1, 0), "left": (-1, 0)}
 THUMB_DOWN = dict(src=("1h_slash", "down", 0), rect=[13, 33, 23, 38], hand=[12, 26, 23, 33],
                   fist=[12, 26, 24, 37])
 THUMB_DOWN_SHIFT, THUMB_DOWN_CAP = (-2, 0), 38
-THUMB_UP = dict(src=("1h_slash", "up", 9), raise_src=("1h_slash", "up", 1))
-THUMB_UP_SHIFT = (-1, 0)
+THUMB_UP = dict(src=("1h_slash", "up", 12), raise_src=("1h_slash", "up", 1))
+THUMB_UP_SHIFT = (0, -1)     # a pixel higher, nearer the other views' height
 GESTURE_T = [110, 500, 120, 380, 120, 600]     # the raise, then held with two jabs
 
 
@@ -449,28 +455,21 @@ def thumbs_up(a):
 
             first = p.layers(arms=[L(up_arm)])
         else:
+            # the arm out to the side, the thumb up at the fist's outer end
             p = Pose(a, d, drop=["right"])
             h = THUMB_UP
-            # the fist is above the arm mask's rows: the body pixels there, past the shoulder
             part = arm_of(bt, *h["src"], "right")
-            mask_top = guns.mask_reference(bt)["rows"][0]
-            above = body_cell(bt, *h["src"])[..., 3] > 0
-            above &= in_rects([[int(part[:, 1].min()) + 2, 0, 64, mask_top]])
-            fys, fxs = np.where(above)
-            hand = [int(fxs.min()), int(fys.min()), int(fxs.max()) + 1, mask_top]
-            arm, sil = arm_piece(a, "thumbarm", h["src"], "right", hand=hand)
+            arm, sil = arm_piece(a, "thumbarm", h["src"], "right")
             up_arm, _ = arm_piece(a, "thumbraise", h["raise_src"], "right")
+            fist = rect_of(part[part[:, 1] >= part[:, 1].max() - 5], pad=1)
             # this fist is small and a sleeve can reach it: the thumb comes from the raise's
             low = arm_of(bt, *h["raise_src"], "right")
             low_fist = rect_of(low[low[:, 1] >= low[:, 1].max() - 5], pad=1)
-            ux, uy = THUMB_UP_SHIFT
-            dig = a.finger(h["src"], [hand[0], hand[1], hand[2], mask_top + 4], sil, THUMB,
-                           source=(h["raise_src"], low_fist), near_head=shift(clearance(bt, "idle", d, 0), -ux, -uy))
-
-            # the fist is by the head: tucked a pixel under its edge, so no seam opens between
             sx, sy = THUMB_UP_SHIFT
+            dig = a.finger(h["src"], fist, sil, THUMB, edge=1, source=(h["raise_src"], low_fist),
+                           near_head=shift(clearance(bt, "idle", d, 0), -sx, -sy))
 
-            def pose(k, p=p, arm=arm, dig=dig):
+            def pose(k, p=p, arm=arm, dig=dig, sx=sx, sy=sy):
                 ax, ay = jx * k + sx, jy * k + sy
                 return p.layers(arms=[L(arm, ax, ay)] + finger_layers(dig, ax, ay))
 
@@ -485,7 +484,9 @@ def thumbs_up(a):
 #          left (the right hand), up beside the head, in front of the head and the hair; the
 #          hand's top FLIP_FOLD rows erased (the fingers folded) and an outline drawn along the
 #          cut, the knuckle line. The raise is the arm out at shoulder height (spellcast 4);
-#   up     the same with the arm on the viewer's right (the right hand);
+#   up     the slash's arm raised out to the side (1h_slash up 9), the fist at shoulder height
+#          (its top above the arm mask's rows taken whole), tucked a pixel under the head's
+#          edge (FLIP_UP_SHIFT); the raise is the same slash's fist lower (1h_slash up 1);
 #   side   seen edge-on a raised middle finger reads as a thumb, so the knuckles face up: the
 #          archer's arm (as the thumbs up) bent at the elbow, the upper arm out at the target
 #          and the forearm with the fist (the arm's last FLIP_FORE columns) turned a quarter up,
@@ -493,13 +494,16 @@ def thumbs_up(a):
 #          finger a pixel clear of the face and of a cap's brim (FLIP_CLEAR, the police cap).
 #          The finger's skin comes from the front view's open hand (a longer column than a
 #          fist has). The raise is the thumbs up's.
-FLIP_ARM = {"down": "left", "up": "right"}
-FLIP_TOP = 16          # the raised hand is above the arm mask's rows: taken whole from here
+FLIP_ARM = {"down": "left"}
+FLIP_UP = dict(src=("1h_slash", "up", 9), raise_src=("1h_slash", "up", 1))
+FLIP_UP_SHIFT = (-1, 0)
+FLIP_TOP = 16          # a raised hand is above the arm mask's rows: taken whole from here
 FLIP_FOLD = 5
 FLIP_JAB = (0, -1)
 FLIP_FORE = 10         # the side view's forearm with the fist: the arm's last columns
 FLIP_EXT = 3           # columns of the arm repeated to lengthen the upper arm
 FLIP_CLEAR = ["head/heads/human/{bt}", "hat/cloth/police_cap/adult/{anim}/black.png"]
+FLIP_HAIR = ["hair/xlong/adult/fg", "hair/xlong/adult/bg", "hair/ponytail/adult/fg", "hair/ponytail/adult/bg"]
 FLIP_FINGER_SRC = ("spellcast", "down", 5)
 FLIP_SIDE_HAND = {"right": "left", "left": "right"}   # which of its hands
 
@@ -552,10 +556,11 @@ def quarter(mask, pivot, r):
     return out
 
 
-def clearance(bt, anim, d, f):
-    """What the side view's hand keeps clear of: the base head and a cap's brim."""
+def clearance(bt, anim, d, f, hair=False):
+    """What the side view's hand keeps clear of: the base head and a cap's brim (and with
+    `hair`, long hair: what a digit raised by the head is outlined against)."""
     m = np.zeros((64, 64), bool)
-    for path in FLIP_CLEAR:
+    for path in FLIP_CLEAR + (FLIP_HAIR if hair else []):
         path = path.format(bt=bt, anim=fall.sheet_name(anim))
         if not path.endswith(".png"):
             path = f"{path}/{fall.sheet_name(anim)}.png"
@@ -675,26 +680,54 @@ def side_flip(a, d):
 
 def flip_off(a):
     out = {}
+    bt = a.bt
+    jx, jy = FLIP_JAB
     for d in DIRS:
         if d in ("left", "right"):
             out[d] = held(*side_flip(a, d))
             continue
-        side = FLIP_ARM[d]
-        src, rsrc = ("spellcast", d, 5), ("spellcast", d, 4)
-        p = Pose(a, d, drop=[side])
-        arm, sil, hand, cut = raised_hand(a, "fliparm", src, side, FLIP_FOLD)
-        # the knuckle line is drawn a row over what is left of the hand
-        dig = a.finger(src, [cut[0], FLIP_TOP, cut[2], hand[3] + 4], sil, FINGER + 1, cut=cut,
-                       near_head=clearance(a.bt, "idle", d, 0))
-        up_arm, *_ = raised_hand(a, "flipraise", rsrc, side)
-        jx, jy = FLIP_JAB
+        if d == "down":
+            side = FLIP_ARM[d]
+            src, rsrc = ("spellcast", d, 5), ("spellcast", d, 4)
+            p = Pose(a, d, drop=[side])
+            arm, sil, hand, cut = raised_hand(a, "fliparm", src, side, FLIP_FOLD)
+            # the knuckle line is drawn a row over what is left of the hand
+            dig = a.finger(src, [cut[0], FLIP_TOP, cut[2], hand[3] + 4], sil, FINGER + 1, cut=cut,
+                           near_head=clearance(bt, "idle", d, 0))
+            up_arm, *_ = raised_hand(a, "flipraise", rsrc, side)
 
-        def pose(k, p=p, arm=arm, dig=dig, d=d):
-            ax, ay = jx * k, jy * k
-            held_l = [L(arm, ax, ay)] + finger_layers(dig, ax, ay)
-            return p.layers(over=held_l) if d == "down" else p.layers(arms=held_l)
+            # in front of the face and the hair
+            def pose(k, p=p, arm=arm, dig=dig):
+                ax, ay = jx * k, jy * k
+                return p.layers(over=[L(arm, ax, ay)] + finger_layers(dig, ax, ay))
 
-        first = p.layers(over=[L(up_arm)]) if d == "down" else p.layers(arms=[L(up_arm)])
+            first = p.layers(over=[L(up_arm)])
+        else:
+            # the arm raised out to the side, the fist at shoulder height
+            p = Pose(a, d, drop=["right"])
+            h = FLIP_UP
+            part = arm_of(bt, *h["src"], "right")
+            mask_top = guns.mask_reference(bt)["rows"][0]
+            above = body_cell(bt, *h["src"])[..., 3] > 0
+            above &= in_rects([[int(part[:, 1].min()) + 2, 0, 64, mask_top]])
+            fys, fxs = np.where(above)
+            hand = [int(fxs.min()), int(fys.min()), int(fxs.max()) + 1, mask_top]
+            arm, sil = arm_piece(a, "fliparm", h["src"], "right", hand=hand)
+            up_arm, _ = arm_piece(a, "flipraise", h["raise_src"], "right")
+            sx, sy = FLIP_UP_SHIFT
+            # the fist is small and a sleeve can reach it: the finger's skin is an open hand's
+            src = ("spellcast", "up", 5)
+            hp = arm_of(bt, *src, "right")
+            dig = a.finger(h["src"], [hand[0], hand[1], hand[2], mask_top + 4], sil, FINGER,
+                           source=(src, [int(hp[:, 1].min()), FLIP_TOP, int(hp[:, 1].max()) + 4, 33]),
+                           near_head=shift(clearance(bt, "idle", d, 0, hair=True), -sx, -sy))
+
+            # tucked a pixel under the head's edge, so no seam opens between
+            def pose(k, p=p, arm=arm, dig=dig, sx=sx, sy=sy):
+                ax, ay = jx * k + sx, jy * k + sy
+                return p.layers(arms=[L(arm, ax, ay)] + finger_layers(dig, ax, ay))
+
+            first = p.layers(arms=[L(up_arm)])
         out[d] = held(first, pose)
     return out
 

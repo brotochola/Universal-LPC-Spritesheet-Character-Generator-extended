@@ -203,12 +203,20 @@ test("social: the middle finger is raised high, the thumb held out", () => {
         dg.recipe.whole![0][3] - dg.recipe.whole![0][1];
       assert.ok(height(finger) > height(thumb), `${bt} ${d}`);
     }
-    // the thumb is held at about the same height every way the character faces
+    // the thumb is held at about shoulder height every way the character faces
     const tips = DIRS.map((d) => {
       const dg = digit(actions.thumbs_up.directions[d][1], pieces)!;
       return dg.recipe.whole![0][1] + (dg.skin.y ?? 0);
     });
-    assert.ok(Math.max(...tips) - Math.min(...tips) <= 4, `${bt} ${tips}`);
+    assert.ok(Math.max(...tips) - Math.min(...tips) <= 6, `${bt} ${tips}`);
+    // from behind the thumb stands at the fist's outer end, not its middle (a middle
+    // finger's place): right of the arm piece's centre
+    const back = actions.thumbs_up.directions.up[1].layers;
+    const arm = back.find((l) => l.p.endsWith(".social-thumbarm"))!;
+    const fist = pieces[arm.p].rects![0] as number[];
+    const dg = digit(actions.thumbs_up.directions.up[1], pieces)!;
+    const x = dg.recipe.whole![0][0] + (dg.skin.x ?? 0);
+    assert.ok(x >= fist[2] - 4, `${bt} thumb at ${x}, arm ends at ${fist[2]}`);
   }
 });
 

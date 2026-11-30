@@ -13,11 +13,15 @@
         "pivot": [0, 0]
       },
       "social_outline_3": {
-        "rect": [10, 0, 7, 6],
+        "rect": [10, 0, 3, 6],
         "pivot": [0, 0]
       },
       "social_outline_4": {
-        "rect": [19, 0, 3, 5],
+        "rect": [15, 0, 3, 5],
+        "pivot": [0, 0]
+      },
+      "social_outline_5": {
+        "rect": [20, 0, 7, 6],
         "pivot": [0, 0]
       }
     },
@@ -109,13 +113,12 @@
           "frame": 0,
           "fill": 6
         },
-        "1h_slash_up_9.social-thumbarm": {
+        "1h_slash_up_12.social-thumbarm": {
           "kind": "arms",
           "anim": "backslash",
           "dir": "up",
-          "frame": 9,
-          "rects": [[38, 32, 52, 40]],
-          "whole": [[43, 30, 51, 33]]
+          "frame": 12,
+          "rects": [[40, 32, 56, 42]]
         },
         "1h_slash_up_1.social-thumbraise": {
           "kind": "arms",
@@ -300,30 +303,28 @@
           "rects": [],
           "whole": [[47, 32, 48, 38]]
         },
-        "spellcast_up_5.social-fliparm": {
+        "1h_slash_up_9.social-fliparm": {
           "kind": "arms",
-          "anim": "spellcast",
+          "anim": "backslash",
           "dir": "up",
-          "frame": 5,
-          "rects": [[38, 32, 55, 43]],
-          "whole": [[45, 16, 56, 33]],
-          "erase": [[49, 16, 57, 28]]
+          "frame": 9,
+          "rects": [[38, 32, 52, 40]],
+          "whole": [[43, 30, 51, 33]]
         },
-        "spellcast_up_5.social-digit51x23h8": {
+        "1h_slash_up_1.social-flipraise": {
+          "kind": "arms",
+          "anim": "backslash",
+          "dir": "up",
+          "frame": 1,
+          "rects": [[27, 32, 50, 46]]
+        },
+        "spellcast_up_5.social-digit51x23h7": {
           "kind": "arms",
           "anim": "spellcast",
           "dir": "up",
           "frame": 5,
           "rects": [],
-          "whole": [[51, 23, 52, 31]]
-        },
-        "spellcast_up_4.social-flipraise": {
-          "kind": "arms",
-          "anim": "spellcast",
-          "dir": "up",
-          "frame": 4,
-          "rects": [[38, 32, 58, 43]],
-          "whole": [[51, 16, 57, 33]]
+          "whole": [[51, 23, 52, 30]]
         },
         "shoot_left_10.social-flipfore": {
           "kind": "arms",
@@ -778,17 +779,18 @@
                     "p": "idle_up_0.social-gear"
                   },
                   {
-                    "p": "1h_slash_up_9.social-thumbarm",
-                    "x": -1
+                    "p": "1h_slash_up_12.social-thumbarm",
+                    "y": -1
                   },
                   {
                     "p": "social_outline_1",
-                    "x": 45,
-                    "y": 26
+                    "x": 52,
+                    "y": 32
                   },
                   {
                     "p": "1h_slash_up_1.social-digit46x37h6",
-                    "y": -11
+                    "x": 7,
+                    "y": -6
                   },
                   {
                     "p": "idle_up_0.social-head"
@@ -812,18 +814,18 @@
                     "p": "idle_up_0.social-gear"
                   },
                   {
-                    "p": "1h_slash_up_9.social-thumbarm",
-                    "x": -1,
-                    "y": -1
+                    "p": "1h_slash_up_12.social-thumbarm",
+                    "y": -2
                   },
                   {
                     "p": "social_outline_1",
-                    "x": 45,
-                    "y": 25
+                    "x": 52,
+                    "y": 31
                   },
                   {
                     "p": "1h_slash_up_1.social-digit46x37h6",
-                    "y": -12
+                    "x": 7,
+                    "y": -7
                   },
                   {
                     "p": "idle_up_0.social-head"
@@ -846,17 +848,18 @@
                     "p": "idle_up_0.social-gear"
                   },
                   {
-                    "p": "1h_slash_up_9.social-thumbarm",
-                    "x": -1
+                    "p": "1h_slash_up_12.social-thumbarm",
+                    "y": -1
                   },
                   {
                     "p": "social_outline_1",
-                    "x": 45,
-                    "y": 26
+                    "x": 52,
+                    "y": 32
                   },
                   {
                     "p": "1h_slash_up_1.social-digit46x37h6",
-                    "y": -11
+                    "x": 7,
+                    "y": -6
                   },
                   {
                     "p": "idle_up_0.social-head"
@@ -879,18 +882,18 @@
                     "p": "idle_up_0.social-gear"
                   },
                   {
-                    "p": "1h_slash_up_9.social-thumbarm",
-                    "x": -1,
-                    "y": -1
+                    "p": "1h_slash_up_12.social-thumbarm",
+                    "y": -2
                   },
                   {
                     "p": "social_outline_1",
-                    "x": 45,
-                    "y": 25
+                    "x": 52,
+                    "y": 31
                   },
                   {
                     "p": "1h_slash_up_1.social-digit46x37h6",
-                    "y": -12
+                    "x": 7,
+                    "y": -7
                   },
                   {
                     "p": "idle_up_0.social-head"
@@ -913,17 +916,18 @@
                     "p": "idle_up_0.social-gear"
                   },
                   {
-                    "p": "1h_slash_up_9.social-thumbarm",
-                    "x": -1
+                    "p": "1h_slash_up_12.social-thumbarm",
+                    "y": -1
                   },
                   {
                     "p": "social_outline_1",
-                    "x": 45,
-                    "y": 26
+                    "x": 52,
+                    "y": 32
                   },
                   {
                     "p": "1h_slash_up_1.social-digit46x37h6",
-                    "y": -11
+                    "x": 7,
+                    "y": -6
                   },
                   {
                     "p": "idle_up_0.social-head"
@@ -1539,7 +1543,7 @@
                     "p": "idle_up_0.social-gear"
                   },
                   {
-                    "p": "spellcast_up_4.social-flipraise"
+                    "p": "1h_slash_up_1.social-flipraise"
                   },
                   {
                     "p": "idle_up_0.social-head"
@@ -1563,17 +1567,18 @@
                     "p": "idle_up_0.social-gear"
                   },
                   {
-                    "p": "spellcast_up_5.social-fliparm"
+                    "p": "1h_slash_up_9.social-fliparm",
+                    "x": -1
                   },
                   {
                     "p": "social_outline_3",
-                    "x": 49,
-                    "y": 22
+                    "x": 45,
+                    "y": 24
                   },
                   {
-                    "p": "spellcast_up_5.social-digit51x23h8",
-                    "x": 1,
-                    "y": -2
+                    "p": "spellcast_up_5.social-digit51x23h7",
+                    "x": -5,
+                    "y": 1
                   },
                   {
                     "p": "idle_up_0.social-head"
@@ -1597,18 +1602,18 @@
                     "p": "idle_up_0.social-gear"
                   },
                   {
-                    "p": "spellcast_up_5.social-fliparm",
+                    "p": "1h_slash_up_9.social-fliparm",
+                    "x": -1,
                     "y": -1
                   },
                   {
                     "p": "social_outline_3",
-                    "x": 49,
-                    "y": 21
+                    "x": 45,
+                    "y": 23
                   },
                   {
-                    "p": "spellcast_up_5.social-digit51x23h8",
-                    "x": 1,
-                    "y": -3
+                    "p": "spellcast_up_5.social-digit51x23h7",
+                    "x": -5
                   },
                   {
                     "p": "idle_up_0.social-head"
@@ -1631,17 +1636,18 @@
                     "p": "idle_up_0.social-gear"
                   },
                   {
-                    "p": "spellcast_up_5.social-fliparm"
+                    "p": "1h_slash_up_9.social-fliparm",
+                    "x": -1
                   },
                   {
                     "p": "social_outline_3",
-                    "x": 49,
-                    "y": 22
+                    "x": 45,
+                    "y": 24
                   },
                   {
-                    "p": "spellcast_up_5.social-digit51x23h8",
-                    "x": 1,
-                    "y": -2
+                    "p": "spellcast_up_5.social-digit51x23h7",
+                    "x": -5,
+                    "y": 1
                   },
                   {
                     "p": "idle_up_0.social-head"
@@ -1664,18 +1670,18 @@
                     "p": "idle_up_0.social-gear"
                   },
                   {
-                    "p": "spellcast_up_5.social-fliparm",
+                    "p": "1h_slash_up_9.social-fliparm",
+                    "x": -1,
                     "y": -1
                   },
                   {
                     "p": "social_outline_3",
-                    "x": 49,
-                    "y": 21
+                    "x": 45,
+                    "y": 23
                   },
                   {
-                    "p": "spellcast_up_5.social-digit51x23h8",
-                    "x": 1,
-                    "y": -3
+                    "p": "spellcast_up_5.social-digit51x23h7",
+                    "x": -5
                   },
                   {
                     "p": "idle_up_0.social-head"
@@ -1698,17 +1704,18 @@
                     "p": "idle_up_0.social-gear"
                   },
                   {
-                    "p": "spellcast_up_5.social-fliparm"
+                    "p": "1h_slash_up_9.social-fliparm",
+                    "x": -1
                   },
                   {
                     "p": "social_outline_3",
-                    "x": 49,
-                    "y": 22
+                    "x": 45,
+                    "y": 24
                   },
                   {
-                    "p": "spellcast_up_5.social-digit51x23h8",
-                    "x": 1,
-                    "y": -2
+                    "p": "spellcast_up_5.social-digit51x23h7",
+                    "x": -5,
+                    "y": 1
                   },
                   {
                     "p": "idle_up_0.social-head"
@@ -2039,7 +2046,7 @@
                     "p": "spellcast_down_5.social-fliparm"
                   },
                   {
-                    "p": "social_outline_3",
+                    "p": "social_outline_5",
                     "x": 8,
                     "y": 21
                   },
@@ -2074,7 +2081,7 @@
                     "y": -1
                   },
                   {
-                    "p": "social_outline_3",
+                    "p": "social_outline_5",
                     "x": 8,
                     "y": 20
                   },
@@ -2107,7 +2114,7 @@
                     "p": "spellcast_down_5.social-fliparm"
                   },
                   {
-                    "p": "social_outline_3",
+                    "p": "social_outline_5",
                     "x": 8,
                     "y": 21
                   },
@@ -2141,7 +2148,7 @@
                     "y": -1
                   },
                   {
-                    "p": "social_outline_3",
+                    "p": "social_outline_5",
                     "x": 8,
                     "y": 20
                   },
@@ -2174,7 +2181,7 @@
                     "p": "spellcast_down_5.social-fliparm"
                   },
                   {
-                    "p": "social_outline_3",
+                    "p": "social_outline_5",
                     "x": 8,
                     "y": 21
                   },
@@ -3348,13 +3355,12 @@
           "frame": 0,
           "fill": 6
         },
-        "1h_slash_up_9.social-thumbarm": {
+        "1h_slash_up_12.social-thumbarm": {
           "kind": "arms",
           "anim": "backslash",
           "dir": "up",
-          "frame": 9,
-          "rects": [[38, 32, 52, 40]],
-          "whole": [[43, 30, 51, 33]]
+          "frame": 12,
+          "rects": [[40, 32, 56, 42]]
         },
         "1h_slash_up_1.social-thumbraise": {
           "kind": "arms",
@@ -3532,30 +3538,28 @@
           "rects": [],
           "whole": [[47, 32, 48, 38]]
         },
-        "spellcast_up_5.social-fliparm": {
+        "1h_slash_up_9.social-fliparm": {
           "kind": "arms",
-          "anim": "spellcast",
+          "anim": "backslash",
           "dir": "up",
-          "frame": 5,
-          "rects": [[38, 32, 54, 44]],
-          "whole": [[45, 16, 54, 33]],
-          "erase": [[47, 16, 55, 29]]
+          "frame": 9,
+          "rects": [[38, 32, 52, 40]],
+          "whole": [[43, 30, 51, 33]]
         },
-        "spellcast_up_5.social-digit49x24h8": {
+        "1h_slash_up_1.social-flipraise": {
+          "kind": "arms",
+          "anim": "backslash",
+          "dir": "up",
+          "frame": 1,
+          "rects": [[27, 32, 50, 46]]
+        },
+        "spellcast_up_5.social-digit49x24h7": {
           "kind": "arms",
           "anim": "spellcast",
           "dir": "up",
           "frame": 5,
           "rects": [],
-          "whole": [[49, 24, 50, 32]]
-        },
-        "spellcast_up_4.social-flipraise": {
-          "kind": "arms",
-          "anim": "spellcast",
-          "dir": "up",
-          "frame": 4,
-          "rects": [[38, 32, 55, 44]],
-          "whole": [[49, 16, 54, 33]]
+          "whole": [[49, 24, 50, 31]]
         },
         "shoot_left_10.social-flipfore": {
           "kind": "arms",
@@ -4008,17 +4012,18 @@
                     "p": "idle_up_0.social-gear"
                   },
                   {
-                    "p": "1h_slash_up_9.social-thumbarm",
-                    "x": -1
+                    "p": "1h_slash_up_12.social-thumbarm",
+                    "y": -1
                   },
                   {
                     "p": "social_outline_1",
-                    "x": 45,
-                    "y": 26
+                    "x": 52,
+                    "y": 32
                   },
                   {
                     "p": "1h_slash_up_1.social-digit46x37h6",
-                    "y": -11
+                    "x": 7,
+                    "y": -6
                   },
                   {
                     "p": "idle_up_0.social-head"
@@ -4042,18 +4047,18 @@
                     "p": "idle_up_0.social-gear"
                   },
                   {
-                    "p": "1h_slash_up_9.social-thumbarm",
-                    "x": -1,
-                    "y": -1
+                    "p": "1h_slash_up_12.social-thumbarm",
+                    "y": -2
                   },
                   {
                     "p": "social_outline_1",
-                    "x": 45,
-                    "y": 25
+                    "x": 52,
+                    "y": 31
                   },
                   {
                     "p": "1h_slash_up_1.social-digit46x37h6",
-                    "y": -12
+                    "x": 7,
+                    "y": -7
                   },
                   {
                     "p": "idle_up_0.social-head"
@@ -4076,17 +4081,18 @@
                     "p": "idle_up_0.social-gear"
                   },
                   {
-                    "p": "1h_slash_up_9.social-thumbarm",
-                    "x": -1
+                    "p": "1h_slash_up_12.social-thumbarm",
+                    "y": -1
                   },
                   {
                     "p": "social_outline_1",
-                    "x": 45,
-                    "y": 26
+                    "x": 52,
+                    "y": 32
                   },
                   {
                     "p": "1h_slash_up_1.social-digit46x37h6",
-                    "y": -11
+                    "x": 7,
+                    "y": -6
                   },
                   {
                     "p": "idle_up_0.social-head"
@@ -4109,18 +4115,18 @@
                     "p": "idle_up_0.social-gear"
                   },
                   {
-                    "p": "1h_slash_up_9.social-thumbarm",
-                    "x": -1,
-                    "y": -1
+                    "p": "1h_slash_up_12.social-thumbarm",
+                    "y": -2
                   },
                   {
                     "p": "social_outline_1",
-                    "x": 45,
-                    "y": 25
+                    "x": 52,
+                    "y": 31
                   },
                   {
                     "p": "1h_slash_up_1.social-digit46x37h6",
-                    "y": -12
+                    "x": 7,
+                    "y": -7
                   },
                   {
                     "p": "idle_up_0.social-head"
@@ -4143,17 +4149,18 @@
                     "p": "idle_up_0.social-gear"
                   },
                   {
-                    "p": "1h_slash_up_9.social-thumbarm",
-                    "x": -1
+                    "p": "1h_slash_up_12.social-thumbarm",
+                    "y": -1
                   },
                   {
                     "p": "social_outline_1",
-                    "x": 45,
-                    "y": 26
+                    "x": 52,
+                    "y": 32
                   },
                   {
                     "p": "1h_slash_up_1.social-digit46x37h6",
-                    "y": -11
+                    "x": 7,
+                    "y": -6
                   },
                   {
                     "p": "idle_up_0.social-head"
@@ -4769,7 +4776,7 @@
                     "p": "idle_up_0.social-gear"
                   },
                   {
-                    "p": "spellcast_up_4.social-flipraise"
+                    "p": "1h_slash_up_1.social-flipraise"
                   },
                   {
                     "p": "idle_up_0.social-head"
@@ -4793,17 +4800,17 @@
                     "p": "idle_up_0.social-gear"
                   },
                   {
-                    "p": "spellcast_up_5.social-fliparm"
+                    "p": "1h_slash_up_9.social-fliparm",
+                    "x": -1
                   },
                   {
                     "p": "social_outline_3",
-                    "x": 47,
-                    "y": 23
+                    "x": 45,
+                    "y": 24
                   },
                   {
-                    "p": "spellcast_up_5.social-digit49x24h8",
-                    "x": 1,
-                    "y": -2
+                    "p": "spellcast_up_5.social-digit49x24h7",
+                    "x": -3
                   },
                   {
                     "p": "idle_up_0.social-head"
@@ -4827,18 +4834,19 @@
                     "p": "idle_up_0.social-gear"
                   },
                   {
-                    "p": "spellcast_up_5.social-fliparm",
+                    "p": "1h_slash_up_9.social-fliparm",
+                    "x": -1,
                     "y": -1
                   },
                   {
                     "p": "social_outline_3",
-                    "x": 47,
-                    "y": 22
+                    "x": 45,
+                    "y": 23
                   },
                   {
-                    "p": "spellcast_up_5.social-digit49x24h8",
-                    "x": 1,
-                    "y": -3
+                    "p": "spellcast_up_5.social-digit49x24h7",
+                    "x": -3,
+                    "y": -1
                   },
                   {
                     "p": "idle_up_0.social-head"
@@ -4861,17 +4869,17 @@
                     "p": "idle_up_0.social-gear"
                   },
                   {
-                    "p": "spellcast_up_5.social-fliparm"
+                    "p": "1h_slash_up_9.social-fliparm",
+                    "x": -1
                   },
                   {
                     "p": "social_outline_3",
-                    "x": 47,
-                    "y": 23
+                    "x": 45,
+                    "y": 24
                   },
                   {
-                    "p": "spellcast_up_5.social-digit49x24h8",
-                    "x": 1,
-                    "y": -2
+                    "p": "spellcast_up_5.social-digit49x24h7",
+                    "x": -3
                   },
                   {
                     "p": "idle_up_0.social-head"
@@ -4894,18 +4902,19 @@
                     "p": "idle_up_0.social-gear"
                   },
                   {
-                    "p": "spellcast_up_5.social-fliparm",
+                    "p": "1h_slash_up_9.social-fliparm",
+                    "x": -1,
                     "y": -1
                   },
                   {
                     "p": "social_outline_3",
-                    "x": 47,
-                    "y": 22
+                    "x": 45,
+                    "y": 23
                   },
                   {
-                    "p": "spellcast_up_5.social-digit49x24h8",
-                    "x": 1,
-                    "y": -3
+                    "p": "spellcast_up_5.social-digit49x24h7",
+                    "x": -3,
+                    "y": -1
                   },
                   {
                     "p": "idle_up_0.social-head"
@@ -4928,17 +4937,17 @@
                     "p": "idle_up_0.social-gear"
                   },
                   {
-                    "p": "spellcast_up_5.social-fliparm"
+                    "p": "1h_slash_up_9.social-fliparm",
+                    "x": -1
                   },
                   {
                     "p": "social_outline_3",
-                    "x": 47,
-                    "y": 23
+                    "x": 45,
+                    "y": 24
                   },
                   {
-                    "p": "spellcast_up_5.social-digit49x24h8",
-                    "x": 1,
-                    "y": -2
+                    "p": "spellcast_up_5.social-digit49x24h7",
+                    "x": -3
                   },
                   {
                     "p": "idle_up_0.social-head"
@@ -5269,7 +5278,7 @@
                     "p": "spellcast_down_5.social-fliparm"
                   },
                   {
-                    "p": "social_outline_3",
+                    "p": "social_outline_5",
                     "x": 10,
                     "y": 23
                   },
@@ -5304,7 +5313,7 @@
                     "y": -1
                   },
                   {
-                    "p": "social_outline_3",
+                    "p": "social_outline_5",
                     "x": 10,
                     "y": 22
                   },
@@ -5337,7 +5346,7 @@
                     "p": "spellcast_down_5.social-fliparm"
                   },
                   {
-                    "p": "social_outline_3",
+                    "p": "social_outline_5",
                     "x": 10,
                     "y": 23
                   },
@@ -5371,7 +5380,7 @@
                     "y": -1
                   },
                   {
-                    "p": "social_outline_3",
+                    "p": "social_outline_5",
                     "x": 10,
                     "y": 22
                   },
@@ -5404,7 +5413,7 @@
                     "p": "spellcast_down_5.social-fliparm"
                   },
                   {
-                    "p": "social_outline_3",
+                    "p": "social_outline_5",
                     "x": 10,
                     "y": 23
                   },
