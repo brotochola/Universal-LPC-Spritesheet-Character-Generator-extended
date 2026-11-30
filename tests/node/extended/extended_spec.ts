@@ -961,9 +961,9 @@ for (const weapon of ["shotgun", "m16", "ak47"]) {
         assert.ok(frames[3].points!.hit);
         const gunOf = (i: number) =>
           frames[i].layers.find((l) => props[l.p] && !/smear/.test(l.p))!;
-        // from the side, a smear behind the turning stock
+        // from the side, a smear behind the stock driven forward
         assert.equal(
-          frames[2].layers.some((l) => /_smear_butt_/.test(l.p)),
+          frames[3].layers.some((l) => /_smear_butt_/.test(l.p)),
           dir === "left" || dir === "right",
         );
         for (const frame of frames.slice(1, 5)) {
@@ -974,17 +974,23 @@ for (const weapon of ["shotgun", "m16", "ak47"]) {
         }
         if (dir === "left" || dir === "right") {
           const s = dir === "right" ? 1 : -1;
-          // LPC's spear thrust (pulled back, jab, lunge, back) with the gun
-          // turned round in both hands: the stock leads, far ahead on the hit
-          for (const i of [1, 2, 3, 4]) {
-            assert.equal(gunOf(i).sx ?? 1, -s);
-            const body = frames[i].layers.find((l) => l.p.endsWith(".body"))!;
-            assert.equal(btDef.pieces[body.p].anim, "thrust");
-          }
+          // from the aiming pose: pulled back with the gun swinging up, turned
+          // round (the stock leads), the lunge (LPC's half-slash legs, the front
+          // leg forward and the back one stretched), coming back
+          assert.equal(gunOf(1).sx ?? 1, s);
+          assert.ok((gunOf(1).p as string).startsWith(`${weapon}_rn`));
+          for (const i of [2, 3, 4]) assert.equal(gunOf(i).sx ?? 1, -s);
+          const legs = (i: number) =>
+            frames[i].layers.find((l) => /\.lower$/.test(l.p))?.p;
+          assert.equal(legs(3), `halfslash_${dir}_3.lower`);
+          assert.equal(legs(4), `halfslash_${dir}_1.lower`);
           const hit = frames[3].points!.hit;
           const ahead = (hit[0] - frames[3].points!.muzzle[0]) * s;
           assert.ok(ahead > 15, `${bt} ${dir}: the stock ahead`);
-          assert.ok((hit[0] - 32) * s > 20, `${bt} ${dir}: a long jab`);
+          assert.ok((hit[0] - 32) * s > 20, `${bt} ${dir}: a long thrust`);
+          assert.ok(hit[0] >= 0 && hit[0] < 64, `${bt} ${dir}: in the cell`);
+          assert.ok(hit[1] <= 36, `${bt} ${dir}: at face height`);
+          assert.ok(frames[3].t >= 150, `${bt} ${dir}: the hit is held`);
           for (const i of [1, 2, 3, 4]) {
             // the gun (and the shotgun's pump), then the fists over it
             const names = frames[i].layers.map((l) => l.p);
@@ -993,12 +999,13 @@ for (const weapon of ["shotgun", "m16", "ak47"]) {
             assert.ok(props[names[fist - 1]]);
             assert.match(names[fist + 1], /\.(neararm|aim-nearhand)$/);
           }
-          // the torso back a pixel on the wind-up, forward on the hit
+          // the torso back on the wind-up, a big lunge forward on the hit
           const x = (i: number) =>
-            frames[i].layers.find((l) => /\.(body|aim-torso)$/.test(l.p))!.x ??
+            frames[i].layers.find((l) => /\.aim-torso(-walk)?$/.test(l.p))!.x ??
             0;
           assert.equal(x(1), -s);
-          assert.equal(x(3) - x(4), 2 * s);
+          assert.ok(x(3) * s >= 6, `${bt} ${dir}: the lunge`);
+          assert.ok((x(3) - x(4)) * s > 0);
         } else if (dir === "down") {
           // seen from its butt in the clasped hands, then end-on at the chest
           assert.equal(gunOf(1).p, `${weapon}_back`);

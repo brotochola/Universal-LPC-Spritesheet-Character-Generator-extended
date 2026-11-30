@@ -1510,6 +1510,8 @@ class Author:
 
     def butt_side(self, d, step):
         s = 1 if d == "right" else -1
+        if "block" in step:
+            return self.butt_lunge(d, step, s)
         anim, f = step["f"]
         T = (anim, d, f)
         F, B, fist, near = self.side_hands(T, step, s)
@@ -1533,6 +1535,57 @@ class Author:
         layers = [moved(l, k) for l in body] + guns + [L(fist, k), L(near, k)] + [moved(l, k) for l in head]
         hx, hy = head_anchor(self.bt, *T)
         points["pivot"] = (hx + head_width(self.bt, *T) / 2 + k, hy + 20)
+        return layers, points
+
+    def butt_lunge(self, d, step, s):
+        """A butt-strike step from the side built on the aiming pose (`side_pose`: both
+        hands on the gun at the chest and face, the eye over it): the gun turned `a`
+        degrees, reversed (`rev`: the stock leads, the barrel back over the shoulder),
+        the upper body moved `block` (x forward, y down) and, with `legs`, standing on
+        that LPC frame's legs (a lunge: the front leg forward, the back leg stretched),
+        their hips under the waist; without, on the aiming legs."""
+        parts, G0, S = self.side_pose(d)
+        F = (G0[0] + SIDE_REACH * s, G0[1] + SIDE_LIFT)       # the far fist
+        bx, by = step["block"][0] * s, step["block"][1]
+        a = step.get("a", 0); sx = -s if step.get("rev") else s
+        anchor = BUTT_HOLD[self.w] if step.get("rev") else self.spec["grip"]
+        guns, G = self.side_gun(a, F, sx, anchor)
+        legs = None
+        if "legs" in step:
+            T = (step["legs"][0], d, step["legs"][1])
+            hyS = head_anchor(self.bt, *S)[1]; hyT = head_anchor(self.bt, *T)[1]
+            # the lunge's hips under the aiming torso's waist (their middles)
+            a_ = torso_rows(self.bt, *S, slice(hyS + 25, hyS + 28))
+            b_ = torso_rows(self.bt, *T, slice(hyT + 28, hyT + 31))
+            ca = np.where(a_.any(0))[0]; cb = np.where(b_.any(0))[0]
+            ox = int(round((ca.min() + ca.max()) / 2 - (cb.min() + cb.max()) / 2)) + bx
+            oy = (hyS - hyT) + by
+            legs = [L(self.piece("lower", *T, cut=hyT + 28), ox, oy)]
+            parts = [(role, L(self.walk_torso(l["p"]), l.get("x", 0), l.get("y", 0)))
+                     if l["p"].endswith(".aim-torso") else (role, l) for role, l in parts]
+        # reversed, the gun and the hands on it go up towards the head (`BUTT_RAISE`): the
+        # stock leads at face height, the barrel goes back across the face, over it
+        up = BUTT_RAISE if step.get("rev") else 0
+        layers = []; placed = False
+        for i, (role, l) in enumerate(parts):
+            if role == "legs":
+                if legs is None:
+                    layers.append(l)
+                continue
+            if role == "gun":
+                if not placed:
+                    layers += [moved(g, bx, by - up) for g in guns]; placed = True
+                continue
+            layers.append(moved(l, bx, by - (up if role == "arms" else 0)))
+            nxt = parts[i + 1][0] if i + 1 < len(parts) else None
+            if legs and role == "torso" and nxt != "torso":
+                layers += legs; legs = []
+        gx, gy = self.spec["grip"]; mx, my = self.spec["muzzle"]
+        end = self.art_point(a, G, sx, BUTT_END[self.w] if step.get("rev") else (gx + mx, gy + my))
+        mz = self.art_point(a, G, sx, (gx + mx, gy + my))
+        hx, hy = head_anchor(self.bt, *S)
+        points = {"muzzle": [mz[0] + bx, mz[1] + by - up], "end": [end[0] + bx, end[1] + by - up],
+                  "pivot": (hx + head_width(self.bt, *S) / 2 + bx, hy + 20 + by)}
         return layers, points
 
     def butt_down(self, step):
@@ -1791,21 +1844,23 @@ STRAFE_ACTIONS = False
 # (the torso back: `dx`), the jab (a smear behind the stock), the hit (the lunge, the torso
 # forward), back, and the aiming pose. `front` / `rear`: the fists (male, facing right;
 # `find_fist` adjusts them); `a`: the gun's angle.
+LUNGE = 7           # from the side the hit drives the upper body this far forward
+BUTT_RAISE = 2      # turned round, the gun and the hands go this far up, to the face
 BUTT_SCRIPT = [
     dict(t=120),
-    dict(t=170),
-    dict(t=60, smear=True),
-    dict(t=170, events=["hit"]),
     dict(t=110),
+    dict(t=110),
+    dict(t=150, smear=True, events=["hit"]),
+    dict(t=130),
     dict(t=130),
 ]
 BUTT = {
     "right": [
         None,
-        dict(f=("thrust", 3), front=(41, 41), rear=(26, 43), turn="back", dx=-1),
-        dict(f=("thrust", 4), front=(48, 43), rear=(36, 43), turn="back", a=0),
-        dict(f=("thrust", 5), front=(51, 43), rear=(38, 44), turn="back", a=0, dx=2),
-        dict(f=("thrust", 6), front=(48, 43), rear=(36, 43), turn="back", a=0),
+        dict(block=(-1, 0), a=-80),                       # pulled back, the gun swinging up
+        dict(block=(-2, 0), a=0, rev=True),               # turned round, the stock in front
+        dict(block=(LUNGE, 2), a=0, rev=True, legs=("halfslash", 3)),   # the lunge: the hit
+        dict(block=(LUNGE - 3, 1), a=0, rev=True, legs=("halfslash", 1)),  # coming back
         None,
     ],
     # towards the viewer: the clasped hands (`hands`); the stock end-on (`buttend`: where,
