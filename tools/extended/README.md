@@ -15,7 +15,10 @@ So far, for the `male` and `female` body types:
   (none turned; from the side one moved), checked against how LPC's own artists
   hold the crossbow and the bow, and against a PixelLab render of the character
   with a rifle and an edit of an exported frame (used only as references):
-  - walking and running from the side, low ready; shooting from the side, at the
+  - walking and running from the side, low ready, the muzzle forward (running too:
+    `RUN` holds the gun at the chest turned 20° down, the stock behind), the far
+    hand's fist drawn again over the handguard when walking (`gripfist`), so it
+    closes on the gun; shooting from the side, at the
     shoulder: the whole gun **in front of the face**, its top just under the eye
     and the stock against the cheek, with the walk's head (`walk_*_0`, the eye
     open; glued at the neck) on LPC's archer nocking (`shoot_*_4`): the far arm

@@ -750,10 +750,17 @@ class Author:
             upper = self.piece("upper", *S, cut=hyS + 30,
                                erase=EVERYWHERE if side else cfg.get("erase", []) + moved_rects,
                                fill=cfg.get("fill", FILL))
+            grip = None
             if side:
                 near_r, far_r = arm_sides(self.bt, *S)
                 far = self.named(pname(*S, "fararm"), "arms", *S, rects=far_r)
                 near = self.named(pname(*S, "neararm"), "arms", *S, rects=near_r)
+                if cfg.get("gripfist"):
+                    # the far hand holds the gun under the handguard: its fist drawn
+                    # again over the gun, so it closes on it
+                    F = cfg["fist"]
+                    grip = self.named(pname(*S, "gripfist"), "arms", *S,
+                                      rects=[[F[0] - 4, F[1] - 4, F[0] + 5, F[1] + 5]])
             else:
                 arms = cfg.get("arms", "all")
                 near = None if arms is None else self.piece("arms", *S, rects=arms)
@@ -787,6 +794,7 @@ class Author:
                 if far: layers.append(L(far, dx, dy))
                 if cfg.get("behind"): layers.insert(0, gun)
                 else: layers.append(gun)
+                if grip: layers.append(L(grip, dx, dy))
                 if near: layers.append(L(near, mdx, dy, 0, msx))
                 if moved: layers.append(L(moved, mdx + moved_by[0], dy + moved_by[1], 0, msx))
                 layers.append(L(head))
@@ -1915,12 +1923,12 @@ LOW_DOWN = dict(S=("spellcast", "down", 2), fist=(35, 44), gun="r30", sx=1,
                 arms=[[22, 37, 31, 46]], movehand=([[32, 37, 41, 46]], (-1, 4)), fill=10)
 PORT_UP = dict(S=("thrust", "up", 2), fist=(26, 36), gun="rn30", sx=-1, behind=True, arms=None)
 WALK = {
-    "right": dict(S=("thrust", "right", 1), fist=(41, 45), gun="r20", sx=1),
+    "right": dict(S=("thrust", "right", 1), fist=(41, 45), gun="r20", sx=1, gripfist=True),
     "down": LOW_DOWN,
     "up": PORT_UP,
 }
 RUN = {
-    "right": dict(S=("run", "right", 3), fist=(35, 39), gun="rn30", sx=1),
+    "right": dict(S=("run", "right", 3), fist=(35, 39), gun="r20", sx=1),
     "down": LOW_DOWN,
     "up": PORT_UP,
 }
