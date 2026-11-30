@@ -308,9 +308,14 @@ test("carry_panic: the wounded walk limps, slower than LPC's walk", () => {
       );
       legs.forEach((l, i) => assert.ok(l, `${bt} ${d} ${i}: walk legs`));
       if (d === "left" || d === "right") {
-        // bent forward from the side
-        const upper = seq[0].layers.find((l) => l.p.endsWith(".wound-upper"))!;
-        assert.equal(Math.sign(upper.r ?? 0), d === "right" ? 1 : -1);
+        // bent forward from the side by moving the head, nothing turned (no smeared pixels)
+        for (const f of seq)
+          assert.ok(
+            f.layers.every((l) => !l.r),
+            `${bt} ${d}`,
+          );
+        const head = seq[0].layers.find((l) => l.p.endsWith(".wound-head"))!;
+        assert.equal(Math.sign(head.x ?? 0), d === "right" ? 1 : -1);
       }
     }
   }

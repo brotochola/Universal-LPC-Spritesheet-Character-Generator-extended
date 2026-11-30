@@ -3035,23 +3035,32 @@
           "anim": "spellcast",
           "dir": "left",
           "frame": 2,
-          "cut": 48,
-          "pivot": [28, 46]
+          "cut": 48
+        },
+        "spellcast_left_2.wound-hips": {
+          "kind": "body",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 2,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 42],
+            [0, 51, 64, 64]
+          ],
+          "fill": 6
         },
         "spellcast_left_2.wound-head": {
           "kind": "head",
           "anim": "spellcast",
           "dir": "left",
-          "frame": 2,
-          "pivot": [28, 46]
+          "frame": 2
         },
         "spellcast_left_2.wound-hands": {
           "kind": "arms",
           "anim": "spellcast",
           "dir": "left",
           "frame": 2,
-          "rects": [[21, 32, 44, 50]],
-          "pivot": [28, 46]
+          "rects": [[21, 32, 44, 50]]
         },
         "spellcast_left_2.wound-headback": {
           "kind": "headback",
@@ -3065,16 +3074,14 @@
           "anim": "spellcast",
           "dir": "left",
           "frame": 2,
-          "fill": 6,
-          "pivot": [28, 46]
+          "fill": 6
         },
         "spellcast_left_2.wound-gearback": {
           "kind": "gearback",
           "anim": "spellcast",
           "dir": "left",
           "frame": 2,
-          "fill": 6,
-          "pivot": [28, 46]
+          "fill": 6
         },
         "walk_left_1.wound-lower": {
           "kind": "lower",
@@ -3508,23 +3515,32 @@
           "anim": "spellcast",
           "dir": "right",
           "frame": 2,
-          "cut": 48,
-          "pivot": [35, 46]
+          "cut": 48
+        },
+        "spellcast_right_2.wound-hips": {
+          "kind": "body",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 2,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 42],
+            [0, 51, 64, 64]
+          ],
+          "fill": 6
         },
         "spellcast_right_2.wound-head": {
           "kind": "head",
           "anim": "spellcast",
           "dir": "right",
-          "frame": 2,
-          "pivot": [35, 46]
+          "frame": 2
         },
         "spellcast_right_2.wound-hands": {
           "kind": "arms",
           "anim": "spellcast",
           "dir": "right",
           "frame": 2,
-          "rects": [[20, 32, 43, 50]],
-          "pivot": [35, 46]
+          "rects": [[20, 32, 43, 50]]
         },
         "spellcast_right_2.wound-headback": {
           "kind": "headback",
@@ -3538,16 +3554,14 @@
           "anim": "spellcast",
           "dir": "right",
           "frame": 2,
-          "fill": 6,
-          "pivot": [35, 46]
+          "fill": 6
         },
         "spellcast_right_2.wound-gearback": {
           "kind": "gearback",
           "anim": "spellcast",
           "dir": "right",
           "frame": 2,
-          "fill": 6,
-          "pivot": [35, 46]
+          "fill": 6
         },
         "walk_right_1.wound-lower": {
           "kind": "lower",
@@ -7930,36 +7944,36 @@
                 "layers": [
                   {
                     "p": "spellcast_left_2.wound-headback",
-                    "x": -2,
-                    "y": 1
+                    "x": -1,
+                    "y": 2
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
-                    "y": 1,
-                    "r": -8
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-hips",
+                    "y": 1
                   },
                   {
                     "p": "walk_left_1.wound-lower"
                   },
                   {
                     "p": "spellcast_left_2.wound-upper",
-                    "y": 1,
-                    "r": -8
+                    "y": 1
                   },
                   {
                     "p": "spellcast_left_2.wound-gear",
-                    "y": 1,
-                    "r": -8
+                    "y": 1
                   },
                   {
                     "p": "spellcast_left_2.wound-head",
-                    "y": 1,
-                    "r": -8
+                    "x": -1,
+                    "y": 2
                   },
                   {
                     "p": "spellcast_left_2.wound-hands",
-                    "y": 1,
-                    "r": -8
+                    "y": 1
                   }
                 ]
               },
@@ -7968,30 +7982,31 @@
                 "layers": [
                   {
                     "p": "spellcast_left_2.wound-headback",
-                    "x": -2
+                    "x": -1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_left_2.wound-gearback",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-gearback"
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-hips"
                   },
                   {
                     "p": "walk_left_2.wound-lower"
                   },
                   {
-                    "p": "spellcast_left_2.wound-upper",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-upper"
                   },
                   {
-                    "p": "spellcast_left_2.wound-gear",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-gear"
                   },
                   {
                     "p": "spellcast_left_2.wound-head",
-                    "r": -8
+                    "x": -1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_left_2.wound-hands",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-hands"
                   }
                 ]
               },
@@ -8000,30 +8015,31 @@
                 "layers": [
                   {
                     "p": "spellcast_left_2.wound-headback",
-                    "x": -2
+                    "x": -1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_left_2.wound-gearback",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-gearback"
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-hips"
                   },
                   {
                     "p": "walk_left_3.wound-lower"
                   },
                   {
-                    "p": "spellcast_left_2.wound-upper",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-upper"
                   },
                   {
-                    "p": "spellcast_left_2.wound-gear",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-gear"
                   },
                   {
                     "p": "spellcast_left_2.wound-head",
-                    "r": -8
+                    "x": -1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_left_2.wound-hands",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-hands"
                   }
                 ]
               },
@@ -8032,30 +8048,31 @@
                 "layers": [
                   {
                     "p": "spellcast_left_2.wound-headback",
-                    "x": -2
+                    "x": -1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_left_2.wound-gearback",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-gearback"
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-hips"
                   },
                   {
                     "p": "walk_left_4.wound-lower"
                   },
                   {
-                    "p": "spellcast_left_2.wound-upper",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-upper"
                   },
                   {
-                    "p": "spellcast_left_2.wound-gear",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-gear"
                   },
                   {
                     "p": "spellcast_left_2.wound-head",
-                    "r": -8
+                    "x": -1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_left_2.wound-hands",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-hands"
                   }
                 ]
               },
@@ -8064,74 +8081,36 @@
                 "layers": [
                   {
                     "p": "spellcast_left_2.wound-headback",
-                    "x": -2,
-                    "y": 2
-                  },
-                  {
-                    "p": "spellcast_left_2.wound-gearback",
-                    "y": 2,
-                    "r": -8
-                  },
-                  {
-                    "p": "walk_left_5.wound-lower"
-                  },
-                  {
-                    "p": "spellcast_left_2.wound-upper",
-                    "y": 2,
-                    "r": -8
-                  },
-                  {
-                    "p": "spellcast_left_2.wound-gear",
-                    "y": 2,
-                    "r": -8
-                  },
-                  {
-                    "p": "spellcast_left_2.wound-head",
-                    "y": 2,
-                    "r": -8
-                  },
-                  {
-                    "p": "spellcast_left_2.wound-hands",
-                    "y": 2,
-                    "r": -8
-                  }
-                ]
-              },
-              {
-                "t": 130,
-                "layers": [
-                  {
-                    "p": "spellcast_left_2.wound-headback",
-                    "x": -2,
+                    "x": -1,
                     "y": 3
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
-                    "y": 3,
-                    "r": -8
+                    "y": 2
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-hips",
+                    "y": 2
                   },
                   {
                     "p": "walk_left_5.wound-lower"
                   },
                   {
                     "p": "spellcast_left_2.wound-upper",
-                    "y": 3,
-                    "r": -8
+                    "y": 2
                   },
                   {
                     "p": "spellcast_left_2.wound-gear",
-                    "y": 3,
-                    "r": -8
+                    "y": 2
                   },
                   {
                     "p": "spellcast_left_2.wound-head",
-                    "y": 3,
-                    "r": -8
+                    "x": -1,
+                    "y": 3
                   },
                   {
                     "p": "spellcast_left_2.wound-hands",
-                    "y": 3,
-                    "r": -8
+                    "y": 2
                   }
                 ]
               },
@@ -8140,36 +8119,74 @@
                 "layers": [
                   {
                     "p": "spellcast_left_2.wound-headback",
-                    "x": -2,
-                    "y": 2
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
-                    "y": 2,
-                    "r": -8
+                    "y": 3
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-hips",
+                    "y": 3
+                  },
+                  {
+                    "p": "walk_left_5.wound-lower"
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-upper",
+                    "y": 3
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-gear",
+                    "y": 3
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-head",
+                    "x": -1,
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-hands",
+                    "y": 3
+                  }
+                ]
+              },
+              {
+                "t": 130,
+                "layers": [
+                  {
+                    "p": "spellcast_left_2.wound-headback",
+                    "x": -1,
+                    "y": 3
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-gearback",
+                    "y": 2
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-hips",
+                    "y": 2
                   },
                   {
                     "p": "walk_left_7.wound-lower"
                   },
                   {
                     "p": "spellcast_left_2.wound-upper",
-                    "y": 2,
-                    "r": -8
+                    "y": 2
                   },
                   {
                     "p": "spellcast_left_2.wound-gear",
-                    "y": 2,
-                    "r": -8
+                    "y": 2
                   },
                   {
                     "p": "spellcast_left_2.wound-head",
-                    "y": 2,
-                    "r": -8
+                    "x": -1,
+                    "y": 3
                   },
                   {
                     "p": "spellcast_left_2.wound-hands",
-                    "y": 2,
-                    "r": -8
+                    "y": 2
                   }
                 ]
               },
@@ -8178,36 +8195,36 @@
                 "layers": [
                   {
                     "p": "spellcast_left_2.wound-headback",
-                    "x": -2,
-                    "y": 1
+                    "x": -1,
+                    "y": 2
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
-                    "y": 1,
-                    "r": -8
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-hips",
+                    "y": 1
                   },
                   {
                     "p": "walk_left_8.wound-lower"
                   },
                   {
                     "p": "spellcast_left_2.wound-upper",
-                    "y": 1,
-                    "r": -8
+                    "y": 1
                   },
                   {
                     "p": "spellcast_left_2.wound-gear",
-                    "y": 1,
-                    "r": -8
+                    "y": 1
                   },
                   {
                     "p": "spellcast_left_2.wound-head",
-                    "y": 1,
-                    "r": -8
+                    "x": -1,
+                    "y": 2
                   },
                   {
                     "p": "spellcast_left_2.wound-hands",
-                    "y": 1,
-                    "r": -8
+                    "y": 1
                   }
                 ]
               }
@@ -8507,36 +8524,36 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 2,
-                    "y": 1
+                    "x": 1,
+                    "y": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
-                    "y": 1,
-                    "r": 8
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-hips",
+                    "y": 1
                   },
                   {
                     "p": "walk_right_1.wound-lower"
                   },
                   {
                     "p": "spellcast_right_2.wound-upper",
-                    "y": 1,
-                    "r": 8
+                    "y": 1
                   },
                   {
                     "p": "spellcast_right_2.wound-gear",
-                    "y": 1,
-                    "r": 8
+                    "y": 1
                   },
                   {
                     "p": "spellcast_right_2.wound-head",
-                    "y": 1,
-                    "r": 8
+                    "x": 1,
+                    "y": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-hands",
-                    "y": 1,
-                    "r": 8
+                    "y": 1
                   }
                 ]
               },
@@ -8545,30 +8562,31 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 2
+                    "x": 1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_right_2.wound-gearback",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-gearback"
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-hips"
                   },
                   {
                     "p": "walk_right_2.wound-lower"
                   },
                   {
-                    "p": "spellcast_right_2.wound-upper",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-upper"
                   },
                   {
-                    "p": "spellcast_right_2.wound-gear",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-gear"
                   },
                   {
                     "p": "spellcast_right_2.wound-head",
-                    "r": 8
+                    "x": 1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_right_2.wound-hands",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-hands"
                   }
                 ]
               },
@@ -8577,30 +8595,31 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 2
+                    "x": 1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_right_2.wound-gearback",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-gearback"
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-hips"
                   },
                   {
                     "p": "walk_right_3.wound-lower"
                   },
                   {
-                    "p": "spellcast_right_2.wound-upper",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-upper"
                   },
                   {
-                    "p": "spellcast_right_2.wound-gear",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-gear"
                   },
                   {
                     "p": "spellcast_right_2.wound-head",
-                    "r": 8
+                    "x": 1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_right_2.wound-hands",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-hands"
                   }
                 ]
               },
@@ -8609,30 +8628,31 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 2
+                    "x": 1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_right_2.wound-gearback",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-gearback"
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-hips"
                   },
                   {
                     "p": "walk_right_4.wound-lower"
                   },
                   {
-                    "p": "spellcast_right_2.wound-upper",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-upper"
                   },
                   {
-                    "p": "spellcast_right_2.wound-gear",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-gear"
                   },
                   {
                     "p": "spellcast_right_2.wound-head",
-                    "r": 8
+                    "x": 1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_right_2.wound-hands",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-hands"
                   }
                 ]
               },
@@ -8641,74 +8661,36 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 2,
-                    "y": 2
-                  },
-                  {
-                    "p": "spellcast_right_2.wound-gearback",
-                    "y": 2,
-                    "r": 8
-                  },
-                  {
-                    "p": "walk_right_5.wound-lower"
-                  },
-                  {
-                    "p": "spellcast_right_2.wound-upper",
-                    "y": 2,
-                    "r": 8
-                  },
-                  {
-                    "p": "spellcast_right_2.wound-gear",
-                    "y": 2,
-                    "r": 8
-                  },
-                  {
-                    "p": "spellcast_right_2.wound-head",
-                    "y": 2,
-                    "r": 8
-                  },
-                  {
-                    "p": "spellcast_right_2.wound-hands",
-                    "y": 2,
-                    "r": 8
-                  }
-                ]
-              },
-              {
-                "t": 130,
-                "layers": [
-                  {
-                    "p": "spellcast_right_2.wound-headback",
-                    "x": 2,
+                    "x": 1,
                     "y": 3
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
-                    "y": 3,
-                    "r": 8
+                    "y": 2
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-hips",
+                    "y": 2
                   },
                   {
                     "p": "walk_right_5.wound-lower"
                   },
                   {
                     "p": "spellcast_right_2.wound-upper",
-                    "y": 3,
-                    "r": 8
+                    "y": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-gear",
-                    "y": 3,
-                    "r": 8
+                    "y": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-head",
-                    "y": 3,
-                    "r": 8
+                    "x": 1,
+                    "y": 3
                   },
                   {
                     "p": "spellcast_right_2.wound-hands",
-                    "y": 3,
-                    "r": 8
+                    "y": 2
                   }
                 ]
               },
@@ -8717,36 +8699,74 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 2,
-                    "y": 2
+                    "x": 1,
+                    "y": 4
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
-                    "y": 2,
-                    "r": 8
+                    "y": 3
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-hips",
+                    "y": 3
+                  },
+                  {
+                    "p": "walk_right_5.wound-lower"
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-upper",
+                    "y": 3
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-gear",
+                    "y": 3
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-head",
+                    "x": 1,
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-hands",
+                    "y": 3
+                  }
+                ]
+              },
+              {
+                "t": 130,
+                "layers": [
+                  {
+                    "p": "spellcast_right_2.wound-headback",
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-gearback",
+                    "y": 2
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-hips",
+                    "y": 2
                   },
                   {
                     "p": "walk_right_7.wound-lower"
                   },
                   {
                     "p": "spellcast_right_2.wound-upper",
-                    "y": 2,
-                    "r": 8
+                    "y": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-gear",
-                    "y": 2,
-                    "r": 8
+                    "y": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-head",
-                    "y": 2,
-                    "r": 8
+                    "x": 1,
+                    "y": 3
                   },
                   {
                     "p": "spellcast_right_2.wound-hands",
-                    "y": 2,
-                    "r": 8
+                    "y": 2
                   }
                 ]
               },
@@ -8755,36 +8775,36 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 2,
-                    "y": 1
+                    "x": 1,
+                    "y": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
-                    "y": 1,
-                    "r": 8
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-hips",
+                    "y": 1
                   },
                   {
                     "p": "walk_right_8.wound-lower"
                   },
                   {
                     "p": "spellcast_right_2.wound-upper",
-                    "y": 1,
-                    "r": 8
+                    "y": 1
                   },
                   {
                     "p": "spellcast_right_2.wound-gear",
-                    "y": 1,
-                    "r": 8
+                    "y": 1
                   },
                   {
                     "p": "spellcast_right_2.wound-head",
-                    "y": 1,
-                    "r": 8
+                    "x": 1,
+                    "y": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-hands",
-                    "y": 1,
-                    "r": 8
+                    "y": 1
                   }
                 ]
               }
@@ -11773,23 +11793,32 @@
           "anim": "spellcast",
           "dir": "left",
           "frame": 2,
-          "cut": 48,
-          "pivot": [28, 47]
+          "cut": 48
+        },
+        "spellcast_left_2.wound-hips": {
+          "kind": "body",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 2,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 42],
+            [0, 51, 64, 64]
+          ],
+          "fill": 6
         },
         "spellcast_left_2.wound-head": {
           "kind": "head",
           "anim": "spellcast",
           "dir": "left",
-          "frame": 2,
-          "pivot": [28, 47]
+          "frame": 2
         },
         "spellcast_left_2.wound-hands": {
           "kind": "arms",
           "anim": "spellcast",
           "dir": "left",
           "frame": 2,
-          "rects": [[21, 32, 43, 51]],
-          "pivot": [28, 47]
+          "rects": [[21, 32, 43, 51]]
         },
         "spellcast_left_2.wound-headback": {
           "kind": "headback",
@@ -11803,16 +11832,14 @@
           "anim": "spellcast",
           "dir": "left",
           "frame": 2,
-          "fill": 6,
-          "pivot": [28, 47]
+          "fill": 6
         },
         "spellcast_left_2.wound-gearback": {
           "kind": "gearback",
           "anim": "spellcast",
           "dir": "left",
           "frame": 2,
-          "fill": 6,
-          "pivot": [28, 47]
+          "fill": 6
         },
         "walk_left_1.wound-lower": {
           "kind": "lower",
@@ -12246,23 +12273,32 @@
           "anim": "spellcast",
           "dir": "right",
           "frame": 2,
-          "cut": 48,
-          "pivot": [35, 47]
+          "cut": 48
+        },
+        "spellcast_right_2.wound-hips": {
+          "kind": "body",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 2,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 42],
+            [0, 51, 64, 64]
+          ],
+          "fill": 6
         },
         "spellcast_right_2.wound-head": {
           "kind": "head",
           "anim": "spellcast",
           "dir": "right",
-          "frame": 2,
-          "pivot": [35, 47]
+          "frame": 2
         },
         "spellcast_right_2.wound-hands": {
           "kind": "arms",
           "anim": "spellcast",
           "dir": "right",
           "frame": 2,
-          "rects": [[21, 32, 43, 51]],
-          "pivot": [35, 47]
+          "rects": [[21, 32, 43, 51]]
         },
         "spellcast_right_2.wound-headback": {
           "kind": "headback",
@@ -12276,16 +12312,14 @@
           "anim": "spellcast",
           "dir": "right",
           "frame": 2,
-          "fill": 6,
-          "pivot": [35, 47]
+          "fill": 6
         },
         "spellcast_right_2.wound-gearback": {
           "kind": "gearback",
           "anim": "spellcast",
           "dir": "right",
           "frame": 2,
-          "fill": 6,
-          "pivot": [35, 47]
+          "fill": 6
         },
         "walk_right_1.wound-lower": {
           "kind": "lower",
@@ -16679,36 +16713,36 @@
                 "layers": [
                   {
                     "p": "spellcast_left_2.wound-headback",
-                    "x": -2,
-                    "y": 1
+                    "x": -1,
+                    "y": 2
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
-                    "y": 1,
-                    "r": -8
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-hips",
+                    "y": 1
                   },
                   {
                     "p": "walk_left_1.wound-lower"
                   },
                   {
                     "p": "spellcast_left_2.wound-upper",
-                    "y": 1,
-                    "r": -8
+                    "y": 1
                   },
                   {
                     "p": "spellcast_left_2.wound-gear",
-                    "y": 1,
-                    "r": -8
+                    "y": 1
                   },
                   {
                     "p": "spellcast_left_2.wound-head",
-                    "y": 1,
-                    "r": -8
+                    "x": -1,
+                    "y": 2
                   },
                   {
                     "p": "spellcast_left_2.wound-hands",
-                    "y": 1,
-                    "r": -8
+                    "y": 1
                   }
                 ]
               },
@@ -16717,30 +16751,31 @@
                 "layers": [
                   {
                     "p": "spellcast_left_2.wound-headback",
-                    "x": -2
+                    "x": -1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_left_2.wound-gearback",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-gearback"
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-hips"
                   },
                   {
                     "p": "walk_left_2.wound-lower"
                   },
                   {
-                    "p": "spellcast_left_2.wound-upper",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-upper"
                   },
                   {
-                    "p": "spellcast_left_2.wound-gear",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-gear"
                   },
                   {
                     "p": "spellcast_left_2.wound-head",
-                    "r": -8
+                    "x": -1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_left_2.wound-hands",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-hands"
                   }
                 ]
               },
@@ -16749,30 +16784,31 @@
                 "layers": [
                   {
                     "p": "spellcast_left_2.wound-headback",
-                    "x": -2
+                    "x": -1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_left_2.wound-gearback",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-gearback"
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-hips"
                   },
                   {
                     "p": "walk_left_3.wound-lower"
                   },
                   {
-                    "p": "spellcast_left_2.wound-upper",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-upper"
                   },
                   {
-                    "p": "spellcast_left_2.wound-gear",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-gear"
                   },
                   {
                     "p": "spellcast_left_2.wound-head",
-                    "r": -8
+                    "x": -1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_left_2.wound-hands",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-hands"
                   }
                 ]
               },
@@ -16781,30 +16817,31 @@
                 "layers": [
                   {
                     "p": "spellcast_left_2.wound-headback",
-                    "x": -2
+                    "x": -1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_left_2.wound-gearback",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-gearback"
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-hips"
                   },
                   {
                     "p": "walk_left_4.wound-lower"
                   },
                   {
-                    "p": "spellcast_left_2.wound-upper",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-upper"
                   },
                   {
-                    "p": "spellcast_left_2.wound-gear",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-gear"
                   },
                   {
                     "p": "spellcast_left_2.wound-head",
-                    "r": -8
+                    "x": -1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_left_2.wound-hands",
-                    "r": -8
+                    "p": "spellcast_left_2.wound-hands"
                   }
                 ]
               },
@@ -16813,74 +16850,36 @@
                 "layers": [
                   {
                     "p": "spellcast_left_2.wound-headback",
-                    "x": -2,
-                    "y": 2
-                  },
-                  {
-                    "p": "spellcast_left_2.wound-gearback",
-                    "y": 2,
-                    "r": -8
-                  },
-                  {
-                    "p": "walk_left_5.wound-lower"
-                  },
-                  {
-                    "p": "spellcast_left_2.wound-upper",
-                    "y": 2,
-                    "r": -8
-                  },
-                  {
-                    "p": "spellcast_left_2.wound-gear",
-                    "y": 2,
-                    "r": -8
-                  },
-                  {
-                    "p": "spellcast_left_2.wound-head",
-                    "y": 2,
-                    "r": -8
-                  },
-                  {
-                    "p": "spellcast_left_2.wound-hands",
-                    "y": 2,
-                    "r": -8
-                  }
-                ]
-              },
-              {
-                "t": 130,
-                "layers": [
-                  {
-                    "p": "spellcast_left_2.wound-headback",
-                    "x": -2,
+                    "x": -1,
                     "y": 3
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
-                    "y": 3,
-                    "r": -8
+                    "y": 2
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-hips",
+                    "y": 2
                   },
                   {
                     "p": "walk_left_5.wound-lower"
                   },
                   {
                     "p": "spellcast_left_2.wound-upper",
-                    "y": 3,
-                    "r": -8
+                    "y": 2
                   },
                   {
                     "p": "spellcast_left_2.wound-gear",
-                    "y": 3,
-                    "r": -8
+                    "y": 2
                   },
                   {
                     "p": "spellcast_left_2.wound-head",
-                    "y": 3,
-                    "r": -8
+                    "x": -1,
+                    "y": 3
                   },
                   {
                     "p": "spellcast_left_2.wound-hands",
-                    "y": 3,
-                    "r": -8
+                    "y": 2
                   }
                 ]
               },
@@ -16889,36 +16888,74 @@
                 "layers": [
                   {
                     "p": "spellcast_left_2.wound-headback",
-                    "x": -2,
-                    "y": 2
+                    "x": -1,
+                    "y": 4
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
-                    "y": 2,
-                    "r": -8
+                    "y": 3
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-hips",
+                    "y": 3
+                  },
+                  {
+                    "p": "walk_left_5.wound-lower"
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-upper",
+                    "y": 3
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-gear",
+                    "y": 3
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-head",
+                    "x": -1,
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-hands",
+                    "y": 3
+                  }
+                ]
+              },
+              {
+                "t": 130,
+                "layers": [
+                  {
+                    "p": "spellcast_left_2.wound-headback",
+                    "x": -1,
+                    "y": 3
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-gearback",
+                    "y": 2
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-hips",
+                    "y": 2
                   },
                   {
                     "p": "walk_left_7.wound-lower"
                   },
                   {
                     "p": "spellcast_left_2.wound-upper",
-                    "y": 2,
-                    "r": -8
+                    "y": 2
                   },
                   {
                     "p": "spellcast_left_2.wound-gear",
-                    "y": 2,
-                    "r": -8
+                    "y": 2
                   },
                   {
                     "p": "spellcast_left_2.wound-head",
-                    "y": 2,
-                    "r": -8
+                    "x": -1,
+                    "y": 3
                   },
                   {
                     "p": "spellcast_left_2.wound-hands",
-                    "y": 2,
-                    "r": -8
+                    "y": 2
                   }
                 ]
               },
@@ -16927,36 +16964,36 @@
                 "layers": [
                   {
                     "p": "spellcast_left_2.wound-headback",
-                    "x": -2,
-                    "y": 1
+                    "x": -1,
+                    "y": 2
                   },
                   {
                     "p": "spellcast_left_2.wound-gearback",
-                    "y": 1,
-                    "r": -8
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_left_2.wound-hips",
+                    "y": 1
                   },
                   {
                     "p": "walk_left_8.wound-lower"
                   },
                   {
                     "p": "spellcast_left_2.wound-upper",
-                    "y": 1,
-                    "r": -8
+                    "y": 1
                   },
                   {
                     "p": "spellcast_left_2.wound-gear",
-                    "y": 1,
-                    "r": -8
+                    "y": 1
                   },
                   {
                     "p": "spellcast_left_2.wound-head",
-                    "y": 1,
-                    "r": -8
+                    "x": -1,
+                    "y": 2
                   },
                   {
                     "p": "spellcast_left_2.wound-hands",
-                    "y": 1,
-                    "r": -8
+                    "y": 1
                   }
                 ]
               }
@@ -17256,36 +17293,36 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 2,
-                    "y": 1
+                    "x": 1,
+                    "y": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
-                    "y": 1,
-                    "r": 8
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-hips",
+                    "y": 1
                   },
                   {
                     "p": "walk_right_1.wound-lower"
                   },
                   {
                     "p": "spellcast_right_2.wound-upper",
-                    "y": 1,
-                    "r": 8
+                    "y": 1
                   },
                   {
                     "p": "spellcast_right_2.wound-gear",
-                    "y": 1,
-                    "r": 8
+                    "y": 1
                   },
                   {
                     "p": "spellcast_right_2.wound-head",
-                    "y": 1,
-                    "r": 8
+                    "x": 1,
+                    "y": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-hands",
-                    "y": 1,
-                    "r": 8
+                    "y": 1
                   }
                 ]
               },
@@ -17294,30 +17331,31 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 2
+                    "x": 1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_right_2.wound-gearback",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-gearback"
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-hips"
                   },
                   {
                     "p": "walk_right_2.wound-lower"
                   },
                   {
-                    "p": "spellcast_right_2.wound-upper",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-upper"
                   },
                   {
-                    "p": "spellcast_right_2.wound-gear",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-gear"
                   },
                   {
                     "p": "spellcast_right_2.wound-head",
-                    "r": 8
+                    "x": 1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_right_2.wound-hands",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-hands"
                   }
                 ]
               },
@@ -17326,30 +17364,31 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 2
+                    "x": 1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_right_2.wound-gearback",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-gearback"
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-hips"
                   },
                   {
                     "p": "walk_right_3.wound-lower"
                   },
                   {
-                    "p": "spellcast_right_2.wound-upper",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-upper"
                   },
                   {
-                    "p": "spellcast_right_2.wound-gear",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-gear"
                   },
                   {
                     "p": "spellcast_right_2.wound-head",
-                    "r": 8
+                    "x": 1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_right_2.wound-hands",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-hands"
                   }
                 ]
               },
@@ -17358,30 +17397,31 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 2
+                    "x": 1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_right_2.wound-gearback",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-gearback"
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-hips"
                   },
                   {
                     "p": "walk_right_4.wound-lower"
                   },
                   {
-                    "p": "spellcast_right_2.wound-upper",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-upper"
                   },
                   {
-                    "p": "spellcast_right_2.wound-gear",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-gear"
                   },
                   {
                     "p": "spellcast_right_2.wound-head",
-                    "r": 8
+                    "x": 1,
+                    "y": 1
                   },
                   {
-                    "p": "spellcast_right_2.wound-hands",
-                    "r": 8
+                    "p": "spellcast_right_2.wound-hands"
                   }
                 ]
               },
@@ -17390,74 +17430,36 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 2,
-                    "y": 2
-                  },
-                  {
-                    "p": "spellcast_right_2.wound-gearback",
-                    "y": 2,
-                    "r": 8
-                  },
-                  {
-                    "p": "walk_right_5.wound-lower"
-                  },
-                  {
-                    "p": "spellcast_right_2.wound-upper",
-                    "y": 2,
-                    "r": 8
-                  },
-                  {
-                    "p": "spellcast_right_2.wound-gear",
-                    "y": 2,
-                    "r": 8
-                  },
-                  {
-                    "p": "spellcast_right_2.wound-head",
-                    "y": 2,
-                    "r": 8
-                  },
-                  {
-                    "p": "spellcast_right_2.wound-hands",
-                    "y": 2,
-                    "r": 8
-                  }
-                ]
-              },
-              {
-                "t": 130,
-                "layers": [
-                  {
-                    "p": "spellcast_right_2.wound-headback",
-                    "x": 2,
+                    "x": 1,
                     "y": 3
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
-                    "y": 3,
-                    "r": 8
+                    "y": 2
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-hips",
+                    "y": 2
                   },
                   {
                     "p": "walk_right_5.wound-lower"
                   },
                   {
                     "p": "spellcast_right_2.wound-upper",
-                    "y": 3,
-                    "r": 8
+                    "y": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-gear",
-                    "y": 3,
-                    "r": 8
+                    "y": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-head",
-                    "y": 3,
-                    "r": 8
+                    "x": 1,
+                    "y": 3
                   },
                   {
                     "p": "spellcast_right_2.wound-hands",
-                    "y": 3,
-                    "r": 8
+                    "y": 2
                   }
                 ]
               },
@@ -17466,36 +17468,74 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 2,
-                    "y": 2
+                    "x": 1,
+                    "y": 4
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
-                    "y": 2,
-                    "r": 8
+                    "y": 3
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-hips",
+                    "y": 3
+                  },
+                  {
+                    "p": "walk_right_5.wound-lower"
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-upper",
+                    "y": 3
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-gear",
+                    "y": 3
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-head",
+                    "x": 1,
+                    "y": 4
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-hands",
+                    "y": 3
+                  }
+                ]
+              },
+              {
+                "t": 130,
+                "layers": [
+                  {
+                    "p": "spellcast_right_2.wound-headback",
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-gearback",
+                    "y": 2
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-hips",
+                    "y": 2
                   },
                   {
                     "p": "walk_right_7.wound-lower"
                   },
                   {
                     "p": "spellcast_right_2.wound-upper",
-                    "y": 2,
-                    "r": 8
+                    "y": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-gear",
-                    "y": 2,
-                    "r": 8
+                    "y": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-head",
-                    "y": 2,
-                    "r": 8
+                    "x": 1,
+                    "y": 3
                   },
                   {
                     "p": "spellcast_right_2.wound-hands",
-                    "y": 2,
-                    "r": 8
+                    "y": 2
                   }
                 ]
               },
@@ -17504,36 +17544,36 @@
                 "layers": [
                   {
                     "p": "spellcast_right_2.wound-headback",
-                    "x": 2,
-                    "y": 1
+                    "x": 1,
+                    "y": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-gearback",
-                    "y": 1,
-                    "r": 8
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_right_2.wound-hips",
+                    "y": 1
                   },
                   {
                     "p": "walk_right_8.wound-lower"
                   },
                   {
                     "p": "spellcast_right_2.wound-upper",
-                    "y": 1,
-                    "r": 8
+                    "y": 1
                   },
                   {
                     "p": "spellcast_right_2.wound-gear",
-                    "y": 1,
-                    "r": 8
+                    "y": 1
                   },
                   {
                     "p": "spellcast_right_2.wound-head",
-                    "y": 1,
-                    "r": 8
+                    "x": 1,
+                    "y": 2
                   },
                   {
                     "p": "spellcast_right_2.wound-hands",
-                    "y": 1,
-                    "r": 8
+                    "y": 1
                   }
                 ]
               }

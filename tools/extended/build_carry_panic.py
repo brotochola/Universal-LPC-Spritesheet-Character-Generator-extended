@@ -688,7 +688,7 @@ WOUND_T = [170, 170, 170, 240, 110, 130, 130, 120]
 WOUND_LEGS = [1, 2, 3, 4, 5, 5, 7, 8]
 WOUND_DIP = [0, 0, 0, 0, 1, 2, 2, 1]
 WOUND_LURCH = [0, 0, 0, 0, 0, 1, 1, 0]
-WOUND_TILT = 8       # degrees the upper body bends forward, from the side
+WOUND_LEAN = (1, 1)  # from the side, bent forward: the head this much forward and lower
 WOUND_HAND = {"down": "left", "up": "right"}   # the right hand clutches the belly
 HURT_SIDE = {"down": -1, "up": 1}              # ...the right side: screen x
 
@@ -713,26 +713,25 @@ def hurt_walk(a):
             dip = WOUND_DIP[i]
             dy = hyT - hyC + dip
             if d in ("left", "right"):
+                # bent forward without turning anything (no smeared pixels): the head a pixel
+                # forward and a pixel lower over the chest, spellcast 2's upper body (both
+                # hands on the belly) on the walk's legs. Its own hips are drawn under the
+                # legs too, closing what taking the walk's swinging arm out of them leaves
                 s = 1 if d == "right" else -1
-                w = waist(bt, *C)
-                xs = np.where(cell_mask(pants_path(bt), *C)[w])[0]
-                hip = [int(xs.min() + xs.max() + 1) // 2, w]
-                upper = a.cut("wound-upper", "upper", *C, cut=hyC + 30 + BEND_HIPS, pivot=hip)
-                head = a.cut("wound-head", "head", *C, pivot=hip)
+                upper = a.cut("wound-upper", "upper", *C, cut=hyC + 30 + BEND_HIPS)
+                hips = a.cut("wound-hips", "body", *C, erase=EVERYWHERE,
+                             whole=[[0, 0, 64, hyC + HIP_ROWS[0]], [0, hyC + HIP_ROWS[1], 64, 64]], fill=FILL)
+                head = a.cut("wound-head", "head", *C)
                 # the hands on the belly again over the head layer, so long front hair does
                 # not hide them
-                hands = a.cut("wound-hands", "arms", *C, rects=[rect_of(arm_of(bt, *C, "near"))], pivot=hip)
+                hands = a.cut("wound-hands", "arms", *C, rects=[rect_of(arm_of(bt, *C, "near"))])
                 headback = a.cut("wound-headback", "headback", *C, fill=FILL)
-                gear = a.cut("wound-gear", "gear", *C, fill=FILL, pivot=hip)
-                gearback = a.cut("wound-gearback", "gearback", *C, fill=FILL, pivot=hip)
+                gear = a.cut("wound-gear", "gear", *C, fill=FILL)
+                gearback = a.cut("wound-gearback", "gearback", *C, fill=FILL)
                 lower = a.cut("wound-lower", "lower", *T, cut=hyT + 28)
-                r = WOUND_TILT * s
-                # long back hair goes with the bent head's nape but hangs straight down
-                nape = nape_of(bt, *C)
-                nx, ny = turned(nape, hip, r)
-                hang = (round(nx - nape[0]), round(ny - nape[1]))
-                layers = [L(headback, hang[0], dy + hang[1]), L(gearback, 0, dy, r), L(lower), L(upper, 0, dy, r),
-                          L(gear, 0, dy, r), L(head, 0, dy, r), L(hands, 0, dy, r)]
+                hx, hy = WOUND_LEAN[0] * s, WOUND_LEAN[1]
+                layers = [L(headback, hx, dy + hy), L(gearback, 0, dy), L(hips, 0, dy), L(lower), L(upper, 0, dy),
+                          L(gear, 0, dy), L(head, hx, dy + hy), L(hands, 0, dy)]
             else:
                 # the walk's legs, and its upper body with the clutching arm taken out: the
                 # upper body sinks and lurches on the hurt leg, the legs stay on the ground

@@ -434,9 +434,10 @@ So far, for the `male` and `female` body types:
   - `hurt_walk` (*Wounded walk*): LPC's walk legs, slow and limping: the step onto
     the good leg held 170-240 ms, the one onto the hurt leg quick, the hurt leg's pose
     held a frame (stiff), the upper body sinking 2 px on it. From the side
-    `spellcast_*_2`'s upper body (both hands on the belly) bent 8° forward around the
-    hips, the hands drawn again over long front hair, long back hair hanging straight
-    down; from the front and the back the walk's upper body with the right arm swapped
+    `spellcast_*_2`'s upper body (both hands on the belly), bent forward without
+    turning anything (the head a pixel forward and a pixel lower over the chest), its
+    hips drawn under the walk's legs (where taking the walk's swinging arm out of
+    them leaves holes), the hands drawn again over long front hair; from the front and the back the walk's upper body with the right arm swapped
     for `spellcast_*_2`'s (the hand on the belly, from the back the elbow out), the
     head a pixel lower, looking down facing the camera (the eyes a pixel lower), and on
     the hurt leg the upper body lurching a pixel towards the hurt side, the clutching
@@ -1345,7 +1346,7 @@ turned arm's root ends), the head sinks `COWER_DUCK` (`LANDING_DUCK` on the knee
 long hair is moved by `HANG_LIFT`, `HAIR_LIFT` and `STRANDS`; `TREMBLE` is the held
 loop and `loopFrom` its first frame (the `hold` event, as in the gestures). The
 wounded walk's timing is `WOUND_T`, its legs `WOUND_LEGS`, its dip `WOUND_DIP`, its
-lurch `WOUND_LURCH`, its bend `WOUND_TILT`. The kneeling legs are the gestures'
+lurch `WOUND_LURCH`, its lean `WOUND_LEAN`. The kneeling legs are the gestures'
 (`side_kneel`, `hurt_2`, `sit_up_0`), cut again under this definition's names. Piece
 names have a `bag-`, `panic-` or `wound-` part (`walk_right_0.bag-fist`,
 `spellcast_down_5.panic-leftarmtop`); whole frames reuse the recipe another definition
