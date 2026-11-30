@@ -148,7 +148,11 @@ So far, for the `male` and `female` body types:
     twists down through the left fall's back views (`shoot_up_2`, `shoot_up_11`,
     `thrust_up_5`, mirrored), ending in the same pose as falling left;
   - backward, `right`/`left`: tips over backwards with the arms flying up
-    (`spellcast_*_4`, `_5`) and stays on the ground like that, face up. `down`
+    (`spellcast_*_4`, `_5`) and stays on the ground like that, face up. Turned
+    around the feet the lying body would stick out of the cell, so every frame
+    moves along x as it turns (up to 26 px, by how far it has turned) until the
+    lying body is in the middle of the cell, never past its edges (the base
+    body; long back hair can hang a few pixels below it). `down`
     and `up` end lying sideways on the back too, as the side falls do: a body
     lying along the screen's vertical (feet towards or away from the camera)
     does not match the projection, while in a sideways lying pose the image

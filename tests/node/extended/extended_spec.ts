@@ -1176,6 +1176,13 @@ test("fall definition: existing frames and pieces of them, no new art", () => {
       const frames = backward.directions[dir];
       assert.equal(frames[3].layers[0].p, frames[5].layers[0].p, dir);
       assert.equal(Math.abs(frames[5].layers[0].r ?? 0), 90, dir);
+      // moved back under the cell as it turns (the head would stick out of it), the
+      // way the head goes: facing left the head ends to the right, so it moves left
+      const xs = frames.map((f) => f.layers[0].x ?? 0);
+      assert.equal(xs[0], 0, dir);
+      for (let i = 1; i < 6; i++)
+        assert.ok(Math.abs(xs[i]) >= Math.abs(xs[i - 1]), `${dir} ${i}`);
+      assert.ok(dir === "left" ? xs[5] < -15 : xs[5] > 15, dir);
     }
     // backward, facing the camera or away: lying sideways on the back, as falling
     // right (the head to the left) or left; never along the screen's vertical

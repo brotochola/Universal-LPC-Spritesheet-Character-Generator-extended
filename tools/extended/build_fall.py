@@ -20,7 +20,8 @@ fall_forward
 
 fall_backward
   right  tips over backwards around the feet with the arms flying up (spellcast
-  left   right 4, 5) and stays like that on the ground, face up.
+  left   right 4, 5) and stays like that on the ground, face up, moved along as it
+         turns so the lying body is in the middle of the cell (every frame inside it).
   down   facing the camera: jolted (hurt 1), the arms flung out (spellcast down 4)
          leaning to its right (screen left) 30 degrees, then falling right's last
          frames: it lies sideways on its back, the head to the left.
@@ -85,6 +86,20 @@ def mirror(mask, pivot):
     ok = (mx >= 0) & (mx < mask.shape[1])
     out[ys[ok], mx[ok]] = True
     return out
+
+
+def x_extent(mask, pivot, deg):
+    """Leftmost and rightmost x (cell px, pixel edges) of the figure rotated by `deg`
+    around `pivot`."""
+    ys, xs = np.where(mask)
+    th = math.radians(deg)
+    px, py = pivot
+    lo, hi = 1e9, -1e9
+    for cx, cy in ((0, 0), (1, 0), (0, 1), (1, 1)):
+        dx = xs + cx - px; dy = ys + cy - py
+        x = px + dx * math.cos(th) - dy * math.sin(th)
+        lo, hi = min(lo, float(x.min())), max(hi, float(x.max()))
+    return lo, hi
 
 
 def ground_offset(mask, pivot, deg):
@@ -180,6 +195,18 @@ def build(bt):
                          sx=-1 if mirrored else 1))
         return seq
 
+    def centred(steps, d, shift):
+        """tipping(), each frame moved `shift` px along x by how far it has turned (|deg| / 90),
+        and never past the cell's edges: turning around the feet, the lying body would stick
+        out of the cell; moved, it lies in the middle of it."""
+        out = []
+        for layer, (anim, f, deg, _) in zip(tipping(steps, d), steps):
+            lo, hi = x_extent(base(bt, anim, d, f), pieces[layer["p"]]["pivot"], deg)
+            dx = max(math.ceil(-lo), min(math.floor(64 - hi), round(shift * abs(deg) / 90)))
+            if dx: layer["x"] = dx
+            out.append(layer)
+        return out
+
     def timed(layer_lists):
         frames = [{"t": T, "layers": [l] if isinstance(l, dict) else l} for l in layer_lists]
         frames[-1]["t"] = T_LAST
@@ -214,8 +241,15 @@ def build(bt):
     # right / left: tip over backwards with the arms flying up, and stay like that
     falling = [("idle", 0, 0, 0), ("idle", 0, 20, 0), ("spellcast", 4, 45, 0),
                ("spellcast", 5, 70, 0), ("spellcast", 5, 90, -1), ("spellcast", 5, 90, 0)]
+    # moved so that lying it is in the middle of the cell, every frame inside it
+    shifts = {}
     for d, sign in (("right", -1), ("left", 1)):
-        backward[d] = timed(tipping([(a, f, deg * sign, b) for a, f, deg, b in falling], d))
+        a, f, deg, _ = falling[-1]
+        name = frame(a, d, f)
+        lo, hi = x_extent(base(bt, a, d, f), pieces[name]["pivot"], deg * sign)
+        shifts[d] = round(32 - (lo + hi) / 2)
+        backward[d] = timed(centred([(a, f, deg * sign, b) for a, f, deg, b in falling], d,
+                                    shifts[d]))
 
     # down / up: lying sideways on the back as falling from the side does (a body lying along
     # the screen's vertical does not match the projection), over its right shoulder: facing the
@@ -225,8 +259,9 @@ def build(bt):
     # last three frames.
     for d, side, sign, jolt in (("down", "right", -1, L(frame("hurt", "down", 1, (32, 32)))),
                                 ("up", "left", 1, L(frame("jump", "up", 1)))):
-        seq = [L(frame("idle", d, 0)), jolt] + tipping([("spellcast", 4, SIDE_LEAN * sign, 0)], d)
-        seq += tipping([(a, f, deg * sign, b) for a, f, deg, b in falling[3:]], side)
+        seq = [L(frame("idle", d, 0)), jolt] + centred([("spellcast", 4, SIDE_LEAN * sign, 0)], d,
+                                                        shifts[side])
+        seq += centred([(a, f, deg * sign, b) for a, f, deg, b in falling[3:]], side, shifts[side])
         backward[d] = timed(seq)
         assert backward[d][-1]["layers"] == backward[side][-1]["layers"]
 
