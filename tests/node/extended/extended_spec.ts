@@ -652,11 +652,35 @@ for (const weapon of ["pistol", "revolver"]) {
               assert.ok(g[0] > 32, `${bt} ${anim} up: right hand`);
               assert.equal(gunAt, 0, `${bt} ${anim} up: behind the body`);
             }
-            if (gunAt > 0) {
+            if (gunAt > 0 && side) {
               // the fist is drawn again over the grip
               const fist = names[gunAt + 1];
               assert.match(fist, /\.gunhand$/);
               assert.ok(inside(g, btDef.pieces[fist].rects![0] as RectBounds));
+            }
+            if (gunAt > 0 && dir === "down") {
+              // towards the viewer the gun is held in front of the hand, over
+              // it: only the barrel shows below the fist
+              assert.equal(
+                gunAt,
+                names.length - 1,
+                `${bt} ${anim}: over the hand`,
+              );
+            }
+          }
+          // running from the side the gun turns with the arm: pointing down
+          // with the arm forward, at 45 degrees with it back
+          if (anim === "run" && (dir === "left" || dir === "right")) {
+            const s = dir === "right" ? 1 : -1;
+            const swing = frames.map((f) => {
+              const gun = f.layers.find((l) => props[l.p])!;
+              return [grip(gun)[0] * s, Number(/_d(\d+)$/.exec(gun.p)![1])];
+            });
+            const front = Math.max(...swing.map(([x]) => x));
+            const back = Math.min(...swing.map(([x]) => x));
+            for (const [x, a] of swing) {
+              if (x === front) assert.equal(a, 90, `${bt} run ${dir}: forward`);
+              if (x === back) assert.equal(a, 45, `${bt} run ${dir}: back`);
             }
           }
         }

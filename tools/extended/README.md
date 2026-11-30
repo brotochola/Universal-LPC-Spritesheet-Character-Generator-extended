@@ -49,17 +49,20 @@ So far, for the `male` and `female` body types:
     `build_guns.py`: the last pixels of the arm, and the forearm before them) and
     the gun hangs from it pointing down and forward. From the side (the arm on the
     camera side; `left` mirrors `right`) it turns with the forearm, 45° to 90°
-    below the horizontal; towards the viewer it hangs straight down from the hand
-    on the viewer's left, seen edge-on (its flat side faces the leg, as in a
-    PixelLab reference render), drawn without its grip: the grip is inside the
-    fist, so the gun comes straight out of the bottom of the fist, centred under
-    it (`<weapon>_edge`, `edgecenter`); away from the viewer it is in the hand
+    below the horizontal, and running it turns with the arm's swing (pointing
+    down with the arm stretched forward, at 45° with it back); towards the viewer
+    it hangs straight down from the hand on the viewer's left, seen edge-on (its
+    flat side faces the leg, as in a PixelLab reference render), held in front of
+    the hand and drawn over it, only the barrel showing below the fist
+    (`<weapon>_edge`, `edgecenter`, `CARRY_BARREL`); away from the viewer it is in
+    the hand
     on the viewer's right, in front of the body, so it is drawn behind it and only
     what sticks out shows. When the arm swings behind the body, the gun goes
     behind it too.
   - Shooting: LPC's archer after the release (`shoot_*_10`). From the side the
     arm is straight out at shoulder height towards the target, the other hand on
-    the hip, the gun level in the fist and flipped up by each shot. Towards the
+    the hip, the gun level in the fist and flipped up by each shot (the revolver's
+    grip `shootlift` higher in the fist, its barrel over it). Towards the
     viewer the fist is out at shoulder height and the gun's front view (muzzle at
     the viewer) is drawn over it. Away from the viewer the frame is mirrored (so
     the arm hidden in front of the body is the right one) and the right arm of the
@@ -1449,7 +1452,8 @@ Requires Python 3 with Pillow and numpy. Edit the pose tables (`WALK`, `RUN`,
 `SHOOT`, `LOW_DOWN`, `PORT_UP`) or the `SHOTGUN_SCRIPT` / `RIFLE_SCRIPT`
 timing, regenerate, and check the result in the app's preview. The handguns
 (`hand=True` in `WEAPONS`) have no pose tables: `Author.carry` follows the fist
-of every walk/run frame (`CARRY_ANGLES`, `CARRY_FORWARD`, `HANG_INWARD`) and
+of every walk/run frame (`CARRY_ANGLES`, `CARRY_FORWARD`, `HANG_INWARD`,
+`CARRY_BARREL`) and
 `Author.shoot_hand` uses `HAND_SHOOT_FRAME` with the `PISTOL_SCRIPT` /
 `REVOLVER_SCRIPT` timing. Only the views of
 a weapon that some frame draws go into its PNG.

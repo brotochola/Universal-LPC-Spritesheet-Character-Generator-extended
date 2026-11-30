@@ -195,6 +195,7 @@ WEAPONS = {
         notes=".44 Magnum revolver, steel with a wooden grip (one-handed carry and shot), drawn "
               "for the extended actions.",
         hand=True,
+        shootlift=2,      # shooting from the side its grip sits this much higher in the fist
         side=[
             ".k..........",
             ".MhhhhhhhhhM",
@@ -1001,6 +1002,10 @@ class Author:
             side = d in ("left", "right")
             seq = []
             hands = [hand_info(self.bt, anim, d, f) for f in frames]
+            # running from the side the gun turns with the arm's swing: pointing down with
+            # the arm stretched forward, at 45 degrees with it back
+            reach = [h["fist"][0] * (-1 if d == "left" else 1) for h in hands if h]
+            swing = (min(reach), max(reach)) if reach else None
             for i, f in enumerate(frames):
                 T = (anim, d, f)
                 hand = hands[i]
@@ -1012,7 +1017,12 @@ class Author:
                 G = hand["fist"]
                 if side:
                     s = -1 if d == "left" else 1
-                    ang = carry_angle(hand["forearm"])
+                    if anim == "run" and swing and swing[1] > swing[0]:
+                        t = (G[0] * s - swing[0]) / (swing[1] - swing[0])
+                        a = CARRY_ANGLES[0] + t * (CARRY_ANGLES[-1] - CARRY_ANGLES[0])
+                        ang = min(CARRY_ANGLES, key=lambda c: abs(c - a))
+                    else:
+                        ang = carry_angle(hand["forearm"])
                     behind = False
                     grip = G
                 else:
@@ -1023,12 +1033,21 @@ class Author:
                     ang = None
                     behind = hand["size"] < HIDDEN_ARM or d == "up"
                     grip = self.edge_place(hand)
+                    if not behind:
+                        # towards the viewer it is held in front of the hand, drawn over
+                        # it: only the barrel shows below the fist
+                        grip = (grip[0], grip[1] - (len(self.spec["edge"]) - CARRY_BARREL))
                 if ang is None:
                     gun = self.gun_layer(f"{self.w}_edge", grip, 1)
                 else:
                     gun = self.gun_layer(f"{self.w}_d{ang}", grip, s)
                 body = L(self.frame_piece(*T))
-                layers = [gun, body] if behind else [body, gun, L(self.fist(T, G))]
+                if behind:
+                    layers = [gun, body]
+                elif side:
+                    layers = [body, gun, L(self.fist(T, G))]
+                else:
+                    layers = [body, gun]
                 muzzle = (self.edge_muzzle(grip) if ang is None else self.hand_muzzle(ang, grip, s))
                 seq.append({"t": ms, "layers": layers, "points": {"muzzle": muzzle}})
             out[d] = seq
@@ -1091,10 +1110,11 @@ class Author:
             arm = max(parts[:2], key=lambda p: p[:, 1].max() * s)  # the one pointing at the target
             tip = arm[:, 1].max() if s > 0 else arm[:, 1].min()
             fistpx = arm[np.abs(arm[:, 1] - tip) <= 3]
-            G = (int(round(fistpx[:, 1].mean())), int(round(fistpx[:, 0].mean())))
+            F = (int(round(fistpx[:, 1].mean())), int(round(fistpx[:, 0].mean())))
+            G = (F[0], F[1] - self.spec.get("shootlift", 0))     # the barrel over the fist
             k = st["kick"] * s
             prop = self.w if not st["flip"] else f"{self.w}_u{-st['flip']}"
-            after = [self.gun_layer(prop, (G[0] + k, G[1]), s), L(self.fist(T, G), k)]
+            after = [self.gun_layer(prop, (G[0] + k, G[1]), s), L(self.fist(T, F), k)]
             port = self.spec["port"]
             if st.get("shell") and port:
                 sdx, sdy, srot = st["shell"]
@@ -1843,6 +1863,7 @@ WHIP = {
 SMEAR_RGBA = (236, 240, 244, 200)   # the 1 px smear of a swing
 SMEAR_GAP = 3                       # it stops this far from the swinging end
 SMEAR_BOW = 0.3                     # how far it bows away from the shoulders
+CARRY_BARREL = 3       # carried towards the viewer, this many rows of the gun show below the fist
 HIDDEN_ARM = 55        # an arm-mask part smaller than this is mostly hidden by the body
 HAND_SHOOT_FRAME = 10  # shoot_*_10: the archer's bow arm still out, the other hand on the hip
 UP_GUN = (0, 0)        # away from the viewer: the handgun's grip from the top of the raised fist

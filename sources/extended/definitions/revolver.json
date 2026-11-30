@@ -335,25 +335,11 @@
           "dir": "down",
           "frame": 1
         },
-        "walk_down_1.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 1,
-          "rects": [[16, 45, 25, 52]]
-        },
         "walk_down_2": {
           "kind": "frame",
           "anim": "walk",
           "dir": "down",
           "frame": 2
-        },
-        "walk_down_2.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 2,
-          "rects": [[16, 46, 25, 53]]
         },
         "walk_down_3": {
           "kind": "frame",
@@ -361,25 +347,11 @@
           "dir": "down",
           "frame": 3
         },
-        "walk_down_3.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 3,
-          "rects": [[17, 48, 26, 55]]
-        },
         "walk_down_4": {
           "kind": "frame",
           "anim": "walk",
           "dir": "down",
           "frame": 4
-        },
-        "walk_down_4.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 4,
-          "rects": [[16, 46, 25, 53]]
         },
         "walk_down_5": {
           "kind": "frame",
@@ -387,25 +359,11 @@
           "dir": "down",
           "frame": 5
         },
-        "walk_down_5.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 5,
-          "rects": [[16, 45, 25, 52]]
-        },
         "walk_down_6": {
           "kind": "frame",
           "anim": "walk",
           "dir": "down",
           "frame": 6
-        },
-        "walk_down_6.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 6,
-          "rects": [[16, 43, 25, 50]]
         },
         "walk_down_7": {
           "kind": "frame",
@@ -413,25 +371,11 @@
           "dir": "down",
           "frame": 7
         },
-        "walk_down_7.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 7,
-          "rects": [[16, 43, 25, 50]]
-        },
         "walk_down_8": {
           "kind": "frame",
           "anim": "walk",
           "dir": "down",
           "frame": 8
-        },
-        "walk_down_8.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 8,
-          "rects": [[16, 43, 25, 50]]
         },
         "walk_right_1": {
           "kind": "frame",
@@ -707,25 +651,11 @@
           "dir": "down",
           "frame": 2
         },
-        "run_down_2.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "down",
-          "frame": 2,
-          "rects": [[18, 42, 27, 49]]
-        },
         "run_down_3": {
           "kind": "frame",
           "anim": "run",
           "dir": "down",
           "frame": 3
-        },
-        "run_down_3.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "down",
-          "frame": 3,
-          "rects": [[23, 41, 32, 48]]
         },
         "run_down_4": {
           "kind": "frame",
@@ -733,38 +663,17 @@
           "dir": "down",
           "frame": 4
         },
-        "run_down_4.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "down",
-          "frame": 4,
-          "rects": [[23, 41, 32, 48]]
-        },
         "run_down_5": {
           "kind": "frame",
           "anim": "run",
           "dir": "down",
           "frame": 5
         },
-        "run_down_5.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "down",
-          "frame": 5,
-          "rects": [[21, 44, 30, 51]]
-        },
         "run_down_6": {
           "kind": "frame",
           "anim": "run",
           "dir": "down",
           "frame": 6
-        },
-        "run_down_6.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "down",
-          "frame": 6,
-          "rects": [[20, 43, 29, 50]]
         },
         "run_down_7": {
           "kind": "frame",
@@ -2564,14 +2473,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 19,
-                    "y": 50
-                  },
-                  {
-                    "p": "walk_down_1.gunhand"
+                    "y": 46
                   }
                 ],
                 "points": {
-                  "muzzle": [21, 57]
+                  "muzzle": [21, 53]
                 }
               },
               {
@@ -2583,14 +2489,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 19,
-                    "y": 51
-                  },
-                  {
-                    "p": "walk_down_2.gunhand"
+                    "y": 47
                   }
                 ],
                 "points": {
-                  "muzzle": [21, 58]
+                  "muzzle": [21, 54]
                 }
               },
               {
@@ -2602,14 +2505,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 20,
-                    "y": 53
-                  },
-                  {
-                    "p": "walk_down_3.gunhand"
+                    "y": 49
                   }
                 ],
                 "points": {
-                  "muzzle": [22, 60]
+                  "muzzle": [22, 56]
                 }
               },
               {
@@ -2621,14 +2521,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 19,
-                    "y": 51
-                  },
-                  {
-                    "p": "walk_down_4.gunhand"
+                    "y": 47
                   }
                 ],
                 "points": {
-                  "muzzle": [21, 58]
+                  "muzzle": [21, 54]
                 }
               },
               {
@@ -2640,14 +2537,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 19,
-                    "y": 50
-                  },
-                  {
-                    "p": "walk_down_5.gunhand"
+                    "y": 46
                   }
                 ],
                 "points": {
-                  "muzzle": [21, 57]
+                  "muzzle": [21, 53]
                 }
               },
               {
@@ -2659,14 +2553,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 19,
-                    "y": 48
-                  },
-                  {
-                    "p": "walk_down_6.gunhand"
+                    "y": 44
                   }
                 ],
                 "points": {
-                  "muzzle": [21, 55]
+                  "muzzle": [21, 51]
                 }
               },
               {
@@ -2678,14 +2569,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 19,
-                    "y": 48
-                  },
-                  {
-                    "p": "walk_down_7.gunhand"
+                    "y": 44
                   }
                 ],
                 "points": {
-                  "muzzle": [21, 55]
+                  "muzzle": [21, 51]
                 }
               },
               {
@@ -2697,14 +2585,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 19,
-                    "y": 48
-                  },
-                  {
-                    "p": "walk_down_8.gunhand"
+                    "y": 44
                   }
                 ],
                 "points": {
-                  "muzzle": [21, 55]
+                  "muzzle": [21, 51]
                 }
               }
             ],
@@ -3006,133 +2891,13 @@
                     "p": "run_left_0"
                   },
                   {
-                    "p": "revolver_d45",
-                    "x": 21,
-                    "y": 37,
+                    "p": "revolver_d90",
+                    "x": 20,
+                    "y": 39,
                     "sx": -1
                   },
                   {
                     "p": "run_left_0.gunhand"
-                  }
-                ],
-                "points": {
-                  "muzzle": [13, 47]
-                }
-              },
-              {
-                "t": 80,
-                "layers": [
-                  {
-                    "p": "run_left_1"
-                  },
-                  {
-                    "p": "revolver_d45",
-                    "x": 24,
-                    "y": 40,
-                    "sx": -1
-                  },
-                  {
-                    "p": "run_left_1.gunhand"
-                  }
-                ],
-                "points": {
-                  "muzzle": [16, 50]
-                }
-              },
-              {
-                "t": 80,
-                "layers": [
-                  {
-                    "p": "run_left_2"
-                  },
-                  {
-                    "p": "revolver_d45",
-                    "x": 30,
-                    "y": 42,
-                    "sx": -1
-                  },
-                  {
-                    "p": "run_left_2.gunhand"
-                  }
-                ],
-                "points": {
-                  "muzzle": [22, 52]
-                }
-              },
-              {
-                "t": 80,
-                "layers": [
-                  {
-                    "p": "run_left_3"
-                  },
-                  {
-                    "p": "revolver_d75",
-                    "x": 35,
-                    "y": 39,
-                    "sx": -1
-                  },
-                  {
-                    "p": "run_left_3.gunhand"
-                  }
-                ],
-                "points": {
-                  "muzzle": [32, 51]
-                }
-              },
-              {
-                "t": 80,
-                "layers": [
-                  {
-                    "p": "run_left_4"
-                  },
-                  {
-                    "p": "revolver_d45",
-                    "x": 33,
-                    "y": 39,
-                    "sx": -1
-                  },
-                  {
-                    "p": "run_left_4.gunhand"
-                  }
-                ],
-                "points": {
-                  "muzzle": [25, 49]
-                }
-              },
-              {
-                "t": 80,
-                "layers": [
-                  {
-                    "p": "run_left_5"
-                  },
-                  {
-                    "p": "revolver_d45",
-                    "x": 30,
-                    "y": 42,
-                    "sx": -1
-                  },
-                  {
-                    "p": "run_left_5.gunhand"
-                  }
-                ],
-                "points": {
-                  "muzzle": [22, 52]
-                }
-              },
-              {
-                "t": 80,
-                "layers": [
-                  {
-                    "p": "run_left_6"
-                  },
-                  {
-                    "p": "revolver_d45",
-                    "x": 28,
-                    "y": 42,
-                    "sx": -1
-                  },
-                  {
-                    "p": "run_left_6.gunhand"
                   }
                 ],
                 "points": {
@@ -3143,12 +2908,132 @@
                 "t": 80,
                 "layers": [
                   {
-                    "p": "run_left_7"
+                    "p": "run_left_1"
+                  },
+                  {
+                    "p": "revolver_d75",
+                    "x": 23,
+                    "y": 42,
+                    "sx": -1
+                  },
+                  {
+                    "p": "run_left_1.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [20, 54]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "run_left_2"
+                  },
+                  {
+                    "p": "revolver_d60",
+                    "x": 30,
+                    "y": 43,
+                    "sx": -1
+                  },
+                  {
+                    "p": "run_left_2.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [24, 54]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "run_left_3"
                   },
                   {
                     "p": "revolver_d45",
-                    "x": 22,
-                    "y": 38,
+                    "x": 36,
+                    "y": 37,
+                    "sx": -1
+                  },
+                  {
+                    "p": "run_left_3.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [28, 47]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "run_left_4"
+                  },
+                  {
+                    "p": "revolver_d60",
+                    "x": 33,
+                    "y": 40,
+                    "sx": -1
+                  },
+                  {
+                    "p": "run_left_4.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [27, 51]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "run_left_5"
+                  },
+                  {
+                    "p": "revolver_d60",
+                    "x": 30,
+                    "y": 43,
+                    "sx": -1
+                  },
+                  {
+                    "p": "run_left_5.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [24, 54]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "run_left_6"
+                  },
+                  {
+                    "p": "revolver_d75",
+                    "x": 27,
+                    "y": 44,
+                    "sx": -1
+                  },
+                  {
+                    "p": "run_left_6.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [24, 56]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "run_left_7"
+                  },
+                  {
+                    "p": "revolver_d90",
+                    "x": 21,
+                    "y": 40,
                     "sx": -1
                   },
                   {
@@ -3156,7 +3041,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [14, 48]
+                  "muzzle": [21, 53]
                 }
               }
             ],
@@ -3202,14 +3087,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 21,
-                    "y": 48
-                  },
-                  {
-                    "p": "run_down_2.gunhand"
+                    "y": 44
                   }
                 ],
                 "points": {
-                  "muzzle": [23, 55]
+                  "muzzle": [23, 51]
                 }
               },
               {
@@ -3221,14 +3103,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 24,
-                    "y": 46
-                  },
-                  {
-                    "p": "run_down_3.gunhand"
+                    "y": 42
                   }
                 ],
                 "points": {
-                  "muzzle": [26, 53]
+                  "muzzle": [26, 49]
                 }
               },
               {
@@ -3240,14 +3119,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 26,
-                    "y": 47
-                  },
-                  {
-                    "p": "run_down_4.gunhand"
+                    "y": 43
                   }
                 ],
                 "points": {
-                  "muzzle": [28, 54]
+                  "muzzle": [28, 50]
                 }
               },
               {
@@ -3259,14 +3135,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 24,
-                    "y": 49
-                  },
-                  {
-                    "p": "run_down_5.gunhand"
+                    "y": 45
                   }
                 ],
                 "points": {
-                  "muzzle": [26, 56]
+                  "muzzle": [26, 52]
                 }
               },
               {
@@ -3278,14 +3151,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 22,
-                    "y": 48
-                  },
-                  {
-                    "p": "run_down_6.gunhand"
+                    "y": 44
                   }
                 ],
                 "points": {
-                  "muzzle": [24, 55]
+                  "muzzle": [24, 51]
                 }
               },
               {
@@ -3313,126 +3183,12 @@
                     "p": "run_right_0"
                   },
                   {
-                    "p": "revolver_d45",
-                    "x": 37,
-                    "y": 37
+                    "p": "revolver_d90",
+                    "x": 36,
+                    "y": 39
                   },
                   {
                     "p": "run_right_0.gunhand"
-                  }
-                ],
-                "points": {
-                  "muzzle": [50, 47]
-                }
-              },
-              {
-                "t": 80,
-                "layers": [
-                  {
-                    "p": "run_right_1"
-                  },
-                  {
-                    "p": "revolver_d45",
-                    "x": 34,
-                    "y": 40
-                  },
-                  {
-                    "p": "run_right_1.gunhand"
-                  }
-                ],
-                "points": {
-                  "muzzle": [47, 50]
-                }
-              },
-              {
-                "t": 80,
-                "layers": [
-                  {
-                    "p": "run_right_2"
-                  },
-                  {
-                    "p": "revolver_d45",
-                    "x": 27,
-                    "y": 42
-                  },
-                  {
-                    "p": "run_right_2.gunhand"
-                  }
-                ],
-                "points": {
-                  "muzzle": [40, 52]
-                }
-              },
-              {
-                "t": 80,
-                "layers": [
-                  {
-                    "p": "run_right_3"
-                  },
-                  {
-                    "p": "revolver_d75",
-                    "x": 21,
-                    "y": 39
-                  },
-                  {
-                    "p": "run_right_3.gunhand"
-                  }
-                ],
-                "points": {
-                  "muzzle": [31, 51]
-                }
-              },
-              {
-                "t": 80,
-                "layers": [
-                  {
-                    "p": "run_right_4"
-                  },
-                  {
-                    "p": "revolver_d45",
-                    "x": 25,
-                    "y": 39
-                  },
-                  {
-                    "p": "run_right_4.gunhand"
-                  }
-                ],
-                "points": {
-                  "muzzle": [38, 49]
-                }
-              },
-              {
-                "t": 80,
-                "layers": [
-                  {
-                    "p": "run_right_5"
-                  },
-                  {
-                    "p": "revolver_d45",
-                    "x": 28,
-                    "y": 42
-                  },
-                  {
-                    "p": "run_right_5.gunhand"
-                  }
-                ],
-                "points": {
-                  "muzzle": [41, 52]
-                }
-              },
-              {
-                "t": 80,
-                "layers": [
-                  {
-                    "p": "run_right_6"
-                  },
-                  {
-                    "p": "revolver_d45",
-                    "x": 30,
-                    "y": 42
-                  },
-                  {
-                    "p": "run_right_6.gunhand"
                   }
                 ],
                 "points": {
@@ -3443,19 +3199,133 @@
                 "t": 80,
                 "layers": [
                   {
-                    "p": "run_right_7"
+                    "p": "run_right_1"
+                  },
+                  {
+                    "p": "revolver_d75",
+                    "x": 33,
+                    "y": 42
+                  },
+                  {
+                    "p": "run_right_1.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [43, 54]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "run_right_2"
+                  },
+                  {
+                    "p": "revolver_d60",
+                    "x": 27,
+                    "y": 43
+                  },
+                  {
+                    "p": "run_right_2.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [38, 54]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "run_right_3"
                   },
                   {
                     "p": "revolver_d45",
-                    "x": 36,
-                    "y": 38
+                    "x": 22,
+                    "y": 37
+                  },
+                  {
+                    "p": "run_right_3.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [35, 47]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "run_right_4"
+                  },
+                  {
+                    "p": "revolver_d60",
+                    "x": 25,
+                    "y": 40
+                  },
+                  {
+                    "p": "run_right_4.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [36, 51]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "run_right_5"
+                  },
+                  {
+                    "p": "revolver_d60",
+                    "x": 28,
+                    "y": 43
+                  },
+                  {
+                    "p": "run_right_5.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [39, 54]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "run_right_6"
+                  },
+                  {
+                    "p": "revolver_d75",
+                    "x": 29,
+                    "y": 44
+                  },
+                  {
+                    "p": "run_right_6.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [39, 56]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "run_right_7"
+                  },
+                  {
+                    "p": "revolver_d90",
+                    "x": 35,
+                    "y": 40
                   },
                   {
                     "p": "run_right_7.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [49, 48]
+                  "muzzle": [42, 53]
                 }
               }
             ]
@@ -3904,7 +3774,7 @@
                   {
                     "p": "revolver",
                     "x": 14,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -3912,7 +3782,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [4, 33]
+                  "muzzle": [4, 31]
                 }
               },
               {
@@ -3941,7 +3811,7 @@
                   {
                     "p": "revolver_u20",
                     "x": 16,
-                    "y": 29,
+                    "y": 27,
                     "sx": -1
                   },
                   {
@@ -3950,7 +3820,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [8, 29]
+                  "muzzle": [8, 27]
                 },
                 "events": ["fire"]
               },
@@ -3980,7 +3850,7 @@
                   {
                     "p": "revolver_u10",
                     "x": 15,
-                    "y": 30,
+                    "y": 28,
                     "sx": -1
                   },
                   {
@@ -3989,7 +3859,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [6, 31]
+                  "muzzle": [6, 29]
                 }
               },
               {
@@ -4015,7 +3885,7 @@
                   {
                     "p": "revolver_u4",
                     "x": 14,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -4023,7 +3893,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [4, 32]
+                  "muzzle": [4, 30]
                 }
               },
               {
@@ -4049,7 +3919,7 @@
                   {
                     "p": "revolver",
                     "x": 14,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -4057,7 +3927,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [4, 33]
+                  "muzzle": [4, 31]
                 }
               },
               {
@@ -4086,7 +3956,7 @@
                   {
                     "p": "revolver_u20",
                     "x": 16,
-                    "y": 29,
+                    "y": 27,
                     "sx": -1
                   },
                   {
@@ -4095,7 +3965,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [8, 29]
+                  "muzzle": [8, 27]
                 },
                 "events": ["fire"]
               },
@@ -4125,7 +3995,7 @@
                   {
                     "p": "revolver_u10",
                     "x": 15,
-                    "y": 30,
+                    "y": 28,
                     "sx": -1
                   },
                   {
@@ -4134,7 +4004,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [6, 31]
+                  "muzzle": [6, 29]
                 }
               },
               {
@@ -4160,7 +4030,7 @@
                   {
                     "p": "revolver_u4",
                     "x": 14,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -4168,7 +4038,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [4, 32]
+                  "muzzle": [4, 30]
                 }
               },
               {
@@ -4194,7 +4064,7 @@
                   {
                     "p": "revolver",
                     "x": 14,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -4202,7 +4072,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [4, 33]
+                  "muzzle": [4, 31]
                 }
               }
             ],
@@ -4506,14 +4376,14 @@
                   {
                     "p": "revolver",
                     "x": 46,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [59, 33]
+                  "muzzle": [59, 31]
                 }
               },
               {
@@ -4542,7 +4412,7 @@
                   {
                     "p": "revolver_u20",
                     "x": 44,
-                    "y": 29
+                    "y": 27
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -4550,7 +4420,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [55, 29]
+                  "muzzle": [55, 27]
                 },
                 "events": ["fire"]
               },
@@ -4580,7 +4450,7 @@
                   {
                     "p": "revolver_u10",
                     "x": 45,
-                    "y": 30
+                    "y": 28
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -4588,7 +4458,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [57, 31]
+                  "muzzle": [57, 29]
                 }
               },
               {
@@ -4614,14 +4484,14 @@
                   {
                     "p": "revolver_u4",
                     "x": 46,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [59, 32]
+                  "muzzle": [59, 30]
                 }
               },
               {
@@ -4647,14 +4517,14 @@
                   {
                     "p": "revolver",
                     "x": 46,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [59, 33]
+                  "muzzle": [59, 31]
                 }
               },
               {
@@ -4683,7 +4553,7 @@
                   {
                     "p": "revolver_u20",
                     "x": 44,
-                    "y": 29
+                    "y": 27
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -4691,7 +4561,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [55, 29]
+                  "muzzle": [55, 27]
                 },
                 "events": ["fire"]
               },
@@ -4721,7 +4591,7 @@
                   {
                     "p": "revolver_u10",
                     "x": 45,
-                    "y": 30
+                    "y": 28
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -4729,7 +4599,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [57, 31]
+                  "muzzle": [57, 29]
                 }
               },
               {
@@ -4755,14 +4625,14 @@
                   {
                     "p": "revolver_u4",
                     "x": 46,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [59, 32]
+                  "muzzle": [59, 30]
                 }
               },
               {
@@ -4788,14 +4658,14 @@
                   {
                     "p": "revolver",
                     "x": 46,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [59, 33]
+                  "muzzle": [59, 31]
                 }
               }
             ]
@@ -4946,7 +4816,7 @@
                   {
                     "p": "revolver",
                     "x": 14,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -4954,7 +4824,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [4, 33]
+                  "muzzle": [4, 31]
                 }
               },
               {
@@ -4992,7 +4862,7 @@
                   {
                     "p": "revolver",
                     "x": 14,
-                    "y": 32,
+                    "y": 30,
                     "sx": -1
                   },
                   {
@@ -5001,7 +4871,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [4, 34]
+                  "muzzle": [4, 32]
                 }
               }
             ],
@@ -5111,14 +4981,14 @@
                   {
                     "p": "revolver",
                     "x": 46,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [59, 33]
+                  "muzzle": [59, 31]
                 }
               },
               {
@@ -5156,7 +5026,7 @@
                   {
                     "p": "revolver",
                     "x": 46,
-                    "y": 32
+                    "y": 30
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -5164,7 +5034,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [59, 34]
+                  "muzzle": [59, 32]
                 }
               }
             ]
@@ -5672,7 +5542,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 32,
+                    "y": 30,
                     "sx": -1
                   },
                   {
@@ -5682,7 +5552,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 34]
+                  "muzzle": [3, 32]
                 }
               },
               {
@@ -5719,7 +5589,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -5728,7 +5598,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               },
               {
@@ -5762,7 +5632,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -5771,7 +5641,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               },
               {
@@ -5805,7 +5675,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -5814,7 +5684,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               },
               {
@@ -5854,7 +5724,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 32,
+                    "y": 30,
                     "sx": -1
                   },
                   {
@@ -5864,7 +5734,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 34]
+                  "muzzle": [3, 32]
                 }
               },
               {
@@ -5898,7 +5768,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -5907,7 +5777,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               },
               {
@@ -5941,7 +5811,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -5950,7 +5820,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               },
               {
@@ -5987,7 +5857,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -5996,7 +5866,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               }
             ],
@@ -6376,7 +6246,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 32
+                    "y": 30
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -6385,7 +6255,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 34]
+                  "muzzle": [60, 32]
                 }
               },
               {
@@ -6422,7 +6292,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -6430,7 +6300,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               },
               {
@@ -6464,7 +6334,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -6472,7 +6342,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               },
               {
@@ -6506,7 +6376,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -6514,7 +6384,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               },
               {
@@ -6554,7 +6424,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 32
+                    "y": 30
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -6563,7 +6433,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 34]
+                  "muzzle": [60, 32]
                 }
               },
               {
@@ -6597,7 +6467,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -6605,7 +6475,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               },
               {
@@ -6639,7 +6509,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -6647,7 +6517,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               },
               {
@@ -6684,7 +6554,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -6692,7 +6562,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               }
             ]
@@ -7193,7 +7063,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -7202,7 +7072,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               },
               {
@@ -7236,7 +7106,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -7245,7 +7115,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               },
               {
@@ -7279,7 +7149,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -7288,7 +7158,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               },
               {
@@ -7328,7 +7198,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 32,
+                    "y": 30,
                     "sx": -1
                   },
                   {
@@ -7338,7 +7208,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 34]
+                  "muzzle": [3, 32]
                 }
               },
               {
@@ -7372,7 +7242,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -7381,7 +7251,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               },
               {
@@ -7415,7 +7285,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -7424,7 +7294,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               },
               {
@@ -7461,7 +7331,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -7470,7 +7340,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               },
               {
@@ -7514,7 +7384,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 32,
+                    "y": 30,
                     "sx": -1
                   },
                   {
@@ -7524,7 +7394,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 34]
+                  "muzzle": [3, 32]
                 }
               }
             ],
@@ -7897,7 +7767,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -7905,7 +7775,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               },
               {
@@ -7939,7 +7809,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -7947,7 +7817,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               },
               {
@@ -7981,7 +7851,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -7989,7 +7859,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               },
               {
@@ -8029,7 +7899,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 32
+                    "y": 30
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -8038,7 +7908,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 34]
+                  "muzzle": [60, 32]
                 }
               },
               {
@@ -8072,7 +7942,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -8080,7 +7950,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               },
               {
@@ -8114,7 +7984,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -8122,7 +7992,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               },
               {
@@ -8159,7 +8029,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -8167,7 +8037,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               },
               {
@@ -8211,7 +8081,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 32
+                    "y": 30
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -8220,7 +8090,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 34]
+                  "muzzle": [60, 32]
                 }
               }
             ]
@@ -9035,25 +8905,11 @@
           "dir": "down",
           "frame": 1
         },
-        "walk_down_1.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 1,
-          "rects": [[17, 45, 26, 52]]
-        },
         "walk_down_2": {
           "kind": "frame",
           "anim": "walk",
           "dir": "down",
           "frame": 2
-        },
-        "walk_down_2.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 2,
-          "rects": [[18, 46, 27, 53]]
         },
         "walk_down_3": {
           "kind": "frame",
@@ -9061,25 +8917,11 @@
           "dir": "down",
           "frame": 3
         },
-        "walk_down_3.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 3,
-          "rects": [[19, 46, 28, 53]]
-        },
         "walk_down_4": {
           "kind": "frame",
           "anim": "walk",
           "dir": "down",
           "frame": 4
-        },
-        "walk_down_4.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 4,
-          "rects": [[17, 46, 26, 53]]
         },
         "walk_down_5": {
           "kind": "frame",
@@ -9087,25 +8929,11 @@
           "dir": "down",
           "frame": 5
         },
-        "walk_down_5.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 5,
-          "rects": [[17, 45, 26, 52]]
-        },
         "walk_down_6": {
           "kind": "frame",
           "anim": "walk",
           "dir": "down",
           "frame": 6
-        },
-        "walk_down_6.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 6,
-          "rects": [[17, 44, 26, 51]]
         },
         "walk_down_7": {
           "kind": "frame",
@@ -9113,25 +8941,11 @@
           "dir": "down",
           "frame": 7
         },
-        "walk_down_7.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 7,
-          "rects": [[17, 44, 26, 51]]
-        },
         "walk_down_8": {
           "kind": "frame",
           "anim": "walk",
           "dir": "down",
           "frame": 8
-        },
-        "walk_down_8.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "down",
-          "frame": 8,
-          "rects": [[17, 44, 26, 51]]
         },
         "walk_right_1": {
           "kind": "frame",
@@ -9413,25 +9227,11 @@
           "dir": "down",
           "frame": 3
         },
-        "run_down_3.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "down",
-          "frame": 3,
-          "rects": [[24, 41, 33, 48]]
-        },
         "run_down_4": {
           "kind": "frame",
           "anim": "run",
           "dir": "down",
           "frame": 4
-        },
-        "run_down_4.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "down",
-          "frame": 4,
-          "rects": [[26, 43, 35, 50]]
         },
         "run_down_5": {
           "kind": "frame",
@@ -9439,25 +9239,11 @@
           "dir": "down",
           "frame": 5
         },
-        "run_down_5.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "down",
-          "frame": 5,
-          "rects": [[24, 46, 33, 53]]
-        },
         "run_down_6": {
           "kind": "frame",
           "anim": "run",
           "dir": "down",
           "frame": 6
-        },
-        "run_down_6.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "down",
-          "frame": 6,
-          "rects": [[21, 43, 30, 50]]
         },
         "run_down_7": {
           "kind": "frame",
@@ -11253,14 +11039,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 20,
-                    "y": 50
-                  },
-                  {
-                    "p": "walk_down_1.gunhand"
+                    "y": 46
                   }
                 ],
                 "points": {
-                  "muzzle": [22, 57]
+                  "muzzle": [22, 53]
                 }
               },
               {
@@ -11272,14 +11055,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 21,
-                    "y": 51
-                  },
-                  {
-                    "p": "walk_down_2.gunhand"
+                    "y": 47
                   }
                 ],
                 "points": {
-                  "muzzle": [23, 58]
+                  "muzzle": [23, 54]
                 }
               },
               {
@@ -11291,14 +11071,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 21,
-                    "y": 51
-                  },
-                  {
-                    "p": "walk_down_3.gunhand"
+                    "y": 47
                   }
                 ],
                 "points": {
-                  "muzzle": [23, 58]
+                  "muzzle": [23, 54]
                 }
               },
               {
@@ -11310,14 +11087,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 20,
-                    "y": 51
-                  },
-                  {
-                    "p": "walk_down_4.gunhand"
+                    "y": 47
                   }
                 ],
                 "points": {
-                  "muzzle": [22, 58]
+                  "muzzle": [22, 54]
                 }
               },
               {
@@ -11329,14 +11103,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 20,
-                    "y": 50
-                  },
-                  {
-                    "p": "walk_down_5.gunhand"
+                    "y": 46
                   }
                 ],
                 "points": {
-                  "muzzle": [22, 57]
+                  "muzzle": [22, 53]
                 }
               },
               {
@@ -11348,14 +11119,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 20,
-                    "y": 49
-                  },
-                  {
-                    "p": "walk_down_6.gunhand"
+                    "y": 45
                   }
                 ],
                 "points": {
-                  "muzzle": [22, 56]
+                  "muzzle": [22, 52]
                 }
               },
               {
@@ -11367,14 +11135,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 20,
-                    "y": 49
-                  },
-                  {
-                    "p": "walk_down_7.gunhand"
+                    "y": 45
                   }
                 ],
                 "points": {
-                  "muzzle": [22, 56]
+                  "muzzle": [22, 52]
                 }
               },
               {
@@ -11386,14 +11151,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 20,
-                    "y": 49
-                  },
-                  {
-                    "p": "walk_down_8.gunhand"
+                    "y": 45
                   }
                 ],
                 "points": {
-                  "muzzle": [22, 56]
+                  "muzzle": [22, 52]
                 }
               }
             ],
@@ -11695,9 +11457,9 @@
                     "p": "run_left_0"
                   },
                   {
-                    "p": "revolver_d45",
-                    "x": 21,
-                    "y": 36,
+                    "p": "revolver_d90",
+                    "x": 20,
+                    "y": 38,
                     "sx": -1
                   },
                   {
@@ -11705,7 +11467,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [13, 46]
+                  "muzzle": [20, 51]
                 }
               },
               {
@@ -11715,9 +11477,9 @@
                     "p": "run_left_1"
                   },
                   {
-                    "p": "revolver_d45",
-                    "x": 25,
-                    "y": 39,
+                    "p": "revolver_d75",
+                    "x": 24,
+                    "y": 41,
                     "sx": -1
                   },
                   {
@@ -11725,7 +11487,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [17, 49]
+                  "muzzle": [21, 53]
                 }
               },
               {
@@ -11755,9 +11517,9 @@
                     "p": "run_left_3"
                   },
                   {
-                    "p": "revolver_d75",
-                    "x": 35,
-                    "y": 38,
+                    "p": "revolver_d45",
+                    "x": 36,
+                    "y": 36,
                     "sx": -1
                   },
                   {
@@ -11765,7 +11527,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [32, 50]
+                  "muzzle": [28, 46]
                 }
               },
               {
@@ -11775,9 +11537,9 @@
                     "p": "run_left_4"
                   },
                   {
-                    "p": "revolver_d60",
+                    "p": "revolver_d45",
                     "x": 34,
-                    "y": 39,
+                    "y": 38,
                     "sx": -1
                   },
                   {
@@ -11785,7 +11547,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [28, 50]
+                  "muzzle": [26, 48]
                 }
               },
               {
@@ -11795,9 +11557,9 @@
                     "p": "run_left_5"
                   },
                   {
-                    "p": "revolver_d45",
+                    "p": "revolver_d60",
                     "x": 30,
-                    "y": 41,
+                    "y": 42,
                     "sx": -1
                   },
                   {
@@ -11805,7 +11567,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [22, 51]
+                  "muzzle": [24, 53]
                 }
               },
               {
@@ -11815,9 +11577,9 @@
                     "p": "run_left_6"
                   },
                   {
-                    "p": "revolver_d45",
-                    "x": 26,
-                    "y": 41,
+                    "p": "revolver_d75",
+                    "x": 25,
+                    "y": 43,
                     "sx": -1
                   },
                   {
@@ -11825,7 +11587,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [18, 51]
+                  "muzzle": [22, 55]
                 }
               },
               {
@@ -11835,9 +11597,9 @@
                     "p": "run_left_7"
                   },
                   {
-                    "p": "revolver_d45",
-                    "x": 21,
-                    "y": 37,
+                    "p": "revolver_d90",
+                    "x": 20,
+                    "y": 39,
                     "sx": -1
                   },
                   {
@@ -11845,7 +11607,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [13, 47]
+                  "muzzle": [20, 52]
                 }
               }
             ],
@@ -11907,14 +11669,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 26,
-                    "y": 46
-                  },
-                  {
-                    "p": "run_down_3.gunhand"
+                    "y": 42
                   }
                 ],
                 "points": {
-                  "muzzle": [28, 53]
+                  "muzzle": [28, 49]
                 }
               },
               {
@@ -11926,14 +11685,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 28,
-                    "y": 48
-                  },
-                  {
-                    "p": "run_down_4.gunhand"
+                    "y": 44
                   }
                 ],
                 "points": {
-                  "muzzle": [30, 55]
+                  "muzzle": [30, 51]
                 }
               },
               {
@@ -11945,14 +11701,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 26,
-                    "y": 51
-                  },
-                  {
-                    "p": "run_down_5.gunhand"
+                    "y": 47
                   }
                 ],
                 "points": {
-                  "muzzle": [28, 58]
+                  "muzzle": [28, 54]
                 }
               },
               {
@@ -11964,14 +11717,11 @@
                   {
                     "p": "revolver_edge",
                     "x": 24,
-                    "y": 48
-                  },
-                  {
-                    "p": "run_down_6.gunhand"
+                    "y": 44
                   }
                 ],
                 "points": {
-                  "muzzle": [26, 55]
+                  "muzzle": [26, 51]
                 }
               },
               {
@@ -11999,16 +11749,16 @@
                     "p": "run_right_0"
                   },
                   {
-                    "p": "revolver_d45",
-                    "x": 37,
-                    "y": 36
+                    "p": "revolver_d90",
+                    "x": 36,
+                    "y": 38
                   },
                   {
                     "p": "run_right_0.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [50, 46]
+                  "muzzle": [43, 51]
                 }
               },
               {
@@ -12018,16 +11768,16 @@
                     "p": "run_right_1"
                   },
                   {
-                    "p": "revolver_d45",
-                    "x": 33,
-                    "y": 39
+                    "p": "revolver_d75",
+                    "x": 32,
+                    "y": 41
                   },
                   {
                     "p": "run_right_1.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [46, 49]
+                  "muzzle": [42, 53]
                 }
               },
               {
@@ -12056,16 +11806,16 @@
                     "p": "run_right_3"
                   },
                   {
-                    "p": "revolver_d75",
-                    "x": 21,
-                    "y": 38
+                    "p": "revolver_d45",
+                    "x": 22,
+                    "y": 36
                   },
                   {
                     "p": "run_right_3.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [31, 50]
+                  "muzzle": [35, 46]
                 }
               },
               {
@@ -12075,16 +11825,16 @@
                     "p": "run_right_4"
                   },
                   {
-                    "p": "revolver_d60",
+                    "p": "revolver_d45",
                     "x": 24,
-                    "y": 39
+                    "y": 38
                   },
                   {
                     "p": "run_right_4.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [35, 50]
+                  "muzzle": [37, 48]
                 }
               },
               {
@@ -12094,16 +11844,16 @@
                     "p": "run_right_5"
                   },
                   {
-                    "p": "revolver_d45",
+                    "p": "revolver_d60",
                     "x": 28,
-                    "y": 41
+                    "y": 42
                   },
                   {
                     "p": "run_right_5.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 51]
+                  "muzzle": [39, 53]
                 }
               },
               {
@@ -12113,16 +11863,16 @@
                     "p": "run_right_6"
                   },
                   {
-                    "p": "revolver_d45",
-                    "x": 32,
-                    "y": 41
+                    "p": "revolver_d75",
+                    "x": 31,
+                    "y": 43
                   },
                   {
                     "p": "run_right_6.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 51]
+                  "muzzle": [41, 55]
                 }
               },
               {
@@ -12132,16 +11882,16 @@
                     "p": "run_right_7"
                   },
                   {
-                    "p": "revolver_d45",
-                    "x": 37,
-                    "y": 37
+                    "p": "revolver_d90",
+                    "x": 36,
+                    "y": 39
                   },
                   {
                     "p": "run_right_7.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [50, 47]
+                  "muzzle": [43, 52]
                 }
               }
             ]
@@ -12590,7 +12340,7 @@
                   {
                     "p": "revolver",
                     "x": 14,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -12598,7 +12348,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [4, 33]
+                  "muzzle": [4, 31]
                 }
               },
               {
@@ -12627,7 +12377,7 @@
                   {
                     "p": "revolver_u20",
                     "x": 16,
-                    "y": 29,
+                    "y": 27,
                     "sx": -1
                   },
                   {
@@ -12636,7 +12386,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [8, 29]
+                  "muzzle": [8, 27]
                 },
                 "events": ["fire"]
               },
@@ -12666,7 +12416,7 @@
                   {
                     "p": "revolver_u10",
                     "x": 15,
-                    "y": 30,
+                    "y": 28,
                     "sx": -1
                   },
                   {
@@ -12675,7 +12425,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [6, 31]
+                  "muzzle": [6, 29]
                 }
               },
               {
@@ -12701,7 +12451,7 @@
                   {
                     "p": "revolver_u4",
                     "x": 14,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -12709,7 +12459,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [4, 32]
+                  "muzzle": [4, 30]
                 }
               },
               {
@@ -12735,7 +12485,7 @@
                   {
                     "p": "revolver",
                     "x": 14,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -12743,7 +12493,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [4, 33]
+                  "muzzle": [4, 31]
                 }
               },
               {
@@ -12772,7 +12522,7 @@
                   {
                     "p": "revolver_u20",
                     "x": 16,
-                    "y": 29,
+                    "y": 27,
                     "sx": -1
                   },
                   {
@@ -12781,7 +12531,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [8, 29]
+                  "muzzle": [8, 27]
                 },
                 "events": ["fire"]
               },
@@ -12811,7 +12561,7 @@
                   {
                     "p": "revolver_u10",
                     "x": 15,
-                    "y": 30,
+                    "y": 28,
                     "sx": -1
                   },
                   {
@@ -12820,7 +12570,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [6, 31]
+                  "muzzle": [6, 29]
                 }
               },
               {
@@ -12846,7 +12596,7 @@
                   {
                     "p": "revolver_u4",
                     "x": 14,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -12854,7 +12604,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [4, 32]
+                  "muzzle": [4, 30]
                 }
               },
               {
@@ -12880,7 +12630,7 @@
                   {
                     "p": "revolver",
                     "x": 14,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -12888,7 +12638,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [4, 33]
+                  "muzzle": [4, 31]
                 }
               }
             ],
@@ -13192,14 +12942,14 @@
                   {
                     "p": "revolver",
                     "x": 46,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [59, 33]
+                  "muzzle": [59, 31]
                 }
               },
               {
@@ -13228,7 +12978,7 @@
                   {
                     "p": "revolver_u20",
                     "x": 44,
-                    "y": 29
+                    "y": 27
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -13236,7 +12986,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [55, 29]
+                  "muzzle": [55, 27]
                 },
                 "events": ["fire"]
               },
@@ -13266,7 +13016,7 @@
                   {
                     "p": "revolver_u10",
                     "x": 45,
-                    "y": 30
+                    "y": 28
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -13274,7 +13024,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [57, 31]
+                  "muzzle": [57, 29]
                 }
               },
               {
@@ -13300,14 +13050,14 @@
                   {
                     "p": "revolver_u4",
                     "x": 46,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [59, 32]
+                  "muzzle": [59, 30]
                 }
               },
               {
@@ -13333,14 +13083,14 @@
                   {
                     "p": "revolver",
                     "x": 46,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [59, 33]
+                  "muzzle": [59, 31]
                 }
               },
               {
@@ -13369,7 +13119,7 @@
                   {
                     "p": "revolver_u20",
                     "x": 44,
-                    "y": 29
+                    "y": 27
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -13377,7 +13127,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [55, 29]
+                  "muzzle": [55, 27]
                 },
                 "events": ["fire"]
               },
@@ -13407,7 +13157,7 @@
                   {
                     "p": "revolver_u10",
                     "x": 45,
-                    "y": 30
+                    "y": 28
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -13415,7 +13165,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [57, 31]
+                  "muzzle": [57, 29]
                 }
               },
               {
@@ -13441,14 +13191,14 @@
                   {
                     "p": "revolver_u4",
                     "x": 46,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [59, 32]
+                  "muzzle": [59, 30]
                 }
               },
               {
@@ -13474,14 +13224,14 @@
                   {
                     "p": "revolver",
                     "x": 46,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [59, 33]
+                  "muzzle": [59, 31]
                 }
               }
             ]
@@ -13632,7 +13382,7 @@
                   {
                     "p": "revolver",
                     "x": 14,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -13640,7 +13390,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [4, 33]
+                  "muzzle": [4, 31]
                 }
               },
               {
@@ -13678,7 +13428,7 @@
                   {
                     "p": "revolver",
                     "x": 14,
-                    "y": 32,
+                    "y": 30,
                     "sx": -1
                   },
                   {
@@ -13687,7 +13437,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [4, 34]
+                  "muzzle": [4, 32]
                 }
               }
             ],
@@ -13797,14 +13547,14 @@
                   {
                     "p": "revolver",
                     "x": 46,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [59, 33]
+                  "muzzle": [59, 31]
                 }
               },
               {
@@ -13842,7 +13592,7 @@
                   {
                     "p": "revolver",
                     "x": 46,
-                    "y": 32
+                    "y": 30
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -13850,7 +13600,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [59, 34]
+                  "muzzle": [59, 32]
                 }
               }
             ]
@@ -14358,7 +14108,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 32,
+                    "y": 30,
                     "sx": -1
                   },
                   {
@@ -14368,7 +14118,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 34]
+                  "muzzle": [3, 32]
                 }
               },
               {
@@ -14405,7 +14155,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -14414,7 +14164,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               },
               {
@@ -14448,7 +14198,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -14457,7 +14207,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               },
               {
@@ -14491,7 +14241,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -14500,7 +14250,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               },
               {
@@ -14540,7 +14290,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 32,
+                    "y": 30,
                     "sx": -1
                   },
                   {
@@ -14550,7 +14300,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 34]
+                  "muzzle": [3, 32]
                 }
               },
               {
@@ -14584,7 +14334,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -14593,7 +14343,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               },
               {
@@ -14627,7 +14377,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -14636,7 +14386,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               },
               {
@@ -14673,7 +14423,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -14682,7 +14432,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               }
             ],
@@ -15062,7 +14812,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 32
+                    "y": 30
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -15071,7 +14821,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 34]
+                  "muzzle": [60, 32]
                 }
               },
               {
@@ -15108,7 +14858,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -15116,7 +14866,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               },
               {
@@ -15150,7 +14900,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -15158,7 +14908,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               },
               {
@@ -15192,7 +14942,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -15200,7 +14950,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               },
               {
@@ -15240,7 +14990,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 32
+                    "y": 30
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -15249,7 +14999,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 34]
+                  "muzzle": [60, 32]
                 }
               },
               {
@@ -15283,7 +15033,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -15291,7 +15041,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               },
               {
@@ -15325,7 +15075,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -15333,7 +15083,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               },
               {
@@ -15370,7 +15120,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -15378,7 +15128,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               }
             ]
@@ -15879,7 +15629,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -15888,7 +15638,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               },
               {
@@ -15922,7 +15672,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -15931,7 +15681,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               },
               {
@@ -15965,7 +15715,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -15974,7 +15724,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               },
               {
@@ -16014,7 +15764,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 32,
+                    "y": 30,
                     "sx": -1
                   },
                   {
@@ -16024,7 +15774,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 34]
+                  "muzzle": [3, 32]
                 }
               },
               {
@@ -16058,7 +15808,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -16067,7 +15817,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               },
               {
@@ -16101,7 +15851,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -16110,7 +15860,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               },
               {
@@ -16147,7 +15897,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 31,
+                    "y": 29,
                     "sx": -1
                   },
                   {
@@ -16156,7 +15906,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 33]
+                  "muzzle": [3, 31]
                 }
               },
               {
@@ -16200,7 +15950,7 @@
                   {
                     "p": "revolver",
                     "x": 13,
-                    "y": 32,
+                    "y": 30,
                     "sx": -1
                   },
                   {
@@ -16210,7 +15960,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [3, 34]
+                  "muzzle": [3, 32]
                 }
               }
             ],
@@ -16583,7 +16333,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -16591,7 +16341,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               },
               {
@@ -16625,7 +16375,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -16633,7 +16383,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               },
               {
@@ -16667,7 +16417,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -16675,7 +16425,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               },
               {
@@ -16715,7 +16465,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 32
+                    "y": 30
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -16724,7 +16474,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 34]
+                  "muzzle": [60, 32]
                 }
               },
               {
@@ -16758,7 +16508,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -16766,7 +16516,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               },
               {
@@ -16800,7 +16550,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -16808,7 +16558,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               },
               {
@@ -16845,7 +16595,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 31
+                    "y": 29
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -16853,7 +16603,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 33]
+                  "muzzle": [60, 31]
                 }
               },
               {
@@ -16897,7 +16647,7 @@
                   {
                     "p": "revolver",
                     "x": 47,
-                    "y": 32
+                    "y": 30
                   },
                   {
                     "p": "shoot_right_10.gunhand",
@@ -16906,7 +16656,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [60, 34]
+                  "muzzle": [60, 32]
                 }
               }
             ]
