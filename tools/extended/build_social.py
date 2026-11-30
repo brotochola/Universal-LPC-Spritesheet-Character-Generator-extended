@@ -414,7 +414,10 @@ THUMB_RAISE = 50
 THUMB_JAB = {"down": (0, -1), "up": (0, -1), "right": (1, 0), "left": (-1, 0)}
 THUMB_DOWN = dict(src=("1h_slash", "down", 0), rect=[13, 33, 23, 38], hand=[12, 26, 23, 33],
                   fist=[12, 26, 24, 37])
-THUMB_DOWN_SHIFT, THUMB_DOWN_CAP = (-2, 0), 38
+# (a female shoulder is narrower: the fist a pixel further out, or the gap to the shoulder is
+# 3 px, which the app's seam closer fills only in its middle, leaving specks of skin)
+THUMB_DOWN_SHIFT = {"male": (-2, 0), "female": (-1, 0)}
+THUMB_DOWN_CAP = 38
 FIST_SRC = THUMB_DOWN["src"]
 THUMB_UP = dict(src=("1h_slash", "up", 12), raise_src=("1h_slash", "up", 1))
 THUMB_UP_SHIFT = (0, -1)     # a pixel higher, nearer the other views' height
@@ -453,8 +456,9 @@ def thumbs_up(a):
             h = THUMB_DOWN
             arm, sil = arm_piece(a, "thumbarm", h["src"], rect=h["rect"], hand=h["hand"])
             up_arm, _ = arm_piece(a, "thumbraise", ("shoot", "down", 10), "left")
-            sx, sy = THUMB_DOWN_SHIFT
-            dig = a.finger(h["src"], h["fist"], sil, THUMB, near_head=shift(clearance(bt, "idle", d, 0), -sx, -sy))
+            sx, sy = THUMB_DOWN_SHIFT[bt]
+            dig = a.finger(h["src"], h["fist"], sil, THUMB,
+                           near_head=shift(clearance(bt, "idle", d, 0, hair=True), -sx, -sy))
 
             # facing the camera the raised fist is in front of the face and the hair
             def pose(k, p=p, arm=arm, dig=dig):
@@ -506,7 +510,7 @@ def thumbs_up(a):
 #          forearm moves forwards and down as little as keeps the hand clear of the face and
 #          of a cap's brim (FLIP_CLEAR, the police cap). The raise is the thumbs up's.
 FIST_FOLD_ROW = 30
-FLIP_DOWN_SHIFT = (-2, 0)
+FLIP_DOWN_SHIFT = THUMB_DOWN_SHIFT
 FLIP_UP = dict(src=("1h_slash", "up", 9), raise_src=("1h_slash", "up", 1))
 FLIP_UP_SHIFT = (-1, 0)
 FLIP_TOP = 16          # a raised hand is above the arm mask's rows: taken whole from here
@@ -707,7 +711,7 @@ def flip_off(a):
             p = Pose(a, d, drop=["left"], cap=THUMB_DOWN_CAP)
             fist, ksil, kcut = knuckle_fist(a)
             up_arm, _ = arm_piece(a, "thumbraise", ("shoot", "down", 10), "left")
-            sx, sy = FLIP_DOWN_SHIFT
+            sx, sy = FLIP_DOWN_SHIFT[bt]
             dig = a.finger(FIST_SRC, THUMB_DOWN["fist"], ksil, FINGER + 1, cut=kcut, source=finger_source(bt, d),
                            knuckles=True, near_head=shift(clearance(bt, "idle", d, 0, hair=True), -sx, -sy))
 
