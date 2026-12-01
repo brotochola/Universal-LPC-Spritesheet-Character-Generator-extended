@@ -972,7 +972,7 @@ def main():
                 "notes": "Police baton (nightstick), side and foreshortened views, drawn for the extended melee actions.",
                 "authors": ["brotochola"],
                 "licenses": ["CC-BY-SA 3.0", "GPL 3.0"],
-                "urls": ["https://github.com/brotochola/character.lpc"],
+                "urls": ["https://github.com/brotochola/characters.lpc"],
             }],
         },
         # the arms are cut with the weapons' arm masks

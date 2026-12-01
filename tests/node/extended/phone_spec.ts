@@ -69,7 +69,7 @@ test("phone: four looping actions, no baked rows, the prop credited", () => {
   assert.equal(credit.file, "extended/phone");
   assert.deepEqual(credit.authors, ["brotochola"]);
   assert.deepEqual(credit.licenses, ["CC-BY-SA 3.0", "GPL 3.0"]);
-  assert.ok(credit.urls[0].includes("brotochola/character.lpc"));
+  assert.ok(credit.urls[0].includes("brotochola/characters.lpc"));
   assert.match(credit.notes, /extended actions/);
 });
 

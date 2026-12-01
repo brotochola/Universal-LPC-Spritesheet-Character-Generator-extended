@@ -15,8 +15,7 @@ import {
 import { CELL } from "./pixels.ts";
 import type { ExtendedRenderState } from "./state.ts";
 
-export const EXTENDED_GENERATOR =
-  "character.lpc";
+export const EXTENDED_GENERATOR = "characters.lpc";
 
 /** The document for the current render, or null when its atlas could not be built. */
 export function buildExtendedDocument(

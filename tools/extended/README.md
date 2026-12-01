@@ -1146,7 +1146,7 @@ as *fall forward*'s) and y 3 to 76 (on the hit, the near arm out towards the cam
 [`viewer-bench.html`](../../scripts/profile/viewer-bench.html) (published next to
 the app by
 [`vite/vite-plugin-viewer-bench.ts`](../../vite/vite-plugin-viewer-bench.ts):
-`https://brotochola.github.io/character.lpc/viewer-bench.html`)
+`https://brotochola.github.io/characters.lpc/viewer-bench.html`)
 with the current character: the extended PNG and JSON, the spritesheet the
 **Spritesheet** button saves, and where the shotgun rows are baked in it, as
 blob URLs in the query (they live as long as the generator tab). Opened on its
