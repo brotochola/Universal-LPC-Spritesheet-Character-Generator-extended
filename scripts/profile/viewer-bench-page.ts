@@ -16,9 +16,10 @@
  */
 
 // types only: a value imported from sources/ would be a chunk shared with the generator
-import type {
+import {
   ExtendedDirection,
-  ExtendedDocument,
+  type ExtendedDocument,
+  resolveExtendedDocument,
   ExtendedFrame,
 } from "../../sources/extended/format.ts";
 import {
@@ -238,12 +239,12 @@ async function loadCharacter(
   if (lpc) {
     if (!reader.readLpc) throw new Error("This reader has no .lpc loader");
     const file = await reader.readLpc(lpc);
-    doc = file.doc;
+    doc = resolveExtendedDocument(file.doc);
     atlasBlob = new Blob([file.png as BlobPart], { type: "image/png" });
   } else {
     if (!pngBlob || !jsonBlob)
       throw new Error(`${input.name}: a PNG and a JSON, or a .lpc file`);
-    doc = JSON.parse(jsonText) as ExtendedDocument;
+    doc = resolveExtendedDocument(JSON.parse(jsonText));
     atlasBlob = pngBlob;
   }
   const parseMs = performance.now() - t;

@@ -580,12 +580,12 @@ Two things keep transparent pixels from showing between pieces:
   pieces of one frame drawn together (an arm next to its torso) are LPC's own
   art and stay; weapons never count, so a gun is not glued to the body.
 
-## The exported JSON (`format: "lpc-extended"`, version 2)
+## The exported JSON (`format: "lpc-extended"`, version 3)
 
 ```jsonc
 {
   "format": "lpc-extended",
-  "version": 2,
+  "version": 3,
   "meta": { "image": "character-extended.png", "size": { "w": 624, "h": 575 },
             "cell": 64, "bodyType": "male", "generator": "…", "rotation": "rotsprite" },
 
@@ -597,30 +597,35 @@ Two things keep transparent pixels from showing between pieces:
     "shotgun":            { "rect": [x, y, w, h], "at": [0, 0],   "pivot": [17, 3] }
   },
 
-  // every frame of the standard sheet by its usual name, also those no action plays
+  // every frame once: LPC's standard frames by name (also those no action plays),
+  // the extended ones as <action>_<dir>_<i>; identical frames are one entry
   "frames": {
-    "walk_down_0": [ { "p": "walk_down_0.body" }, { "p": "walk_down_0.head" } ]
+    "walk_down_0": { "layers": [ { "p": "walk_down_0.body" }, { "p": "walk_down_0.head" } ] },
+    "walk_down_1": { "layers": [ { "p": "walk_down_1.body" }, { "p": "walk_down_1.head" } ] },
+    "shotgun_shoot_right_0": {
+      "layers": [                                      // draw order
+        { "p": "shoot_right_4.body", "x": -2 },
+        { "p": "shotgun", "x": 27, "y": 30, "r": -8 },
+        { "p": "shoot_right_4.reararm", "sx": -1 }
+      ],
+      "points": { "muzzle": [52, 30] }                 // geometry, for game logic
+    }
   },
 
-  // every action, frame by frame: the extended ones first, then LPC's own
+  // every action as a sequence of steps: the extended ones first, then LPC's own
   "actions": {
     "walk": {
       "label": "Walk", "loop": true, "source": "lpc",
-      "directions": { "down": [ { "t": 125, "layers": [ { "p": "walk_down_1.body" },
-                                                          { "p": "walk_down_1.head" } ] } ] }
+      "ground": { "up": [32, 62], "left": [34, 62], "down": [32, 62], "right": [30, 62] },
+      "directions": { "down": [ { "f": "walk_down_1", "t": 125 }, … ] }
     },
     "shotgun_shoot": {
-      "label": "Shotgun shoot", "loop": false, "source": "extended",
+      "label": "Shotgun shoot", "loop": false, "source": "extended", "ground": { … },
       "directions": {
         "right": [
-          { "t": 60,                                   // duration (ms)
-            "layers": [                                // draw order
-              { "p": "shoot_right_4.body", "x": -2 },
-              { "p": "shotgun", "x": 27, "y": 30, "r": -8 },
-              { "p": "shoot_right_4.reararm", "sx": -1 }
-            ],
-            "points": { "muzzle": [52, 30] },          // for game logic
-            "events": ["fire"] }                       // fired when the frame starts
+          { "f": "shotgun_shoot_right_0",              // the frame it shows
+            "t": 60,                                   // duration (ms)
+            "events": ["fire"] }                       // fired when the step starts
         ]
       }
     }
@@ -637,6 +642,17 @@ Two things keep transparent pixels from showing between pieces:
   "credits": [ … ]
 }
 ```
+
+**Frames and steps (version 3).** A frame is geometry: its layers and its `points`. A
+step of an action is sequence: the frame it shows (`f`), how long (`t`) and the events it
+fires. A frame used by several actions or steps is written once (the male default
+character: 2048 frames; the JSON is 1.41 MB instead of 2.09 MB in version 2, 87 KB
+instead of 114 KB gzipped, as in the `.lpc`). Readers resolve the steps on load
+(`resolveExtendedDocument` in [`format.ts`](../../sources/extended/format.ts), the Pixi
+reader's `resolveDocument`), and still read version 2 files, whose steps carry their
+`layers` and `points` inline. The generator keeps frames inline internally; only the
+export (`toFileDocument` in [`document.ts`](../../sources/extended/document.ts)) writes
+version 3.
 
 **Loose parts.** `parts.<set>.<direction>` lists fragments by name, each the pieces
 drawn together, in draw order; the fragments are listed in draw order too. Drawn
@@ -755,7 +771,7 @@ the same files as **ZIP: PNG + extended JSON**
 ```text
 lpc.json                       { "format": "lpc", "version": 2,
                                  "doc": "character-extended.json", "character": "character.json" }
-character-extended.json        the extended JSON (format "lpc-extended", version 2)
+character-extended.json        the extended JSON (format "lpc-extended", version 3)
 character-extended.png         the atlas (meta.image)
 character-extended-normal.png  the lighting maps (meta.maps), same layout as the atlas
 character-extended-height.png

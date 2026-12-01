@@ -7,9 +7,10 @@
  * @see tools/extended/README.md#lit-viewer-luz-25d
  */
 
-import type {
-  ExtendedDirection,
-  ExtendedDocument,
+import {
+  type ExtendedDirection,
+  type ExtendedDocument,
+  resolveExtendedDocument,
 } from "../../sources/extended/format.ts";
 import { decodeLpc } from "../../sources/extended/lpc-file.ts";
 import { PROJECTION_A, PROJECTION_B } from "../../sources/extended/relief.ts";
@@ -271,11 +272,12 @@ async function bitmap(src: Blob | string, raw = false): Promise<ImageBitmap> {
 }
 
 async function load(
-  doc: ExtendedDocument,
+  file: unknown,
   png: Blob | string,
   normal: Blob | string,
   height: Blob | string,
 ): Promise<void> {
+  const doc = resolveExtendedDocument(file); // version 2 or 3
   const [image, n, h] = await Promise.all([
     bitmap(png),
     bitmap(normal, true),

@@ -30,7 +30,7 @@ import {
   renderClassic,
   type ClassicChoice,
 } from "./classic-sheet.ts";
-import { buildExtendedDocument } from "./document.ts";
+import { buildExtendedDocument, toFileDocument } from "./document.ts";
 import type { ExtendedMaps } from "./format.ts";
 import { encodeLpc, LPC_EXTENSION } from "./lpc-file.ts";
 import type { Rgba } from "./pixels.ts";
@@ -66,7 +66,7 @@ export function currentExtendedJson(withMaps = false): string | null {
       EXTENDED_IMAGE_NAME,
       withMaps ? EXTENDED_MAPS : undefined,
     );
-  return doc ? JSON.stringify(doc, null, 1) : null;
+  return doc ? JSON.stringify(toFileDocument(doc), null, 1) : null;
 }
 
 export function downloadExtendedJson(): void {
@@ -183,7 +183,7 @@ export async function currentLpcFile(
   delete character.layers;
   const credits = creditsWithExtended(catalog, state);
   return encodeLpc({
-    doc: doc as unknown as Record<string, unknown>,
+    doc: toFileDocument(doc) as unknown as Record<string, unknown>,
     png: await atlasPngBytes(atlas.canvas),
     character,
     maps,

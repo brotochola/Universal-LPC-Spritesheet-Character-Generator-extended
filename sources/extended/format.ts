@@ -13,7 +13,12 @@
 // order; each layer draws one piece with its own position, rotation and scale.
 
 export const EXTENDED_FORMAT = "lpc-extended";
-export const EXTENDED_FORMAT_VERSION = 2;
+/**
+ * Version 3: frames are defined once (`frames`), actions are sequences of steps that
+ * point to them (`{ f, t, events }`). Version 2 inlined each frame in its action;
+ * `resolveExtendedDocument` reads both.
+ */
+export const EXTENDED_FORMAT_VERSION = 3;
 
 export const EXTENDED_DIRECTIONS = ["up", "left", "down", "right"] as const;
 export type ExtendedDirection = (typeof EXTENDED_DIRECTIONS)[number];
@@ -253,7 +258,8 @@ export type ExtendedMaps = {
 
 export type ExtendedDocument = {
   format: typeof EXTENDED_FORMAT;
-  version: typeof EXTENDED_FORMAT_VERSION;
+  /** 2 or 3 in a file; resolved documents keep the file's number. */
+  version: number;
   meta: {
     image: string;
     size: { w: number; h: number };
@@ -281,7 +287,11 @@ export type ExtendedDocument = {
    * as layers: also the ones no action plays (the standing `walk_*_0`).
    */
   frames: Record<string, ExtendedLayer[]>;
-  /** Every action, frame by frame: the extended ones first, then LPC's own. */
+  /**
+   * Every action, frame by frame (frames inline: the resolved form readers work with;
+   * the file keeps them once in `frames`, see `ExtendedFileDocument`): the extended ones
+   * first, then LPC's own.
+   */
   actions: Record<string, ExportedAction>;
   /**
    * Loose pieces no action plays, by set (`blown`: the standing character cut into a
@@ -291,3 +301,88 @@ export type ExtendedDocument = {
   parts?: Record<string, ExtendedParts>;
   credits: CreditEntry[];
 };
+
+// ---- the file (version 3): frames once, actions as sequences -----------------------
+
+/** A frame of the file: its layers and its geometry points (`muzzle`, `ground`...). */
+export type ExtendedFileFrame = {
+  layers: ExtendedLayer[];
+  points?: Record<string, Point>;
+};
+
+/** A step of an action: the frame it shows, for how long, and the events it fires. */
+export type ExtendedFileStep = {
+  f: string;
+  t: number;
+  events?: string[];
+};
+
+export type ExtendedFileAction = Omit<ExportedAction, "directions"> & {
+  directions: Record<ExtendedDirection, ExtendedFileStep[]>;
+};
+
+/**
+ * The exported JSON, version 3. `frames` holds every frame once: LPC's standard frames by
+ * their names (`walk_down_1`, also those no action plays), the extended ones as
+ * `<action>_<dir>_<i>`; identical frames (same layers and points) are one entry, named
+ * after the first, an LPC name first. Every step of `actions` points to one.
+ */
+export type ExtendedFileDocument = Omit<
+  ExtendedDocument,
+  "frames" | "actions"
+> & {
+  frames: Record<string, ExtendedFileFrame>;
+  actions: Record<string, ExtendedFileAction>;
+};
+
+function isObject(v: unknown): v is Record<string, unknown> {
+  return typeof v === "object" && v !== null && !Array.isArray(v);
+}
+
+/**
+ * The document readers work with, from a file of version 2 (frames inline in the steps)
+ * or 3 (steps `{ f, t, events }` into `frames`). A resolved document passes unchanged.
+ */
+export function resolveExtendedDocument(raw: unknown): ExtendedDocument {
+  if (!isObject(raw)) throw new Error("Not an lpc-extended document");
+  const doc = raw as unknown as ExtendedFileDocument | ExtendedDocument;
+  const table = (doc.frames ?? {}) as Record<
+    string,
+    ExtendedFileFrame | ExtendedLayer[]
+  >;
+  const frameAt = (id: string): ExtendedFileFrame => {
+    const f = table[id];
+    if (!f) throw new Error(`Step of an unknown frame ${id}`);
+    return Array.isArray(f) ? { layers: f } : f;
+  };
+  const actions: Record<string, ExportedAction> = {};
+  for (const [id, action] of Object.entries(doc.actions ?? {})) {
+    const directions = {} as Record<ExtendedDirection, ExtendedFrame[]>;
+    for (const [dir, steps] of Object.entries(action.directions ?? {})) {
+      directions[dir as ExtendedDirection] = (
+        steps as (ExtendedFileStep | ExtendedFrame)[]
+      ).map((step) => {
+        if (!("f" in step) || typeof step.f !== "string")
+          return step as ExtendedFrame;
+        const frame = frameAt(step.f);
+        return {
+          t: step.t,
+          layers: frame.layers,
+          ...(frame.points && { points: frame.points }),
+          ...(step.events?.length && { events: step.events }),
+        };
+      });
+    }
+    actions[id] = { ...(action as ExportedAction), directions };
+  }
+  return {
+    ...(doc as ExtendedDocument),
+    frames: Object.fromEntries(
+      Object.entries(table).map(([name, f]) => [
+        name,
+        Array.isArray(f) ? f : f.layers,
+      ]),
+    ),
+    actions,
+  };
+}
