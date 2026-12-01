@@ -72,7 +72,7 @@ test("melee: six actions, labelled, not baked; the baton credited", () => {
   assert.equal(credit.file, "extended/melee");
   assert.deepEqual(credit.authors, ["brotochola"]);
   assert.deepEqual(credit.licenses, ["CC-BY-SA 3.0", "GPL 3.0"]);
-  assert.ok(credit.urls[0].includes("Character-Generator-extended"));
+  assert.ok(credit.urls[0].includes("brotochola/character.lpc"));
   assert.match(credit.notes, /baton/);
 });
 

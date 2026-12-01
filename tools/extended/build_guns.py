@@ -2075,7 +2075,7 @@ def build_weapon(w):
                 "notes": spec["notes"],
                 "authors": ["brotochola"],
                 "licenses": ["CC-BY-SA 3.0", "GPL 3.0"],
-                "urls": ["https://github.com/brotochola/Universal-LPC-Spritesheet-Character-Generator-extended"],
+                "urls": ["https://github.com/brotochola/character.lpc"],
             }],
         },
         "maskReference": {bt: mask_reference(bt) for bt in BODY_TYPES},

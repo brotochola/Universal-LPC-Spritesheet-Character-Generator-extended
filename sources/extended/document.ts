@@ -16,7 +16,7 @@ import { CELL } from "./pixels.ts";
 import type { ExtendedRenderState } from "./state.ts";
 
 export const EXTENDED_GENERATOR =
-  "Universal-LPC-Spritesheet-Character-Generator-extended";
+  "character.lpc";
 
 /** The document for the current render, or null when its atlas could not be built. */
 export function buildExtendedDocument(

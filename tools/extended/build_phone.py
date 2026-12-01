@@ -422,7 +422,7 @@ def main():
                 "notes": "Smartphone (case, lit screen and edge-on views) drawn for the extended actions.",
                 "authors": ["brotochola"],
                 "licenses": ["CC-BY-SA 3.0", "GPL 3.0"],
-                "urls": ["https://github.com/brotochola/Universal-LPC-Spritesheet-Character-Generator-extended"],
+                "urls": ["https://github.com/brotochola/character.lpc"],
             }],
         },
         # the hands are cut with the weapons' arm masks

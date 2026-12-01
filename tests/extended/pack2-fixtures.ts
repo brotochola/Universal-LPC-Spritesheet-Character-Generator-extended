@@ -467,7 +467,7 @@ export function syntheticCharacter(): Row {
       size: { w: 640, h: 580 },
       cell: 64,
       bodyType: "male",
-      generator: "Universal-LPC-Spritesheet-Character-Generator-extended",
+      generator: "character.lpc",
     },
     pieces,
     frames,
@@ -478,7 +478,7 @@ export function syntheticCharacter(): Row {
       authors: ["brotochola"],
       licenses: ["CC-BY-SA 3.0", "GPL 3.0"],
       urls: [
-        "https://github.com/brotochola/Universal-LPC-Spritesheet-Character-Generator-extended",
+        "https://github.com/brotochola/character.lpc",
       ],
     })),
   };

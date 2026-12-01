@@ -32,7 +32,7 @@ This was originally based on https://github.com/makrohn/Universal-LPC-spriteshee
 
 ### This fork: extended actions and urban characters
 
-This fork ([Universal-LPC-Spritesheet-Character-Generator-extended](https://github.com/brotochola/Universal-LPC-Spritesheet-Character-Generator-extended))
+This fork ([character.lpc](https://github.com/brotochola/character.lpc))
 keeps every item and animation of the generator and adds:
 
 - **Extended actions** (male and female): *walk*, *run* and *shoot* with a

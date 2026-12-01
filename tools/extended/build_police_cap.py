@@ -308,7 +308,7 @@ def definition():
                      "by tools/extended/build_police_cap.py",
             "authors": ["brotochola"],
             "licenses": ["CC-BY-SA 3.0", "GPL 3.0"],
-            "urls": ["https://github.com/brotochola/Universal-LPC-Spritesheet-Character-Generator-extended"],
+            "urls": ["https://github.com/brotochola/character.lpc"],
         }],
         "type_name": "hat",
     }
